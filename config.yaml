@@ -1,0 +1,40 @@
+# Channel template. Every video follows this. Edit after Phase 0 decisions.
+channel:
+  niche: "TBD - e.g. finance history explainers"
+  audience: "curious adults, no prior expertise"
+  tone: "calm, authoritative documentary narrator; concrete facts, no hype"
+  language: en
+
+video:
+  target_minutes: 38
+  chapters: 7
+  words_per_minute: 150        # narration pace -> ~5,700 words
+  scene_seconds: [6, 12]       # min/max on-screen time per visual
+  resolution: [1920, 1080]
+  fps: 30
+
+llm:
+  model: claude-sonnet-5-5     # writing model
+  max_tokens: 8000
+
+tts:
+  provider: openai             # openai | elevenlabs
+  openai_voice: onyx
+  openai_model: gpt-4o-mini-tts
+  elevenlabs_voice_id: ""
+
+images:
+  provider: placeholder        # placeholder (free text cards) | fal
+  fal_model: fal-ai/flux/schnell
+  style: "cinematic documentary still, muted color grade, high detail, no text"
+
+render:
+  encoder: h264_videotoolbox   # Apple Silicon hardware encoder; use libx264 elsewhere
+  bitrate: 10M
+  music_volume: 0.08           # background music under voice
+
+youtube:
+  privacy: private             # private until you approve
+  category_id: "27"            # 27 = Education
+  made_for_kids: false
+  contains_synthetic_media: true
