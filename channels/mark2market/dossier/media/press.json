@@ -1,0 +1,286 @@
+{
+ "clippings": [
+  {
+   "id": "cnn-supermicro",
+   "outlet": "CNN",
+   "date": "2026-03-19",
+   "headline": "Co-founder of tech company charged with diverting $2.5 billion in Nvidia AI chips to China in violation of export laws",
+   "dek": null,
+   "url": "https://www.cnn.com/2026/03/19/politics/super-micro-computer-founder-charged-ai-chips-china",
+   "scene_id": "ch07_s003",
+   "highlight": "charged with diverting $2.5 billion"
+  },
+  {
+   "id": "techcrunch-resign",
+   "outlet": "TechCrunch",
+   "date": "2026-11-12",
+   "headline": "Nvidia’s Jensen Huang resigns, chipmaker names CFO Colette Kress as interim CEO",
+   "dek": null,
+   "url": "https://techcrunch.com/2026/11/12/nvidias-jensen-huang-resigns-chipmaker-names-cfo-colette-kress-as-interim-ceo/",
+   "scene_id": "ch07_s026",
+   "highlight": "Colette Kress as interim CEO"
+  },
+  {
+   "id": "euronews-2tn",
+   "outlet": "Euronews",
+   "date": "2026-11-13",
+   "headline": "Nvidia has lost nearly $2tn in value. What could it be worth without Jensen Huang?",
+   "dek": null,
+   "url": "https://www.euronews.com/2026/11/13/nvidia-has-lost-nearly-2tn-in-value-what-could-it-be-worth-without-jensen-huang",
+   "scene_id": "ch07_s028",
+   "highlight": "lost nearly $2tn"
+  },
+  {
+   "id": "dowjones-lowest",
+   "outlet": "Dow Jones (via Morningstar)",
+   "date": "2026-11-20",
+   "headline": "Nvidia Down Over 6%, on Track for Lowest Close Since May 2025 — Data Talk",
+   "dek": null,
+   "url": "https://www.morningstar.com/news/dow-jones/202611205564/nvidia-down-over-6-on-track-for-lowest-close-since-may-2025-data-talk",
+   "scene_id": "ch07_s032",
+   "highlight": "Lowest Close Since May 2025"
+  },
+  {
+   "id": "national-board-rejects",
+   "outlet": "The National",
+   "date": "2026-11-17",
+   "headline": "Nvidia posts strong outlook as board rejects return of Jensen Huang as CEO",
+   "dek": "Interim chief executive says Nvidia expects fiscal 2028 revenue to grow about 75% year-on-year",
+   "url": "https://www.thenationalnews.com/business/markets/2026/11/17/nvidia-earnings-q3-jensen-huang/",
+   "scene_id": "ch07_s033",
+   "highlight": "board rejects return"
+  },
+  {
+   "id": "cnbc-reinstated",
+   "outlet": "CNBC",
+   "date": "2026-11-23",
+   "headline": "Jensen Huang reinstated as Nvidia CEO. Stock skyrockets 31%",
+   "dek": "The Nvidia board said it had input from senior levels of the U.S. government.",
+   "url": "https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html",
+   "scene_id": "ch07_s035",
+   "highlight": "Stock skyrockets 31%"
+  },
+  {
+   "id": "fortune-trump-convinced",
+   "outlet": "Fortune",
+   "date": "2026-11-23",
+   "headline": "‘Totally involved’: Trump says ‘I convinced’ Nvidia’s board to reinstate Jensen Huang",
+   "dek": null,
+   "url": "https://fortune.com/2026/11/23/trump-nvidia-jensen-huang-totally-involved-convinced-board/",
+   "scene_id": "ch07_s037",
+   "highlight": "‘I convinced’ Nvidia’s board"
+  },
+  {
+   "id": "fortune-1t-price",
+   "outlet": "Fortune",
+   "date": "2026-11-23",
+   "headline": "Wall Street just put a $1 trillion price on Jensen Huang as Nvidia stock soars 31% after his return as CEO",
+   "dek": "Approximately a quarter of Nvidia’s market cap on Monday came in following Huang’s return announcement.",
+   "url": "https://fortune.com/2026/11/23/wall-street-1-trillion-jensen-huang-nvidia-stock-market-cap/",
+   "scene_id": "ch07_s040",
+   "highlight": "a $1 trillion price"
+  },
+  {
+   "id": "npr-138",
+   "outlet": "NPR",
+   "date": "2026-12-04",
+   "headline": "Nvidia's Huang said 'I do not recall' 138 times when questioned by the House",
+   "dek": null,
+   "url": "https://www.npr.org/2026/12/04/nx-s1-6066030/jensen-huang-nvidia-house-testimony",
+   "scene_id": "ch08_s025",
+   "highlight": "'I do not recall' 138 times"
+  },
+  {
+   "id": "hfac-teter",
+   "outlet": "House Foreign Affairs Committee",
+   "date": "2026-12-02",
+   "headline": "Top Five Takeaways From NVIDIA General Counsel Tim Teter’s Transcribed Interview With the House Foreign Affairs Committee",
+   "dek": null,
+   "url": "https://foreignaffairs.house.gov/news/press-releases/top-five-takeaways-from-nvidia-general-counsel-tim-teter-s-transcribed-interview-with-the-house-foreign-affairs-committee",
+   "scene_id": "ch08_s029",
+   "highlight": "Tim Teter’s Transcribed Interview"
+  },
+  {
+   "id": "npr-senate",
+   "outlet": "NPR",
+   "date": "2026-12-03",
+   "headline": "What we learned from Nvidia CEO Jensen Huang's Senate testimony",
+   "dek": "Huang acknowledged for the first time that Nvidia's advanced AI chips were smuggled to China.",
+   "url": "https://www.npr.org/2026/12/03/nx-s1-6062183/takeaways-nvidia-jensen-huang-senate-testimony",
+   "scene_id": "ch08_s031",
+   "highlight": "Senate testimony"
+  },
+  {
+   "id": "cnbc-megaspeed-recall",
+   "outlet": "CNBC",
+   "date": "2026-12-05",
+   "headline": "Nvidia CEO Huang told House lawmakers he couldn’t recall key details about Megaspeed, closed-hearing transcripts show",
+   "dek": null,
+   "url": "https://www.cnbc.com/2026/12/05/nvidia-ceo-huang-said-he-couldnt-recall-key-details-about-megaspeed.html",
+   "scene_id": "ch08_s034",
+   "highlight": "couldn’t recall key details"
+  },
+  {
+   "id": "national-10q",
+   "outlet": "The National",
+   "date": "2026-12-04",
+   "headline": "Nvidia misses SEC filing deadline due to issues with 'internal control over financial reporting'",
+   "dek": null,
+   "url": "https://www.thenationalnews.com/future/technology/2026/12/04/nvidia-misses-10q-deadline-sec/",
+   "scene_id": "ch08_s036",
+   "highlight": "misses SEC filing deadline"
+  },
+  {
+   "id": "fortune-puri-10q",
+   "outlet": "Fortune",
+   "date": "2026-12-04",
+   "headline": "Nvidia is probing its ex-sales chief for his relationship with a Super Micro exec, and delays 10-Q filing due to weaknesses in internal controls",
+   "dek": null,
+   "url": "https://fortune.com/2026/12/04/nvidia-investigation-jay-puri-cenly-chen-jensen-alice-super-micro-computer/",
+   "scene_id": "ch08_s041",
+   "highlight": "probing its ex-sales chief"
+  },
+  {
+   "id": "reuters-sec",
+   "outlet": "Reuters",
+   "date": "2026-11-20",
+   "headline": "Nvidia’s accounting is a focus of US SEC investigation, sources say",
+   "dek": null,
+   "url": "https://www.investing.com/news/economy-news/exclusiveus-secs-nvidia-probe-is-examining-potential-accounting-issues-sources-say-5042460",
+   "scene_id": "ch08_s044",
+   "highlight": "focus of US SEC investigation"
+  },
+  {
+   "id": "abc-blanche",
+   "outlet": "ABC News",
+   "date": "2026-12-06",
+   "headline": "Blanche: Justice Department has 'absolutely' no evidence Huang, Nvidia committed crime",
+   "dek": null,
+   "url": "https://abcnews.com/Politics/blanche-justice-department-absolutely-evidence-huang-nvidia-committed/story?id=138701442",
+   "scene_id": "ch08_s045",
+   "highlight": "'absolutely' no evidence"
+  },
+  {
+   "id": "bloomberglaw-board",
+   "outlet": "Bloomberg Law",
+   "date": "2026-11-19",
+   "headline": "Nvidia Board Oversight Draws Scrutiny After Huang Affair Fallout",
+   "dek": null,
+   "url": "https://news.bloomberglaw.com/litigation/nvidia-board-oversight-draws-scrutiny-after-huang-affair-fallout",
+   "scene_id": "ch08_s046",
+   "highlight": "Board Oversight Draws Scrutiny"
+  },
+  {
+   "id": "cnbc-1t",
+   "outlet": "CNBC",
+   "date": "2023-05-30",
+   "headline": "Nvidia crosses into $1 trillion market cap before giving back gains",
+   "dek": null,
+   "url": "https://www.cnbc.com/2023/05/30/nvidia-on-track-to-hit-1-trillion-market-cap-when-market-opens.html",
+   "scene_id": "ch06_s003",
+   "highlight": "$1 trillion market cap"
+  },
+  {
+   "id": "cnbc-5t",
+   "outlet": "CNBC",
+   "date": "2025-10-29",
+   "headline": "Nvidia becomes first company to reach $5 trillion valuation, fueled by AI boom",
+   "dek": null,
+   "url": "https://www.cnbc.com/2025/10/29/nvidia-on-track-to-hit-historic-5-trillion-valuation-amid-ai-rally.html",
+   "scene_id": "ch06_s004",
+   "highlight": "first company to reach $5 trillion"
+  },
+  {
+   "id": "cnbc-openai-100b",
+   "outlet": "CNBC",
+   "date": "2025-09-22",
+   "headline": "Nvidia plans to invest up to $100 billion in OpenAI as part of data center buildout",
+   "dek": null,
+   "url": "https://www.cnbc.com/2025/09/22/nvidia-openai-data-center.html",
+   "scene_id": "ch06_s035",
+   "highlight": "up to $100 billion in OpenAI"
+  },
+  {
+   "id": "cnbc-deepseek",
+   "outlet": "CNBC",
+   "date": "2025-01-27",
+   "headline": "Nvidia sheds almost $600 billion in market cap, biggest one-day loss in U.S. history",
+   "dek": "Nvidia shares plunged 17% on Monday, resulting in a market cap loss of close to $600 billion, the biggest drop ever for a U.S. company.",
+   "url": "https://www.cnbc.com/2025/01/27/nvidia-sheds-almost-600-billion-in-market-cap-biggest-drop-ever.html",
+   "scene_id": "ch06_s044",
+   "highlight": "biggest one-day loss"
+  },
+  {
+   "id": "nvidia-cuda20",
+   "outlet": "NVIDIA Blog",
+   "date": "2026-11-16",
+   "headline": "CUDA at 20: How the Platform Transformed Scientific Computing",
+   "dek": null,
+   "url": "https://blogs.nvidia.com/blog/20-years-cuda/",
+   "scene_id": "ch05_s028",
+   "highlight": "CUDA at 20"
+  }
+ ],
+ "posts": [
+  {
+   "id": "x-nvidia-q3",
+   "platform": "X",
+   "name": "NVIDIA Newsroom",
+   "handle": "@nvidianewsroom",
+   "date": "2026-11-17",
+   "text": "NEWS: NVIDIA announces financial results for third quarter fiscal 2027.\n\n➡️ Revenue of $115.8 billion, up 103% from a year ago\n➡️ Data Center revenue of $107.6 billion, up 110% from a year ago",
+   "url": "https://x.com/nvidianewsroom/status/2122805252533670248",
+   "scene_id": "ch07_s029"
+  },
+  {
+   "id": "x-nvidia-reinstate",
+   "platform": "X",
+   "name": "NVIDIA Newsroom",
+   "handle": "@nvidianewsroom",
+   "date": "2026-11-23",
+   "text": "NVIDIA Board reinstates Jensen Huang as President, CEO and Board Director.",
+   "url": "https://x.com/nvidianewsroom/status/2124865060397019480",
+   "scene_id": "ch07_s034"
+  },
+  {
+   "id": "x-andykim",
+   "platform": "X",
+   "name": "Senator Andy Kim",
+   "handle": "@SenatorAndyKim",
+   "date": "2026-11-23",
+   "text": "Americans deserve answers about what NVIDIA and the Trump administration knew, when they knew it, and whether sufficient steps were taken to prevent sensitive technology from falling into the wrong hands. …",
+   "url": "https://x.com/SenatorAndyKim/status/2124890579892854785",
+   "scene_id": "ch07_s047"
+  },
+  {
+   "id": "x-chinaselect-pattern",
+   "platform": "X",
+   "name": "Select Committee on China",
+   "handle": "@ChinaSelect",
+   "date": "2026-12-02",
+   "text": "Chairman @RepMoolenaar: \"The testimonies of Jensen Huang and Tim Teter showed NVIDIA had a pattern of disregard for national security that endangered America’s lead in the AI race and dealt a serious blow to the company’s credibility.\"",
+   "url": "https://x.com/ChinaSelect/status/2128306029331185862",
+   "scene_id": "ch08_s028"
+  },
+  {
+   "id": "x-timscott-request",
+   "platform": "X",
+   "name": "Senator Tim Scott",
+   "handle": "@SenatorTimScott",
+   "date": "2026-11-12",
+   "text": "Recent reports raise serious concerns about our national security and the protection of sensitive U.S. technology.\n\nI am requesting that NVIDIA CEO Jensen Huang and Commerce Secretary Howard Lutnick testify before the Senate Banking Committee. …",
+   "url": "https://x.com/SenatorTimScott/status/2121031195165172192",
+   "scene_id": "ch08_s030"
+  },
+  {
+   "id": "x-chinaselect-naive",
+   "platform": "X",
+   "name": "Select Committee on China",
+   "handle": "@ChinaSelect",
+   "date": "2026-12-01",
+   "text": "Chairman @RepMoolenaar: \"Jensen Huang has been very naive about the challenge we face from China.\"",
+   "url": "https://x.com/ChinaSelect/status/2127960591616946429",
+   "scene_id": "ch09_s011"
+  }
+ ]
+}

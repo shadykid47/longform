@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Mark to Market: dossier renderer</title>
+<style>
+@font-face { font-family: "Alfa Slab One"; src: url(fonts/AlfaSlabOne-Regular.ttf); font-display: block; }
+@font-face { font-family: "Bagel Fat One"; src: url(fonts/BagelFatOne-Regular.ttf); font-display: block; }
+@font-face { font-family: "Archivo Black"; src: url(fonts/ArchivoBlack-Regular.ttf); font-display: block; }
+@font-face { font-family: "JetBrains Mono"; src: url(fonts/JetBrainsMono.ttf); font-weight: 100 800; font-display: block; }
+@font-face { font-family: "Caveat"; src: url(fonts/Caveat.ttf); font-weight: 400 700; font-display: block; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #f0e6cf; }
+canvas { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+import { C, F, W, H, st, clamp, lerp, seg, eo, ei, back, buildPaper, paperOver, grain, text, measure, halftone, dotWipe, captionBar, TAU } from './engine.js';
+import { makeFilm } from './film.js';
+import { makeFilm as makePilot } from './pilot_open.js';
+import { DESIGNS, loadMedia, mediaDesigns } from './designs/index.js';
+import { DOT } from './props.js';
+
+const q = new URLSearchParams(location.search), FPS = 24;
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+await Promise.all(['400 60px "Alfa Slab One"', '400 60px "Bagel Fat One"', '400 60px "Archivo Black"', '800 60px "JetBrains Mono"', '700 60px "Caveat"', '400 60px "Caveat"'].map(f => document.fonts.load(f, 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789$.,:;%≈−▼’?!>+-_=()…')));
+await document.fonts.ready;
+const CH = q.get('ch') || 'ch01';
+const META = (await (await fetch('chapters.json')).json())[CH] || {};
+// ch01 = the approved hand-directed pilot cold open, re-timed to the new narration (unless ?generic=1)
+const pilotRes = CH === 'ch01' && !q.get('generic') ? await fetch('scenes/ch01_pilot.json') : null;
+const usePilot = !!(pilotRes && pilotRes.ok);
+const S = usePilot ? await pilotRes.json() : await (await fetch(`scenes/${CH}.json`)).json();
+const media = usePilot || q.get('nodesign') ? null : await loadMedia('media/');   // photos.json + press.json (hand-written designs win)
+const film = usePilot ? makePilot(S) : makeFilm(S, { ...META, designs: q.get('nodesign') ? {} : { ...mediaDesigns(media), ...DESIGNS } });
+const { acts, CAPS, EV, SHAKES, FLASH, WIPES, docket } = film;
+window.DUR = film.DUR; window.EV = EV;
+window.CAPS = CAPS; window.ACTS = acts.map(a => ({ t0: a.t0, t1: a.t1, chapter: a.chapter }));
+
+// ---- HUD: file chip + chapter chip (top-left), REC + brand (top-right), the 12-day docket strip
+function hud(t, act) {
+  const dark = act.dark, ink = dark ? C.cream : C.navy, bgc = dark ? C.cream : C.navy, fg = dark ? C.navy : C.cream;
+  const pin = back(seg(t, .3, .7), 1.5);
+  g.save(); g.globalAlpha = clamp(pin * 3);
+  const s1 = META.file || 'CASE FILE', w1 = measure(s1, 25, F.mono, 800) + 40;
+  g.fillStyle = bgc; g.beginPath(); g.roundRect(60, 44, w1, 46, 10); g.fill(); text(g, s1, 80, 77, { size: 25, family: F.mono, weight: 800, fill: fg, ls: 1 });
+  const ch = act.chapter, w2 = measure(ch, 25, F.mono, 800) + 40;
+  g.fillStyle = C.yellow; g.beginPath(); g.roundRect(60 + w1 + 14, 44, w2, 46, 10); g.fill(); g.strokeStyle = C.navy; g.lineWidth = 3; g.stroke(); text(g, ch, 60 + w1 + 34, 77, { size: 25, family: F.mono, weight: 800, fill: C.navy, ls: 1 });
+  // REC + brand
+  const rec = Math.floor(t * 1.6) % 2 === 0;
+  text(g, 'MARK TO MARKET', 1860, 77, { size: 25, family: F.mono, weight: 800, fill: ink, align: 'right', ls: 2 });
+  if (rec) { g.fillStyle = C.red; g.beginPath(); g.arc(1860 - measure('MARK TO MARKET', 25, F.mono, 800) - 46, 66, 10, 0, TAU); g.fill(); }
+  // docket strip (only chapters that cover the twelve days)
+  if (!docket.on) { g.restore(); return; }
+  const cw = 33, x0 = 1860 - cw * 13, y0 = 108;
+  text(g, 'NOV', x0 - 10, y0 + 26, { size: 22, family: F.mono, weight: 800, fill: ink, align: 'right', ls: 2 });
+  docket.cells.forEach((d, k) => {
+    const li = docket.lit.find(l => l[0] === d && t >= l[1]), x = x0 + k * cw;
+    g.fillStyle = li ? li[2] : (dark ? 'rgba(251,244,226,.15)' : 'rgba(20,33,61,.08)'); g.fillRect(x, y0, cw - 3, 38);
+    g.strokeStyle = ink; g.lineWidth = 2.5; g.strokeRect(x, y0, cw - 3, 38);
+    text(g, String(d), x + (cw - 3) / 2, y0 + 26, { size: 17, family: F.mono, weight: 800, fill: li ? C.cream : ink, align: 'center' });
+  });
+  if (t >= docket.tBracket) { const p = seg(t, docket.tBracket, docket.tBracket + .5); g.strokeStyle = C.red; g.lineWidth = 4; g.beginPath(); g.moveTo(x0, y0 + 52); g.lineTo(x0 + (cw * 13 - 3) * p, y0 + 52); g.stroke(); text(g, '12 DAYS', x0 + (cw * 13 - 3), y0 + 82, { size: 22, family: F.mono, weight: 800, fill: C.red, align: 'right', alpha: p, ls: 2 }); }
+  g.restore();
+}
+
+function camOf(act, t) { return act.cam ? act.cam(t) : { x: 0, y: 0, z: 1, r: 0 }; }
+let lastCam = { x: 0, y: 0, z: 1 };
+function render(t) {
+  st.t = t; st.B = Math.floor(t * 10); st.frame = Math.round(t * FPS);
+  film.resetTX();
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  g.fillStyle = C.paper; g.fillRect(0, 0, W, H);
+  const act = acts.find(a => t >= a.t0 && t < a.t1) || acts[acts.length - 1];
+  // shake
+  let dx = 0, dy = 0;
+  for (const [t0, a, d] of SHAKES) if (t >= t0 && t < t0 + d) { const k = 1 - (t - t0) / d; dx += a * k * k * Math.sin(t * 91 + t0 * 7); dy += a * k * k * Math.cos(t * 77 + t0 * 3); }
+  const cam = camOf(act, t); lastCam = cam;
+  g.save(); g.translate(W / 2 + cam.x + dx, H / 2 + cam.y + dy); g.rotate(cam.r); g.scale(cam.z, cam.z); g.translate(-W / 2, -H / 2);
+  act.draw(g, t); g.restore();
+  // transform the registered text boxes by the camera so readcheck sees what the viewer sees
+  const tx = film.getTX(); for (const b of tx) { b.x0 = W / 2 + cam.x + dx + (b.x0 - W / 2) * cam.z; b.x1 = W / 2 + cam.x + dx + (b.x1 - W / 2) * cam.z; b.y0 = H / 2 + cam.y + dy + (b.y0 - H / 2) * cam.z; b.y1 = H / 2 + cam.y + dy + (b.y1 - H / 2) * cam.z; }
+  // overlays
+  for (const c of CAPS) if (t >= c.t0 && t <= c.t1 + .1) captionBar(g, c.parts, c.t0, c.t1);
+  hud(t, act);
+  for (const [tc, col] of WIPES) dotWipe(g, tc, col);
+  for (const [t0, a, d] of FLASH) if (t >= t0 && t < t0 + d) { g.fillStyle = `rgba(255,252,240,${(a * Math.pow(1 - (t - t0) / d, 2)).toFixed(3)})`; g.fillRect(0, 0, W, H); }
+  paperOver(g); grain(g, st.frame);
+}
+window.render = render;
+window.TEXTS = t => { if (Math.abs(st.t - t) > 1e-6) render(t); return film.getTX(); };
+
+
+buildPaper();
+render(parseFloat(q.get('t') || '0'));
+window.READY = true;
+</script></body></html>

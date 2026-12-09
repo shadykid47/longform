@@ -1,0 +1,53 @@
+# Fallen Crowns (channel 1): overrides on top of the root config.yaml. Draft, set up 8 Dec 2026.
+# Nothing in the pipeline reads this file yet: run.py is still single-channel (Mark2Market).
+# Production is gated: no Fallen Crowns videos until Mark2Market has published 4 long videos and Shubham approves.
+channel:
+  name: "Fallen Crowns"
+  handle: "@FallenCrownsYT"
+  instagram_user_id: "17841474766079344"   # @fallencrowns (not secret)
+  facebook_page_id: "1525729390620348"
+  youtube_channel_id: "UCIzVSu6xupXTanDQgyT9AFw"   # @FallenCrownsYT; pipeline/stages/publish.py refuses tokens for any other channel
+  niche: "long-form documentaries on the rise and collapse of empires, dynasties and kingdoms"
+  audience: "history-curious adults who want causes, not just dates; happy to watch an hour"
+  tone: "measured, unhurried deep-documentary narrator; causes over battles; dates and places exact; no gore, no glory"
+  language: en
+
+video:
+  target_minutes: 45            # format is 40-60 min
+  chapters: 8
+  words_per_minute: 135         # slower than Mark2Market (150)
+  scene_seconds: [8, 16]        # maps hold longer than charts
+
+tts:
+  provider: kokoro
+  kokoro_voice: bm_george       # PROVISIONAL until Shubham picks from samples/fallen-crowns/voices/
+  kokoro_lang: b                # British English (must match the voice prefix)
+  kokoro_speed: 0.88
+  kokoro_pause: 0.28            # between sentences; 0.75 s between paragraphs
+
+style:                          # docs/channel-branding.md palette
+  paper: "#E8D9B5"
+  ink: "#2B2118"
+  oxblood: "#7A1F1F"
+  gold: "#A8843A"
+  renderer: channels/fallen-crowns/style   # parchment-map renderer (not the Mark2Market dossier)
+
+render:
+  audio:
+    profile: fallen-crowns
+    profiles:
+      fallen-crowns:
+        moods: [somber, ambient, tense, triumphant]
+        sfx:
+          transition: [paper]   # parchment rustle between chapters
+          transition_on: chapter
+          reveal: []
+          rehook: [hit]         # low drum on battles only
+        # BLOCKER: the Epidemic Sound Creator plan clears ONE channel per platform (Mark2Market).
+        # 8 Dec 2026: Shubham said he will add Fallen Crowns to Epidemic too (may need a plan that covers more channels).
+        # Until he confirms it is on the safelist, nothing with Epidemic music is uploaded to Fallen Crowns.
+
+youtube:
+  category_id: "27"             # Education
+  made_for_kids: false
+  contains_synthetic_media: true

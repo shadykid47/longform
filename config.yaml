@@ -1,8 +1,9 @@
 # Channel template. Every video follows this. Edit after Phase 0 decisions.
 channel:
-  niche: "TBD - e.g. finance history explainers"
-  audience: "curious adults, no prior expertise"
-  tone: "calm, authoritative documentary narrator; concrete facts, no hype"
+  name: "Mark to Market"
+  niche: "AI/tech and business & finance documentaries, told through the money"
+  audience: "curious adults who own, or think about owning, a piece of the AI boom; smart but not specialists"
+  tone: "calm, measured documentary narrator; risk-analyst lens; concrete sourced numbers, no hype, no investment advice"
   language: en
 
 video:
@@ -18,23 +19,60 @@ llm:
   max_tokens: 8000
 
 tts:
-  provider: openai             # openai | elevenlabs
+  provider: kokoro             # kokoro (free, local) | openai | elevenlabs
+  kokoro_voice: am_adam        # try: am_michael, am_adam, bm_george, bm_lewis (python tools/voice_samples.py)
+  kokoro_lang: a               # a = American English, b = British English (must match voice prefix)
+  kokoro_speed: 0.95
+  kokoro_pause: 0.18           # seconds of silence between sentences
+  kokoro_device: auto          # auto = Apple GPU (mps) when available, else cpu
   openai_voice: onyx
   openai_model: gpt-4o-mini-tts
   elevenlabs_voice_id: ""
 
+align:
+  model: small.en              # faster-whisper model for word timestamps (base.en is faster)
+  compute_type: int8
+
 images:
-  provider: placeholder        # placeholder (free text cards) | fal
+  provider: stock              # stock (Pexels; marked placeholder without key) | fal | placeholder
   fal_model: fal-ai/flux/schnell
   style: "cinematic documentary still, muted color grade, high detail, no text"
 
+style:                         # channel look for charts and cards
+  bg: "#0E1116"
+  fg: "#EDEDE6"
+  muted: "#8B949E"
+  accent: "#3FB68B"
+  down: "#E5534B"
+
 render:
-  encoder: h264_videotoolbox   # Apple Silicon hardware encoder; use libx264 elsewhere
+  encoder: h264_videotoolbox   # Apple Silicon hardware encoder; on Linux core.py switches to libx264 (or set VENC)
+  x264_preset: fast            # used only when the encoder is libx264
   bitrate: 10M
-  music_volume: 0.08           # background music under voice
+  audio:                       # levels are LUFS on the master's scale (narration sits at loudnorm.i)
+    profile: mark2market       # which entry of `profiles` this channel uses
+    music_under_db: -20.6       # music level while narration plays
+    music_gap_db: -12.6         # music level in narration gaps longer than gap_seconds
+    gap_seconds: 1.5
+    duck_attack_ms: 250
+    duck_release_ms: 900
+    crossfade_seconds: 3       # between chapter tracks (and loop seams within a chapter)
+    fade_in: cold_open         # "cold_open" = ramp over the whole first chapter if it is a cold open; or seconds
+    end_screen_seconds: 20     # music fades out over this tail (starts at an "end screen" beat if the script has one)
+    sfx_db: -20                # each SFX's loudness
+    sfx_min_gap: 4             # seconds; at most one SFX per gap (priority: re-hook > reveal > transition)
+    loudnorm: {i: -14, tp: -1, lra: 11}
+    profiles:                  # per-channel sound: moods allowed + which SFX folders play on which cue
+      mark2market:
+        moods: [tense, curious, somber, warm, triumphant, ambient]
+        sfx:
+          transition: [whoosh]
+          transition_on: chapter   # chapter = whoosh only between chapters; scene = every scene change
+          reveal: []               # [] = no tick on chart / on-screen-text reveals
+          rehook: [hit, riser]
 
 youtube:
   privacy: private             # private until you approve
-  category_id: "27"            # 27 = Education
+  category_id: "28"            # 28 = Science & Technology
   made_for_kids: false
   contains_synthetic_media: true

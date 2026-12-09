@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Fallen Crowns: brand art</title>
+<!-- Channel art drawn with the channel's own map primitives (../style/fc.js). ?a=banner (2560x1440) or ?a=avatar (1080x1080).
+     Exported by brand/export.mjs; see docs/channel-branding.md, "Banner brief". -->
+<style>
+@font-face { font-family: "Cinzel"; src: url(../style/fonts/Cinzel.ttf); font-weight: 400 900; font-display: block; }
+@font-face { font-family: "IM Fell English"; src: url(../style/fonts/IMFell-Italic.ttf); font-style: italic; font-display: block; }
+html, body { margin: 0; overflow: hidden; background: #E8D9B5; }
+canvas { display: block; }
+</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+import * as fc from '../style/fc.js';
+const { C, F, W, H, LL } = fc;
+const mode = new URLSearchParams(location.search).get('a') || 'banner';
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+await Promise.all(['700 40px "Cinzel"', '500 40px "Cinzel"', 'italic 400 40px "IM Fell English"'].map(f => document.fonts.load(f, 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz·')));
+
+// mountain ranges (lon, lat), Mediterranean to Central Asia
+const RANGES = [
+  [[-8, 37.2], [-3, 37.1], [1, 38.6]], [[-1.5, 42.8], [1, 42.7], [3, 42.4]], [[6.5, 45.8], [10, 46.6], [13.5, 47.1]],
+  [[9, 44.3], [11.5, 43.8], [13.5, 42.2], [15.8, 40.4]], [[15, 45.5], [18, 44], [20, 42.5], [21, 40.5]],
+  [[19, 49.5], [23, 48.8], [25, 47.5], [25.5, 46], [23, 45.4]], [[30, 37], [33, 36.8], [36, 37.4], [38.5, 38.3]],
+  [[40, 43.5], [44, 42.7], [48, 41.5]], [[44, 37.5], [46, 35], [50, 31], [54, 28.2]], [[51, 36.4], [54, 36.6], [57, 37.4]],
+  [[68, 35], [72, 37], [75, 38]], [[70, 41.5], [76, 42], [80, 42.6]], [[-6, 34], [-2, 33.5], [3, 34.8], [8, 35.6]],
+];
+// faint campaign arrows: Rome east, Alexander to the Indus, the Mongols west, the Ottomans to Vienna
+const ROUTES = [
+  [[12.5, 41.9], [17, 40.6], [21, 39.4], [24, 38.6], [29, 39.5], [33.5, 39.2]],
+  [[22.5, 40.6], [26.5, 40.2], [30, 38.6], [35, 36.9], [40, 36.3], [44.4, 33.2], [52, 30], [59, 31.4], [66, 34.5], [71.5, 33.9]],
+  [[79, 45.5], [72, 43.5], [65.5, 40.4], [58, 41.6], [50, 46], [44, 48.5], [37, 50.5], [31, 50.4]],
+  [[28.9, 41], [25.5, 42.5], [22, 44.3], [19.8, 46.2], [17, 47.6]],
+];
+const DESERT = [[37, 33.5], [42, 34], [47, 31], [46, 27.5], [40, 27.5], [37, 30]];
+
+function grain(w, h, a) { // fine screen-space fibres for the avatar (fc.finish is sized for 1920x1080)
+  const im = g.getImageData(0, 0, w, h);
+  for (let i = 0; i < w * h; i++) { const v = (Math.sin(i * 12.9898) * 43758.5453) % 1, d = (Math.abs(v) - .5) * a; im.data[i * 4] += d; im.data[i * 4 + 1] += d; im.data[i * 4 + 2] += d; }
+  g.putImageData(im, 0, 0);
+}
+
+if (mode === 'banner') {
+  cv.width = 2560; cv.height = 1440; cv.style.width = '2560px'; cv.style.height = '1440px';
+  g.scale(2560 / W, 1440 / H);                       // everything below is in the renderer's 1920x1080 units
+  fc.buildPaper(); fc.setCam(36, 41.5, .74);
+  fc.drawBase(g);
+  fc.mountains(g, RANGES, .75);
+  fc.stipple(g, DESERT, 260, .6);
+  ROUTES.forEach(r => fc.arrow(g, r, 1, { alpha: .42, w0: 2, w1: 11 }));
+  for (const [s, lo, la, it] of [['ROMA', 12.5, 43.2], ['PERSIA', 54, 32.5], ['SAMARKAND', 67, 41.2],
+    ['Mare Internum', 18, 35, 1]])
+    fc.placeLabel(g, s, lo, la, .55, it ? { size: 20, family: F.fell, italic: true } : { size: 19, ls: 4 });
+  // parchment veil behind the wordmark so the safe area reads on any device
+  const v = g.createRadialGradient(W / 2, H / 2, 40, W / 2, H / 2, 700);
+  v.addColorStop(0, 'rgba(234,219,184,.96)'); v.addColorStop(.6, 'rgba(234,219,184,.88)'); v.addColorStop(1, 'rgba(234,219,184,0)');
+  g.save(); g.translate(W / 2, H / 2); g.scale(1, .36); g.translate(-W / 2, -H / 2); g.fillStyle = v; g.fillRect(0, 0, W, H); g.restore();
+  // safe area (1546x423 of 2560x1440) = x 380..1540, y 382..698 here; all text stays inside it
+  fc.crown(g, 500, 520, .74, 1, 1);
+  fc.label(g, 'FALLEN CROWNS', 1050, 552, { size: 84, weight: 700, align: 'center', ls: 10 });
+  g.fillStyle = C.ox; g.fillRect(680, 584, 740, 3);
+  g.fillStyle = C.gold; for (const x of [680, 1420]) { g.beginPath(); g.moveTo(x, 579); g.lineTo(x + 6, 585.5); g.lineTo(x, 592); g.lineTo(x - 6, 585.5); g.closePath(); g.fill(); }
+  fc.label(g, 'EMPIRE DOCUMENTARIES  ·  NEW EVERY WEEK', 1050, 632, { size: 26, weight: 600, align: 'center', ls: 6, fill: C.ox });
+  fc.finish(g, 0);
+} else {
+  const N = 1080; cv.width = N; cv.height = N; cv.style.width = N + 'px'; cv.style.height = N + 'px';
+  const bg = g.createRadialGradient(N / 2, N * .45, 60, N / 2, N / 2, N * .72);
+  bg.addColorStop(0, '#8E2A27'); bg.addColorStop(1, '#5E1616'); g.fillStyle = bg; g.fillRect(0, 0, N, N);
+  grain(N, N, 14);
+  g.strokeStyle = C.goldA(.55); g.lineWidth = 4; g.beginPath(); g.arc(N / 2, N / 2, N * .40, 0, fc.TAU); g.stroke();   // inside YouTube's circle crop
+  g.strokeStyle = C.goldA(.3); g.lineWidth = 1.5; g.beginPath(); g.arc(N / 2, N / 2, N * .40 - 14, 0, fc.TAU); g.stroke();
+  fc.crown(g, N / 2, N / 2 + 18, 4.2, 1, 1);
+}
+window.READY = true;
+</script></body></html>

@@ -1,7 +1,7 @@
 # Long-form YouTube pipeline (35–40 min documentaries)
 
 Topic → research → outline → chapter scripts → TTS → scene plan → visuals → render → package → (your approval) → upload.
-Every stage writes files into `videos/<id>/` and is resumable; a crash picks up where it stopped.
+Every stage writes files into `channels/mark2market/videos/<id>/` and is resumable; a crash picks up where it stopped.
 
 ## One-time setup (Mac)
 ```bash
@@ -19,12 +19,12 @@ Edit `config.yaml` → `channel:` block once the niche is decided.
 source .venv/bin/activate
 python run.py new "How the 1992 Harshad Mehta scam broke Indian markets"
 python run.py go <id>           # runs to package, then pauses for review
-open videos/<id>/final.mp4      # watch it, read script/, check thumbnail.jpg
+open channels/mark2market/videos/<id>/final.mp4      # watch it, read script/, check thumbnail.jpg
 python run.py approve <id>
 python run.py go <id>           # uploads (private by default)
 python run.py status
 ```
-To redo a stage, delete its output files (e.g. `videos/<id>/scenes/`) and run `python run.py go <id> --from scenes`.
+To redo a stage, delete its output files (e.g. `channels/mark2market/videos/<id>/scenes/`) and run `python run.py go <id> --from scenes`.
 
 ## Folder per video
 | file | stage |
@@ -47,12 +47,12 @@ To redo a stage, delete its output files (e.g. `videos/<id>/scenes/`) and run `p
 ## YouTube upload
 1. Google Cloud console → new project → enable **YouTube Data API v3**.
 2. OAuth consent screen (External, add yourself as test user) → Credentials → OAuth client ID → **Desktop app** → download as `client_secret.json` into this folder.
-3. First upload opens a browser to sign in; `token.json` is saved for later runs.
+3. First upload signs in once and saves `token.json` for later runs. On the headless server it prints a Google link and waits on port 8765: see docs/server.md "Sign-ins" 4.
 4. Apply for the API compliance audit early — unaudited projects can only upload private videos.
 5. Phone-verify the channel (needed for videos over 15 min).
 
 ## Automation
-`launchd/com.abhipray.ytlongform.plist` runs `python run.py next` nightly at 02:15 (takes the next line from `topics.txt`). It still stops before upload until you approve. Install steps are in the plist header.
+`launchd/com.shubham.ytlongform.plist` runs `python run.py next` nightly at 02:15 (takes the next line from `channels/mark2market/topics.txt`). It still stops before upload until you approve. Install steps are in the plist header.
 
 ## Known TODOs (next iterations)
 - Charts: generate real matplotlib charts from LLM-specified data (currently routed to image generation).

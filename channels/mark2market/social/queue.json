@@ -1,0 +1,82 @@
+{
+  "note": "Mark2Market Instagram + Facebook queue. tools/social/publish.py publishes a post only when approved is true and publish_at has passed. Times are US Eastern (-05:00). Set approved only on Shubham's word.",
+  "posts": [
+    {
+      "id": "nvidia-s1-30days",
+      "video": "nvidia-doc",
+      "kind": "reel",
+      "type": "STORY",
+      "hook": 21,
+      "files": [
+        "videos/nvidia-doc/shorts/s1_30days.mp4"
+      ],
+      "caption": "...and that's when Jensen Huang flew to Japan. NVIDIA had bet on the wrong chip design and had about 30 days of cash left. He went to Sega and told them the truth.\n\nThe full 34-minute documentary is on YouTube: @mark2market-yt (link in bio).\n\nNot financial advice. Narration and some visuals are AI-generated.\n\n#nvidia #jensenhuang #sega #business #tech",
+      "fb_link": null,
+      "publish_at": "2026-12-10T19:30:00-05:00",
+      "targets": [
+        "instagram",
+        "facebook"
+      ],
+      "approved": false
+    },
+    {
+      "id": "nvidia-s2-56cents",
+      "video": "nvidia-doc",
+      "kind": "reel",
+      "type": "PROOF",
+      "hook": 23,
+      "files": [
+        "videos/nvidia-doc/shorts/s2_56cents.mp4"
+      ],
+      "caption": "NVIDIA keeps about 56 cents of every dollar it sells. 74.8% gross margin. $65.3 billion of profit in one quarter. Here's why its customers can't easily switch.\n\nThe full 34-minute documentary is on YouTube: @mark2market-yt (link in bio).\n\nNot financial advice. Narration and some visuals are AI-generated.\n\n#nvidia #nvda #cuda #stocks #business #ai",
+      "fb_link": null,
+      "publish_at": "2026-12-12T19:30:00-05:00",
+      "targets": [
+        "instagram",
+        "facebook"
+      ],
+      "approved": false
+    },
+    {
+      "id": "nvidia-carousel-material-weakness",
+      "video": "nvidia-doc",
+      "kind": "carousel",
+      "type": "TEACH",
+      "hook": null,
+      "files": [
+        "social/nvidia-material-weakness/01.jpg",
+        "social/nvidia-material-weakness/02.jpg",
+        "social/nvidia-material-weakness/03.jpg",
+        "social/nvidia-material-weakness/04.jpg",
+        "social/nvidia-material-weakness/05.jpg",
+        "social/nvidia-material-weakness/06.jpg"
+      ],
+      "caption": "NVIDIA told the SEC its internal controls had a material weakness. Here is what that term means, what the filing did and did not say, and where to check any company yourself.\n\nSource: NVIDIA Form 12b-25 (NT 10-Q), filed Dec 4, 2026. If the 10-Q itself has since been filed, read that too.\n\nThe full NVIDIA documentary is on YouTube: @mark2market-yt (link in bio).\n\nNot financial advice. Narration and some visuals are AI-generated.\n\n#nvidia #nvda #investing #sec #stocks #business",
+      "fb_link": null,
+      "publish_at": "2026-12-13T18:00:00-05:00",
+      "targets": [
+        "instagram",
+        "facebook"
+      ],
+      "approved": false
+    },
+    {
+      "id": "nvidia-s3-record-low",
+      "video": "nvidia-doc",
+      "kind": "reel",
+      "type": "OPINION",
+      "hook": 3,
+      "files": [
+        "videos/nvidia-doc/shorts/s3_record_low.mp4"
+      ],
+      "caption": "Nobody tells you a record quarter can't save a stock priced on one man. Six days after Jensen Huang left, NVIDIA reported the best quarter in its history. Three days later the stock closed at a 52-week low.\n\nThe full 34-minute documentary is on YouTube: @mark2market-yt (link in bio).\n\nNot financial advice. Narration and some visuals are AI-generated.\n\n#nvidia #jensenhuang #nvda #stockmarket #business",
+      "fb_link": null,
+      "publish_at": "2026-12-14T19:30:00-05:00",
+      "targets": [
+        "instagram",
+        "facebook"
+      ],
+      "approved": false
+    }
+  ]
+}

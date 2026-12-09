@@ -1,0 +1,23 @@
+{
+  "note": "Release calendar (IST dates) read by tools/schedule.py and the Telegram /schedule command. Long videos and planned slots go here; Shorts times live in videos/<id>/shorts/shorts.json and Instagram/Facebook posts in social/queue.json. Keep in step with docs/week-plan.md (the daily run does).",
+  "releases": [
+    {"date": "2026-12-10", "kind": "long", "video": "nvidia-doc", "title": "Jensen Huang: The 12 Days That Nearly Broke NVIDIA", "how": "YouTube Studio upload after approval"},
+    {"date": "2026-12-17", "kind": "long", "video": "ai-startups", "title": "Why AI Startups Lose Money on You"},
+    {"date": "2026-12-18", "kind": "short-slot", "title": "ai-startups Short #1"},
+    {"date": "2026-12-19", "kind": "short-slot", "title": "ai-startups Short #2"},
+    {"date": "2026-12-20", "kind": "short-slot", "title": "ai-startups Short #3"},
+    {"date": "2026-12-21", "kind": "long", "video": null, "title": "Anchor #3 (topic not picked yet)"},
+    {"date": "2026-12-21", "kind": "short-slot", "title": "ai-startups Short #4"},
+    {"date": "2026-12-22", "kind": "short-slot", "title": "Anchor #3 Short #1"},
+    {"date": "2026-12-23", "kind": "short-slot", "title": "Anchor #3 Short #2"},
+    {"date": "2026-12-24", "kind": "long", "video": null, "title": "Anchor #4 (topic not picked yet)"},
+    {"date": "2026-12-24", "kind": "short-slot", "title": "Anchor #3 Short #3"}
+  ],
+  "reminders": [
+    {"date": "2026-12-09", "title": "nvidia-doc: fill [UPDATE SLOT] after US close, re-render ch01, ch07-ch09"},
+    {"date": "2026-12-12", "title": "Review ai-startups script (4 [VERIFY]) + draft (Sat 12 - Sun 13)"},
+    {"date": "2026-12-15", "title": "YouTube API token expires (~7 days): sign in again, docs/server.md step 4"},
+    {"date": "2026-12-15", "title": "Anchor #3 script due (daily run drafts it by Tue 15)"},
+    {"date": "2026-12-18", "title": "Anchor #4 script due; Shubham reviews Anchor #3 by Fri 18"}
+  ]
+}

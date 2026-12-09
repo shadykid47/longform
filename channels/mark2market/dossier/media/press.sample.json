@@ -1,0 +1,10 @@
+{
+  "clippings": [
+    {"id": "sample_clip_1", "outlet": "THE SAMPLE TIMES", "date": "2026-11-20", "headline": "SAMPLE HEADLINE: PLACEHOLDER RECORD QUARTER STORY", "dek": "", "url": "https://example.com/sample-clip-1", "scene_id": "ch07_s032", "highlight": "RECORD"},
+    {"id": "sample_clip_2", "outlet": "Sample Daily Ledger", "date": "2026-11-21", "headline": "SAMPLE HEADLINE: THE PLACEHOLDER MARKET PRICES A QUESTION", "dek": "Sample dek text. Placeholder only.", "url": "https://example.com/sample-clip-2", "scene_id": "ch07_s033", "highlight": "PRICES"},
+    {"id": "sample_clip_3", "outlet": "The Sample Street Journal", "date": "2026-11-23", "headline": "SAMPLE HEADLINE: Placeholder Board Votes Unanimously to Reinstate Sample Chief", "dek": "SAMPLE DEK: placeholder subheading text for layout testing only, not a real report.", "url": "https://example.com/sample-clip-3", "scene_id": "ch07_s034", "highlight": "Votes Unanimously to Reinstate"}
+  ],
+  "posts": [
+    {"id": "sample_post_1", "platform": "X", "name": "Sample Display Name", "handle": "@sample_handle", "date": "2026-12-01", "text": "SAMPLE POST TEXT. This is placeholder copy for layout testing: a closed-door interview with two committees, line by line, nothing here is a real post.", "url": "https://example.com/sample-post-1", "scene_id": "ch08_s025"}
+  ]
+}

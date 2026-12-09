@@ -1,0 +1,4 @@
+{
+  "note": "Fallen Crowns Instagram + Facebook queue. tools/social/publish.py --channel fallen-crowns publishes a post only when approved is true and publish_at has passed. Credentials: FC_META_TOKEN, FC_IG_ID, FC_PAGE_ID in .env (not set yet). Set approved only on Shubham's word.",
+  "posts": []
+}

@@ -1,0 +1,213 @@
+{
+ "voice": "bm_george",
+ "dur": 91.28,
+ "cues": {
+  "onon": 2.64,
+  "kurultai": 7.25,
+  "temujin": 15.95,
+  "genghis": 18.12,
+  "ruled": 21.28,
+  "siberia": 27.64,
+  "gobi": 29.08,
+  "broken": 34.2,
+  "china": 35.5,
+  "west": 38.22,
+  "cities": 39.88,
+  "caspian": 43.02,
+  "grandsons": 47.58,
+  "poland": 49.28,
+  "hungary": 50.2,
+  "knights": 52.06,
+  "legnica": 53.92,
+  "mohi": 55.55,
+  "lost": 56.32,
+  "turned2": 63.62,
+  "historians": 65.74,
+  "argue": 66.92,
+  "largest": 71.68,
+  "khanates": 82.06,
+  "story": 84.28
+ },
+ "caps": [
+  [
+   0.0,
+   1.34,
+   "In 1206,"
+  ],
+  [
+   1.68,
+   3.37,
+   "on the banks of the Onon River,"
+  ],
+  [
+   3.76,
+   6.3,
+   "the clans of the Mongolian steppe gathered"
+  ],
+  [
+   6.3,
+   7.75,
+   "for a kurultai,"
+  ],
+  [
+   7.9,
+   9.03,
+   "a great council."
+  ],
+  [
+   10.1,
+   12.6,
+   "They raised one man above all the"
+  ],
+  [
+   12.6,
+   13.5,
+   "others."
+  ],
+  [
+   14.24,
+   16.45,
+   "His name was Temujin."
+  ],
+  [
+   17.08,
+   19.37,
+   "They called him Genghis Khan."
+  ],
+  [
+   20.8,
+   23.31,
+   "He ruled perhaps a million people,"
+  ],
+  [
+   23.84,
+   25.05,
+   "herders and horsemen,"
+  ],
+  [
+   25.34,
+   27.64,
+   "on the grassland between the forests of"
+  ],
+  [
+   27.64,
+   29.93,
+   "Siberia and the Gobi Desert."
+  ],
+  [
+   31.68,
+   33.05,
+   "Within ten years,"
+  ],
+  [
+   33.32,
+   36.25,
+   "his riders had broken into northern China."
+  ],
+  [
+   37.38,
+   38.85,
+   "Then they turned west,"
+  ],
+  [
+   39.24,
+   41.61,
+   "through the great cities of Central Asia,"
+  ],
+  [
+   41.82,
+   44.01,
+   "all the way to the Caspian Sea."
+  ],
+  [
+   45.66,
+   47.347,
+   "By 1241,"
+  ],
+  [
+   47.44,
+   50.2,
+   "his grandsons' armies stood in Poland and"
+  ],
+  [
+   50.2,
+   51.1,
+   "Hungary."
+  ],
+  [
+   51.62,
+   53.92,
+   "The knights of Europe met them at"
+  ],
+  [
+   53.92,
+   54.36,
+   "Legnica,"
+  ],
+  [
+   54.36,
+   56.05,
+   "and at Mohi,"
+  ],
+  [
+   56.1,
+   58.52,
+   "and lost both battles within days of"
+  ],
+  [
+   58.52,
+   59.42,
+   "each other."
+  ],
+  [
+   60.82,
+   61.14,
+   "Then,"
+  ],
+  [
+   61.14,
+   62.96,
+   "in 1242,"
+  ],
+  [
+   63.12,
+   64.63,
+   "the Mongols turned back."
+  ],
+  [
+   65.74,
+   68.37,
+   "Historians still argue about why."
+  ],
+  [
+   69.82,
+   72.56,
+   "What they built became the largest connected"
+  ],
+  [
+   72.56,
+   74.65,
+   "land empire in history."
+  ],
+  [
+   75.49,
+   78.48,
+   "And within forty years of Genghis Khan's"
+  ],
+  [
+   78.48,
+   79.3,
+   "death,"
+  ],
+  [
+   79.3,
+   82.56,
+   "it had broken into four rival khanates."
+  ],
+  [
+   83.4,
+   85.61,
+   "This is the story of how."
+  ]
+ ]
+}

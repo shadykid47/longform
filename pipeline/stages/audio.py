@@ -1,5 +1,6 @@
 """Stage: tts -> audio/chNN.wav per chapter (chunked, resumable)."""
 import os, re
+os.environ.setdefault("PYTORCH_ENABLE_MPS_FALLBACK", "1")   # Kokoro ops missing on MPS fall back to CPU
 import requests
 from pipeline.core import CONFIG, Video, sh
 
@@ -17,9 +18,36 @@ def _chunks(text: str):
         yield buf.strip()
 
 
+_kokoro_pipe = None
+
+
+def _kokoro(text: str, out_path):
+    """Free local TTS (Kokoro-82M). First run downloads the model (~330 MB)."""
+    global _kokoro_pipe
+    import numpy as np
+    import soundfile as sf
+    from kokoro import KPipeline
+    t = CONFIG["tts"]
+    if _kokoro_pipe is None:
+        import torch
+        dev = t.get("kokoro_device", "auto")
+        if dev == "auto":
+            dev = "mps" if torch.backends.mps.is_available() else "cpu"
+        _kokoro_pipe = KPipeline(lang_code=t.get("kokoro_lang", "a"), device=dev)
+    pause = np.zeros(int(24000 * t.get("kokoro_pause", 0.18)), dtype=np.float32)
+    pieces = []
+    for _, _, audio in _kokoro_pipe(text, voice=t["kokoro_voice"], speed=t.get("kokoro_speed", 1.0),
+                                    split_pattern=r"\n+"):
+        a = audio.detach().cpu().numpy() if hasattr(audio, "detach") else np.asarray(audio)
+        pieces += [a.astype(np.float32), pause]
+    sf.write(str(out_path), np.concatenate(pieces), 24000)
+
+
 def _speak(text: str, out_path):
     t = CONFIG["tts"]
-    if t["provider"] == "openai":
+    if t["provider"] == "kokoro":
+        _kokoro(text, out_path)
+    elif t["provider"] == "openai":
         from openai import OpenAI
         with OpenAI().audio.speech.with_streaming_response.create(
                 model=t["openai_model"], voice=t["openai_voice"], input=text,

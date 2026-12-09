@@ -1,0 +1,721 @@
+[
+ {
+  "id": "nvidia_hq_endeavor",
+  "file": "nvidia_hq_endeavor.jpg",
+  "subject": "NVIDIA headquarters (Endeavor), Santa Clara",
+  "caption": "NVIDIA HQ · SANTA CLARA",
+  "credit": "Coolcaesar / Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:NVIDIA_Headquarters.jpg",
+  "scene_ids": [
+   "ch07_s024",
+   "ch08_s043"
+  ],
+  "focus": [
+   0.5,
+   0.42
+  ],
+  "commons_curid": "74676142",
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "nvidia_hq_voyager",
+  "file": "nvidia_hq_voyager.jpg",
+  "subject": "NVIDIA headquarters (Voyager), 2788-2888 San Tomas Expressway, Santa Clara",
+  "caption": "NVIDIA VOYAGER · SANTA CLARA",
+  "credit": "Coolcaesar / Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:2788-2888_San_Tomas_Expwy.jpg",
+  "scene_ids": [
+   "ch09_s012"
+  ],
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "commons_curid": "134851731",
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "huang_sc18",
+  "file": "huang_sc18.jpg",
+  "subject": "Jensen Huang on stage at SC18 (Supercomputing 2018)",
+  "caption": "JENSEN HUANG · SC18, 2018",
+  "credit": "Raysonho @ Open Grid Scheduler / Scalable Grid Engine / Wikimedia Commons",
+  "license": "CC0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:JensenHuangSC18.jpg",
+  "scene_ids": [
+   "ch02_s006"
+  ],
+  "focus": [
+   0.64,
+   0.32
+  ],
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "huang_computex2010",
+  "file": "huang_computex2010.jpg",
+  "subject": "Jensen Huang keynote at Computex Taipei 2010",
+  "caption": "JENSEN HUANG · COMPUTEX 2010",
+  "credit": "Masaru Kamikura / Wikimedia Commons",
+  "license": "CC BY 2.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Jensen_Huang_at_Computex_Taipei_20100531.jpg",
+  "scene_ids": [
+   "ch08_s048"
+  ],
+  "focus": [
+   0.35,
+   0.35
+  ],
+  "commons_curid": "58731417",
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "huang_stanford2026_talk",
+  "file": "huang_stanford2026_talk.jpg",
+  "subject": "Jensen Huang speaking at 'U.S. Leadership in AI', Stanford GSB, 9 April 2026",
+  "caption": "JENSEN HUANG · APRIL 2026",
+  "credit": "Anders Eidesvik / Wikimedia Commons",
+  "license": "CC BY 4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Jensen_huang_stanford_2026-04-09_011.jpg",
+  "scene_ids": [
+   "ch07_s038"
+  ],
+  "focus": [
+   0.66,
+   0.32
+  ],
+  "commons_curid": "203195703",
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "hart_senate",
+  "file": "hart_senate.jpg",
+  "subject": "Hart Senate Office Building, Washington, D.C.",
+  "caption": "HART SENATE OFFICE BUILDING",
+  "credit": "Kurt Kaiser / Wikimedia Commons",
+  "license": "CC0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Hart_Senate_Office_Building.jpg",
+  "scene_ids": [
+   "ch02_s004"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "rayburn_house",
+  "file": "rayburn_house.jpg",
+  "subject": "Rayburn House Office Building, Washington, D.C.",
+  "caption": "RAYBURN HOUSE OFFICE BUILDING",
+  "credit": "USCapitol (Architect of the Capitol) / Wikimedia Commons",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Flickr_-_USCapitol_-_Rayburn_House_Office_Building.jpg",
+  "scene_ids": [
+   "ch08_s027"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "nyse",
+  "file": "nyse.jpg",
+  "subject": "New York Stock Exchange, Broad Street facade",
+  "caption": "NEW YORK STOCK EXCHANGE",
+  "credit": "Jakub Hałun / Wikimedia Commons",
+  "license": "CC BY 4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:New_York_Stock_Exchange_Broad_Street_facade,_20231002_1720_1842.jpg",
+  "scene_ids": [
+   "ch08_s001"
+  ],
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "commons_curid": "140234531",
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "wall_street",
+  "file": "wall_street.jpg",
+  "subject": "Wall Street street sign, New York City",
+  "caption": "WALL STREET · NEW YORK",
+  "credit": "Acediscovery / Wikimedia Commons",
+  "license": "CC BY 4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Wall-Street-Sign-New-York.jpg",
+  "scene_ids": [
+   "ch04_s030",
+   "ch05_s018"
+  ],
+  "focus": [
+   0.55,
+   0.4
+  ],
+  "commons_curid": "134482375",
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "white_house",
+  "file": "white_house.jpg",
+  "subject": "The White House, North Portico",
+  "caption": "THE WHITE HOUSE",
+  "credit": "Harrison Keely / Wikimedia Commons",
+  "license": "CC BY 4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:The_White_House_North_Portico_in_Washington,_D.C.jpg",
+  "scene_ids": [
+   "ch07_s036"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "commons_curid": "175830159",
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "dennys_sign",
+  "file": "dennys_sign.jpg",
+  "subject": "Denny's restaurant sign (Ontario, Oregon)",
+  "caption": "DENNY'S",
+  "credit": "Rick Obst / Wikimedia Commons",
+  "license": "CC BY 4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Denny%27s_Restaurant_Sign_in_Ontario,_Oregon.jpg",
+  "scene_ids": [
+   "ch04_s002"
+  ],
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "commons_curid": "201786754",
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "oneida_ky",
+  "file": "oneida_ky.jpg",
+  "subject": "River Street, Oneida, Kentucky (town of the Oneida Baptist Institute)",
+  "caption": "ONEIDA, KENTUCKY",
+  "credit": "Nyttend / Wikimedia Commons",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:River_Street_in_Oneida.jpg",
+  "scene_ids": [
+   "ch03_s003"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "osu_kelley",
+  "file": "osu_kelley.jpg",
+  "subject": "Kelley Engineering Center, Oregon State University, Corvallis",
+  "caption": "OREGON STATE UNIVERSITY · CORVALLIS",
+  "credit": "Gary Halvorson, Oregon State Archives / Wikimedia Commons",
+  "license": "CC BY 4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Kelley_Engineering_Center,_Oregon_State_University,_Corvallis_-_DPLA_-_21aa59fccd47b72de2dd4a2242bdcaae.jpg",
+  "scene_ids": [
+   "ch03_s013"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "commons_curid": "135912889",
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "stanford_huang_center",
+  "file": "stanford_huang_center.jpg",
+  "subject": "Jen-Hsun Huang Engineering Center, Stanford University",
+  "caption": "JEN-HSUN HUANG ENGINEERING CENTER · STANFORD",
+  "credit": "Frank Schulenburg / Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Jen-Hsun_Huang_Engineering_Center_in_2016.jpg",
+  "scene_ids": [
+   "ch03_s019",
+   "ch03_s017"
+  ],
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "commons_curid": "54249285",
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "sega_hq",
+  "file": "sega_hq.jpg",
+  "subject": "Sega's former headquarters office, Haneda (Ota), Tokyo",
+  "caption": "SEGA'S FORMER HQ · HANEDA, TOKYO",
+  "credit": "MathieuMD / Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Tokyo_-_Sega_HQ_Office_1.jpg",
+  "scene_ids": [
+   "ch04_s010",
+   "ch04_s014"
+  ],
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "commons_curid": "69070445",
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "singapore_skyline",
+  "file": "singapore_skyline.jpg",
+  "subject": "Singapore Central Business District skyline at dusk",
+  "caption": "SINGAPORE",
+  "credit": "Basile Morin / Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Skylines_of_the_Central_Business_District,_Singapore_at_dusk.jpg",
+  "scene_ids": [
+   "ch07_s006"
+  ],
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "commons_curid": "81619823",
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "taipei_skyline",
+  "file": "taipei_skyline.jpg",
+  "subject": "Taipei skyline with Taipei 101, 2016",
+  "caption": "TAIPEI, TAIWAN",
+  "credit": "Sinchen.Lin / Wikimedia Commons",
+  "license": "CC BY 2.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Taipei_Skyline_2016.jpg",
+  "scene_ids": [
+   "ch03_s000"
+  ],
+  "focus": [
+   0.35,
+   0.4
+  ],
+  "commons_curid": "78975531",
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "geforce256",
+  "file": "geforce256.jpg",
+  "subject": "VisionTek GeForce 256 DDR graphics card (1999)",
+  "caption": "GEFORCE 256 · 1999",
+  "credit": "Hyins / Wikimedia Commons",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:VisionTek_GeForce_256.jpg",
+  "scene_ids": [
+   "ch04_s027"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "g80_gpu",
+  "file": "g80_gpu.jpg",
+  "subject": "NVIDIA G80 GPU (GeForce 8800 series chip)",
+  "caption": "NVIDIA G80 · GEFORCE 8800 SERIES",
+  "credit": "Hyins / Wikimedia Commons",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:NVIDIA_G80_GPU.jpg",
+  "scene_ids": [
+   "ch05_s010"
+  ],
+  "focus": [
+   0.45,
+   0.5
+  ],
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "dgx_b200",
+  "file": "dgx_b200.jpg",
+  "subject": "NVIDIA DGX B200 8-GPU board (HGX)",
+  "caption": "NVIDIA DGX B200",
+  "credit": "Pokiiri / Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Nvidia_DGX-B200-HGX.jpg",
+  "scene_ids": [
+   "ch06_s001",
+   "ch09_s003"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "commons_curid": "174603767",
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "ai_racks",
+  "file": "../ai/ai_racks.jpg",
+  "subject": "ILLUSTRATION · DATA CENTER",
+  "caption": "ILLUSTRATION · DATA CENTER",
+  "credit": "AI illustration (Kling)",
+  "license": "generated",
+  "source_url": "kling.ai",
+  "scene_ids": [
+   "ch05_s032"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "illustration": true,
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "ai_taipei",
+  "file": "../ai/ai_taipei.jpg",
+  "subject": "ILLUSTRATION · TAIPEI",
+  "caption": "ILLUSTRATION · TAIPEI",
+  "credit": "AI illustration (Kling)",
+  "license": "generated",
+  "source_url": "kling.ai",
+  "scene_ids": [
+   "ch02_s007"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "illustration": true,
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "ai_plane",
+  "file": "../ai/ai_plane.jpg",
+  "subject": "ILLUSTRATION",
+  "caption": "ILLUSTRATION",
+  "credit": "AI illustration (Kling)",
+  "license": "generated",
+  "source_url": "kling.ai",
+  "scene_ids": [
+   "ch03_s001"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "illustration": true,
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "ai_dorm",
+  "file": "../ai/ai_dorm.jpg",
+  "subject": "ILLUSTRATION · DORMITORY",
+  "caption": "ILLUSTRATION · DORMITORY",
+  "credit": "AI illustration (Kling)",
+  "license": "generated",
+  "source_url": "kling.ai",
+  "scene_ids": [
+   "ch03_s005"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "illustration": true,
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "ai_suburb",
+  "file": "../ai/ai_suburb.jpg",
+  "subject": "ILLUSTRATION · 1970s SUBURB",
+  "caption": "ILLUSTRATION · 1970s SUBURB",
+  "credit": "AI illustration (Kling)",
+  "license": "generated",
+  "source_url": "kling.ai",
+  "scene_ids": [
+   "ch03_s011"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "illustration": true,
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "ai_cleanroom",
+  "file": "../ai/ai_cleanroom.jpg",
+  "subject": "ILLUSTRATION · CHIP FAB",
+  "caption": "ILLUSTRATION · CHIP FAB",
+  "credit": "AI illustration (Kling)",
+  "license": "generated",
+  "source_url": "kling.ai",
+  "scene_ids": [
+   "ch03_s015"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "illustration": true,
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "ai_desklamp",
+  "file": "../ai/ai_desklamp.jpg",
+  "subject": "ILLUSTRATION · NIGHT STUDY",
+  "caption": "ILLUSTRATION · NIGHT STUDY",
+  "credit": "AI illustration (Kling)",
+  "license": "generated",
+  "source_url": "kling.ai",
+  "scene_ids": [
+   "ch03_s016"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "illustration": true,
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "ai_road",
+  "file": "../ai/ai_road.jpg",
+  "subject": "ILLUSTRATION",
+  "caption": "ILLUSTRATION",
+  "credit": "AI illustration (Kling)",
+  "license": "generated",
+  "source_url": "kling.ai",
+  "scene_ids": [
+   "ch03_s024"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "illustration": true,
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "ai_crt",
+  "file": "../ai/ai_crt.jpg",
+  "subject": "ILLUSTRATION · 1990s PC GRAPHICS",
+  "caption": "ILLUSTRATION · 1990s PC GRAPHICS",
+  "credit": "AI illustration (Kling)",
+  "license": "generated",
+  "source_url": "kling.ai",
+  "scene_ids": [
+   "ch04_s001"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "illustration": true,
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "ai_hourglass",
+  "file": "../ai/ai_hourglass.jpg",
+  "subject": "ILLUSTRATION",
+  "caption": "ILLUSTRATION",
+  "credit": "AI illustration (Kling)",
+  "license": "generated",
+  "source_url": "kling.ai",
+  "scene_ids": [
+   "ch04_s020"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "illustration": true,
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "ai_tokyo",
+  "file": "../ai/ai_tokyo.jpg",
+  "subject": "ILLUSTRATION · TOKYO",
+  "caption": "ILLUSTRATION · TOKYO",
+  "credit": "AI illustration (Kling)",
+  "license": "generated",
+  "source_url": "kling.ai",
+  "scene_ids": [
+   "ch04_s025"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "illustration": true,
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "ai_bedroompc",
+  "file": "../ai/ai_bedroompc.jpg",
+  "subject": "ILLUSTRATION · TWO GRAPHICS CARDS",
+  "caption": "ILLUSTRATION · TWO GRAPHICS CARDS",
+  "credit": "AI illustration (Kling)",
+  "license": "generated",
+  "source_url": "kling.ai",
+  "scene_ids": [
+   "ch05_s020"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "illustration": true,
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "ai_castle",
+  "file": "../ai/ai_castle.jpg",
+  "subject": "ILLUSTRATION · THE MOAT",
+  "caption": "ILLUSTRATION · THE MOAT",
+  "credit": "AI illustration (Kling)",
+  "license": "generated",
+  "source_url": "kling.ai",
+  "scene_ids": [
+   "ch05_s029"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "illustration": true,
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "ai_dcaerial",
+  "file": "../ai/ai_dcaerial.jpg",
+  "subject": "ILLUSTRATION · HYPERSCALE DATA CENTER",
+  "caption": "ILLUSTRATION · HYPERSCALE DATA CENTER",
+  "credit": "AI illustration (Kling)",
+  "license": "generated",
+  "source_url": "kling.ai",
+  "scene_ids": [
+   "ch06_s028"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "illustration": true,
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "ai_construction",
+  "file": "../ai/ai_construction.jpg",
+  "subject": "ILLUSTRATION · DATA CENTER BUILD-OUT",
+  "caption": "ILLUSTRATION · DATA CENTER BUILD-OUT",
+  "credit": "AI illustration (Kling)",
+  "license": "generated",
+  "source_url": "kling.ai",
+  "scene_ids": [
+   "ch06_s037"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "illustration": true,
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "ai_bubble",
+  "file": "../ai/ai_bubble.jpg",
+  "subject": "ILLUSTRATION · THE BUBBLE",
+  "caption": "ILLUSTRATION · THE BUBBLE",
+  "credit": "AI illustration (Kling)",
+  "license": "generated",
+  "source_url": "kling.ai",
+  "scene_ids": [
+   "ch06_s043"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "illustration": true,
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "ai_storm",
+  "file": "../ai/ai_storm.jpg",
+  "subject": "ILLUSTRATION",
+  "caption": "ILLUSTRATION",
+  "credit": "AI illustration (Kling)",
+  "license": "generated",
+  "source_url": "kling.ai",
+  "scene_ids": [
+   "ch08_s009"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "illustration": true,
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "ai_port",
+  "file": "../ai/ai_port.jpg",
+  "subject": "ILLUSTRATION · TRADE",
+  "caption": "ILLUSTRATION · TRADE",
+  "credit": "AI illustration (Kling)",
+  "license": "generated",
+  "source_url": "kling.ai",
+  "scene_ids": [
+   "ch08_s022"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "illustration": true,
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "ai_stage",
+  "file": "../ai/ai_stage.jpg",
+  "subject": "ILLUSTRATION",
+  "caption": "ILLUSTRATION",
+  "credit": "AI illustration (Kling)",
+  "license": "generated",
+  "source_url": "kling.ai",
+  "scene_ids": [
+   "ch09_s018"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "illustration": true,
+  "video": "nvidia-doc"
+ },
+ {
+  "id": "ai_wafer",
+  "file": "../ai/ai_wafer.jpg",
+  "subject": "ILLUSTRATION · SILICON WAFER",
+  "caption": "ILLUSTRATION · SILICON WAFER",
+  "credit": "AI illustration (Kling)",
+  "license": "generated",
+  "source_url": "kling.ai",
+  "scene_ids": [
+   "ch09_s016"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "illustration": true,
+  "video": "nvidia-doc"
+ }
+]

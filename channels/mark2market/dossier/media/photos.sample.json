@@ -1,0 +1,5 @@
+[
+  {"id": "sample_photo_1", "file": "../sample_landscape.jpg", "subject": "SAMPLE SUBJECT", "caption": "SAMPLE CAPTION: a short list of giants", "credit": "SAMPLE CREDIT", "license": "CC BY-SA 4.0", "source_url": "https://example.com/sample-photo-1", "scene_ids": ["ch06_s028"], "focus": [0.62, 0.55]},
+  {"id": "sample_photo_2", "file": "../sample_portrait.jpg", "subject": "SAMPLE SUBJECT", "caption": "SAMPLE CAPTION: a handful of companies, placeholder text", "credit": "SAMPLE PHOTOGRAPHER NAME", "license": "PUBLIC DOMAIN", "source_url": "https://example.com/sample-photo-2", "scene_ids": ["ch06_s030"], "focus": [0.4, 0.5]},
+  {"id": "sample_photo_missing", "file": "does_not_exist.jpg", "subject": "SAMPLE", "caption": "SAMPLE MISSING FILE (must fall back)", "credit": "NONE", "license": "NONE", "source_url": "", "scene_ids": ["ch08_s027"], "focus": [0.5, 0.5]}
+]

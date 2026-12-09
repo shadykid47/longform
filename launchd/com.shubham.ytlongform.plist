@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!-- Runs `python run.py next` every day at 02:15, kept awake by caffeinate.
-     Install: cp launchd/com.abhipray.ytlongform.plist ~/Library/LaunchAgents/
-              launchctl load ~/Library/LaunchAgents/com.abhipray.ytlongform.plist
+     Install: cp launchd/com.shubham.ytlongform.plist ~/Library/LaunchAgents/
+              launchctl load ~/Library/LaunchAgents/com.shubham.ytlongform.plist
      Wake the Mac beforehand: sudo pmset repeat wakeorpoweron MTWRFSU 02:10:00 -->
 <plist version="1.0">
 <dict>
-  <key>Label</key><string>com.abhipray.ytlongform</string>
+  <key>Label</key><string>com.shubham.ytlongform</string>
   <key>WorkingDirectory</key><string>/Users/shubhamdhabu/Documents/video_creation_pipeline/longform</string>
   <key>ProgramArguments</key>
   <array>

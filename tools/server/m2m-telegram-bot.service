@@ -1,0 +1,15 @@
+[Unit]
+Description=Mark2Market Telegram review bot (tools/telegram_bot.py)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/root/longform
+ExecStart=/root/longform/.venv/bin/python -u tools/telegram_bot.py
+Restart=always
+RestartSec=15
+StandardOutput=append:/root/longform/logs/telegram-bot.log
+StandardError=append:/root/longform/logs/telegram-bot.log
+
+[Install]
+WantedBy=multi-user.target

@@ -10,16 +10,23 @@ from dotenv import load_dotenv
 ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT / ".env")
 CONFIG = yaml.safe_load((ROOT / "config.yaml").read_text())
+# The pipeline (run.py) produces Mark2Market; each channel keeps its own folder under channels/.
+CHANNEL_DIR = ROOT / "channels" / "mark2market"
+# VENC overrides the video encoder (the Linux render server sets VENC=libx264); videotoolbox exists only on macOS.
+if os.environ.get("VENC"):
+    CONFIG["render"]["encoder"] = os.environ["VENC"]
+elif CONFIG["render"]["encoder"].endswith("_videotoolbox") and os.uname().sysname != "Darwin":
+    CONFIG["render"]["encoder"] = "libx264"
 
-STAGES = ["research", "outline", "script", "tts", "scenes", "assets", "render", "package", "upload"]
+STAGES = ["research", "outline", "script", "tts", "align", "scenes", "assets", "render", "package", "upload"]
 
 
 class Video:
-    """One folder per video under videos/<id>/, with state.json tracking finished stages."""
+    """One folder per video under channels/mark2market/videos/<id>/, with state.json tracking finished stages."""
 
-    def __init__(self, vid: str):
+    def __init__(self, vid: str, base: Path | None = None):
         self.id = vid
-        self.dir = ROOT / "videos" / vid
+        self.dir = (base or CHANNEL_DIR / "videos") / vid
         self.dir.mkdir(parents=True, exist_ok=True)
         self.state_path = self.dir / "state.json"
         self.state = json.loads(self.state_path.read_text()) if self.state_path.exists() else {
@@ -30,8 +37,25 @@ class Video:
         p.parent.mkdir(parents=True, exist_ok=True)
         return p
 
-    def save(self):
-        self.state_path.write_text(json.dumps(self.state, indent=2))
+    def save(self, own: tuple = ()):
+        # Gates and pause are written by the Telegram bot (pipeline/gates.py) while a long `go` holds this state in
+        # memory: take them from disk so a stage's log line never overwrites an approval. Approval is never downgraded.
+        # `own` names keys this caller is writing on purpose (gates.py passes its gate keys), so disk doesn't win those.
+        if self.state_path.exists():
+            try:
+                disk = json.loads(self.state_path.read_text())
+            except Exception:
+                disk = {}
+            for k in ("gates", "paused"):
+                if k in disk and k not in own:
+                    self.state[k] = disk[k]
+            if disk.get("approved"):
+                for k in ("approved", "review_status", "approved_via"):
+                    if k in disk and k not in own:
+                        self.state[k] = disk[k]
+        tmp = self.state_path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(self.state, indent=2))
+        tmp.replace(self.state_path)
 
     def mark_done(self, stage: str):
         if stage not in self.state["done"]:
@@ -62,6 +86,9 @@ def llm(prompt: str, system: str = "", web_search: bool = False, max_tokens: int
         video: Video | None = None) -> str:
     """Call Claude and return the text. web_search=True enables the server-side web search tool."""
     global _client
+    if not os.environ.get("ANTHROPIC_API_KEY"):  # no API by design: Claude Code (daily run) writes these files
+        raise RuntimeError("no ANTHROPIC_API_KEY: this step's output is written by Claude Code, not the API. "
+                           "Write the stage's output file in chat / the daily run, then re-run `python run.py go <id>`")
     import anthropic
     _client = _client or anthropic.Anthropic()
     kwargs = dict(model=CONFIG["llm"]["model"], max_tokens=max_tokens or CONFIG["llm"]["max_tokens"],

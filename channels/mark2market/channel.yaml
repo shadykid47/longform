@@ -1,0 +1,20 @@
+# Mark2Market (channel 0, LIVE). The run.py pipeline reads the root config.yaml, which is tuned for this channel;
+# nothing reads this file yet. It records the channel's identity next to its content, like channels/fallen-crowns/channel.yaml.
+channel:
+  name: "Mark2Market"
+  handle: "@mark2market-yt"         # set 9 Dec (old @MarkToMarketYT died with the deleted channel)
+  youtube_channel_id: "UCcdaPxu9lfFrutzI-yJW7eg"   # new channel since 9 Dec (brand account under dhabu.shubham@); publish.py refuses tokens for any other channel
+  instagram: "@marktomarketig"
+  instagram_user_id: "17841480337401136"   # @marktomarketig (not secret)
+  facebook_page_id: "1426808203856624"
+  niche: "AI/tech + business/finance documentaries"
+  status: live                  # first upload planned Thu 10 Dec 2026
+  format: "35-40 min"
+  production_standard: docs/mark2market-production-standard.md
+
+style:
+  renderer: channels/mark2market/dossier   # Halftone Dossier + Data Storytelling
+
+tts:
+  provider: kokoro
+  kokoro_voice: am_adam
