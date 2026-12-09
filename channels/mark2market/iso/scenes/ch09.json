@@ -1,0 +1,4115 @@
+[
+  {
+    "text": "Anthropic filed to go public in October 2026,",
+    "type": "title",
+    "prompt": "Act 6 — The one that stopped",
+    "motion": "zoom_in",
+    "id": "ch09_s000",
+    "start": 0.0,
+    "dur": 3.6,
+    "words_t": [
+      [
+        "Anthropic",
+        0.0
+      ],
+      [
+        "filed",
+        0.8
+      ],
+      [
+        "to",
+        1.08
+      ],
+      [
+        "go",
+        1.24
+      ],
+      [
+        "public",
+        1.36
+      ],
+      [
+        "in",
+        1.66
+      ],
+      [
+        "October",
+        1.84
+      ],
+      [
+        "2026,",
+        2.14
+      ]
+    ]
+  },
+  {
+    "text": "which means, unlike most AI companies, we have its numbers from an official filing.",
+    "type": "text_card",
+    "prompt": "Anthropic, PBC — Form S-1",
+    "motion": "pan_right",
+    "id": "ch09_s001",
+    "start": 3.6,
+    "dur": 4.7,
+    "words_t": [
+      [
+        "which",
+        0.0
+      ],
+      [
+        "means,",
+        0.1
+      ],
+      [
+        "unlike",
+        0.44
+      ],
+      [
+        "most",
+        0.78
+      ],
+      [
+        "AI",
+        1.1
+      ],
+      [
+        "companies,",
+        1.48
+      ],
+      [
+        "we",
+        2.24
+      ],
+      [
+        "have",
+        2.3
+      ],
+      [
+        "its",
+        2.46
+      ],
+      [
+        "numbers",
+        2.6
+      ],
+      [
+        "from",
+        2.92
+      ],
+      [
+        "an",
+        3.18
+      ],
+      [
+        "official",
+        3.3
+      ],
+      [
+        "filing.",
+        3.58
+      ]
+    ]
+  },
+  {
+    "text": "Start with revenue. According to its filing,",
+    "type": "stock",
+    "prompt": "financial report pages",
+    "motion": "zoom_out",
+    "id": "ch09_s002",
+    "start": 8.3,
+    "dur": 2.66,
+    "words_t": [
+      [
+        "Start",
+        0.0
+      ],
+      [
+        "with",
+        0.18
+      ],
+      [
+        "revenue.",
+        0.36
+      ],
+      [
+        "According",
+        1.62
+      ],
+      [
+        "to",
+        1.64
+      ],
+      [
+        "its",
+        1.9
+      ],
+      [
+        "filing,",
+        2.1
+      ]
+    ]
+  },
+  {
+    "text": "Anthropic made about four point seven billion dollars in the first quarter of 2026,",
+    "type": "stat",
+    "stat": {
+      "value": "$4.73B",
+      "label": "revenue, Q1 2026"
+    },
+    "source": "Anthropic S-1 via Sacra, Daloopa",
+    "motion": "pan_left",
+    "id": "ch09_s003",
+    "start": 10.96,
+    "dur": 4.78,
+    "words_t": [
+      [
+        "Anthropic",
+        0.0
+      ],
+      [
+        "made",
+        0.44
+      ],
+      [
+        "about",
+        0.62
+      ],
+      [
+        "four",
+        0.91
+      ],
+      [
+        "point",
+        1.2
+      ],
+      [
+        "seven",
+        1.49
+      ],
+      [
+        "billion",
+        1.78
+      ],
+      [
+        "dollars",
+        1.93
+      ],
+      [
+        "in",
+        2.08
+      ],
+      [
+        "the",
+        2.62
+      ],
+      [
+        "first",
+        2.74
+      ],
+      [
+        "quarter",
+        2.98
+      ],
+      [
+        "of",
+        3.34
+      ],
+      [
+        "2026,",
+        3.54
+      ]
+    ]
+  },
+  {
+    "text": "about eleven point six billion in the second, and nearly seventeen billion in the third.",
+    "type": "chart",
+    "chart": {
+      "kind": "bar",
+      "title": "Anthropic quarterly revenue",
+      "x": [
+        "Q1 2026",
+        "Q2 2026",
+        "Q3 2026"
+      ],
+      "y": [
+        4.73,
+        11.56,
+        16.96
+      ],
+      "unit": "$B",
+      "highlight": 2,
+      "annotations": []
+    },
+    "source": "Anthropic S-1 via Sacra, Daloopa",
+    "motion": "zoom_in",
+    "id": "ch09_s004",
+    "start": 15.74,
+    "dur": 5.32,
+    "words_t": [
+      [
+        "about",
+        0.0
+      ],
+      [
+        "eleven",
+        0.295
+      ],
+      [
+        "point",
+        0.59
+      ],
+      [
+        "six",
+        0.885
+      ],
+      [
+        "billion",
+        1.18
+      ],
+      [
+        "in",
+        1.38
+      ],
+      [
+        "the",
+        1.66
+      ],
+      [
+        "second,",
+        1.8
+      ],
+      [
+        "and",
+        2.36
+      ],
+      [
+        "nearly",
+        2.54
+      ],
+      [
+        "seventeen",
+        2.96
+      ],
+      [
+        "billion",
+        3.38
+      ],
+      [
+        "in",
+        3.74
+      ],
+      [
+        "the",
+        4.06
+      ],
+      [
+        "third.",
+        4.2
+      ]
+    ]
+  },
+  {
+    "text": "Now the number that matters most for this video: compute.",
+    "type": "text_card",
+    "prompt": "The number that matters: compute",
+    "motion": "pan_right",
+    "id": "ch09_s005",
+    "start": 21.06,
+    "dur": 3.76,
+    "words_t": [
+      [
+        "Now",
+        0.0
+      ],
+      [
+        "the",
+        0.1
+      ],
+      [
+        "number",
+        0.26
+      ],
+      [
+        "that",
+        0.46
+      ],
+      [
+        "matters",
+        0.7
+      ],
+      [
+        "most",
+        1.02
+      ],
+      [
+        "for",
+        1.38
+      ],
+      [
+        "this",
+        1.6
+      ],
+      [
+        "video:",
+        1.78
+      ],
+      [
+        "compute.",
+        2.76
+      ]
+    ]
+  },
+  {
+    "text": "In the last quarter of 2025, Anthropic's compute and infrastructure costs were about a hundred and forty-four percent of its revenue.",
+    "type": "stat",
+    "stat": {
+      "value": "144%",
+      "label": "compute & infrastructure costs as % of revenue, Q4 2025"
+    },
+    "source": "Anthropic S-1 via Daloopa",
+    "motion": "zoom_out",
+    "id": "ch09_s006",
+    "start": 24.82,
+    "dur": 7.58,
+    "words_t": [
+      [
+        "In",
+        0.0
+      ],
+      [
+        "the",
+        0.52
+      ],
+      [
+        "last",
+        0.62
+      ],
+      [
+        "quarter",
+        0.9
+      ],
+      [
+        "of",
+        1.18
+      ],
+      [
+        "2025,",
+        1.32
+      ],
+      [
+        "Anthropic's",
+        2.66
+      ],
+      [
+        "compute",
+        3.16
+      ],
+      [
+        "and",
+        3.48
+      ],
+      [
+        "infrastructure",
+        3.62
+      ],
+      [
+        "costs",
+        4.08
+      ],
+      [
+        "were",
+        4.58
+      ],
+      [
+        "about",
+        4.78
+      ],
+      [
+        "a",
+        5.047
+      ],
+      [
+        "hundred",
+        5.313
+      ],
+      [
+        "and",
+        5.58
+      ],
+      [
+        "forty-four",
+        5.847
+      ],
+      [
+        "percent",
+        6.113
+      ],
+      [
+        "of",
+        6.38
+      ],
+      [
+        "its",
+        6.52
+      ],
+      [
+        "revenue.",
+        6.66
+      ]
+    ]
+  },
+  {
+    "text": "It was spending a dollar forty-four on compute for every dollar it brought in.",
+    "type": "stock",
+    "prompt": "data center servers",
+    "motion": "pan_left",
+    "id": "ch09_s007",
+    "start": 32.4,
+    "dur": 3.78,
+    "words_t": [
+      [
+        "It",
+        0.0
+      ],
+      [
+        "was",
+        0.1
+      ],
+      [
+        "spending",
+        0.2
+      ],
+      [
+        "a",
+        0.475
+      ],
+      [
+        "dollar",
+        0.75
+      ],
+      [
+        "forty-four",
+        1.025
+      ],
+      [
+        "on",
+        1.3
+      ],
+      [
+        "compute",
+        1.56
+      ],
+      [
+        "for",
+        1.88
+      ],
+      [
+        "every",
+        2.08
+      ],
+      [
+        "dollar",
+        2.34
+      ],
+      [
+        "it",
+        2.6
+      ],
+      [
+        "brought",
+        2.82
+      ],
+      [
+        "in.",
+        3.02
+      ]
+    ]
+  },
+  {
+    "text": "By the second quarter of 2026, that had fallen to forty-eight cents.",
+    "type": "chart",
+    "chart": {
+      "kind": "bar",
+      "title": "Compute as % of revenue",
+      "x": [
+        "Q4 2025",
+        "Q2 2026"
+      ],
+      "y": [
+        144,
+        48
+      ],
+      "unit": "%",
+      "highlight": 1,
+      "annotations": []
+    },
+    "source": "Anthropic S-1 via Daloopa",
+    "motion": "zoom_in",
+    "id": "ch09_s008",
+    "start": 36.18,
+    "dur": 4.4,
+    "words_t": [
+      [
+        "By",
+        0.0
+      ],
+      [
+        "the",
+        0.12
+      ],
+      [
+        "second",
+        0.26
+      ],
+      [
+        "quarter",
+        0.5
+      ],
+      [
+        "of",
+        0.76
+      ],
+      [
+        "2026,",
+        0.9
+      ],
+      [
+        "that",
+        2.02
+      ],
+      [
+        "had",
+        2.18
+      ],
+      [
+        "fallen",
+        2.32
+      ],
+      [
+        "to",
+        2.52
+      ],
+      [
+        "forty-eight",
+        2.86
+      ],
+      [
+        "cents.",
+        3.2
+      ]
+    ]
+  },
+  {
+    "text": "Revenue grew about five point seven times in those six months. Compute costs grew less than two times.",
+    "type": "stat",
+    "stat": {
+      "value": "5.7×",
+      "label": "revenue growth in six months (compute costs: under 2×)"
+    },
+    "source": "Anthropic S-1 via Daloopa",
+    "motion": "pan_right",
+    "id": "ch09_s009",
+    "start": 40.58,
+    "dur": 5.98,
+    "words_t": [
+      [
+        "Revenue",
+        0.0
+      ],
+      [
+        "grew",
+        0.0
+      ],
+      [
+        "about",
+        0.24
+      ],
+      [
+        "five",
+        0.545
+      ],
+      [
+        "point",
+        0.85
+      ],
+      [
+        "seven",
+        1.155
+      ],
+      [
+        "times",
+        1.46
+      ],
+      [
+        "in",
+        1.84
+      ],
+      [
+        "those",
+        2.02
+      ],
+      [
+        "six",
+        2.18
+      ],
+      [
+        "months.",
+        2.42
+      ],
+      [
+        "Compute",
+        3.36
+      ],
+      [
+        "costs",
+        3.66
+      ],
+      [
+        "grew",
+        4.0
+      ],
+      [
+        "less",
+        4.3
+      ],
+      [
+        "than",
+        4.52
+      ],
+      [
+        "two",
+        4.74
+      ],
+      [
+        "times.",
+        4.94
+      ]
+    ]
+  },
+  {
+    "text": "That gap is the book-printing magic from Act 1 coming back, at least partly.",
+    "type": "stock",
+    "prompt": "printing press books",
+    "motion": "zoom_out",
+    "id": "ch09_s010",
+    "start": 46.56,
+    "dur": 4.42,
+    "words_t": [
+      [
+        "That",
+        0.0
+      ],
+      [
+        "gap",
+        0.18
+      ],
+      [
+        "is",
+        0.4
+      ],
+      [
+        "the",
+        0.62
+      ],
+      [
+        "book-printing",
+        0.91
+      ],
+      [
+        "magic",
+        1.2
+      ],
+      [
+        "from",
+        1.54
+      ],
+      [
+        "Act",
+        1.78
+      ],
+      [
+        "1",
+        1.98
+      ],
+      [
+        "coming",
+        2.28
+      ],
+      [
+        "back,",
+        2.54
+      ],
+      [
+        "at",
+        3.04
+      ],
+      [
+        "least",
+        3.12
+      ],
+      [
+        "partly.",
+        3.24
+      ]
+    ]
+  },
+  {
+    "text": "In the second quarter, Anthropic reported an operating profit of nine hundred and seventy-four million dollars.",
+    "type": "stat",
+    "stat": {
+      "value": "$974M",
+      "label": "operating profit, Q2 2026"
+    },
+    "source": "Anthropic S-1 via Analytics India Magazine",
+    "motion": "pan_left",
+    "id": "ch09_s011",
+    "start": 50.98,
+    "dur": 6.24,
+    "words_t": [
+      [
+        "In",
+        0.0
+      ],
+      [
+        "the",
+        0.6
+      ],
+      [
+        "second",
+        0.7
+      ],
+      [
+        "quarter,",
+        0.98
+      ],
+      [
+        "Anthropic",
+        1.66
+      ],
+      [
+        "reported",
+        2.04
+      ],
+      [
+        "an",
+        2.46
+      ],
+      [
+        "operating",
+        2.64
+      ],
+      [
+        "profit",
+        3.06
+      ],
+      [
+        "of",
+        3.48
+      ],
+      [
+        "nine",
+        3.796
+      ],
+      [
+        "hundred",
+        4.112
+      ],
+      [
+        "and",
+        4.428
+      ],
+      [
+        "seventy-four",
+        4.744
+      ],
+      [
+        "million",
+        5.06
+      ],
+      [
+        "dollars.",
+        5.65
+      ]
+    ]
+  },
+  {
+    "text": "How did it get there when OpenAI didn't? A few reasons stand out from the filings and reporting.",
+    "type": "text_card",
+    "prompt": "How did it get there?",
+    "motion": "zoom_in",
+    "id": "ch09_s012",
+    "start": 57.22,
+    "dur": 5.5,
+    "words_t": [
+      [
+        "How",
+        0.0
+      ],
+      [
+        "did",
+        0.32
+      ],
+      [
+        "it",
+        0.44
+      ],
+      [
+        "get",
+        0.54
+      ],
+      [
+        "there",
+        0.68
+      ],
+      [
+        "when",
+        0.88
+      ],
+      [
+        "OpenAI",
+        1.04
+      ],
+      [
+        "didn't?",
+        1.52
+      ],
+      [
+        "A",
+        2.46
+      ],
+      [
+        "few",
+        2.54
+      ],
+      [
+        "reasons",
+        2.7
+      ],
+      [
+        "stand",
+        3.06
+      ],
+      [
+        "out",
+        3.4
+      ],
+      [
+        "from",
+        3.6
+      ],
+      [
+        "the",
+        3.78
+      ],
+      [
+        "filings",
+        3.92
+      ],
+      [
+        "and",
+        4.24
+      ],
+      [
+        "reporting.",
+        4.52
+      ]
+    ]
+  },
+  {
+    "text": "First, who it sells to. The bulk of Anthropic's money comes from businesses, not consumers.",
+    "type": "text_card",
+    "prompt": "1. Sells mostly to businesses, pay-per-use",
+    "motion": "pan_right",
+    "id": "ch09_s013",
+    "start": 62.72,
+    "dur": 6.16,
+    "words_t": [
+      [
+        "First,",
+        0.0
+      ],
+      [
+        "who",
+        0.62
+      ],
+      [
+        "it",
+        0.74
+      ],
+      [
+        "sells",
+        0.88
+      ],
+      [
+        "to.",
+        1.14
+      ],
+      [
+        "The",
+        2.0
+      ],
+      [
+        "bulk",
+        2.18
+      ],
+      [
+        "of",
+        2.4
+      ],
+      [
+        "Anthropic's",
+        2.56
+      ],
+      [
+        "money",
+        3.2
+      ],
+      [
+        "comes",
+        3.42
+      ],
+      [
+        "from",
+        3.68
+      ],
+      [
+        "businesses,",
+        3.94
+      ],
+      [
+        "not",
+        4.78
+      ],
+      [
+        "consumers.",
+        4.92
+      ]
+    ]
+  },
+  {
+    "text": "As of late 2025, Sacra estimated it had more than three hundred thousand business customers making up about eighty percent of revenue.",
+    "type": "stat",
+    "stat": {
+      "value": "300,000+",
+      "label": "business customers, ~80% of revenue (late 2025)"
+    },
+    "source": "Sacra estimate",
+    "motion": "zoom_out",
+    "id": "ch09_s014",
+    "start": 68.88,
+    "dur": 8.56,
+    "words_t": [
+      [
+        "As",
+        0.0
+      ],
+      [
+        "of",
+        0.1
+      ],
+      [
+        "late",
+        0.22
+      ],
+      [
+        "2025,",
+        0.38
+      ],
+      [
+        "Sacra",
+        1.17
+      ],
+      [
+        "estimated",
+        1.96
+      ],
+      [
+        "it",
+        2.46
+      ],
+      [
+        "had",
+        2.7
+      ],
+      [
+        "more",
+        2.84
+      ],
+      [
+        "than",
+        3.04
+      ],
+      [
+        "three",
+        3.365
+      ],
+      [
+        "hundred",
+        3.69
+      ],
+      [
+        "thousand",
+        4.015
+      ],
+      [
+        "business",
+        4.34
+      ],
+      [
+        "customers",
+        4.68
+      ],
+      [
+        "making",
+        5.26
+      ],
+      [
+        "up",
+        5.56
+      ],
+      [
+        "about",
+        5.8
+      ],
+      [
+        "eighty",
+        6.113
+      ],
+      [
+        "percent",
+        6.427
+      ],
+      [
+        "of",
+        6.74
+      ],
+      [
+        "revenue.",
+        6.92
+      ]
+    ]
+  },
+  {
+    "text": "Businesses pay per use, and they pay more when they use more. That's the opposite of the gym problem.",
+    "type": "stock",
+    "prompt": "busy office workers",
+    "motion": "pan_left",
+    "id": "ch09_s015",
+    "start": 77.44,
+    "dur": 5.32,
+    "words_t": [
+      [
+        "Businesses",
+        0.0
+      ],
+      [
+        "pay",
+        0.52
+      ],
+      [
+        "per",
+        0.72
+      ],
+      [
+        "use,",
+        0.9
+      ],
+      [
+        "and",
+        1.34
+      ],
+      [
+        "they",
+        1.4
+      ],
+      [
+        "pay",
+        1.52
+      ],
+      [
+        "more",
+        1.72
+      ],
+      [
+        "when",
+        1.94
+      ],
+      [
+        "they",
+        2.08
+      ],
+      [
+        "use",
+        2.22
+      ],
+      [
+        "more.",
+        2.42
+      ],
+      [
+        "That's",
+        3.22
+      ],
+      [
+        "the",
+        3.4
+      ],
+      [
+        "opposite",
+        3.52
+      ],
+      [
+        "of",
+        3.8
+      ],
+      [
+        "the",
+        4.0
+      ],
+      [
+        "gym",
+        4.12
+      ],
+      [
+        "problem.",
+        4.28
+      ]
+    ]
+  },
+  {
+    "text": "Second, coding. Remember Cursor's huge token bills? Many of them were paid to Anthropic.",
+    "type": "text_card",
+    "prompt": "2. Coding: supplier to apps, and an app",
+    "motion": "zoom_in",
+    "id": "ch09_s016",
+    "start": 82.76,
+    "dur": 5.0,
+    "words_t": [
+      [
+        "Second,",
+        0.0
+      ],
+      [
+        "coding.",
+        0.42
+      ],
+      [
+        "Remember",
+        1.1
+      ],
+      [
+        "Cursor's",
+        1.4
+      ],
+      [
+        "huge",
+        1.86
+      ],
+      [
+        "token",
+        2.06
+      ],
+      [
+        "bills?",
+        2.4
+      ],
+      [
+        "Many",
+        3.12
+      ],
+      [
+        "of",
+        3.22
+      ],
+      [
+        "them",
+        3.36
+      ],
+      [
+        "were",
+        3.46
+      ],
+      [
+        "paid",
+        3.6
+      ],
+      [
+        "to",
+        3.78
+      ],
+      [
+        "Anthropic.",
+        3.98
+      ]
+    ]
+  },
+  {
+    "text": "Programming turned out to be one of the most valuable things AI could do, and Anthropic's models became a favorite for it.",
+    "type": "stock",
+    "prompt": "programmer writing code",
+    "motion": "pan_right",
+    "id": "ch09_s017",
+    "start": 87.76,
+    "dur": 6.12,
+    "words_t": [
+      [
+        "Programming",
+        0.0
+      ],
+      [
+        "turned",
+        0.26
+      ],
+      [
+        "out",
+        0.6
+      ],
+      [
+        "to",
+        0.84
+      ],
+      [
+        "be",
+        0.94
+      ],
+      [
+        "one",
+        1.06
+      ],
+      [
+        "of",
+        1.2
+      ],
+      [
+        "the",
+        1.28
+      ],
+      [
+        "most",
+        1.36
+      ],
+      [
+        "valuable",
+        1.56
+      ],
+      [
+        "things",
+        1.98
+      ],
+      [
+        "AI",
+        2.4
+      ],
+      [
+        "could",
+        2.68
+      ],
+      [
+        "do,",
+        3.02
+      ],
+      [
+        "and",
+        3.58
+      ],
+      [
+        "Anthropic's",
+        3.68
+      ],
+      [
+        "models",
+        4.3
+      ],
+      [
+        "became",
+        4.56
+      ],
+      [
+        "a",
+        4.94
+      ],
+      [
+        "favorite",
+        5.12
+      ],
+      [
+        "for",
+        5.3
+      ],
+      [
+        "it.",
+        5.6
+      ]
+    ]
+  },
+  {
+    "text": "It also launched its own coding product, Claude Code.",
+    "type": "stock",
+    "prompt": "code editor screen",
+    "motion": "zoom_out",
+    "id": "ch09_s018",
+    "start": 93.88,
+    "dur": 2.89,
+    "words_t": [
+      [
+        "It",
+        0.0
+      ],
+      [
+        "also",
+        0.08
+      ],
+      [
+        "launched",
+        0.36
+      ],
+      [
+        "its",
+        0.66
+      ],
+      [
+        "own",
+        0.82
+      ],
+      [
+        "coding",
+        1.06
+      ],
+      [
+        "product,",
+        1.36
+      ],
+      [
+        "Claude",
+        2.12
+      ],
+      [
+        "Code.",
+        2.18
+      ]
+    ]
+  },
+  {
+    "text": "Sacra estimates that product alone passed a billion dollars in annualized revenue within about six months of launch.",
+    "type": "stat",
+    "stat": {
+      "value": "$1B+",
+      "label": "Claude Code annualized revenue, ~6 months after launch"
+    },
+    "source": "Sacra estimate",
+    "motion": "pan_left",
+    "id": "ch09_s019",
+    "start": 96.77,
+    "dur": 7.49,
+    "words_t": [
+      [
+        "Sacra",
+        0.0
+      ],
+      [
+        "estimates",
+        0.71
+      ],
+      [
+        "that",
+        1.15
+      ],
+      [
+        "product",
+        1.49
+      ],
+      [
+        "alone",
+        1.79
+      ],
+      [
+        "passed",
+        2.15
+      ],
+      [
+        "a",
+        2.53
+      ],
+      [
+        "billion",
+        2.75
+      ],
+      [
+        "dollars",
+        2.99
+      ],
+      [
+        "in",
+        3.45
+      ],
+      [
+        "annualized",
+        3.71
+      ],
+      [
+        "revenue",
+        4.41
+      ],
+      [
+        "within",
+        4.79
+      ],
+      [
+        "about",
+        5.05
+      ],
+      [
+        "six",
+        5.33
+      ],
+      [
+        "months",
+        5.67
+      ],
+      [
+        "of",
+        5.89
+      ],
+      [
+        "launch.",
+        6.09
+      ]
+    ]
+  },
+  {
+    "text": "Third, cheaper models doing more of the work.",
+    "type": "text_card",
+    "prompt": "3. More work on smaller, cheaper models",
+    "motion": "zoom_in",
+    "id": "ch09_s020",
+    "start": 104.26,
+    "dur": 2.82,
+    "words_t": [
+      [
+        "Third,",
+        0.0
+      ],
+      [
+        "cheaper",
+        0.74
+      ],
+      [
+        "models",
+        0.9
+      ],
+      [
+        "doing",
+        1.34
+      ],
+      [
+        "more",
+        1.64
+      ],
+      [
+        "of",
+        1.94
+      ],
+      [
+        "the",
+        2.04
+      ],
+      [
+        "work.",
+        2.12
+      ]
+    ]
+  },
+  {
+    "text": "As smaller, faster models got better, more customers moved everyday tasks to them, which cost less to run.",
+    "type": "stock",
+    "prompt": "microchip circuit closeup",
+    "motion": "pan_right",
+    "id": "ch09_s021",
+    "start": 107.08,
+    "dur": 5.88,
+    "words_t": [
+      [
+        "As",
+        0.0
+      ],
+      [
+        "smaller,",
+        0.1
+      ],
+      [
+        "faster",
+        0.6
+      ],
+      [
+        "models",
+        0.94
+      ],
+      [
+        "got",
+        1.34
+      ],
+      [
+        "better,",
+        1.58
+      ],
+      [
+        "more",
+        2.02
+      ],
+      [
+        "customers",
+        2.18
+      ],
+      [
+        "moved",
+        2.6
+      ],
+      [
+        "everyday",
+        2.92
+      ],
+      [
+        "tasks",
+        3.34
+      ],
+      [
+        "to",
+        3.84
+      ],
+      [
+        "them,",
+        4.06
+      ],
+      [
+        "which",
+        4.2
+      ],
+      [
+        "cost",
+        4.36
+      ],
+      [
+        "less",
+        4.6
+      ],
+      [
+        "to",
+        4.88
+      ],
+      [
+        "run.",
+        5.1
+      ]
+    ]
+  },
+  {
+    "text": "There's one more difference worth noting, and it's about concentration.",
+    "type": "text_card",
+    "prompt": "One more difference: concentration",
+    "motion": "zoom_out",
+    "id": "ch09_s022",
+    "start": 112.96,
+    "dur": 3.6,
+    "words_t": [
+      [
+        "There's",
+        0.0
+      ],
+      [
+        "one",
+        0.16
+      ],
+      [
+        "more",
+        0.34
+      ],
+      [
+        "difference",
+        0.54
+      ],
+      [
+        "worth",
+        0.88
+      ],
+      [
+        "noting,",
+        1.1
+      ],
+      [
+        "and",
+        1.7
+      ],
+      [
+        "it's",
+        1.82
+      ],
+      [
+        "about",
+        1.94
+      ],
+      [
+        "concentration.",
+        2.16
+      ]
+    ]
+  },
+  {
+    "text": "Early on, a big chunk of Anthropic's revenue came from a handful of customers.",
+    "type": "stock",
+    "prompt": "corporate boardroom meeting",
+    "motion": "pan_left",
+    "id": "ch09_s023",
+    "start": 116.56,
+    "dur": 4.5,
+    "words_t": [
+      [
+        "Early",
+        0.0
+      ],
+      [
+        "on,",
+        0.2
+      ],
+      [
+        "a",
+        0.62
+      ],
+      [
+        "big",
+        0.68
+      ],
+      [
+        "chunk",
+        0.88
+      ],
+      [
+        "of",
+        1.12
+      ],
+      [
+        "Anthropic's",
+        1.28
+      ],
+      [
+        "revenue",
+        1.88
+      ],
+      [
+        "came",
+        2.1
+      ],
+      [
+        "from",
+        2.4
+      ],
+      [
+        "a",
+        2.58
+      ],
+      [
+        "handful",
+        2.7
+      ],
+      [
+        "of",
+        2.96
+      ],
+      [
+        "customers.",
+        3.24
+      ]
+    ]
+  },
+  {
+    "text": "Reuters reported that nearly a quarter of its 2025 revenue came from just two of them.",
+    "type": "stat",
+    "stat": {
+      "value": "Nearly ¼",
+      "label": "of 2025 revenue came from just two customers"
+    },
+    "source": "Reuters",
+    "motion": "zoom_in",
+    "id": "ch09_s024",
+    "start": 121.06,
+    "dur": 4.96,
+    "words_t": [
+      [
+        "Reuters",
+        0.0
+      ],
+      [
+        "reported",
+        0.0
+      ],
+      [
+        "that",
+        0.52
+      ],
+      [
+        "nearly",
+        0.8
+      ],
+      [
+        "a",
+        1.06
+      ],
+      [
+        "quarter",
+        1.3
+      ],
+      [
+        "of",
+        1.52
+      ],
+      [
+        "its",
+        1.72
+      ],
+      [
+        "2025",
+        1.84
+      ],
+      [
+        "revenue",
+        2.44
+      ],
+      [
+        "came",
+        3.1
+      ],
+      [
+        "from",
+        3.4
+      ],
+      [
+        "just",
+        3.64
+      ],
+      [
+        "two",
+        3.86
+      ],
+      [
+        "of",
+        4.12
+      ],
+      [
+        "them.",
+        4.26
+      ]
+    ]
+  },
+  {
+    "text": "That's a risk: lose one big customer and revenue drops sharply. But the filing shows that changing fast.",
+    "type": "text_card",
+    "prompt": "Lose one big customer, revenue drops",
+    "motion": "pan_right",
+    "id": "ch09_s025",
+    "start": 126.02,
+    "dur": 7.64,
+    "words_t": [
+      [
+        "That's",
+        0.0
+      ],
+      [
+        "a",
+        0.22
+      ],
+      [
+        "risk:",
+        0.32
+      ],
+      [
+        "lose",
+        1.08
+      ],
+      [
+        "one",
+        1.2
+      ],
+      [
+        "big",
+        1.5
+      ],
+      [
+        "customer",
+        1.72
+      ],
+      [
+        "and",
+        2.16
+      ],
+      [
+        "revenue",
+        2.44
+      ],
+      [
+        "drops",
+        2.82
+      ],
+      [
+        "sharply.",
+        3.14
+      ],
+      [
+        "But",
+        4.36
+      ],
+      [
+        "the",
+        5.0
+      ],
+      [
+        "filing",
+        5.16
+      ],
+      [
+        "shows",
+        5.46
+      ],
+      [
+        "that",
+        5.82
+      ],
+      [
+        "changing",
+        6.12
+      ],
+      [
+        "fast.",
+        6.5
+      ]
+    ]
+  },
+  {
+    "text": "In the first quarter of 2026, customers outside the top five made up sixty-four percent of revenue. By the third quarter, it was seventy-nine percent.",
+    "type": "chart",
+    "chart": {
+      "kind": "bar",
+      "title": "Revenue from customers outside the top 5",
+      "x": [
+        "Q1 2026",
+        "Q3 2026"
+      ],
+      "y": [
+        64,
+        79
+      ],
+      "unit": "%",
+      "highlight": 1,
+      "annotations": []
+    },
+    "source": "Anthropic S-1 via Daloopa",
+    "motion": "zoom_out",
+    "id": "ch09_s026",
+    "start": 133.66,
+    "dur": 8.0,
+    "words_t": [
+      [
+        "In",
+        0.0
+      ],
+      [
+        "the",
+        0.02
+      ],
+      [
+        "first",
+        0.1
+      ],
+      [
+        "quarter",
+        0.3
+      ],
+      [
+        "of",
+        0.58
+      ],
+      [
+        "2026,",
+        0.72
+      ],
+      [
+        "customers",
+        1.94
+      ],
+      [
+        "outside",
+        2.2
+      ],
+      [
+        "the",
+        2.68
+      ],
+      [
+        "top",
+        2.88
+      ],
+      [
+        "five",
+        3.04
+      ],
+      [
+        "made",
+        3.38
+      ],
+      [
+        "up",
+        3.6
+      ],
+      [
+        "sixty-four",
+        3.933
+      ],
+      [
+        "percent",
+        4.267
+      ],
+      [
+        "of",
+        4.6
+      ],
+      [
+        "revenue.",
+        4.78
+      ],
+      [
+        "By",
+        5.74
+      ],
+      [
+        "the",
+        5.84
+      ],
+      [
+        "third",
+        5.94
+      ],
+      [
+        "quarter,",
+        6.16
+      ],
+      [
+        "it",
+        6.64
+      ],
+      [
+        "was",
+        6.7
+      ],
+      [
+        "seventy-nine",
+        7.133
+      ],
+      [
+        "percent.",
+        7.567
+      ]
+    ]
+  },
+  {
+    "text": "For the nine months to September, no single customer passed ten percent.",
+    "type": "stat",
+    "stat": {
+      "value": "<10%",
+      "label": "largest single customer's share, nine months to September"
+    },
+    "source": "Anthropic S-1",
+    "motion": "pan_left",
+    "id": "ch09_s027",
+    "start": 141.66,
+    "dur": 3.96,
+    "words_t": [
+      [
+        "For",
+        0.0
+      ],
+      [
+        "the",
+        0.48
+      ],
+      [
+        "nine",
+        0.6
+      ],
+      [
+        "months",
+        0.84
+      ],
+      [
+        "to",
+        1.08
+      ],
+      [
+        "September,",
+        1.3
+      ],
+      [
+        "no",
+        1.92
+      ],
+      [
+        "single",
+        2.04
+      ],
+      [
+        "customer",
+        2.4
+      ],
+      [
+        "passed",
+        2.82
+      ],
+      [
+        "ten",
+        3.2
+      ],
+      [
+        "percent.",
+        3.58
+      ]
+    ]
+  },
+  {
+    "text": "If you watched our NVIDIA video, here's a connection you'll recognize.",
+    "type": "stock",
+    "prompt": "graphics card closeup",
+    "motion": "zoom_in",
+    "id": "ch09_s028",
+    "start": 145.62,
+    "dur": 4.2,
+    "words_t": [
+      [
+        "If",
+        0.0
+      ],
+      [
+        "you",
+        0.44
+      ],
+      [
+        "watched",
+        0.56
+      ],
+      [
+        "our",
+        0.84
+      ],
+      [
+        "NVIDIA",
+        1.02
+      ],
+      [
+        "video,",
+        1.26
+      ],
+      [
+        "here's",
+        2.04
+      ],
+      [
+        "a",
+        2.18
+      ],
+      [
+        "connection",
+        2.3
+      ],
+      [
+        "you'll",
+        2.62
+      ],
+      [
+        "recognize.",
+        2.94
+      ]
+    ]
+  },
+  {
+    "text": "According to Al Jazeera, NVIDIA has invested a combined twenty billion dollars in Anthropic, including ten billion tied to its IPO.",
+    "type": "stat",
+    "stat": {
+      "value": "$20B",
+      "label": "NVIDIA's combined investment in Anthropic, incl. $10B tied to IPO"
+    },
+    "source": "Al Jazeera",
+    "motion": "pan_right",
+    "id": "ch09_s029",
+    "start": 149.82,
+    "dur": 9.34,
+    "words_t": [
+      [
+        "According",
+        0.0
+      ],
+      [
+        "to",
+        0.16
+      ],
+      [
+        "Al",
+        0.44
+      ],
+      [
+        "Jazeera,",
+        0.94
+      ],
+      [
+        "NVIDIA",
+        1.44
+      ],
+      [
+        "has",
+        1.64
+      ],
+      [
+        "invested",
+        1.96
+      ],
+      [
+        "a",
+        2.4
+      ],
+      [
+        "combined",
+        2.56
+      ],
+      [
+        "twenty",
+        2.95
+      ],
+      [
+        "billion",
+        3.34
+      ],
+      [
+        "dollars",
+        3.47
+      ],
+      [
+        "in",
+        3.6
+      ],
+      [
+        "Anthropic,",
+        4.32
+      ],
+      [
+        "including",
+        5.28
+      ],
+      [
+        "ten",
+        5.68
+      ],
+      [
+        "billion",
+        6.08
+      ],
+      [
+        "tied",
+        6.48
+      ],
+      [
+        "to",
+        6.84
+      ],
+      [
+        "its",
+        7.14
+      ],
+      [
+        "IPO.",
+        7.32
+      ]
+    ]
+  },
+  {
+    "text": "Anthropic, in turn, needs enormous amounts of computing power.",
+    "type": "stock",
+    "prompt": "server room lights",
+    "motion": "zoom_out",
+    "id": "ch09_s030",
+    "start": 159.16,
+    "dur": 3.82,
+    "words_t": [
+      [
+        "Anthropic,",
+        0.0
+      ],
+      [
+        "in",
+        0.52
+      ],
+      [
+        "turn,",
+        0.62
+      ],
+      [
+        "needs",
+        1.12
+      ],
+      [
+        "enormous",
+        1.3
+      ],
+      [
+        "amounts",
+        1.68
+      ],
+      [
+        "of",
+        2.1
+      ],
+      [
+        "computing",
+        2.32
+      ],
+      [
+        "power.",
+        2.64
+      ]
+    ]
+  },
+  {
+    "text": "It's another example of the money loop we looked at there: the chip suppliers investing in the customers who buy their chips.",
+    "type": "map",
+    "prompt": "NVIDIA -> invests -> Anthropic -> buys compute -> chips",
+    "source": "Al Jazeera",
+    "motion": "pan_left",
+    "id": "ch09_s031",
+    "start": 162.98,
+    "dur": 6.18,
+    "words_t": [
+      [
+        "It's",
+        0.0
+      ],
+      [
+        "another",
+        0.06
+      ],
+      [
+        "example",
+        0.3
+      ],
+      [
+        "of",
+        0.76
+      ],
+      [
+        "the",
+        1.0
+      ],
+      [
+        "money",
+        1.12
+      ],
+      [
+        "loop",
+        1.3
+      ],
+      [
+        "we",
+        1.48
+      ],
+      [
+        "looked",
+        1.68
+      ],
+      [
+        "at",
+        1.82
+      ],
+      [
+        "there:",
+        2.0
+      ],
+      [
+        "the",
+        2.62
+      ],
+      [
+        "chip",
+        2.74
+      ],
+      [
+        "suppliers",
+        2.94
+      ],
+      [
+        "investing",
+        3.38
+      ],
+      [
+        "in",
+        3.94
+      ],
+      [
+        "the",
+        4.1
+      ],
+      [
+        "customers",
+        4.2
+      ],
+      [
+        "who",
+        4.6
+      ],
+      [
+        "buy",
+        4.82
+      ],
+      [
+        "their",
+        5.04
+      ],
+      [
+        "chips.",
+        5.28
+      ]
+    ]
+  },
+  {
+    "text": "So, case closed? Not quite. And this is where it pays to read the fine print like a risk analyst.",
+    "type": "stock",
+    "prompt": "magnifying glass document",
+    "motion": "zoom_in",
+    "id": "ch09_s032",
+    "start": 169.16,
+    "dur": 6.3,
+    "words_t": [
+      [
+        "So,",
+        0.0
+      ],
+      [
+        "case",
+        0.48
+      ],
+      [
+        "closed?",
+        0.66
+      ],
+      [
+        "Not",
+        1.64
+      ],
+      [
+        "quite.",
+        1.8
+      ],
+      [
+        "And",
+        2.64
+      ],
+      [
+        "this",
+        2.74
+      ],
+      [
+        "is",
+        2.88
+      ],
+      [
+        "where",
+        3.02
+      ],
+      [
+        "it",
+        3.2
+      ],
+      [
+        "pays",
+        3.34
+      ],
+      [
+        "to",
+        3.54
+      ],
+      [
+        "read",
+        3.78
+      ],
+      [
+        "the",
+        3.92
+      ],
+      [
+        "fine",
+        4.1
+      ],
+      [
+        "print",
+        4.36
+      ],
+      [
+        "like",
+        4.68
+      ],
+      [
+        "a",
+        4.9
+      ],
+      [
+        "risk",
+        5.02
+      ],
+      [
+        "analyst.",
+        5.22
+      ]
+    ]
+  },
+  {
+    "text": "In the third quarter, Anthropic's adjusted operating margin was fifteen percent, down from nineteen percent the quarter before.",
+    "type": "chart",
+    "chart": {
+      "kind": "bar",
+      "title": "Adjusted operating margin",
+      "x": [
+        "Q2 2026",
+        "Q3 2026"
+      ],
+      "y": [
+        19,
+        15
+      ],
+      "unit": "%",
+      "highlight": 1,
+      "annotations": []
+    },
+    "source": "Anthropic S-1 via Sacra",
+    "motion": "pan_right",
+    "id": "ch09_s033",
+    "start": 175.46,
+    "dur": 7.46,
+    "words_t": [
+      [
+        "In",
+        0.0
+      ],
+      [
+        "the",
+        0.1
+      ],
+      [
+        "third",
+        0.22
+      ],
+      [
+        "quarter,",
+        0.44
+      ],
+      [
+        "Anthropic's",
+        1.0
+      ],
+      [
+        "adjusted",
+        1.64
+      ],
+      [
+        "operating",
+        2.06
+      ],
+      [
+        "margin",
+        2.58
+      ],
+      [
+        "was",
+        2.98
+      ],
+      [
+        "fifteen",
+        3.42
+      ],
+      [
+        "percent,",
+        3.86
+      ],
+      [
+        "down",
+        4.3
+      ],
+      [
+        "from",
+        4.74
+      ],
+      [
+        "nineteen",
+        5.093
+      ],
+      [
+        "percent",
+        5.447
+      ],
+      [
+        "the",
+        5.8
+      ],
+      [
+        "quarter",
+        6.0
+      ],
+      [
+        "before.",
+        6.24
+      ]
+    ]
+  },
+  {
+    "text": "But on a standard accounting basis, it recorded a five-hundred-and-sixty-seven-million-dollar operating loss.",
+    "type": "stat",
+    "stat": {
+      "value": "−$567M",
+      "label": "Q3 2026 operating loss, standard (GAAP) basis"
+    },
+    "source": "Anthropic S-1 via Sacra",
+    "motion": "zoom_out",
+    "id": "ch09_s034",
+    "start": 182.92,
+    "dur": 7.44,
+    "words_t": [
+      [
+        "But",
+        0.0
+      ],
+      [
+        "on",
+        0.68
+      ],
+      [
+        "a",
+        0.78
+      ],
+      [
+        "standard",
+        0.94
+      ],
+      [
+        "accounting",
+        1.18
+      ],
+      [
+        "basis,",
+        1.66
+      ],
+      [
+        "it",
+        2.48
+      ],
+      [
+        "recorded",
+        2.56
+      ],
+      [
+        "a",
+        2.92
+      ],
+      [
+        "five-hundred-and-sixty-seven-million-dollar",
+        4.03
+      ],
+      [
+        "operating",
+        5.14
+      ],
+      [
+        "loss.",
+        5.96
+      ]
+    ]
+  },
+  {
+    "text": "Adjusted figures leave out things like stock-based pay. Standard figures include them.",
+    "type": "text_card",
+    "prompt": "Adjusted excludes stock-based pay. Standard includes it.",
+    "motion": "pan_left",
+    "id": "ch09_s035",
+    "start": 190.36,
+    "dur": 5.06,
+    "words_t": [
+      [
+        "Adjusted",
+        0.0
+      ],
+      [
+        "figures",
+        0.0
+      ],
+      [
+        "leave",
+        0.46
+      ],
+      [
+        "out",
+        0.72
+      ],
+      [
+        "things",
+        0.94
+      ],
+      [
+        "like",
+        1.22
+      ],
+      [
+        "stock-based",
+        1.67
+      ],
+      [
+        "pay.",
+        2.12
+      ],
+      [
+        "Standard",
+        3.48
+      ],
+      [
+        "figures",
+        3.48
+      ],
+      [
+        "include",
+        3.88
+      ],
+      [
+        "them.",
+        4.28
+      ]
+    ]
+  },
+  {
+    "text": "Then there's last year. Reuters reported Anthropic's 2025 net loss at about forty-two billion dollars.",
+    "type": "stat",
+    "stat": {
+      "value": "~$42B",
+      "label": "Anthropic net loss, 2025"
+    },
+    "source": "Reuters via TNW",
+    "motion": "zoom_in",
+    "id": "ch09_s036",
+    "start": 195.42,
+    "dur": 7.8,
+    "words_t": [
+      [
+        "Then",
+        0.0
+      ],
+      [
+        "there's",
+        0.16
+      ],
+      [
+        "last",
+        0.42
+      ],
+      [
+        "year.",
+        0.68
+      ],
+      [
+        "Reuters",
+        1.94
+      ],
+      [
+        "reported",
+        1.94
+      ],
+      [
+        "Anthropic's",
+        2.5
+      ],
+      [
+        "2025",
+        3.28
+      ],
+      [
+        "net",
+        3.68
+      ],
+      [
+        "loss",
+        4.34
+      ],
+      [
+        "at",
+        4.7
+      ],
+      [
+        "about",
+        4.96
+      ],
+      [
+        "forty-two",
+        5.36
+      ],
+      [
+        "billion",
+        5.76
+      ],
+      [
+        "dollars.",
+        6.78
+      ]
+    ]
+  },
+  {
+    "text": "But about thirty-four billion of that was a non-cash accounting charge tied to financing that could later turn into shares.",
+    "type": "chart",
+    "chart": {
+      "kind": "hbar",
+      "title": "Anthropic 2025 loss",
+      "x": [
+        "Net loss",
+        "of which non-cash charge"
+      ],
+      "y": [
+        42,
+        34
+      ],
+      "unit": "$B",
+      "highlight": 1,
+      "annotations": []
+    },
+    "source": "Reuters via TNW",
+    "motion": "pan_right",
+    "id": "ch09_s037",
+    "start": 203.22,
+    "dur": 6.02,
+    "words_t": [
+      [
+        "But",
+        0.0
+      ],
+      [
+        "about",
+        0.4
+      ],
+      [
+        "thirty-four",
+        0.74
+      ],
+      [
+        "billion",
+        1.08
+      ],
+      [
+        "of",
+        1.42
+      ],
+      [
+        "that",
+        1.64
+      ],
+      [
+        "was",
+        1.84
+      ],
+      [
+        "a",
+        2.02
+      ],
+      [
+        "non-cash",
+        2.32
+      ],
+      [
+        "accounting",
+        2.62
+      ],
+      [
+        "charge",
+        3.14
+      ],
+      [
+        "tied",
+        3.52
+      ],
+      [
+        "to",
+        3.84
+      ],
+      [
+        "financing",
+        4.06
+      ],
+      [
+        "that",
+        4.48
+      ],
+      [
+        "could",
+        4.8
+      ],
+      [
+        "later",
+        4.92
+      ],
+      [
+        "turn",
+        5.14
+      ],
+      [
+        "into",
+        5.46
+      ],
+      [
+        "shares.",
+        5.72
+      ]
+    ]
+  },
+  {
+    "text": "Its operating loss, excluding that charge, was about eight billion dollars.",
+    "type": "stat",
+    "stat": {
+      "value": "~$8B",
+      "label": "2025 operating loss, excluding the charge"
+    },
+    "source": "Reuters via TNW",
+    "motion": "zoom_out",
+    "id": "ch09_s038",
+    "start": 209.24,
+    "dur": 5.14,
+    "words_t": [
+      [
+        "Its",
+        0.0
+      ],
+      [
+        "operating",
+        0.78
+      ],
+      [
+        "loss,",
+        1.24
+      ],
+      [
+        "excluding",
+        1.86
+      ],
+      [
+        "that",
+        2.18
+      ],
+      [
+        "charge,",
+        2.52
+      ],
+      [
+        "was",
+        3.16
+      ],
+      [
+        "about",
+        3.32
+      ],
+      [
+        "eight",
+        3.62
+      ],
+      [
+        "billion",
+        3.92
+      ],
+      [
+        "dollars.",
+        4.53
+      ]
+    ]
+  },
+  {
+    "text": "There's also a reporting difference to keep in mind.",
+    "type": "text_card",
+    "prompt": "Gross vs net reporting",
+    "motion": "pan_left",
+    "id": "ch09_s039",
+    "start": 214.38,
+    "dur": 3.2,
+    "words_t": [
+      [
+        "There's",
+        0.0
+      ],
+      [
+        "also",
+        0.32
+      ],
+      [
+        "a",
+        0.54
+      ],
+      [
+        "reporting",
+        0.74
+      ],
+      [
+        "difference",
+        1.1
+      ],
+      [
+        "to",
+        1.48
+      ],
+      [
+        "keep",
+        1.7
+      ],
+      [
+        "in",
+        1.84
+      ],
+      [
+        "mind.",
+        2.0
+      ]
+    ]
+  },
+  {
+    "text": "Sacra notes that Anthropic counts revenue from cloud resellers like Amazon and Google on a gross basis.",
+    "type": "stock",
+    "prompt": "cloud data center",
+    "motion": "zoom_in",
+    "id": "ch09_s040",
+    "start": 217.58,
+    "dur": 6.26,
+    "words_t": [
+      [
+        "Sacra",
+        0.0
+      ],
+      [
+        "notes",
+        0.18
+      ],
+      [
+        "that",
+        0.4
+      ],
+      [
+        "Anthropic",
+        0.7
+      ],
+      [
+        "counts",
+        1.18
+      ],
+      [
+        "revenue",
+        1.56
+      ],
+      [
+        "from",
+        1.94
+      ],
+      [
+        "cloud",
+        2.3
+      ],
+      [
+        "resellers",
+        2.62
+      ],
+      [
+        "like",
+        3.18
+      ],
+      [
+        "Amazon",
+        3.46
+      ],
+      [
+        "and",
+        4.04
+      ],
+      [
+        "Google",
+        4.3
+      ],
+      [
+        "on",
+        4.54
+      ],
+      [
+        "a",
+        4.76
+      ],
+      [
+        "gross",
+        4.9
+      ],
+      [
+        "basis.",
+        5.12
+      ]
+    ]
+  },
+  {
+    "text": "It books the full amount the end customer pays as revenue, and the partner's cut as an expense.",
+    "type": "text_card",
+    "prompt": "Same sale, booked gross, not net",
+    "motion": "pan_right",
+    "id": "ch09_s041",
+    "start": 223.84,
+    "dur": 6.44,
+    "words_t": [
+      [
+        "It",
+        0.0
+      ],
+      [
+        "books",
+        0.12
+      ],
+      [
+        "the",
+        0.32
+      ],
+      [
+        "full",
+        0.54
+      ],
+      [
+        "amount",
+        0.74
+      ],
+      [
+        "the",
+        0.96
+      ],
+      [
+        "end",
+        1.2
+      ],
+      [
+        "customer",
+        1.46
+      ],
+      [
+        "pays",
+        1.9
+      ],
+      [
+        "as",
+        2.34
+      ],
+      [
+        "revenue,",
+        2.62
+      ],
+      [
+        "and",
+        3.06
+      ],
+      [
+        "the",
+        3.6
+      ],
+      [
+        "partner's",
+        3.72
+      ],
+      [
+        "cut",
+        4.12
+      ],
+      [
+        "as",
+        4.4
+      ],
+      [
+        "an",
+        4.58
+      ],
+      [
+        "expense.",
+        4.68
+      ]
+    ]
+  },
+  {
+    "text": "That makes the top line look bigger than it would under some rivals' methods.",
+    "type": "stock",
+    "prompt": "accounting ledger spreadsheet",
+    "motion": "zoom_out",
+    "id": "ch09_s042",
+    "start": 230.28,
+    "dur": 3.64,
+    "words_t": [
+      [
+        "That",
+        0.0
+      ],
+      [
+        "makes",
+        0.18
+      ],
+      [
+        "the",
+        0.34
+      ],
+      [
+        "top",
+        0.54
+      ],
+      [
+        "line",
+        0.7
+      ],
+      [
+        "look",
+        0.98
+      ],
+      [
+        "bigger",
+        1.2
+      ],
+      [
+        "than",
+        1.48
+      ],
+      [
+        "it",
+        1.68
+      ],
+      [
+        "would",
+        1.74
+      ],
+      [
+        "under",
+        1.84
+      ],
+      [
+        "some",
+        2.06
+      ],
+      [
+        "rivals'",
+        2.26
+      ],
+      [
+        "methods.",
+        2.72
+      ]
+    ]
+  },
+  {
+    "text": "And the biggest item of all: commitments.",
+    "type": "text_card",
+    "prompt": "The biggest item: commitments",
+    "motion": "pan_left",
+    "id": "ch09_s043",
+    "start": 233.92,
+    "dur": 1.52,
+    "words_t": [
+      [
+        "And",
+        0.0
+      ],
+      [
+        "the",
+        0.08
+      ],
+      [
+        "biggest",
+        0.18
+      ],
+      [
+        "item",
+        0.4
+      ],
+      [
+        "of",
+        0.7
+      ],
+      [
+        "all:",
+        0.84
+      ],
+      [
+        "commitments.",
+        1.36
+      ]
+    ]
+  },
+  {
+    "text": "According to Reuters, Anthropic has agreed to spend at least five hundred and eighteen billion dollars",
+    "type": "stat",
+    "stat": {
+      "value": "$518B+",
+      "label": "compute commitments, ~10 years, six partners"
+    },
+    "source": "Reuters via TNW",
+    "motion": "zoom_in",
+    "id": "ch09_s044",
+    "start": 235.44,
+    "dur": 4.58,
+    "words_t": [
+      [
+        "According",
+        0.0
+      ],
+      [
+        "to",
+        0.94
+      ],
+      [
+        "Reuters,",
+        1.6
+      ],
+      [
+        "Anthropic",
+        1.8
+      ],
+      [
+        "has",
+        2.14
+      ],
+      [
+        "agreed",
+        2.28
+      ],
+      [
+        "to",
+        2.52
+      ],
+      [
+        "spend",
+        2.7
+      ],
+      [
+        "at",
+        2.86
+      ],
+      [
+        "least",
+        2.98
+      ],
+      [
+        "five",
+        3.128
+      ],
+      [
+        "hundred",
+        3.276
+      ],
+      [
+        "and",
+        3.424
+      ],
+      [
+        "eighteen",
+        3.572
+      ],
+      [
+        "billion",
+        3.72
+      ],
+      [
+        "dollars",
+        4.15
+      ]
+    ]
+  },
+  {
+    "text": "on computing over about a decade with six infrastructure partners.",
+    "type": "stock",
+    "prompt": "data center construction",
+    "motion": "pan_right",
+    "id": "ch09_s045",
+    "start": 240.02,
+    "dur": 4.28,
+    "words_t": [
+      [
+        "on",
+        0.0
+      ],
+      [
+        "computing",
+        0.6
+      ],
+      [
+        "over",
+        0.92
+      ],
+      [
+        "about",
+        1.24
+      ],
+      [
+        "a",
+        1.44
+      ],
+      [
+        "decade",
+        1.58
+      ],
+      [
+        "with",
+        1.88
+      ],
+      [
+        "six",
+        2.14
+      ],
+      [
+        "infrastructure",
+        2.4
+      ],
+      [
+        "partners.",
+        2.92
+      ]
+    ]
+  },
+  {
+    "text": "Around eighty percent of that can't be cancelled, or must be paid regardless of how much it uses.",
+    "type": "stat",
+    "stat": {
+      "value": "~80%",
+      "label": "of commitments can't be cancelled"
+    },
+    "source": "Reuters via TNW",
+    "motion": "zoom_out",
+    "id": "ch09_s046",
+    "start": 244.3,
+    "dur": 5.08,
+    "words_t": [
+      [
+        "Around",
+        0.0
+      ],
+      [
+        "eighty",
+        0.247
+      ],
+      [
+        "percent",
+        0.493
+      ],
+      [
+        "of",
+        0.74
+      ],
+      [
+        "that",
+        0.98
+      ],
+      [
+        "can't",
+        1.18
+      ],
+      [
+        "be",
+        1.46
+      ],
+      [
+        "cancelled,",
+        1.56
+      ],
+      [
+        "or",
+        1.94
+      ],
+      [
+        "must",
+        2.36
+      ],
+      [
+        "be",
+        2.52
+      ],
+      [
+        "paid",
+        2.7
+      ],
+      [
+        "regardless",
+        2.98
+      ],
+      [
+        "of",
+        3.46
+      ],
+      [
+        "how",
+        3.68
+      ],
+      [
+        "much",
+        3.86
+      ],
+      [
+        "it",
+        4.04
+      ],
+      [
+        "uses.",
+        4.2
+      ]
+    ]
+  },
+  {
+    "text": "That's the hidden half of the story. Anthropic stopped losing money on what it sells, at least on an adjusted basis.",
+    "type": "text_card",
+    "prompt": "The hidden half of the story",
+    "motion": "pan_left",
+    "id": "ch09_s047",
+    "start": 249.38,
+    "dur": 7.48,
+    "words_t": [
+      [
+        "That's",
+        0.0
+      ],
+      [
+        "the",
+        0.28
+      ],
+      [
+        "hidden",
+        0.4
+      ],
+      [
+        "half",
+        0.6
+      ],
+      [
+        "of",
+        0.88
+      ],
+      [
+        "the",
+        1.04
+      ],
+      [
+        "story.",
+        1.14
+      ],
+      [
+        "Anthropic",
+        2.3
+      ],
+      [
+        "stopped",
+        2.78
+      ],
+      [
+        "losing",
+        3.1
+      ],
+      [
+        "money",
+        3.42
+      ],
+      [
+        "on",
+        3.74
+      ],
+      [
+        "what",
+        3.94
+      ],
+      [
+        "it",
+        4.06
+      ],
+      [
+        "sells,",
+        4.18
+      ],
+      [
+        "at",
+        4.74
+      ],
+      [
+        "least",
+        4.88
+      ],
+      [
+        "on",
+        5.04
+      ],
+      [
+        "an",
+        5.24
+      ],
+      [
+        "adjusted",
+        5.34
+      ],
+      [
+        "basis.",
+        5.68
+      ]
+    ]
+  },
+  {
+    "text": "But it has promised to spend enormous sums for years to come.",
+    "type": "stock",
+    "prompt": "contract signing pen",
+    "motion": "zoom_in",
+    "id": "ch09_s048",
+    "start": 256.86,
+    "dur": 3.2,
+    "words_t": [
+      [
+        "But",
+        0.0
+      ],
+      [
+        "it",
+        0.18
+      ],
+      [
+        "has",
+        0.26
+      ],
+      [
+        "promised",
+        0.4
+      ],
+      [
+        "to",
+        0.7
+      ],
+      [
+        "spend",
+        0.92
+      ],
+      [
+        "enormous",
+        1.1
+      ],
+      [
+        "sums",
+        1.5
+      ],
+      [
+        "for",
+        1.8
+      ],
+      [
+        "years",
+        2.08
+      ],
+      [
+        "to",
+        2.3
+      ],
+      [
+        "come.",
+        2.54
+      ]
+    ]
+  },
+  {
+    "text": "If demand keeps growing, those contracts are a bargain. If it doesn't, they're a weight around its neck.",
+    "type": "text_card",
+    "prompt": "Bargain if demand grows. Weight if not.",
+    "motion": "pan_right",
+    "id": "ch09_s049",
+    "start": 260.06,
+    "dur": 4.82,
+    "words_t": [
+      [
+        "If",
+        0.0
+      ],
+      [
+        "demand",
+        0.22
+      ],
+      [
+        "keeps",
+        0.52
+      ],
+      [
+        "growing,",
+        0.82
+      ],
+      [
+        "those",
+        1.28
+      ],
+      [
+        "contracts",
+        1.48
+      ],
+      [
+        "are",
+        1.98
+      ],
+      [
+        "a",
+        2.2
+      ],
+      [
+        "bargain.",
+        2.32
+      ],
+      [
+        "If",
+        3.08
+      ],
+      [
+        "it",
+        3.2
+      ],
+      [
+        "doesn't,",
+        3.3
+      ],
+      [
+        "they're",
+        3.7
+      ],
+      [
+        "a",
+        3.78
+      ],
+      [
+        "weight",
+        3.86
+      ],
+      [
+        "around",
+        4.0
+      ],
+      [
+        "its",
+        4.3
+      ],
+      [
+        "neck.",
+        4.56
+      ]
+    ]
+  },
+  {
+    "text": "Public investors decided to take that bet. Anthropic priced its IPO at eighty-three dollars a share on November 18th.",
+    "type": "stat",
+    "stat": {
+      "value": "$83",
+      "label": "IPO price per share, Nov 18, 2026"
+    },
+    "source": "Nasdaq",
+    "motion": "zoom_out",
+    "id": "ch09_s050",
+    "start": 264.88,
+    "dur": 7.86,
+    "words_t": [
+      [
+        "Public",
+        0.0
+      ],
+      [
+        "investors",
+        0.9
+      ],
+      [
+        "decided",
+        1.36
+      ],
+      [
+        "to",
+        1.82
+      ],
+      [
+        "take",
+        2.04
+      ],
+      [
+        "that",
+        2.22
+      ],
+      [
+        "bet.",
+        2.46
+      ],
+      [
+        "Anthropic",
+        3.4
+      ],
+      [
+        "priced",
+        3.8
+      ],
+      [
+        "its",
+        4.06
+      ],
+      [
+        "IPO",
+        4.26
+      ],
+      [
+        "at",
+        4.64
+      ],
+      [
+        "eighty-three",
+        4.873
+      ],
+      [
+        "dollars",
+        5.107
+      ],
+      [
+        "a",
+        5.34
+      ],
+      [
+        "share",
+        5.92
+      ],
+      [
+        "on",
+        6.14
+      ],
+      [
+        "November",
+        6.34
+      ],
+      [
+        "18th.",
+        7.1
+      ]
+    ]
+  },
+  {
+    "text": "The next day it opened at a hundred and eleven fifty and closed at ninety-seven seventeen,",
+    "type": "chart",
+    "chart": {
+      "kind": "line",
+      "title": "Anthropic share price, Nov 2026",
+      "x": [
+        "IPO price",
+        "Open Nov 19",
+        "Close Nov 19"
+      ],
+      "y": [
+        83,
+        111.5,
+        97.17
+      ],
+      "unit": "$",
+      "highlight": 2,
+      "annotations": [
+        [
+          2,
+          "+17% vs offer"
+        ]
+      ]
+    },
+    "source": "Nasdaq, CNBC, Al Jazeera",
+    "motion": "pan_left",
+    "id": "ch09_s051",
+    "start": 272.74,
+    "dur": 4.72,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "next",
+        0.28
+      ],
+      [
+        "day",
+        0.48
+      ],
+      [
+        "it",
+        0.74
+      ],
+      [
+        "opened",
+        0.88
+      ],
+      [
+        "at",
+        1.12
+      ],
+      [
+        "a",
+        1.353
+      ],
+      [
+        "hundred",
+        1.587
+      ],
+      [
+        "and",
+        1.82
+      ],
+      [
+        "eleven",
+        2.053
+      ],
+      [
+        "fifty",
+        2.287
+      ],
+      [
+        "and",
+        2.52
+      ],
+      [
+        "closed",
+        2.76
+      ],
+      [
+        "at",
+        3.04
+      ],
+      [
+        "ninety-seven",
+        3.6
+      ],
+      [
+        "seventeen,",
+        4.16
+      ]
+    ]
+  },
+  {
+    "text": "seventeen percent above the offer price, in what was reported as the largest IPO on record.",
+    "type": "stat",
+    "stat": {
+      "value": "+17%",
+      "label": "first-day close vs offer; reported largest IPO on record"
+    },
+    "source": "CNBC, Al Jazeera",
+    "motion": "zoom_in",
+    "id": "ch09_s052",
+    "start": 277.46,
+    "dur": 6.74,
+    "words_t": [
+      [
+        "seventeen",
+        0.0
+      ],
+      [
+        "percent",
+        0.56
+      ],
+      [
+        "above",
+        1.12
+      ],
+      [
+        "the",
+        1.38
+      ],
+      [
+        "offer",
+        1.56
+      ],
+      [
+        "price,",
+        1.8
+      ],
+      [
+        "in",
+        2.44
+      ],
+      [
+        "what",
+        2.7
+      ],
+      [
+        "was",
+        2.82
+      ],
+      [
+        "reported",
+        2.94
+      ],
+      [
+        "as",
+        3.36
+      ],
+      [
+        "the",
+        3.6
+      ],
+      [
+        "largest",
+        3.78
+      ],
+      [
+        "IPO",
+        4.14
+      ],
+      [
+        "on",
+        4.7
+      ],
+      [
+        "record.",
+        5.16
+      ]
+    ]
+  },
+  {
+    "text": "So one lab turned the corner. That still leaves the question every investor in this boom should be asking:",
+    "type": "stock",
+    "prompt": "sunrise city skyline",
+    "motion": "pan_right",
+    "id": "ch09_s053",
+    "start": 284.2,
+    "dur": 6.24,
+    "words_t": [
+      [
+        "So",
+        0.0
+      ],
+      [
+        "one",
+        0.22
+      ],
+      [
+        "lab",
+        0.46
+      ],
+      [
+        "turned",
+        0.76
+      ],
+      [
+        "the",
+        1.08
+      ],
+      [
+        "corner.",
+        1.26
+      ],
+      [
+        "That",
+        2.12
+      ],
+      [
+        "still",
+        2.36
+      ],
+      [
+        "leaves",
+        2.62
+      ],
+      [
+        "the",
+        2.94
+      ],
+      [
+        "question",
+        3.14
+      ],
+      [
+        "every",
+        3.48
+      ],
+      [
+        "investor",
+        3.84
+      ],
+      [
+        "in",
+        4.32
+      ],
+      [
+        "this",
+        4.56
+      ],
+      [
+        "boom",
+        4.7
+      ],
+      [
+        "should",
+        4.96
+      ],
+      [
+        "be",
+        5.22
+      ],
+      [
+        "asking:",
+        5.36
+      ]
+    ]
+  },
+  {
+    "text": "if so few AI companies make money, who is paying for all of it?",
+    "type": "text_card",
+    "prompt": "Who is paying for all of it?",
+    "motion": "zoom_out",
+    "id": "ch09_s054",
+    "start": 290.44,
+    "dur": 4.72,
+    "words_t": [
+      [
+        "if",
+        0.0
+      ],
+      [
+        "so",
+        0.2
+      ],
+      [
+        "few",
+        0.46
+      ],
+      [
+        "AI",
+        0.72
+      ],
+      [
+        "companies",
+        1.14
+      ],
+      [
+        "make",
+        1.58
+      ],
+      [
+        "money,",
+        1.92
+      ],
+      [
+        "who",
+        2.4
+      ],
+      [
+        "is",
+        2.68
+      ],
+      [
+        "paying",
+        2.84
+      ],
+      [
+        "for",
+        3.12
+      ],
+      [
+        "all",
+        3.38
+      ],
+      [
+        "of",
+        3.56
+      ],
+      [
+        "it?",
+        3.68
+      ]
+    ]
+  }
+]

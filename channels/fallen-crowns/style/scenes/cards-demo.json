@@ -1,0 +1,60 @@
+{
+ "id": "cards-demo",
+ "dur": 23,
+ "caps": [],
+ "scenes": [
+  {
+   "type": "camera",
+   "at": 0,
+   "to": [
+    80,
+    45,
+    0.7
+   ]
+  },
+  {
+   "type": "chapter",
+   "at": 1,
+   "until": 6,
+   "number": "Chapter One",
+   "title": "The Steppe",
+   "subtitle": "1162 \u2013 1206 \u00b7 the boy who would be khan"
+  },
+  {
+   "type": "quote",
+   "at": 7,
+   "until": 13,
+   "text": "Sample quotation text. Replace it with a sourced quotation and its attribution before any real use.",
+   "by": "Source, work, year"
+  },
+  {
+   "type": "timeline",
+   "at": 14,
+   "until": 22,
+   "from": 1160,
+   "to": 1370,
+   "events": [
+    {
+     "year": 1206,
+     "text": "KURULTAI",
+     "at": 15
+    },
+    {
+     "year": 1241,
+     "text": "LEGNICA \u00b7 MOHI",
+     "at": 16
+    },
+    {
+     "year": 1260,
+     "text": "FOUR KHANATES",
+     "at": 17
+    },
+    {
+     "year": 1368,
+     "text": "YUAN FALLS",
+     "at": 18
+    }
+   ]
+  }
+ ]
+}

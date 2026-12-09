@@ -1,0 +1,1652 @@
+{
+ "id": "mongol-test",
+ "dur": 90.88,
+ "caps": [
+  [
+   0.0,
+   1.34,
+   "In 1206,"
+  ],
+  [
+   1.68,
+   3.37,
+   "on the banks of the Onon River,"
+  ],
+  [
+   3.76,
+   6.3,
+   "the clans of the Mongolian steppe gathered"
+  ],
+  [
+   6.3,
+   7.75,
+   "for a kurultai,"
+  ],
+  [
+   7.9,
+   9.03,
+   "a great council."
+  ],
+  [
+   10.1,
+   12.6,
+   "They raised one man above all the"
+  ],
+  [
+   12.6,
+   13.5,
+   "others."
+  ],
+  [
+   14.24,
+   16.45,
+   "His name was Temujin."
+  ],
+  [
+   17.08,
+   19.37,
+   "They called him Genghis Khan."
+  ],
+  [
+   20.8,
+   23.31,
+   "He ruled perhaps a million people,"
+  ],
+  [
+   23.84,
+   25.05,
+   "herders and horsemen,"
+  ],
+  [
+   25.34,
+   27.64,
+   "on the grassland between the forests of"
+  ],
+  [
+   27.64,
+   29.93,
+   "Siberia and the Gobi Desert."
+  ],
+  [
+   31.68,
+   33.05,
+   "Within ten years,"
+  ],
+  [
+   33.32,
+   36.25,
+   "his riders had broken into northern China."
+  ],
+  [
+   37.38,
+   38.85,
+   "Then they turned west,"
+  ],
+  [
+   39.24,
+   41.61,
+   "through the great cities of Central Asia,"
+  ],
+  [
+   41.82,
+   44.01,
+   "all the way to the Caspian Sea."
+  ],
+  [
+   45.66,
+   47.347,
+   "By 1241,"
+  ],
+  [
+   47.44,
+   50.2,
+   "his grandsons' armies stood in Poland and"
+  ],
+  [
+   50.2,
+   51.1,
+   "Hungary."
+  ],
+  [
+   51.62,
+   53.92,
+   "The knights of Europe met them at"
+  ],
+  [
+   53.92,
+   54.36,
+   "Legnica,"
+  ],
+  [
+   54.36,
+   56.05,
+   "and at Mohi,"
+  ],
+  [
+   56.1,
+   58.52,
+   "and lost both battles within days of"
+  ],
+  [
+   58.52,
+   59.42,
+   "each other."
+  ],
+  [
+   60.82,
+   61.14,
+   "Then,"
+  ],
+  [
+   61.14,
+   62.96,
+   "in 1242,"
+  ],
+  [
+   63.12,
+   64.63,
+   "the Mongols turned back."
+  ],
+  [
+   65.74,
+   68.37,
+   "Historians still argue about why."
+  ],
+  [
+   69.82,
+   72.56,
+   "What they built became the largest connected"
+  ],
+  [
+   72.56,
+   74.65,
+   "land empire in history."
+  ],
+  [
+   75.49,
+   78.48,
+   "And within forty years of Genghis Khan's"
+  ],
+  [
+   78.48,
+   79.3,
+   "death,"
+  ],
+  [
+   79.3,
+   82.56,
+   "it had broken into four rival khanates."
+  ],
+  [
+   83.4,
+   85.61,
+   "This is the story of how."
+  ]
+ ],
+ "footnote": null,
+ "scenes": [
+  {
+   "type": "terrain",
+   "at": 0,
+   "ranges": [
+    [
+     [
+      84,
+      51
+     ],
+     [
+      90,
+      49
+     ],
+     [
+      96,
+      47.5
+     ]
+    ],
+    [
+     [
+      70,
+      41.5
+     ],
+     [
+      78,
+      42
+     ],
+     [
+      86,
+      43
+     ],
+     [
+      92,
+      43
+     ]
+    ],
+    [
+     [
+      73,
+      35
+     ],
+     [
+      80,
+      31.5
+     ],
+     [
+      86,
+      28.5
+     ],
+     [
+      92,
+      28.2
+     ],
+     [
+      96,
+      29
+     ]
+    ],
+    [
+     [
+      68,
+      35
+     ],
+     [
+      72,
+      37
+     ],
+     [
+      75,
+      38
+     ]
+    ],
+    [
+     [
+      59,
+      66
+     ],
+     [
+      59.5,
+      60
+     ],
+     [
+      59,
+      55
+     ],
+     [
+      58,
+      51.5
+     ]
+    ],
+    [
+     [
+      40,
+      43.5
+     ],
+     [
+      44,
+      42.7
+     ],
+     [
+      48,
+      41.5
+     ]
+    ],
+    [
+     [
+      19,
+      49.5
+     ],
+     [
+      23,
+      48.8
+     ],
+     [
+      25,
+      47.5
+     ],
+     [
+      25.5,
+      46
+     ],
+     [
+      23,
+      45.4
+     ]
+    ],
+    [
+     [
+      6.5,
+      45.8
+     ],
+     [
+      10,
+      46.6
+     ],
+     [
+      13.5,
+      47.1
+     ]
+    ],
+    [
+     [
+      97,
+      47.6
+     ],
+     [
+      101,
+      47.1
+     ]
+    ],
+    [
+     [
+      46,
+      35
+     ],
+     [
+      50,
+      31
+     ],
+     [
+      54,
+      28.2
+     ]
+    ],
+    [
+     [
+      120,
+      50
+     ],
+     [
+      121,
+      46
+     ],
+     [
+      119,
+      43
+     ]
+    ],
+    [
+     [
+      106,
+      48.3
+     ],
+     [
+      110,
+      49.2
+     ]
+    ]
+   ],
+   "forests": [
+    [
+     60,
+     55.5,
+     135,
+     64,
+     420
+    ]
+   ],
+   "deserts": [
+    {
+     "poly": [
+      [
+       95,
+       44
+      ],
+      [
+       105,
+       45
+      ],
+      [
+       112,
+       44.2
+      ],
+      [
+       112,
+       41.2
+      ],
+      [
+       104,
+       40.6
+      ],
+      [
+       96,
+       41.6
+      ]
+     ],
+     "n": 2600
+    }
+   ]
+  },
+  {
+   "type": "camera",
+   "at": 0,
+   "to": [
+    109,
+    48.4,
+    3.4
+   ]
+  },
+  {
+   "type": "camera",
+   "at": 7.25,
+   "to": [
+    108.4,
+    48.6,
+    2.9
+   ]
+  },
+  {
+   "type": "camera",
+   "at": 21.08,
+   "to": [
+    104,
+    49.2,
+    2.2
+   ]
+  },
+  {
+   "type": "camera",
+   "at": 27.64,
+   "to": [
+    102,
+    50.5,
+    1.55
+   ]
+  },
+  {
+   "type": "camera",
+   "at": 30.28,
+   "to": [
+    104,
+    47.5,
+    1.5
+   ]
+  },
+  {
+   "type": "camera",
+   "at": 33.8,
+   "to": [
+    110,
+    44,
+    1.65
+   ]
+  },
+  {
+   "type": "camera",
+   "at": 37.1,
+   "to": [
+    108,
+    44.5,
+    1.5
+   ]
+  },
+  {
+   "type": "camera",
+   "at": 38.22,
+   "to": [
+    96,
+    45,
+    1.25
+   ]
+  },
+  {
+   "type": "camera",
+   "at": 43.82,
+   "to": [
+    72,
+    44.5,
+    1.05
+   ]
+  },
+  {
+   "type": "camera",
+   "at": 46.98,
+   "to": [
+    45,
+    49,
+    1.15
+   ]
+  },
+  {
+   "type": "camera",
+   "at": 49.58,
+   "to": [
+    30,
+    50,
+    1.6
+   ]
+  },
+  {
+   "type": "camera",
+   "at": 51.86,
+   "to": [
+    22,
+    49.6,
+    2.5
+   ]
+  },
+  {
+   "type": "camera",
+   "at": 57.52,
+   "to": [
+    21.5,
+    49.4,
+    2.65
+   ]
+  },
+  {
+   "type": "camera",
+   "at": 63.32,
+   "to": [
+    30,
+    48,
+    1.55
+   ]
+  },
+  {
+   "type": "camera",
+   "at": 68.12,
+   "to": [
+    33,
+    48.5,
+    1.45
+   ]
+  },
+  {
+   "type": "camera",
+   "at": 71.08,
+   "to": [
+    72,
+    46,
+    0.6
+   ]
+  },
+  {
+   "type": "camera",
+   "at": 83.56,
+   "to": [
+    72,
+    46,
+    0.62
+   ]
+  },
+  {
+   "type": "year",
+   "at": 0.6,
+   "text": "1206"
+  },
+  {
+   "type": "year",
+   "at": 34.2,
+   "text": "1215"
+  },
+  {
+   "type": "year",
+   "at": 39.88,
+   "text": "1221"
+  },
+  {
+   "type": "year",
+   "at": 47.58,
+   "text": "1241"
+  },
+  {
+   "type": "year",
+   "at": 63.62,
+   "text": "1242"
+  },
+  {
+   "type": "year",
+   "at": 71.68,
+   "text": "c. 1260"
+  },
+  {
+   "type": "year",
+   "at": 82.06,
+   "text": "1260s"
+  },
+  {
+   "type": "territory",
+   "poly": [
+    [
+     88,
+     50
+    ],
+    [
+     96,
+     52
+    ],
+    [
+     106,
+     52.5
+    ],
+    [
+     116,
+     51
+    ],
+    [
+     120,
+     48
+    ],
+    [
+     117,
+     45
+    ],
+    [
+     111,
+     43
+    ],
+    [
+     103,
+     42.5
+    ],
+    [
+     96,
+     43.5
+    ],
+    [
+     90,
+     46
+    ]
+   ],
+   "origin": [
+    109,
+    48.9
+   ],
+   "at": 17.92,
+   "until": 35.5
+  },
+  {
+   "type": "territory",
+   "poly": [
+    [
+     86,
+     50
+    ],
+    [
+     96,
+     52.5
+    ],
+    [
+     106,
+     53
+    ],
+    [
+     118,
+     52
+    ],
+    [
+     124,
+     49
+    ],
+    [
+     123,
+     44
+    ],
+    [
+     121,
+     40.5
+    ],
+    [
+     117,
+     38.5
+    ],
+    [
+     112,
+     38.5
+    ],
+    [
+     106,
+     39.5
+    ],
+    [
+     100,
+     41
+    ],
+    [
+     94,
+     42.5
+    ],
+    [
+     88,
+     45
+    ]
+   ],
+   "origin": [
+    109,
+    48.9
+   ],
+   "at": 34.2,
+   "grow": 2.8,
+   "until": 43.02,
+   "hatch": false
+  },
+  {
+   "type": "territory",
+   "poly": [
+    [
+     51,
+     46
+    ],
+    [
+     56,
+     51
+    ],
+    [
+     68,
+     54.5
+    ],
+    [
+     84,
+     54.5
+    ],
+    [
+     100,
+     54
+    ],
+    [
+     118,
+     53
+    ],
+    [
+     127,
+     50
+    ],
+    [
+     126,
+     44
+    ],
+    [
+     122,
+     40
+    ],
+    [
+     118,
+     37.5
+    ],
+    [
+     112,
+     37.5
+    ],
+    [
+     106,
+     38
+    ],
+    [
+     100,
+     37.5
+    ],
+    [
+     90,
+     38
+    ],
+    [
+     80,
+     37
+    ],
+    [
+     72,
+     36
+    ],
+    [
+     66,
+     35
+    ],
+    [
+     60,
+     35.5
+    ],
+    [
+     54,
+     37.5
+    ],
+    [
+     51.5,
+     40.5
+    ]
+   ],
+   "origin": [
+    109,
+    48.9
+   ],
+   "at": 39.58,
+   "grow": 3.4,
+   "until": 73.18,
+   "hatch": false
+  },
+  {
+   "type": "territory",
+   "poly": [
+    [
+     22,
+     48
+    ],
+    [
+     26,
+     52
+    ],
+    [
+     32,
+     56
+    ],
+    [
+     42,
+     59.5
+    ],
+    [
+     56,
+     60
+    ],
+    [
+     70,
+     57
+    ],
+    [
+     90,
+     56
+    ],
+    [
+     110,
+     55
+    ],
+    [
+     128,
+     54
+    ],
+    [
+     135,
+     48
+    ],
+    [
+     130,
+     42
+    ],
+    [
+     125,
+     39
+    ],
+    [
+     121,
+     34
+    ],
+    [
+     115,
+     32.5
+    ],
+    [
+     108,
+     32.5
+    ],
+    [
+     104,
+     30
+    ],
+    [
+     102,
+     26
+    ],
+    [
+     99,
+     24
+    ],
+    [
+     97,
+     28
+    ],
+    [
+     90,
+     29.5
+    ],
+    [
+     80,
+     32
+    ],
+    [
+     74,
+     34
+    ],
+    [
+     70,
+     30
+    ],
+    [
+     62,
+     27
+    ],
+    [
+     56,
+     26.5
+    ],
+    [
+     50,
+     29
+    ],
+    [
+     44,
+     31
+    ],
+    [
+     40,
+     35
+    ],
+    [
+     36,
+     37
+    ],
+    [
+     38,
+     40
+    ],
+    [
+     42,
+     42
+    ],
+    [
+     36,
+     45
+    ],
+    [
+     30,
+     45.6
+    ],
+    [
+     26,
+     46
+    ]
+   ],
+   "origin": [
+    109,
+    48.9
+   ],
+   "at": 71.38,
+   "grow": 3.3
+  },
+  {
+   "type": "campaign",
+   "route": [
+    [
+     109,
+     47.5
+    ],
+    [
+     111.5,
+     44
+    ],
+    [
+     113.8,
+     41.6
+    ],
+    [
+     116.4,
+     39.9
+    ]
+   ],
+   "at": 34.1,
+   "arrive": 36.1,
+   "until": 41.22
+  },
+  {
+   "type": "campaign",
+   "route": [
+    [
+     101,
+     46.8
+    ],
+    [
+     92,
+     46.5
+    ],
+    [
+     82,
+     45
+    ],
+    [
+     72,
+     43.5
+    ],
+    [
+     68.3,
+     42.85
+    ],
+    [
+     65.5,
+     40.4
+    ],
+    [
+     61,
+     41.5
+    ],
+    [
+     55.5,
+     41.2
+    ]
+   ],
+   "at": 38.02,
+   "arrive": 43.42,
+   "until": 47.58
+  },
+  {
+   "type": "campaign",
+   "route": [
+    [
+     49,
+     52.5
+    ],
+    [
+     42,
+     52
+    ],
+    [
+     36,
+     51
+    ],
+    [
+     30.5,
+     50.45
+    ]
+   ],
+   "at": 47.28,
+   "arrive": 49.08,
+   "until": 71.68
+  },
+  {
+   "type": "campaign",
+   "route": [
+    [
+     30.5,
+     50.45
+    ],
+    [
+     26,
+     51.3
+    ],
+    [
+     21.5,
+     51.4
+    ],
+    [
+     16.76,
+     51.21
+    ]
+   ],
+   "at": 48.98,
+   "arrive": 50.3,
+   "until": 71.68
+  },
+  {
+   "type": "campaign",
+   "route": [
+    [
+     30.5,
+     50.45
+    ],
+    [
+     27,
+     49.2
+    ],
+    [
+     23.8,
+     48.5
+    ],
+    [
+     21.4,
+     48.1
+    ]
+   ],
+   "at": 49.9,
+   "arrive": 52.46,
+   "until": 71.68
+  },
+  {
+   "type": "campaign",
+   "route": [
+    [
+     20.5,
+     46.8
+    ],
+    [
+     22.5,
+     44.5
+    ],
+    [
+     26.5,
+     43.6
+    ],
+    [
+     30.5,
+     45
+    ],
+    [
+     36,
+     46.3
+    ],
+    [
+     44,
+     47.6
+    ],
+    [
+     48,
+     49
+    ]
+   ],
+   "at": 63.52,
+   "arrive": 65.74,
+   "until": 71.68,
+   "retreat": true
+  },
+  {
+   "type": "frontier",
+   "line": [
+    [
+     42,
+     42.2
+    ],
+    [
+     48,
+     41.8
+    ],
+    [
+     53,
+     42.3
+    ],
+    [
+     56,
+     44
+    ],
+    [
+     62,
+     45
+    ],
+    [
+     70,
+     47
+    ],
+    [
+     80,
+     48.5
+    ],
+    [
+     88,
+     50
+    ]
+   ],
+   "at": 81.76,
+   "until": 83.88
+  },
+  {
+   "type": "frontier",
+   "line": [
+    [
+     56,
+     44
+    ],
+    [
+     60,
+     40.5
+    ],
+    [
+     63,
+     37.5
+    ],
+    [
+     66,
+     35.2
+    ],
+    [
+     70,
+     31.5
+    ]
+   ],
+   "at": 82.11,
+   "until": 83.88
+  },
+  {
+   "type": "frontier",
+   "line": [
+    [
+     88,
+     50
+    ],
+    [
+     90,
+     45
+    ],
+    [
+     92,
+     40
+    ],
+    [
+     90,
+     35
+    ],
+    [
+     88,
+     30
+    ]
+   ],
+   "at": 82.46,
+   "until": 83.88
+  },
+  {
+   "type": "label",
+   "text": "GOLDEN HORDE",
+   "lon": 48,
+   "lat": 51.5,
+   "at": 82.56,
+   "until": 83.88,
+   "kind": "ox"
+  },
+  {
+   "type": "label",
+   "text": "CHAGATAI KHANATE",
+   "lon": 75,
+   "lat": 43.6,
+   "at": 82.91,
+   "until": 83.88,
+   "kind": "ox"
+  },
+  {
+   "type": "label",
+   "text": "ILKHANATE",
+   "lon": 52.5,
+   "lat": 34,
+   "at": 83.26,
+   "until": 83.88,
+   "kind": "ox"
+  },
+  {
+   "type": "label",
+   "text": "YUAN",
+   "lon": 108,
+   "lat": 40.5,
+   "at": 83.61,
+   "until": 83.88,
+   "kind": "ox"
+  },
+  {
+   "type": "ring",
+   "lon": 109,
+   "lat": 48.9,
+   "at": 2.44,
+   "until": 21.28
+  },
+  {
+   "type": "label",
+   "text": "MONGOLIA",
+   "lon": 105.5,
+   "lat": 51.5,
+   "at": 0.8,
+   "until": 21.28,
+   "kind": "region",
+   "style": {
+    "size": 34,
+    "ls": 14
+   }
+  },
+  {
+   "type": "label",
+   "text": "Onon River",
+   "lon": 111.4,
+   "lat": 50.5,
+   "at": 2.64,
+   "until": 21.28,
+   "kind": "river"
+  },
+  {
+   "type": "label",
+   "text": "THE MONGOLIAN STEPPE",
+   "lon": 101.5,
+   "lat": 47.3,
+   "at": 21.28,
+   "until": 38.22,
+   "kind": "power",
+   "style": {
+    "size": 28,
+    "ls": 9
+   }
+  },
+  {
+   "type": "label",
+   "text": "forests of Siberia",
+   "lon": 100,
+   "lat": 58.6,
+   "at": 27.44,
+   "until": 38.22,
+   "kind": "river",
+   "style": {
+    "size": 32
+   }
+  },
+  {
+   "type": "label",
+   "text": "Gobi Desert",
+   "lon": 104,
+   "lat": 42.6,
+   "at": 28.88,
+   "until": 38.22,
+   "kind": "river",
+   "style": {
+    "size": 32
+   }
+  },
+  {
+   "type": "label",
+   "text": "JIN EMPIRE",
+   "lon": 114.5,
+   "lat": 37,
+   "at": 35.5,
+   "until": 38.22,
+   "kind": "power",
+   "style": {
+    "size": 26,
+    "ls": 6
+   }
+  },
+  {
+   "type": "label",
+   "text": "northern China",
+   "lon": 114.5,
+   "lat": 36,
+   "at": 35.7,
+   "until": 38.22,
+   "kind": "note",
+   "style": {
+    "size": 24
+   }
+  },
+  {
+   "type": "city",
+   "lon": 116.4,
+   "lat": 39.9,
+   "name": "Zhongdu \u00b7 1215",
+   "at": 35.7,
+   "until": 38.22
+  },
+  {
+   "type": "city",
+   "lon": 68.3,
+   "lat": 42.85,
+   "name": "Otrar",
+   "side": 1,
+   "at": 39.88,
+   "until": 47.58
+  },
+  {
+   "type": "city",
+   "lon": 64.42,
+   "lat": 39.77,
+   "name": "Bukhara",
+   "side": -1,
+   "at": 40.18,
+   "until": 47.58
+  },
+  {
+   "type": "city",
+   "lon": 66.96,
+   "lat": 39.65,
+   "name": "Samarkand",
+   "side": 1,
+   "at": 40.48,
+   "until": 47.58
+  },
+  {
+   "type": "city",
+   "lon": 59.15,
+   "lat": 42.33,
+   "name": "Urgench",
+   "side": -1,
+   "at": 40.78,
+   "until": 47.58
+  },
+  {
+   "type": "label",
+   "text": "CENTRAL ASIA",
+   "lon": 69,
+   "lat": 46.5,
+   "at": 39.58,
+   "until": 47.58,
+   "kind": "power",
+   "style": {
+    "size": 26,
+    "ls": 8
+   }
+  },
+  {
+   "type": "label",
+   "text": "Caspian Sea",
+   "lon": 50.8,
+   "lat": 42.2,
+   "at": 42.82,
+   "until": 71.68,
+   "kind": "river"
+  },
+  {
+   "type": "label",
+   "text": "POLAND",
+   "lon": 19.5,
+   "lat": 53.3,
+   "at": 49.28,
+   "until": 71.68,
+   "kind": "power"
+  },
+  {
+   "type": "label",
+   "text": "HUNGARY",
+   "lon": 19.6,
+   "lat": 46.6,
+   "at": 50.2,
+   "until": 71.68,
+   "kind": "power"
+  },
+  {
+   "type": "label",
+   "text": "Kiev, 1240",
+   "lon": 30.5,
+   "lat": 49.2,
+   "at": 49.08,
+   "until": 52.06,
+   "kind": "note",
+   "style": {
+    "size": 28
+   }
+  },
+  {
+   "type": "battle",
+   "lon": 16.16,
+   "lat": 51.21,
+   "at": 53.82,
+   "until": 71.68,
+   "caption": "Legnica \u00b7 9 April 1241"
+  },
+  {
+   "type": "battle",
+   "lon": 20.9,
+   "lat": 47.95,
+   "at": 55.45,
+   "until": 71.68,
+   "caption": "Mohi \u00b7 11 April 1241"
+  },
+  {
+   "type": "label",
+   "text": "withdrawal, 1242",
+   "lon": 31,
+   "lat": 43.6,
+   "at": 64.42,
+   "until": 71.68,
+   "kind": "note"
+  },
+  {
+   "type": "label",
+   "text": "THE GREATEST CONNECTED LAND EMPIRE IN HISTORY",
+   "lon": 76,
+   "lat": 63.2,
+   "at": 72.18,
+   "until": 83.88,
+   "kind": "title"
+  },
+  {
+   "type": "plate",
+   "name": "kurultai",
+   "src": "plates/agy/kurultai.png",
+   "at": 6.75,
+   "until": 15.25,
+   "y": 630,
+   "from": [
+    0.5,
+    0.25
+   ],
+   "push": 0.06,
+   "captions": [
+    {
+     "text": "THE KURULTAI \u00b7 1206",
+     "x": 470,
+     "y": 150,
+     "at": 7.25,
+     "kind": "head"
+    },
+    {
+     "text": "a great council of the steppe clans, on the Onon River",
+     "x": 470,
+     "y": 200,
+     "at": 7.85,
+     "kind": "note"
+    }
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "khan",
+   "src": {
+    "dir": "plates/khan",
+    "n": 121
+   },
+   "at": 15.25,
+   "until": 21.78,
+   "fps": 18,
+   "x": 1020,
+   "from": [
+    0.72,
+    0.3
+   ],
+   "captions": [
+    {
+     "text": "TEM\u00dcJIN",
+     "x": 470,
+     "y": 470,
+     "at": 15.95,
+     "kind": "name"
+    },
+    {
+     "kind": "rule",
+     "x": 470,
+     "y": 500,
+     "at": 17.92
+    },
+    {
+     "text": "GENGHIS KHAN",
+     "x": 470,
+     "y": 560,
+     "at": 18.12,
+     "kind": "sub"
+    },
+    {
+     "text": "proclaimed at the kurultai, 1206",
+     "x": 470,
+     "y": 612,
+     "at": 18.72,
+     "kind": "note"
+    }
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "archer",
+   "src": "plates/agy/archer.png",
+   "at": 33.6,
+   "until": 39.62,
+   "full": false,
+   "w": 760,
+   "glide": [
+    288,
+    1190
+   ],
+   "y": 756,
+   "from": [
+    0.55,
+    0.45
+   ],
+   "push": 0,
+   "bob": true
+  },
+  {
+   "type": "plate",
+   "name": "city",
+   "src": "plates/agy/city.png",
+   "at": 40.78,
+   "until": 44.22,
+   "from": [
+    0.65,
+    0.5
+   ],
+   "push": 0.06,
+   "captions": [
+    {
+     "text": "THE CITIES OF THE SILK ROAD",
+     "x": 520,
+     "y": 220,
+     "at": 41.18,
+     "kind": "head"
+    },
+    {
+     "text": "Otrar \u00b7 Bukhara \u00b7 Samarkand \u00b7 Urgench, 1219 \u2013 1221",
+     "x": 520,
+     "y": 272,
+     "at": 41.78,
+     "kind": "note"
+    }
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "legnica",
+   "src": {
+    "dir": "plates/legnica",
+    "n": 121
+   },
+   "at": 51.76,
+   "until": 57.72,
+   "fps": 18,
+   "from": [
+    0.35,
+    0.6
+   ],
+   "captions": [
+    {
+     "text": "LEGNICA \u00b7 9 APRIL 1241",
+     "x": 960,
+     "y": 150,
+     "at": 53.72,
+     "kind": "head"
+    },
+    {
+     "text": "MOHI \u00b7 11 APRIL 1241",
+     "x": 960,
+     "y": 212,
+     "at": 55.35,
+     "kind": "sub"
+    },
+    {
+     "text": "two battles, two days apart",
+     "x": 960,
+     "y": 262,
+     "at": 56.32,
+     "kind": "note"
+    }
+   ]
+  },
+  {
+   "type": "title",
+   "at": 83.88,
+   "title": "The Mongol Empire",
+   "subtitle": "the rise and fracture of the steppe empire, 1206 \u2013 1368"
+  }
+ ]
+}

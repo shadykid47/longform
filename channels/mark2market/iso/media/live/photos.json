@@ -1,0 +1,389 @@
+[
+ {
+  "id": "ai_wafer",
+  "file": "ai/ai_wafer.jpg",
+  "subject": "ILLUSTRATION · SILICON WAFER",
+  "caption": "SILICON WAFER",
+  "credit": "AI illustration (Google Antigravity)",
+  "license": "generated",
+  "illustration": true,
+  "tool": "Google Antigravity (agy)",
+  "prompt": "Close-up of a polished silicon wafer covered in a grid of identical microchip dies, iridescent reflections, dark studio background, shallow depth of field. Photorealistic editorial photograph, natural light, high detail. Generic scene only: absolutely no text, no letters, no numbers, no signs, no logos, no brand marks, no screens with readable writing, no people or faces",
+  "date": "2026-12-09",
+  "scene_ids": [
+   "ch09_s021"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "video": "ai-startups"
+ },
+ {
+  "id": "ai_dc_aisle",
+  "file": "ai/ai_dc_aisle.jpg",
+  "subject": "ILLUSTRATION · A DATA CENTRE AISLE",
+  "caption": "A DATA CENTRE AISLE",
+  "credit": "AI illustration (Google Antigravity)",
+  "license": "generated",
+  "illustration": true,
+  "tool": "Google Antigravity (agy)",
+  "prompt": "(prompt not recorded: test image made with tools/agy_image.sh before this run) data-centre aisle between rows of server racks",
+  "date": "2026-12-08 or 2026-12-09",
+  "scene_ids": [
+   "ch07_s018"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "video": "ai-startups"
+ },
+ {
+  "id": "ai_phone_chat",
+  "file": "ai/ai_phone_chat.jpg",
+  "subject": "ILLUSTRATION · A CHAT APP",
+  "caption": "A CHAT APP",
+  "credit": "AI illustration (Google Antigravity)",
+  "license": "generated",
+  "illustration": true,
+  "tool": "Google Antigravity (agy)",
+  "prompt": "A generic smartphone lying on a wooden desk, its screen showing abstract blank chat bubbles in grey and blue with no writing, soft window light. Photorealistic editorial photograph, natural light, high detail. Generic scene only: absolutely no text, no letters, no numbers, no signs, no logos, no brand marks, no screens with readable writing, no people or faces",
+  "date": "2026-12-09",
+  "scene_ids": [
+   "ch08_s001"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "video": "ai-startups"
+ },
+ {
+  "id": "ai_office_towers",
+  "file": "ai/ai_office_towers.jpg",
+  "subject": "ILLUSTRATION · OFFICE TOWERS",
+  "caption": "OFFICE TOWERS",
+  "credit": "AI illustration (Google Antigravity)",
+  "license": "generated",
+  "illustration": true,
+  "tool": "Google Antigravity (agy)",
+  "prompt": "Looking up at generic glass office towers against a pale sky, reflections of clouds, wide angle, unidentifiable city. Photorealistic editorial photograph, natural light, high detail. Generic scene only: absolutely no text, no letters, no numbers, no signs, no logos, no brand marks, no screens with readable writing, no people or faces",
+  "date": "2026-12-09",
+  "scene_ids": [
+   "ch02_s002"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "video": "ai-startups"
+ },
+ {
+  "id": "ai_rack_lights",
+  "file": "ai/ai_rack_lights.jpg",
+  "subject": "ILLUSTRATION · ONE SERVER RACK",
+  "caption": "ONE SERVER RACK",
+  "credit": "AI illustration (Google Antigravity)",
+  "license": "generated",
+  "illustration": true,
+  "tool": "Google Antigravity (agy)",
+  "prompt": "Close-up of a single server rack front panel with rows of drive bays and tiny green and blue indicator lights in a dim room. Photorealistic editorial photograph, natural light, high detail. Generic scene only: absolutely no text, no letters, no numbers, no signs, no logos, no brand marks, no screens with readable writing, no people or faces",
+  "date": "2026-12-09",
+  "scene_ids": [
+   "ch03_s002"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "video": "ai-startups"
+ },
+ {
+  "id": "ai_empty_gym",
+  "file": "ai/ai_empty_gym.jpg",
+  "subject": "ILLUSTRATION · EVERY REP COSTS POWER",
+  "caption": "EVERY REP COSTS POWER",
+  "credit": "AI illustration (Google Antigravity)",
+  "license": "generated",
+  "illustration": true,
+  "tool": "Google Antigravity (agy)",
+  "prompt": "An empty modern gym at night with rows of weight machines and racks of dumbbells under strip lights, nobody present. Photorealistic editorial photograph, natural light, high detail. Generic scene only: absolutely no text, no letters, no numbers, no signs, no logos, no brand marks, no screens with readable writing, no people or faces",
+  "date": "2026-12-09",
+  "scene_ids": [
+   "ch03_s010"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "video": "ai-startups"
+ },
+ {
+  "id": "ai_toll_booth",
+  "file": "ai/ai_toll_booth.jpg",
+  "subject": "ILLUSTRATION · A TOLL ON EVERY TRIP",
+  "caption": "A TOLL ON EVERY TRIP",
+  "credit": "AI illustration (Google Antigravity)",
+  "license": "generated",
+  "illustration": true,
+  "tool": "Google Antigravity (agy)",
+  "prompt": "A highway toll plaza with several booths and lanes at dusk, light trails of passing cars, blank overhead gantry. Photorealistic editorial photograph, natural light, high detail. Generic scene only: absolutely no text, no letters, no numbers, no signs, no logos, no brand marks, no screens with readable writing, no people or faces",
+  "date": "2026-12-09",
+  "scene_ids": [
+   "ch04_s020"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "video": "ai-startups"
+ },
+ {
+  "id": "ai_server_room",
+  "file": "ai/ai_server_room.jpg",
+  "subject": "ILLUSTRATION · SOMEONE ELSE'S SERVERS",
+  "caption": "SOMEONE ELSE'S SERVERS",
+  "credit": "AI illustration (Google Antigravity)",
+  "license": "generated",
+  "illustration": true,
+  "tool": "Google Antigravity (agy)",
+  "prompt": "A dim server room with rows of racks glowing with blue and white LEDs, cool haze, perspective down the room. Photorealistic editorial photograph, natural light, high detail. Generic scene only: absolutely no text, no letters, no numbers, no signs, no logos, no brand marks, no screens with readable writing, no people or faces",
+  "date": "2026-12-09",
+  "scene_ids": [
+   "ch05_s006"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "video": "ai-startups"
+ },
+ {
+  "id": "ai_hourglass",
+  "file": "ai/ai_hourglass.jpg",
+  "subject": "ILLUSTRATION · BEFORE THE MONEY RUNS OUT",
+  "caption": "BEFORE THE MONEY RUNS OUT",
+  "credit": "AI illustration (Google Antigravity)",
+  "license": "generated",
+  "illustration": true,
+  "tool": "Google Antigravity (agy)",
+  "prompt": "An antique brass and glass hourglass on a dark desk with sand running through, most of the sand already in the bottom bulb, dramatic side light. Photorealistic editorial photograph, natural light, high detail. Generic scene only: absolutely no text, no letters, no numbers, no signs, no logos, no brand marks, no screens with readable writing, no people or faces",
+  "date": "2026-12-09",
+  "scene_ids": [
+   "ch05_s019",
+   "ch11_s007"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "video": "ai-startups"
+ },
+ {
+  "id": "ai_phone_hands",
+  "file": "ai/ai_phone_hands.jpg",
+  "subject": "ILLUSTRATION · HOURS A DAY",
+  "caption": "HOURS A DAY",
+  "credit": "AI illustration (Google Antigravity)",
+  "license": "generated",
+  "illustration": true,
+  "tool": "Google Antigravity (agy)",
+  "prompt": "Close-up of two hands holding a generic smartphone at night under a blanket, the screen glow showing abstract blank chat bubbles, face not visible. Photorealistic editorial photograph, natural light, high detail. Generic scene only: absolutely no text, no letters, no numbers, no signs, no logos, no brand marks, no screens with readable writing, no people or faces",
+  "date": "2026-12-09",
+  "scene_ids": [
+   "ch06_s002"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "video": "ai-startups"
+ },
+ {
+  "id": "ai_graveyard",
+  "file": "ai/ai_graveyard.jpg",
+  "subject": "ILLUSTRATION · THE AI GRAVEYARD",
+  "caption": "THE AI GRAVEYARD",
+  "credit": "AI illustration (Google Antigravity)",
+  "license": "generated",
+  "illustration": true,
+  "tool": "Google Antigravity (agy)",
+  "prompt": "An old cemetery in thick morning fog, rows of plain weathered blank headstones with no inscriptions fading into the mist. Photorealistic editorial photograph, natural light, high detail. Generic scene only: absolutely no text, no letters, no numbers, no signs, no logos, no brand marks, no screens with readable writing, no people or faces",
+  "date": "2026-12-09",
+  "scene_ids": [
+   "ch06_s022"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "video": "ai-startups"
+ },
+ {
+  "id": "ai_bills",
+  "file": "ai/ai_bills.jpg",
+  "subject": "ILLUSTRATION · THE BILL COMES DUE",
+  "caption": "THE BILL COMES DUE",
+  "credit": "AI illustration (Google Antigravity)",
+  "license": "generated",
+  "illustration": true,
+  "tool": "Google Antigravity (agy)",
+  "prompt": "A pile of plain sealed envelopes and blank invoices on a kitchen table, one envelope with a red stripe, moody light. Photorealistic editorial photograph, natural light, high detail. Generic scene only: absolutely no text, no letters, no numbers, no signs, no logos, no brand marks, no screens with readable writing, no people or faces",
+  "date": "2026-12-09",
+  "scene_ids": [
+   "ch06_s026"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "video": "ai-startups"
+ },
+ {
+  "id": "dgx_b200",
+  "file": "photos/dgx_b200.jpg",
+  "subject": "NVIDIA DGX B200 8-GPU board (HGX)",
+  "caption": "NVIDIA HGX B200 BOARD",
+  "credit": "Pokiiri / Wikimedia Commons",
+  "author": "Pokiiri",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Nvidia_DGX-B200-HGX.jpg",
+  "commons_curid": "174603767",
+  "scene_ids": [
+   "ch04_s016"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "video": "ai-startups"
+ },
+ {
+  "id": "falcon9_ses10",
+  "file": "photos/falcon9_ses10.jpg",
+  "subject": "SpaceX Falcon 9 launch of SES-10, Kennedy Space Center Pad 39A, 30 March 2017",
+  "caption": "SPACEX FALCON 9 LAUNCH · 2017",
+  "credit": "SpaceX / Wikimedia Commons",
+  "author": "SpaceX",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "source_url": "https://commons.wikimedia.org/wiki/File:SES-10_Launch_-_world%27s_first_reflight_of_an_orbital_class_rocket_(33361035200).jpg",
+  "commons_curid": "57565631",
+  "scene_ids": [
+   "ch05_s026"
+  ],
+  "focus": [
+   0.68,
+   0.45
+  ],
+  "video": "ai-startups"
+ },
+ {
+  "id": "amazon_ocala",
+  "file": "photos/amazon_ocala.jpg",
+  "subject": "Amazon Fulfillment Center, Ocala, Marion County, Florida (2025)",
+  "caption": "AN AMAZON WAREHOUSE · OCALA, FLORIDA",
+  "credit": "Michael Rivera / Wikimedia Commons",
+  "author": "Michael Rivera",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Amazon_Fulfillment_Center,_Ocala.jpg",
+  "commons_curid": "168119157",
+  "scene_ids": [
+   "ch07_s006"
+  ],
+  "focus": [
+   0.45,
+   0.45
+  ],
+  "video": "ai-startups"
+ },
+ {
+  "id": "aws_ashburn",
+  "file": "photos/aws_ashburn.jpg",
+  "subject": "Amazon Web Services data centre buildings, Ashburn, Virginia (2020)",
+  "caption": "AWS DATA CENTRES · ASHBURN, VIRGINIA",
+  "credit": "Vahurzpu / Wikimedia Commons",
+  "author": "Vahurzpu",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:AWS_servers_in_Ashburn,_group_1,_2020-10-09_1.jpg",
+  "commons_curid": "95951367",
+  "scene_ids": [
+   "ch09_s040"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "video": "ai-startups",
+  "crop": [
+   0.35,
+   0.12,
+   1.0,
+   0.7
+  ]
+ },
+ {
+  "id": "nvidia_hq_endeavor",
+  "file": "photos/nvidia_hq_endeavor.jpg",
+  "subject": "NVIDIA headquarters (Endeavor), Santa Clara",
+  "caption": "NVIDIA HQ · SANTA CLARA",
+  "credit": "Coolcaesar / Wikimedia Commons",
+  "author": "Coolcaesar",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:NVIDIA_Headquarters.jpg",
+  "commons_curid": "74676142",
+  "scene_ids": [
+   "ch09_s028"
+  ],
+  "focus": [
+   0.5,
+   0.42
+  ],
+  "video": "ai-startups"
+ },
+ {
+  "id": "ashburn_datacenters",
+  "file": "photos/ashburn_datacenters.jpg",
+  "subject": "Aerial view of data centres near Ashburn, Loudoun County, Virginia (2025)",
+  "caption": "DATA CENTRES · LOUDOUN COUNTY, VIRGINIA",
+  "credit": "Theodore Christopher / Wikimedia Commons",
+  "author": "Theodore Christopher",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Data_centers_in_Ashburn.jpg",
+  "commons_curid": "181841572",
+  "scene_ids": [
+   "ch10_s006"
+  ],
+  "focus": [
+   0.5,
+   0.55
+  ],
+  "video": "ai-startups"
+ },
+ {
+  "id": "nvidia_hq_voyager",
+  "file": "photos/nvidia_hq_voyager.jpg",
+  "subject": "NVIDIA headquarters (Voyager), 2788-2888 San Tomas Expressway, Santa Clara",
+  "caption": "NVIDIA VOYAGER · SANTA CLARA",
+  "credit": "Coolcaesar / Wikimedia Commons",
+  "author": "Coolcaesar",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:2788-2888_San_Tomas_Expwy.jpg",
+  "commons_curid": "134851731",
+  "scene_ids": [
+   "ch11_s012"
+  ],
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "video": "ai-startups"
+ }
+]

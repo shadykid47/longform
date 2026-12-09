@@ -1,0 +1,2087 @@
+[
+  {
+    "text": "To see why AI is different, you first need to see why normal software was such a good business.",
+    "type": "title",
+    "prompt": "Why Software Used to Print Money",
+    "motion": "zoom_in",
+    "id": "ch03_s000",
+    "start": 0.0,
+    "dur": 5.24,
+    "words_t": [
+      [
+        "To",
+        0.0
+      ],
+      [
+        "see",
+        0.4
+      ],
+      [
+        "why",
+        0.54
+      ],
+      [
+        "AI",
+        0.76
+      ],
+      [
+        "is",
+        1.12
+      ],
+      [
+        "different,",
+        1.38
+      ],
+      [
+        "you",
+        1.88
+      ],
+      [
+        "first",
+        1.92
+      ],
+      [
+        "need",
+        2.1
+      ],
+      [
+        "to",
+        2.28
+      ],
+      [
+        "see",
+        2.42
+      ],
+      [
+        "why",
+        2.54
+      ],
+      [
+        "normal",
+        2.74
+      ],
+      [
+        "software",
+        3.06
+      ],
+      [
+        "was",
+        3.58
+      ],
+      [
+        "such",
+        3.8
+      ],
+      [
+        "a",
+        3.98
+      ],
+      [
+        "good",
+        4.1
+      ],
+      [
+        "business.",
+        4.26
+      ]
+    ]
+  },
+  {
+    "text": "Think about a company that sells project-management software. Building the first version is expensive. You pay engineers for years.",
+    "type": "stock",
+    "prompt": "modern office team",
+    "motion": "pan_right",
+    "id": "ch03_s001",
+    "start": 5.24,
+    "dur": 7.02,
+    "words_t": [
+      [
+        "Think",
+        0.0
+      ],
+      [
+        "about",
+        0.06
+      ],
+      [
+        "a",
+        0.22
+      ],
+      [
+        "company",
+        0.36
+      ],
+      [
+        "that",
+        0.6
+      ],
+      [
+        "sells",
+        0.86
+      ],
+      [
+        "project-management",
+        1.48
+      ],
+      [
+        "software.",
+        2.1
+      ],
+      [
+        "Building",
+        3.24
+      ],
+      [
+        "the",
+        3.38
+      ],
+      [
+        "first",
+        3.58
+      ],
+      [
+        "version",
+        3.78
+      ],
+      [
+        "is",
+        4.16
+      ],
+      [
+        "expensive.",
+        4.32
+      ],
+      [
+        "You",
+        5.4
+      ],
+      [
+        "pay",
+        5.48
+      ],
+      [
+        "engineers",
+        5.66
+      ],
+      [
+        "for",
+        6.02
+      ],
+      [
+        "years.",
+        6.3
+      ]
+    ]
+  },
+  {
+    "text": "But once it exists, the next customer costs almost nothing. One more login is a few more rows in a database.",
+    "type": "stock",
+    "prompt": "server rack light",
+    "motion": "zoom_out",
+    "id": "ch03_s002",
+    "start": 12.26,
+    "dur": 6.08,
+    "words_t": [
+      [
+        "But",
+        0.0
+      ],
+      [
+        "once",
+        0.16
+      ],
+      [
+        "it",
+        0.3
+      ],
+      [
+        "exists,",
+        0.42
+      ],
+      [
+        "the",
+        0.94
+      ],
+      [
+        "next",
+        1.04
+      ],
+      [
+        "customer",
+        1.26
+      ],
+      [
+        "costs",
+        1.66
+      ],
+      [
+        "almost",
+        2.06
+      ],
+      [
+        "nothing.",
+        2.44
+      ],
+      [
+        "One",
+        3.32
+      ],
+      [
+        "more",
+        3.46
+      ],
+      [
+        "login",
+        3.64
+      ],
+      [
+        "is",
+        4.02
+      ],
+      [
+        "a",
+        4.2
+      ],
+      [
+        "few",
+        4.32
+      ],
+      [
+        "more",
+        4.46
+      ],
+      [
+        "rows",
+        4.68
+      ],
+      [
+        "in",
+        4.96
+      ],
+      [
+        "a",
+        5.16
+      ],
+      [
+        "database.",
+        5.26
+      ]
+    ]
+  },
+  {
+    "text": "It's like printing a book where every extra copy is free.",
+    "type": "stock",
+    "prompt": "printing press books",
+    "motion": "pan_left",
+    "id": "ch03_s003",
+    "start": 18.34,
+    "dur": 3.0,
+    "words_t": [
+      [
+        "It's",
+        0.0
+      ],
+      [
+        "like",
+        0.1
+      ],
+      [
+        "printing",
+        0.24
+      ],
+      [
+        "a",
+        0.48
+      ],
+      [
+        "book",
+        0.72
+      ],
+      [
+        "where",
+        0.86
+      ],
+      [
+        "every",
+        1.06
+      ],
+      [
+        "extra",
+        1.34
+      ],
+      [
+        "copy",
+        1.74
+      ],
+      [
+        "is",
+        2.04
+      ],
+      [
+        "free.",
+        2.28
+      ]
+    ]
+  },
+  {
+    "text": "That's why investors fell in love with software. The key number is called gross margin.",
+    "type": "text_card",
+    "prompt": "The key number: gross margin",
+    "motion": "zoom_in",
+    "id": "ch03_s004",
+    "start": 21.34,
+    "dur": 5.46,
+    "words_t": [
+      [
+        "That's",
+        0.0
+      ],
+      [
+        "why",
+        0.24
+      ],
+      [
+        "investors",
+        0.4
+      ],
+      [
+        "fell",
+        0.88
+      ],
+      [
+        "in",
+        1.14
+      ],
+      [
+        "love",
+        1.26
+      ],
+      [
+        "with",
+        1.42
+      ],
+      [
+        "software.",
+        1.62
+      ],
+      [
+        "The",
+        2.72
+      ],
+      [
+        "key",
+        2.82
+      ],
+      [
+        "number",
+        3.0
+      ],
+      [
+        "is",
+        3.26
+      ],
+      [
+        "called",
+        3.5
+      ],
+      [
+        "gross",
+        3.8
+      ],
+      [
+        "margin.",
+        4.06
+      ]
+    ]
+  },
+  {
+    "text": "It's what's left from each sale after paying the direct cost of delivering the product.",
+    "type": "text_card",
+    "prompt": "Gross margin = revenue minus delivery cost",
+    "motion": "pan_right",
+    "id": "ch03_s005",
+    "start": 26.8,
+    "dur": 4.9,
+    "words_t": [
+      [
+        "It's",
+        0.0
+      ],
+      [
+        "what's",
+        0.52
+      ],
+      [
+        "left",
+        0.7
+      ],
+      [
+        "from",
+        0.86
+      ],
+      [
+        "each",
+        1.04
+      ],
+      [
+        "sale",
+        1.22
+      ],
+      [
+        "after",
+        1.58
+      ],
+      [
+        "paying",
+        1.84
+      ],
+      [
+        "the",
+        2.1
+      ],
+      [
+        "direct",
+        2.3
+      ],
+      [
+        "cost",
+        2.56
+      ],
+      [
+        "of",
+        2.92
+      ],
+      [
+        "delivering",
+        3.08
+      ],
+      [
+        "the",
+        3.44
+      ],
+      [
+        "product.",
+        3.66
+      ]
+    ]
+  },
+  {
+    "text": "Traditional software companies often keep seventy, eighty, even ninety cents of every dollar at that level.",
+    "type": "chart",
+    "chart": {
+      "kind": "bar",
+      "title": "Typical software gross margin",
+      "x": [
+        "Low",
+        "Typical",
+        "High"
+      ],
+      "y": [
+        70,
+        80,
+        90
+      ],
+      "unit": "¢ per $",
+      "highlight": 1
+    },
+    "source": "CRV, CloudZero",
+    "motion": "zoom_out",
+    "id": "ch03_s006",
+    "start": 31.7,
+    "dur": 5.5,
+    "words_t": [
+      [
+        "Traditional",
+        0.0
+      ],
+      [
+        "software",
+        0.0
+      ],
+      [
+        "companies",
+        0.56
+      ],
+      [
+        "often",
+        0.94
+      ],
+      [
+        "keep",
+        1.28
+      ],
+      [
+        "seventy,",
+        1.727
+      ],
+      [
+        "eighty,",
+        2.173
+      ],
+      [
+        "even",
+        2.62
+      ],
+      [
+        "ninety",
+        2.89
+      ],
+      [
+        "cents",
+        3.16
+      ],
+      [
+        "of",
+        3.4
+      ],
+      [
+        "every",
+        3.56
+      ],
+      [
+        "dollar",
+        3.82
+      ],
+      [
+        "at",
+        4.08
+      ],
+      [
+        "that",
+        4.3
+      ],
+      [
+        "level.",
+        4.48
+      ]
+    ]
+  },
+  {
+    "text": "Salaries, offices and marketing still come out of that eighty cents. But eighty cents is a lot to work with.",
+    "type": "chart",
+    "chart": {
+      "kind": "donut",
+      "title": "Typical SaaS dollar",
+      "x": [
+        "Gross profit",
+        "Cost to deliver"
+      ],
+      "y": [
+        80,
+        20
+      ],
+      "unit": "¢",
+      "highlight": 0
+    },
+    "source": "CRV, CloudZero",
+    "motion": "pan_left",
+    "id": "ch03_s007",
+    "start": 37.2,
+    "dur": 5.7,
+    "words_t": [
+      [
+        "Salaries,",
+        0.0
+      ],
+      [
+        "offices",
+        0.54
+      ],
+      [
+        "and",
+        1.04
+      ],
+      [
+        "marketing",
+        1.18
+      ],
+      [
+        "still",
+        1.56
+      ],
+      [
+        "come",
+        1.86
+      ],
+      [
+        "out",
+        2.08
+      ],
+      [
+        "of",
+        2.24
+      ],
+      [
+        "that",
+        2.34
+      ],
+      [
+        "eighty",
+        2.51
+      ],
+      [
+        "cents.",
+        2.68
+      ],
+      [
+        "But",
+        3.54
+      ],
+      [
+        "eighty",
+        3.72
+      ],
+      [
+        "cents",
+        3.9
+      ],
+      [
+        "is",
+        4.14
+      ],
+      [
+        "a",
+        4.34
+      ],
+      [
+        "lot",
+        4.46
+      ],
+      [
+        "to",
+        4.58
+      ],
+      [
+        "work",
+        4.74
+      ],
+      [
+        "with.",
+        4.96
+      ]
+    ]
+  },
+  {
+    "text": "As the company grows, those fixed costs shrink as a share of revenue,",
+    "type": "stock",
+    "prompt": "growing startup team",
+    "motion": "zoom_in",
+    "id": "ch03_s008",
+    "start": 42.9,
+    "dur": 3.54,
+    "words_t": [
+      [
+        "As",
+        0.0
+      ],
+      [
+        "the",
+        0.14
+      ],
+      [
+        "company",
+        0.26
+      ],
+      [
+        "grows,",
+        0.48
+      ],
+      [
+        "those",
+        1.06
+      ],
+      [
+        "fixed",
+        1.18
+      ],
+      [
+        "costs",
+        1.52
+      ],
+      [
+        "shrink",
+        1.86
+      ],
+      [
+        "as",
+        2.22
+      ],
+      [
+        "a",
+        2.4
+      ],
+      [
+        "share",
+        2.54
+      ],
+      [
+        "of",
+        2.68
+      ],
+      [
+        "revenue,",
+        2.88
+      ]
+    ]
+  },
+  {
+    "text": "and profit appears almost automatically. That's the magic that built Microsoft, Salesforce and Adobe.",
+    "type": "text_card",
+    "prompt": "Microsoft · Salesforce · Adobe",
+    "motion": "pan_right",
+    "id": "ch03_s009",
+    "start": 46.44,
+    "dur": 7.22,
+    "words_t": [
+      [
+        "and",
+        0.0
+      ],
+      [
+        "profit",
+        0.16
+      ],
+      [
+        "appears",
+        0.48
+      ],
+      [
+        "almost",
+        0.88
+      ],
+      [
+        "automatically.",
+        1.32
+      ],
+      [
+        "That's",
+        2.68
+      ],
+      [
+        "the",
+        2.92
+      ],
+      [
+        "magic",
+        3.06
+      ],
+      [
+        "that",
+        3.4
+      ],
+      [
+        "built",
+        3.64
+      ],
+      [
+        "Microsoft,",
+        3.86
+      ],
+      [
+        "Salesforce",
+        4.78
+      ],
+      [
+        "and",
+        5.54
+      ],
+      [
+        "Adobe.",
+        5.6
+      ]
+    ]
+  },
+  {
+    "text": "Now picture a different business. A gym where every single rep on every machine costs you electricity,",
+    "type": "stock",
+    "prompt": "gym weight machines",
+    "motion": "zoom_out",
+    "id": "ch03_s010",
+    "start": 53.66,
+    "dur": 4.98,
+    "words_t": [
+      [
+        "Now",
+        0.0
+      ],
+      [
+        "picture",
+        0.26
+      ],
+      [
+        "a",
+        0.46
+      ],
+      [
+        "different",
+        0.72
+      ],
+      [
+        "business.",
+        0.94
+      ],
+      [
+        "A",
+        1.7
+      ],
+      [
+        "gym",
+        1.96
+      ],
+      [
+        "where",
+        2.18
+      ],
+      [
+        "every",
+        2.4
+      ],
+      [
+        "single",
+        2.72
+      ],
+      [
+        "rep",
+        3.04
+      ],
+      [
+        "on",
+        3.26
+      ],
+      [
+        "every",
+        3.42
+      ],
+      [
+        "machine",
+        3.68
+      ],
+      [
+        "costs",
+        4.02
+      ],
+      [
+        "you",
+        4.32
+      ],
+      [
+        "electricity,",
+        4.54
+      ]
+    ]
+  },
+  {
+    "text": "and the heaviest lifters pay the same monthly fee as everyone else.",
+    "type": "stock",
+    "prompt": "bodybuilder lifting weights",
+    "motion": "pan_left",
+    "id": "ch03_s011",
+    "start": 58.64,
+    "dur": 4.24,
+    "words_t": [
+      [
+        "and",
+        0.0
+      ],
+      [
+        "the",
+        0.4
+      ],
+      [
+        "heaviest",
+        0.52
+      ],
+      [
+        "lifters",
+        0.86
+      ],
+      [
+        "pay",
+        1.32
+      ],
+      [
+        "the",
+        1.56
+      ],
+      [
+        "same",
+        1.74
+      ],
+      [
+        "monthly",
+        2.04
+      ],
+      [
+        "fee",
+        2.38
+      ],
+      [
+        "as",
+        2.68
+      ],
+      [
+        "everyone",
+        2.86
+      ],
+      [
+        "else.",
+        3.18
+      ]
+    ]
+  },
+  {
+    "text": "That's AI. Every question you type runs on chips in a data center, and those chips cost real money every time they work.",
+    "type": "stock",
+    "prompt": "data center chips",
+    "motion": "zoom_in",
+    "id": "ch03_s012",
+    "start": 62.88,
+    "dur": 6.48,
+    "words_t": [
+      [
+        "That's",
+        0.0
+      ],
+      [
+        "AI.",
+        0.16
+      ],
+      [
+        "Every",
+        0.96
+      ],
+      [
+        "question",
+        1.14
+      ],
+      [
+        "you",
+        1.4
+      ],
+      [
+        "type",
+        1.68
+      ],
+      [
+        "runs",
+        1.88
+      ],
+      [
+        "on",
+        2.1
+      ],
+      [
+        "chips",
+        2.36
+      ],
+      [
+        "in",
+        2.58
+      ],
+      [
+        "a",
+        2.78
+      ],
+      [
+        "data",
+        2.9
+      ],
+      [
+        "center,",
+        3.04
+      ],
+      [
+        "and",
+        3.36
+      ],
+      [
+        "those",
+        3.6
+      ],
+      [
+        "chips",
+        3.78
+      ],
+      [
+        "cost",
+        4.06
+      ],
+      [
+        "real",
+        4.36
+      ],
+      [
+        "money",
+        4.64
+      ],
+      [
+        "every",
+        4.9
+      ],
+      [
+        "time",
+        5.2
+      ],
+      [
+        "they",
+        5.46
+      ],
+      [
+        "work.",
+        5.66
+      ]
+    ]
+  },
+  {
+    "text": "Engineers call it inference: the model thinking through your request.",
+    "type": "text_card",
+    "prompt": "Inference: the model thinking",
+    "motion": "pan_right",
+    "id": "ch03_s013",
+    "start": 69.36,
+    "dur": 3.56,
+    "words_t": [
+      [
+        "Engineers",
+        0.0
+      ],
+      [
+        "call",
+        0.24
+      ],
+      [
+        "it",
+        0.68
+      ],
+      [
+        "inference:",
+        0.84
+      ],
+      [
+        "the",
+        1.5
+      ],
+      [
+        "model",
+        1.62
+      ],
+      [
+        "thinking",
+        1.88
+      ],
+      [
+        "through",
+        2.16
+      ],
+      [
+        "your",
+        2.46
+      ],
+      [
+        "request.",
+        2.64
+      ]
+    ]
+  },
+  {
+    "text": "A short question costs a little. Asking an AI agent to work on your code for an hour costs a lot.",
+    "type": "text_card",
+    "prompt": "Short question vs. hour-long coding task",
+    "motion": "zoom_out",
+    "id": "ch03_s014",
+    "start": 72.92,
+    "dur": 6.52,
+    "words_t": [
+      [
+        "A",
+        0.0
+      ],
+      [
+        "short",
+        0.18
+      ],
+      [
+        "question",
+        0.38
+      ],
+      [
+        "costs",
+        0.8
+      ],
+      [
+        "a",
+        1.14
+      ],
+      [
+        "little.",
+        1.38
+      ],
+      [
+        "Asking",
+        2.06
+      ],
+      [
+        "an",
+        2.36
+      ],
+      [
+        "AI",
+        2.48
+      ],
+      [
+        "agent",
+        2.88
+      ],
+      [
+        "to",
+        3.2
+      ],
+      [
+        "work",
+        3.36
+      ],
+      [
+        "on",
+        3.52
+      ],
+      [
+        "your",
+        3.66
+      ],
+      [
+        "code",
+        3.78
+      ],
+      [
+        "for",
+        4.06
+      ],
+      [
+        "an",
+        4.28
+      ],
+      [
+        "hour",
+        4.4
+      ],
+      [
+        "costs",
+        4.62
+      ],
+      [
+        "a",
+        4.96
+      ],
+      [
+        "lot.",
+        5.16
+      ]
+    ]
+  },
+  {
+    "text": "So the book-printing magic doesn't fully apply. Each extra customer brings extra cost.",
+    "type": "stock",
+    "prompt": "stacked coins",
+    "motion": "pan_left",
+    "id": "ch03_s015",
+    "start": 79.44,
+    "dur": 5.42,
+    "words_t": [
+      [
+        "So",
+        0.0
+      ],
+      [
+        "the",
+        0.26
+      ],
+      [
+        "book-printing",
+        0.52
+      ],
+      [
+        "magic",
+        0.78
+      ],
+      [
+        "doesn't",
+        1.16
+      ],
+      [
+        "fully",
+        1.56
+      ],
+      [
+        "apply.",
+        1.8
+      ],
+      [
+        "Each",
+        2.22
+      ],
+      [
+        "extra",
+        2.9
+      ],
+      [
+        "customer",
+        3.34
+      ],
+      [
+        "brings",
+        3.78
+      ],
+      [
+        "extra",
+        4.06
+      ],
+      [
+        "cost.",
+        4.52
+      ]
+    ]
+  },
+  {
+    "text": "And your best customers, the ones who use the product most, can be the most expensive to serve.",
+    "type": "stock",
+    "prompt": "programmer late night",
+    "motion": "zoom_in",
+    "id": "ch03_s016",
+    "start": 84.86,
+    "dur": 5.3,
+    "words_t": [
+      [
+        "And",
+        0.0
+      ],
+      [
+        "your",
+        0.06
+      ],
+      [
+        "best",
+        0.18
+      ],
+      [
+        "customers,",
+        0.44
+      ],
+      [
+        "the",
+        1.08
+      ],
+      [
+        "ones",
+        1.16
+      ],
+      [
+        "who",
+        1.32
+      ],
+      [
+        "use",
+        1.48
+      ],
+      [
+        "the",
+        1.64
+      ],
+      [
+        "product",
+        1.82
+      ],
+      [
+        "most,",
+        2.14
+      ],
+      [
+        "can",
+        2.78
+      ],
+      [
+        "be",
+        3.02
+      ],
+      [
+        "the",
+        3.18
+      ],
+      [
+        "most",
+        3.3
+      ],
+      [
+        "expensive",
+        3.5
+      ],
+      [
+        "to",
+        3.96
+      ],
+      [
+        "serve.",
+        4.28
+      ]
+    ]
+  },
+  {
+    "text": "How much does that change the numbers? The investment firm ICONIQ surveys AI companies every year.",
+    "type": "text_card",
+    "prompt": "ICONIQ: State of AI, July 2026",
+    "motion": "pan_right",
+    "id": "ch03_s017",
+    "start": 90.16,
+    "dur": 7.9,
+    "words_t": [
+      [
+        "How",
+        0.0
+      ],
+      [
+        "much",
+        0.16
+      ],
+      [
+        "does",
+        0.36
+      ],
+      [
+        "that",
+        0.58
+      ],
+      [
+        "change",
+        0.8
+      ],
+      [
+        "the",
+        1.14
+      ],
+      [
+        "numbers?",
+        1.38
+      ],
+      [
+        "The",
+        2.22
+      ],
+      [
+        "investment",
+        2.34
+      ],
+      [
+        "firm",
+        2.76
+      ],
+      [
+        "ICONIQ",
+        3.52
+      ],
+      [
+        "surveys",
+        4.28
+      ],
+      [
+        "AI",
+        4.8
+      ],
+      [
+        "companies",
+        5.36
+      ],
+      [
+        "every",
+        5.84
+      ],
+      [
+        "year.",
+        6.3
+      ]
+    ]
+  },
+  {
+    "text": "In its July 2026 report, AI products averaged about a forty-five percent gross margin in 2025,",
+    "type": "stat",
+    "stat": {
+      "value": "~45%",
+      "label": "AI product gross margin, 2025"
+    },
+    "source": "ICONIQ State of AI, July 2026",
+    "motion": "zoom_out",
+    "id": "ch03_s018",
+    "start": 98.06,
+    "dur": 6.92,
+    "words_t": [
+      [
+        "In",
+        0.0
+      ],
+      [
+        "its",
+        0.08
+      ],
+      [
+        "July",
+        0.22
+      ],
+      [
+        "2026",
+        0.5
+      ],
+      [
+        "report,",
+        1.32
+      ],
+      [
+        "AI",
+        2.3
+      ],
+      [
+        "products",
+        2.56
+      ],
+      [
+        "averaged",
+        3.02
+      ],
+      [
+        "about",
+        3.5
+      ],
+      [
+        "a",
+        3.78
+      ],
+      [
+        "forty-five",
+        4.14
+      ],
+      [
+        "percent",
+        4.5
+      ],
+      [
+        "gross",
+        4.86
+      ],
+      [
+        "margin",
+        5.12
+      ],
+      [
+        "in",
+        5.46
+      ],
+      [
+        "2025,",
+        5.62
+      ]
+    ]
+  },
+  {
+    "text": "with a projection of around fifty-three percent for 2026.",
+    "type": "stat",
+    "stat": {
+      "value": "~53%",
+      "label": "projected AI gross margin, 2026"
+    },
+    "source": "ICONIQ State of AI, July 2026",
+    "motion": "pan_left",
+    "id": "ch03_s019",
+    "start": 104.98,
+    "dur": 4.02,
+    "words_t": [
+      [
+        "with",
+        0.0
+      ],
+      [
+        "a",
+        0.24
+      ],
+      [
+        "projection",
+        0.34
+      ],
+      [
+        "of",
+        0.64
+      ],
+      [
+        "around",
+        0.88
+      ],
+      [
+        "fifty-three",
+        1.26
+      ],
+      [
+        "percent",
+        1.64
+      ],
+      [
+        "for",
+        2.02
+      ],
+      [
+        "2026.",
+        2.24
+      ]
+    ]
+  },
+  {
+    "text": "None of this was a secret. Back in 2020, before ChatGPT existed, the venture firm Andreessen Horowitz",
+    "type": "text_card",
+    "prompt": "2020: a venture firm's warning",
+    "motion": "zoom_in",
+    "id": "ch03_s020",
+    "start": 109.0,
+    "dur": 6.62,
+    "words_t": [
+      [
+        "None",
+        0.0
+      ],
+      [
+        "of",
+        0.08
+      ],
+      [
+        "this",
+        0.22
+      ],
+      [
+        "was",
+        0.32
+      ],
+      [
+        "a",
+        0.5
+      ],
+      [
+        "secret.",
+        0.68
+      ],
+      [
+        "Back",
+        1.5
+      ],
+      [
+        "in",
+        1.78
+      ],
+      [
+        "2020,",
+        1.94
+      ],
+      [
+        "before",
+        2.74
+      ],
+      [
+        "ChatGPT",
+        3.26
+      ],
+      [
+        "existed,",
+        3.78
+      ],
+      [
+        "the",
+        4.86
+      ],
+      [
+        "venture",
+        4.9
+      ],
+      [
+        "firm",
+        5.14
+      ],
+      [
+        "Andreessen",
+        5.633
+      ],
+      [
+        "Horowitz",
+        6.127
+      ]
+    ]
+  },
+  {
+    "text": "warned that AI companies would likely have lower gross margins than normal software,",
+    "type": "quote",
+    "quote": {
+      "text": "AI companies … lower gross margins",
+      "who": "Andreessen Horowitz (2020)"
+    },
+    "source": "a16z (2020), via TechCrunch",
+    "motion": "pan_right",
+    "id": "ch03_s021",
+    "start": 115.62,
+    "dur": 4.62,
+    "words_t": [
+      [
+        "warned",
+        0.0
+      ],
+      [
+        "that",
+        0.36
+      ],
+      [
+        "AI",
+        0.6
+      ],
+      [
+        "companies",
+        0.94
+      ],
+      [
+        "would",
+        1.4
+      ],
+      [
+        "likely",
+        1.64
+      ],
+      [
+        "have",
+        1.9
+      ],
+      [
+        "lower",
+        2.16
+      ],
+      [
+        "gross",
+        2.46
+      ],
+      [
+        "margins",
+        2.88
+      ],
+      [
+        "than",
+        3.32
+      ],
+      [
+        "normal",
+        3.62
+      ],
+      [
+        "software,",
+        3.98
+      ]
+    ]
+  },
+  {
+    "text": "because of heavy cloud costs and the humans still needed to support the product.",
+    "type": "stock",
+    "prompt": "customer support team",
+    "motion": "zoom_out",
+    "id": "ch03_s022",
+    "start": 120.24,
+    "dur": 5.74,
+    "words_t": [
+      [
+        "because",
+        0.0
+      ],
+      [
+        "of",
+        0.7
+      ],
+      [
+        "heavy",
+        0.86
+      ],
+      [
+        "cloud",
+        1.12
+      ],
+      [
+        "costs",
+        1.4
+      ],
+      [
+        "and",
+        1.96
+      ],
+      [
+        "the",
+        2.4
+      ],
+      [
+        "humans",
+        2.48
+      ],
+      [
+        "still",
+        2.84
+      ],
+      [
+        "needed",
+        3.12
+      ],
+      [
+        "to",
+        3.38
+      ],
+      [
+        "support",
+        3.62
+      ],
+      [
+        "the",
+        3.92
+      ],
+      [
+        "product.",
+        4.08
+      ]
+    ]
+  },
+  {
+    "text": "The firm said so in writing. Then the boom arrived, and many investors behaved as if the warning didn't apply.",
+    "type": "stock",
+    "prompt": "stock exchange trading floor",
+    "motion": "pan_left",
+    "id": "ch03_s023",
+    "start": 125.98,
+    "dur": 6.5,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "firm",
+        0.1
+      ],
+      [
+        "said",
+        0.34
+      ],
+      [
+        "so",
+        0.62
+      ],
+      [
+        "in",
+        0.86
+      ],
+      [
+        "writing.",
+        1.04
+      ],
+      [
+        "Then",
+        1.88
+      ],
+      [
+        "the",
+        1.96
+      ],
+      [
+        "boom",
+        2.1
+      ],
+      [
+        "arrived,",
+        2.3
+      ],
+      [
+        "and",
+        2.8
+      ],
+      [
+        "many",
+        3.06
+      ],
+      [
+        "investors",
+        3.24
+      ],
+      [
+        "behaved",
+        3.78
+      ],
+      [
+        "as",
+        4.22
+      ],
+      [
+        "if",
+        4.48
+      ],
+      [
+        "the",
+        4.62
+      ],
+      [
+        "warning",
+        4.78
+      ],
+      [
+        "didn't",
+        5.06
+      ],
+      [
+        "apply.",
+        5.38
+      ]
+    ]
+  },
+  {
+    "text": "The ICONIQ number is improving, but it's still far below the classic software profile. And that's the average.",
+    "type": "chart",
+    "chart": {
+      "kind": "bar",
+      "title": "Gross margin: AI products vs. classic software",
+      "x": [
+        "AI 2025",
+        "AI 2026 (proj.)",
+        "SaaS (low)",
+        "SaaS (high)"
+      ],
+      "y": [
+        45,
+        53,
+        70,
+        90
+      ],
+      "unit": "%",
+      "highlight": 1
+    },
+    "source": "ICONIQ State of AI (July 2026) via CloudZero; CRV",
+    "motion": "zoom_in",
+    "id": "ch03_s024",
+    "start": 132.48,
+    "dur": 5.96,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "ICONIQ",
+        0.49
+      ],
+      [
+        "number",
+        0.98
+      ],
+      [
+        "is",
+        1.24
+      ],
+      [
+        "improving,",
+        1.48
+      ],
+      [
+        "but",
+        1.9
+      ],
+      [
+        "it's",
+        2.16
+      ],
+      [
+        "still",
+        2.34
+      ],
+      [
+        "far",
+        2.5
+      ],
+      [
+        "below",
+        2.8
+      ],
+      [
+        "the",
+        3.1
+      ],
+      [
+        "classic",
+        3.3
+      ],
+      [
+        "software",
+        3.56
+      ],
+      [
+        "profile.",
+        4.1
+      ],
+      [
+        "And",
+        4.82
+      ],
+      [
+        "that's",
+        5.12
+      ],
+      [
+        "the",
+        5.34
+      ],
+      [
+        "average.",
+        5.48
+      ]
+    ]
+  },
+  {
+    "text": "Some AI companies are much worse. To see why, let's follow your dollar.",
+    "type": "stock",
+    "prompt": "dollar coin closeup",
+    "motion": "pan_right",
+    "id": "ch03_s025",
+    "start": 138.44,
+    "dur": 4.9,
+    "words_t": [
+      [
+        "Some",
+        0.0
+      ],
+      [
+        "AI",
+        0.66
+      ],
+      [
+        "companies",
+        1.08
+      ],
+      [
+        "are",
+        1.5
+      ],
+      [
+        "much",
+        1.78
+      ],
+      [
+        "worse.",
+        1.96
+      ],
+      [
+        "To",
+        2.78
+      ],
+      [
+        "see",
+        2.86
+      ],
+      [
+        "why,",
+        3.04
+      ],
+      [
+        "let's",
+        3.5
+      ],
+      [
+        "follow",
+        3.66
+      ],
+      [
+        "your",
+        3.9
+      ],
+      [
+        "dollar.",
+        4.12
+      ]
+    ]
+  },
+  {
+    "text": "Because the company you're paying usually isn't the company doing the work. It's renting the brain from someone else.",
+    "type": "text_card",
+    "prompt": "Renting the brain from someone else",
+    "motion": "zoom_out",
+    "id": "ch03_s026",
+    "start": 143.34,
+    "dur": 6.29,
+    "words_t": [
+      [
+        "Because",
+        0.0
+      ],
+      [
+        "the",
+        0.16
+      ],
+      [
+        "company",
+        0.34
+      ],
+      [
+        "you're",
+        0.6
+      ],
+      [
+        "paying",
+        0.88
+      ],
+      [
+        "usually",
+        1.2
+      ],
+      [
+        "isn't",
+        1.56
+      ],
+      [
+        "the",
+        2.02
+      ],
+      [
+        "company",
+        2.14
+      ],
+      [
+        "doing",
+        2.44
+      ],
+      [
+        "the",
+        2.66
+      ],
+      [
+        "work.",
+        2.88
+      ],
+      [
+        "It's",
+        3.52
+      ],
+      [
+        "renting",
+        3.68
+      ],
+      [
+        "the",
+        3.86
+      ],
+      [
+        "brain",
+        4.12
+      ],
+      [
+        "from",
+        4.4
+      ],
+      [
+        "someone",
+        4.68
+      ],
+      [
+        "else.",
+        5.0
+      ]
+    ]
+  }
+]

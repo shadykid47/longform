@@ -1,0 +1,4654 @@
+[
+  {
+    "text": "When OpenAI released ChatGPT, every big tech company realized at the same moment that it needed enormous amounts of computing power to compete.",
+    "type": "stock",
+    "prompt": "typing chat interface",
+    "motion": "zoom_in",
+    "id": "ch06_s000",
+    "start": 0.0,
+    "dur": 8.46,
+    "words_t": [
+      [
+        "When",
+        0.0
+      ],
+      [
+        "OpenAI",
+        0.42
+      ],
+      [
+        "released",
+        0.9
+      ],
+      [
+        "ChatGPT,",
+        1.81
+      ],
+      [
+        "every",
+        2.72
+      ],
+      [
+        "big",
+        2.92
+      ],
+      [
+        "tech",
+        3.16
+      ],
+      [
+        "company",
+        3.42
+      ],
+      [
+        "realized",
+        3.76
+      ],
+      [
+        "at",
+        4.18
+      ],
+      [
+        "the",
+        4.36
+      ],
+      [
+        "same",
+        4.52
+      ],
+      [
+        "moment",
+        4.74
+      ],
+      [
+        "that",
+        5.06
+      ],
+      [
+        "it",
+        5.22
+      ],
+      [
+        "needed",
+        5.3
+      ],
+      [
+        "enormous",
+        5.54
+      ],
+      [
+        "amounts",
+        5.98
+      ],
+      [
+        "of",
+        6.36
+      ],
+      [
+        "computing",
+        6.56
+      ],
+      [
+        "power",
+        6.84
+      ],
+      [
+        "to",
+        7.26
+      ],
+      [
+        "compete.",
+        7.48
+      ]
+    ]
+  },
+  {
+    "text": "And almost all of that computing power came from one supplier.",
+    "type": "stock",
+    "prompt": "trucks data center",
+    "motion": "pan_right",
+    "id": "ch06_s001",
+    "start": 8.46,
+    "dur": 3.56,
+    "words_t": [
+      [
+        "And",
+        0.0
+      ],
+      [
+        "almost",
+        0.08
+      ],
+      [
+        "all",
+        0.36
+      ],
+      [
+        "of",
+        0.58
+      ],
+      [
+        "that",
+        0.7
+      ],
+      [
+        "computing",
+        0.86
+      ],
+      [
+        "power",
+        1.18
+      ],
+      [
+        "came",
+        1.66
+      ],
+      [
+        "from",
+        1.92
+      ],
+      [
+        "one",
+        2.14
+      ],
+      [
+        "supplier.",
+        2.36
+      ]
+    ]
+  },
+  {
+    "text": "In May 2023, NVIDIA told investors to expect eleven billion dollars of revenue for the coming quarter. Analysts had expected about seven billion.",
+    "type": "chart",
+    "chart": {
+      "kind": "bar",
+      "title": "Next-quarter revenue, May 2023",
+      "x": [
+        "Analysts expected",
+        "NVIDIA guided"
+      ],
+      "y": [
+        7,
+        11
+      ],
+      "unit": "$B",
+      "highlight": 1
+    },
+    "source": "NVIDIA guidance; analyst estimates",
+    "motion": "zoom_in",
+    "id": "ch06_s002",
+    "start": 12.02,
+    "dur": 8.66,
+    "words_t": [
+      [
+        "In",
+        0.0
+      ],
+      [
+        "May",
+        0.1
+      ],
+      [
+        "2023,",
+        0.24
+      ],
+      [
+        "NVIDIA",
+        1.28
+      ],
+      [
+        "told",
+        1.36
+      ],
+      [
+        "investors",
+        1.76
+      ],
+      [
+        "to",
+        2.18
+      ],
+      [
+        "expect",
+        2.48
+      ],
+      [
+        "eleven",
+        2.88
+      ],
+      [
+        "billion",
+        3.28
+      ],
+      [
+        "dollars",
+        3.46
+      ],
+      [
+        "of",
+        3.64
+      ],
+      [
+        "revenue",
+        4.26
+      ],
+      [
+        "for",
+        4.54
+      ],
+      [
+        "the",
+        4.78
+      ],
+      [
+        "coming",
+        4.9
+      ],
+      [
+        "quarter.",
+        5.16
+      ],
+      [
+        "Analysts",
+        6.34
+      ],
+      [
+        "had",
+        6.56
+      ],
+      [
+        "expected",
+        6.66
+      ],
+      [
+        "about",
+        7.08
+      ],
+      [
+        "seven",
+        7.44
+      ],
+      [
+        "billion.",
+        7.8
+      ]
+    ]
+  },
+  {
+    "text": "It was a stunning surprise, and the stock jumped. A week later, NVIDIA was worth a trillion dollars.",
+    "type": "stat",
+    "stat": {
+      "value": "$1T",
+      "label": "market value, May 30, 2023"
+    },
+    "source": "Fortune",
+    "motion": "zoom_out",
+    "id": "ch06_s003",
+    "start": 20.68,
+    "dur": 6.54,
+    "words_t": [
+      [
+        "It",
+        0.0
+      ],
+      [
+        "was",
+        0.1
+      ],
+      [
+        "a",
+        0.2
+      ],
+      [
+        "stunning",
+        0.38
+      ],
+      [
+        "surprise,",
+        0.6
+      ],
+      [
+        "and",
+        1.16
+      ],
+      [
+        "the",
+        1.5
+      ],
+      [
+        "stock",
+        1.62
+      ],
+      [
+        "jumped.",
+        1.92
+      ],
+      [
+        "A",
+        2.92
+      ],
+      [
+        "week",
+        3.04
+      ],
+      [
+        "later,",
+        3.18
+      ],
+      [
+        "NVIDIA",
+        3.82
+      ],
+      [
+        "was",
+        4.04
+      ],
+      [
+        "worth",
+        4.36
+      ],
+      [
+        "a",
+        4.56
+      ],
+      [
+        "trillion",
+        4.74
+      ],
+      [
+        "dollars.",
+        5.08
+      ]
+    ]
+  },
+  {
+    "text": "Then four trillion in July 2025, the first company ever to get there. Then five trillion in October 2025, also a first.",
+    "type": "chart",
+    "chart": {
+      "kind": "step",
+      "title": "NVIDIA market value milestones",
+      "x": [
+        "May 2023",
+        "Jul 2025",
+        "Oct 2025",
+        "Oct 2026"
+      ],
+      "y": [
+        1,
+        4,
+        5,
+        5.8
+      ],
+      "unit": "$T",
+      "highlight": 2,
+      "annotations": [
+        [
+          1,
+          "first to $4T"
+        ],
+        [
+          2,
+          "first to $5T"
+        ],
+        [
+          3,
+          "peak >$5.8T"
+        ]
+      ]
+    },
+    "source": "Fortune, Yahoo Finance, Zacks, Crypto Briefing",
+    "motion": "pan_right",
+    "id": "ch06_s004",
+    "start": 27.22,
+    "dur": 9.46,
+    "words_t": [
+      [
+        "Then",
+        0.0
+      ],
+      [
+        "four",
+        0.47
+      ],
+      [
+        "trillion",
+        0.94
+      ],
+      [
+        "in",
+        1.18
+      ],
+      [
+        "July",
+        1.5
+      ],
+      [
+        "2025,",
+        1.8
+      ],
+      [
+        "the",
+        3.16
+      ],
+      [
+        "first",
+        3.3
+      ],
+      [
+        "company",
+        3.54
+      ],
+      [
+        "ever",
+        3.82
+      ],
+      [
+        "to",
+        4.12
+      ],
+      [
+        "get",
+        4.3
+      ],
+      [
+        "there.",
+        4.42
+      ],
+      [
+        "Then",
+        5.32
+      ],
+      [
+        "five",
+        5.62
+      ],
+      [
+        "trillion",
+        5.92
+      ],
+      [
+        "in",
+        6.16
+      ],
+      [
+        "October",
+        6.52
+      ],
+      [
+        "2025,",
+        6.86
+      ],
+      [
+        "also",
+        8.1
+      ],
+      [
+        "a",
+        8.42
+      ],
+      [
+        "first.",
+        8.62
+      ]
+    ]
+  },
+  {
+    "text": "At its peak in October 2026, it was worth more than five point eight trillion dollars.",
+    "type": "stat",
+    "stat": {
+      "value": ">$5.8T",
+      "label": "peak market value, October 2026"
+    },
+    "source": "Crypto Briefing",
+    "motion": "zoom_in",
+    "id": "ch06_s005",
+    "start": 36.68,
+    "dur": 5.54,
+    "words_t": [
+      [
+        "At",
+        0.0
+      ],
+      [
+        "its",
+        0.12
+      ],
+      [
+        "peak",
+        0.26
+      ],
+      [
+        "in",
+        0.5
+      ],
+      [
+        "October",
+        0.68
+      ],
+      [
+        "2026,",
+        1.02
+      ],
+      [
+        "it",
+        2.26
+      ],
+      [
+        "was",
+        2.36
+      ],
+      [
+        "worth",
+        2.48
+      ],
+      [
+        "more",
+        2.7
+      ],
+      [
+        "than",
+        2.94
+      ],
+      [
+        "five",
+        3.23
+      ],
+      [
+        "point",
+        3.52
+      ],
+      [
+        "eight",
+        3.81
+      ],
+      [
+        "trillion",
+        4.1
+      ],
+      [
+        "dollars.",
+        4.82
+      ]
+    ]
+  },
+  {
+    "text": "Let's look under the hood, because the numbers are almost hard to believe.",
+    "type": "stock",
+    "prompt": "car hood opening",
+    "motion": "zoom_in",
+    "id": "ch06_s006",
+    "start": 42.22,
+    "dur": 4.6,
+    "words_t": [
+      [
+        "Let's",
+        0.0
+      ],
+      [
+        "look",
+        0.4
+      ],
+      [
+        "under",
+        0.56
+      ],
+      [
+        "the",
+        0.74
+      ],
+      [
+        "hood,",
+        0.86
+      ],
+      [
+        "because",
+        1.06
+      ],
+      [
+        "the",
+        1.38
+      ],
+      [
+        "numbers",
+        1.6
+      ],
+      [
+        "are",
+        1.86
+      ],
+      [
+        "almost",
+        2.12
+      ],
+      [
+        "hard",
+        2.5
+      ],
+      [
+        "to",
+        2.8
+      ],
+      [
+        "believe.",
+        2.98
+      ]
+    ]
+  },
+  {
+    "text": "In the quarter that ended in October 2026, NVIDIA's revenue was one hundred and fifteen point eight billion dollars, up a hundred and three percent from a year earlier.",
+    "type": "stat",
+    "stat": {
+      "value": "$115.8B",
+      "label": "revenue, quarter ended Oct 2026 · +103% year over year"
+    },
+    "source": "NVIDIA release",
+    "motion": "zoom_out",
+    "id": "ch06_s007",
+    "start": 46.82,
+    "dur": 9.32,
+    "words_t": [
+      [
+        "In",
+        0.0
+      ],
+      [
+        "the",
+        0.24
+      ],
+      [
+        "quarter",
+        0.34
+      ],
+      [
+        "that",
+        0.56
+      ],
+      [
+        "ended",
+        0.82
+      ],
+      [
+        "in",
+        1.04
+      ],
+      [
+        "October",
+        1.22
+      ],
+      [
+        "2026,",
+        1.54
+      ],
+      [
+        "NVIDIA's",
+        3.12
+      ],
+      [
+        "revenue",
+        3.46
+      ],
+      [
+        "was",
+        3.76
+      ],
+      [
+        "one",
+        4.046
+      ],
+      [
+        "hundred",
+        4.331
+      ],
+      [
+        "and",
+        4.617
+      ],
+      [
+        "fifteen",
+        4.903
+      ],
+      [
+        "point",
+        5.189
+      ],
+      [
+        "eight",
+        5.474
+      ],
+      [
+        "billion",
+        5.76
+      ],
+      [
+        "dollars,",
+        6.25
+      ],
+      [
+        "up",
+        6.74
+      ],
+      [
+        "a",
+        6.983
+      ],
+      [
+        "hundred",
+        7.227
+      ],
+      [
+        "and",
+        7.47
+      ],
+      [
+        "three",
+        7.713
+      ],
+      [
+        "percent",
+        7.957
+      ],
+      [
+        "from",
+        8.2
+      ],
+      [
+        "a",
+        8.4
+      ],
+      [
+        "year",
+        8.5
+      ],
+      [
+        "earlier.",
+        8.64
+      ]
+    ]
+  },
+  {
+    "text": "Ninety-three percent of that came from one business: data centers, meaning AI chips and the systems around them.",
+    "type": "chart",
+    "chart": {
+      "kind": "donut",
+      "title": "Q3 FY27 revenue",
+      "x": [
+        "Data Center (93%)",
+        "Other"
+      ],
+      "y": [
+        107.6,
+        8.2
+      ],
+      "unit": "$B",
+      "highlight": 0
+    },
+    "source": "NVIDIA release",
+    "motion": "zoom_in",
+    "id": "ch06_s008",
+    "start": 56.14,
+    "dur": 7.02,
+    "words_t": [
+      [
+        "Ninety-three",
+        0.0
+      ],
+      [
+        "percent",
+        0.68
+      ],
+      [
+        "of",
+        1.36
+      ],
+      [
+        "that",
+        1.46
+      ],
+      [
+        "came",
+        1.66
+      ],
+      [
+        "from",
+        1.82
+      ],
+      [
+        "one",
+        2.02
+      ],
+      [
+        "business:",
+        2.24
+      ],
+      [
+        "data",
+        3.22
+      ],
+      [
+        "centers,",
+        3.38
+      ],
+      [
+        "meaning",
+        4.24
+      ],
+      [
+        "AI",
+        4.42
+      ],
+      [
+        "chips",
+        4.86
+      ],
+      [
+        "and",
+        5.18
+      ],
+      [
+        "the",
+        5.46
+      ],
+      [
+        "systems",
+        5.56
+      ],
+      [
+        "around",
+        5.9
+      ],
+      [
+        "them.",
+        6.24
+      ]
+    ]
+  },
+  {
+    "text": "To put the scale in perspective: for the whole fiscal year that ended in January 2026, NVIDIA's revenue was two hundred and fifteen point nine billion dollars.",
+    "type": "stat",
+    "stat": {
+      "value": "$215.9B",
+      "label": "revenue, full fiscal year ended Jan 2026"
+    },
+    "source": "NVIDIA release",
+    "motion": "pan_left",
+    "id": "ch06_s009",
+    "start": 63.16,
+    "dur": 10.0,
+    "words_t": [
+      [
+        "To",
+        0.0
+      ],
+      [
+        "put",
+        0.16
+      ],
+      [
+        "the",
+        0.28
+      ],
+      [
+        "scale",
+        0.42
+      ],
+      [
+        "in",
+        0.64
+      ],
+      [
+        "perspective:",
+        0.78
+      ],
+      [
+        "for",
+        1.84
+      ],
+      [
+        "the",
+        2.0
+      ],
+      [
+        "whole",
+        2.1
+      ],
+      [
+        "fiscal",
+        2.32
+      ],
+      [
+        "year",
+        2.58
+      ],
+      [
+        "that",
+        2.9
+      ],
+      [
+        "ended",
+        3.08
+      ],
+      [
+        "in",
+        3.3
+      ],
+      [
+        "January",
+        3.56
+      ],
+      [
+        "2026,",
+        4.0
+      ],
+      [
+        "NVIDIA's",
+        5.46
+      ],
+      [
+        "revenue",
+        5.86
+      ],
+      [
+        "was",
+        6.14
+      ],
+      [
+        "two",
+        6.446
+      ],
+      [
+        "hundred",
+        6.751
+      ],
+      [
+        "and",
+        7.057
+      ],
+      [
+        "fifteen",
+        7.363
+      ],
+      [
+        "point",
+        7.669
+      ],
+      [
+        "nine",
+        7.974
+      ],
+      [
+        "billion",
+        8.28
+      ],
+      [
+        "dollars.",
+        9.14
+      ]
+    ]
+  },
+  {
+    "text": "This single quarter was more than half of that entire year. And the company told investors to expect a hundred and thirty billion dollars next quarter.",
+    "type": "chart",
+    "chart": {
+      "kind": "bar",
+      "title": "NVIDIA quarterly revenue",
+      "x": [
+        "Q3 FY26",
+        "Q2 FY27",
+        "Q3 FY27",
+        "Q4 FY27 guide"
+      ],
+      "y": [
+        57.0,
+        96.2,
+        115.8,
+        130
+      ],
+      "unit": "$B",
+      "highlight": 3
+    },
+    "source": "NVIDIA releases",
+    "motion": "zoom_in",
+    "id": "ch06_s010",
+    "start": 73.16,
+    "dur": 8.28,
+    "words_t": [
+      [
+        "This",
+        0.0
+      ],
+      [
+        "single",
+        0.56
+      ],
+      [
+        "quarter",
+        0.86
+      ],
+      [
+        "was",
+        1.2
+      ],
+      [
+        "more",
+        1.44
+      ],
+      [
+        "than",
+        1.66
+      ],
+      [
+        "half",
+        1.82
+      ],
+      [
+        "of",
+        2.02
+      ],
+      [
+        "that",
+        2.16
+      ],
+      [
+        "entire",
+        2.34
+      ],
+      [
+        "year.",
+        2.68
+      ],
+      [
+        "And",
+        3.38
+      ],
+      [
+        "the",
+        3.54
+      ],
+      [
+        "company",
+        3.66
+      ],
+      [
+        "told",
+        3.88
+      ],
+      [
+        "investors",
+        4.2
+      ],
+      [
+        "to",
+        4.68
+      ],
+      [
+        "expect",
+        4.92
+      ],
+      [
+        "a",
+        5.164
+      ],
+      [
+        "hundred",
+        5.408
+      ],
+      [
+        "and",
+        5.652
+      ],
+      [
+        "thirty",
+        5.896
+      ],
+      [
+        "billion",
+        6.14
+      ],
+      [
+        "dollars",
+        6.42
+      ],
+      [
+        "next",
+        6.7
+      ],
+      [
+        "quarter.",
+        7.34
+      ]
+    ]
+  },
+  {
+    "text": "That figure includes an extra week in the period, and it assumes zero data-center compute sales to China.",
+    "type": "text_card",
+    "prompt": "Guidance assumes zero China data-center sales",
+    "motion": "zoom_out",
+    "source": "NVIDIA release",
+    "id": "ch06_s011",
+    "start": 81.44,
+    "dur": 5.94,
+    "words_t": [
+      [
+        "That",
+        0.0
+      ],
+      [
+        "figure",
+        0.24
+      ],
+      [
+        "includes",
+        0.46
+      ],
+      [
+        "an",
+        0.82
+      ],
+      [
+        "extra",
+        1.0
+      ],
+      [
+        "week",
+        1.36
+      ],
+      [
+        "in",
+        1.56
+      ],
+      [
+        "the",
+        1.7
+      ],
+      [
+        "period,",
+        1.8
+      ],
+      [
+        "and",
+        2.52
+      ],
+      [
+        "it",
+        2.66
+      ],
+      [
+        "assumes",
+        2.74
+      ],
+      [
+        "zero",
+        3.08
+      ],
+      [
+        "data-center",
+        3.61
+      ],
+      [
+        "compute",
+        4.14
+      ],
+      [
+        "sales",
+        4.46
+      ],
+      [
+        "to",
+        4.82
+      ],
+      [
+        "China.",
+        5.08
+      ]
+    ]
+  },
+  {
+    "text": "By Reuters' count, it was the seventeenth quarter in a row that NVIDIA beat Wall Street's revenue forecasts.",
+    "type": "stat",
+    "stat": {
+      "value": "17",
+      "label": "quarters in a row beating revenue forecasts"
+    },
+    "source": "Reuters",
+    "motion": "zoom_in",
+    "id": "ch06_s012",
+    "start": 87.38,
+    "dur": 6.16,
+    "words_t": [
+      [
+        "By",
+        0.0
+      ],
+      [
+        "Reuters'",
+        0.16
+      ],
+      [
+        "count,",
+        0.58
+      ],
+      [
+        "it",
+        1.2
+      ],
+      [
+        "was",
+        1.32
+      ],
+      [
+        "the",
+        1.42
+      ],
+      [
+        "seventeenth",
+        1.82
+      ],
+      [
+        "quarter",
+        2.22
+      ],
+      [
+        "in",
+        2.4
+      ],
+      [
+        "a",
+        2.6
+      ],
+      [
+        "row",
+        2.7
+      ],
+      [
+        "that",
+        2.86
+      ],
+      [
+        "NVIDIA",
+        3.06
+      ],
+      [
+        "beat",
+        3.36
+      ],
+      [
+        "Wall",
+        3.74
+      ],
+      [
+        "Street's",
+        4.08
+      ],
+      [
+        "revenue",
+        4.6
+      ],
+      [
+        "forecasts.",
+        4.82
+      ]
+    ]
+  },
+  {
+    "text": "Now the part that matters most. Gross margin is what's left from each sale after paying to make the product.",
+    "type": "stock",
+    "prompt": "electronics factory assembly",
+    "motion": "pan_right",
+    "id": "ch06_s013",
+    "start": 93.54,
+    "dur": 6.82,
+    "words_t": [
+      [
+        "Now",
+        0.0
+      ],
+      [
+        "the",
+        0.16
+      ],
+      [
+        "part",
+        0.28
+      ],
+      [
+        "that",
+        0.5
+      ],
+      [
+        "matters",
+        0.7
+      ],
+      [
+        "most.",
+        1.04
+      ],
+      [
+        "Gross",
+        2.32
+      ],
+      [
+        "margin",
+        2.32
+      ],
+      [
+        "is",
+        2.74
+      ],
+      [
+        "what's",
+        2.96
+      ],
+      [
+        "left",
+        3.22
+      ],
+      [
+        "from",
+        3.4
+      ],
+      [
+        "each",
+        3.62
+      ],
+      [
+        "sale",
+        3.82
+      ],
+      [
+        "after",
+        4.2
+      ],
+      [
+        "paying",
+        4.48
+      ],
+      [
+        "to",
+        4.76
+      ],
+      [
+        "make",
+        4.96
+      ],
+      [
+        "the",
+        5.1
+      ],
+      [
+        "product.",
+        5.26
+      ]
+    ]
+  },
+  {
+    "text": "NVIDIA's was seventy-four point eight percent. For every hundred dollars of chips it sells, it costs about twenty-five dollars to make them.",
+    "type": "stat",
+    "stat": {
+      "value": "74.8%",
+      "label": "gross margin · ~$25 cost per $100 of chips"
+    },
+    "source": "NVIDIA release",
+    "motion": "zoom_in",
+    "id": "ch06_s014",
+    "start": 100.36,
+    "dur": 7.16,
+    "words_t": [
+      [
+        "NVIDIA's",
+        0.0
+      ],
+      [
+        "was",
+        0.6
+      ],
+      [
+        "seventy-four",
+        0.928
+      ],
+      [
+        "point",
+        1.256
+      ],
+      [
+        "eight",
+        1.584
+      ],
+      [
+        "percent.",
+        1.912
+      ],
+      [
+        "For",
+        2.24
+      ],
+      [
+        "every",
+        2.78
+      ],
+      [
+        "hundred",
+        2.973
+      ],
+      [
+        "dollars",
+        3.167
+      ],
+      [
+        "of",
+        3.36
+      ],
+      [
+        "chips",
+        3.82
+      ],
+      [
+        "it",
+        4.0
+      ],
+      [
+        "sells,",
+        4.24
+      ],
+      [
+        "it",
+        4.86
+      ],
+      [
+        "costs",
+        5.04
+      ],
+      [
+        "about",
+        5.28
+      ],
+      [
+        "twenty-five",
+        5.573
+      ],
+      [
+        "dollars",
+        5.867
+      ],
+      [
+        "to",
+        6.16
+      ],
+      [
+        "make",
+        6.72
+      ],
+      [
+        "them.",
+        6.92
+      ]
+    ]
+  },
+  {
+    "text": "And the cost of running the rest of the company, meaning research, sales and admin, was nine point two billion dollars.",
+    "type": "stock",
+    "prompt": "corporate office building",
+    "motion": "pan_left",
+    "id": "ch06_s015",
+    "start": 107.52,
+    "dur": 7.34,
+    "words_t": [
+      [
+        "And",
+        0.0
+      ],
+      [
+        "the",
+        0.6
+      ],
+      [
+        "cost",
+        0.7
+      ],
+      [
+        "of",
+        0.96
+      ],
+      [
+        "running",
+        1.14
+      ],
+      [
+        "the",
+        1.3
+      ],
+      [
+        "rest",
+        1.5
+      ],
+      [
+        "of",
+        1.66
+      ],
+      [
+        "the",
+        1.8
+      ],
+      [
+        "company,",
+        1.9
+      ],
+      [
+        "meaning",
+        2.56
+      ],
+      [
+        "research,",
+        2.74
+      ],
+      [
+        "sales",
+        4.02
+      ],
+      [
+        "and",
+        4.02
+      ],
+      [
+        "admin,",
+        4.24
+      ],
+      [
+        "was",
+        5.02
+      ],
+      [
+        "nine",
+        5.285
+      ],
+      [
+        "point",
+        5.55
+      ],
+      [
+        "two",
+        5.815
+      ],
+      [
+        "billion",
+        6.08
+      ],
+      [
+        "dollars.",
+        6.71
+      ]
+    ]
+  },
+  {
+    "text": "That sounds like a lot until you see it's only about eight percent of revenue.",
+    "type": "stat",
+    "stat": {
+      "value": "~8%",
+      "label": "operating expenses ($9.2B) as share of revenue"
+    },
+    "source": "NVIDIA release; our arithmetic",
+    "motion": "zoom_out",
+    "id": "ch06_s016",
+    "start": 114.86,
+    "dur": 4.3,
+    "words_t": [
+      [
+        "That",
+        0.0
+      ],
+      [
+        "sounds",
+        0.36
+      ],
+      [
+        "like",
+        0.68
+      ],
+      [
+        "a",
+        0.86
+      ],
+      [
+        "lot",
+        1.02
+      ],
+      [
+        "until",
+        1.24
+      ],
+      [
+        "you",
+        1.5
+      ],
+      [
+        "see",
+        1.62
+      ],
+      [
+        "it's",
+        1.78
+      ],
+      [
+        "only",
+        1.94
+      ],
+      [
+        "about",
+        2.14
+      ],
+      [
+        "eight",
+        2.433
+      ],
+      [
+        "percent",
+        2.727
+      ],
+      [
+        "of",
+        3.02
+      ],
+      [
+        "revenue.",
+        3.2
+      ]
+    ]
+  },
+  {
+    "text": "So after everything, NVIDIA's net income for the quarter was sixty-five point three billion dollars.",
+    "type": "chart",
+    "chart": {
+      "kind": "bar",
+      "title": "From revenue to net income, Q3 FY27",
+      "x": [
+        "Revenue",
+        "Cost of revenue",
+        "Operating expenses",
+        "Net income"
+      ],
+      "y": [
+        115.8,
+        29.2,
+        9.2,
+        65.3
+      ],
+      "unit": "$B",
+      "highlight": 3
+    },
+    "source": "NVIDIA release; our arithmetic",
+    "motion": "zoom_in",
+    "id": "ch06_s017",
+    "start": 119.16,
+    "dur": 6.14,
+    "words_t": [
+      [
+        "So",
+        0.0
+      ],
+      [
+        "after",
+        0.1
+      ],
+      [
+        "everything,",
+        0.34
+      ],
+      [
+        "NVIDIA's",
+        1.16
+      ],
+      [
+        "net",
+        1.5
+      ],
+      [
+        "income",
+        1.66
+      ],
+      [
+        "for",
+        2.06
+      ],
+      [
+        "the",
+        2.28
+      ],
+      [
+        "quarter",
+        2.4
+      ],
+      [
+        "was",
+        2.64
+      ],
+      [
+        "sixty-five",
+        3.035
+      ],
+      [
+        "point",
+        3.43
+      ],
+      [
+        "three",
+        3.825
+      ],
+      [
+        "billion",
+        4.22
+      ],
+      [
+        "dollars.",
+        5.18
+      ]
+    ]
+  },
+  {
+    "text": "Divide that by revenue and you get the number I mentioned at the start: NVIDIA kept about fifty-six cents of profit from every dollar it sold.",
+    "type": "stat",
+    "stat": {
+      "value": "56¢",
+      "label": "profit per $1 of revenue"
+    },
+    "source": "NVIDIA release; our arithmetic",
+    "motion": "zoom_in",
+    "id": "ch06_s018",
+    "start": 125.3,
+    "dur": 8.0,
+    "words_t": [
+      [
+        "Divide",
+        0.0
+      ],
+      [
+        "that",
+        0.52
+      ],
+      [
+        "by",
+        0.76
+      ],
+      [
+        "revenue",
+        0.98
+      ],
+      [
+        "and",
+        1.34
+      ],
+      [
+        "you",
+        1.56
+      ],
+      [
+        "get",
+        1.66
+      ],
+      [
+        "the",
+        1.8
+      ],
+      [
+        "number",
+        1.94
+      ],
+      [
+        "I",
+        2.08
+      ],
+      [
+        "mentioned",
+        2.3
+      ],
+      [
+        "at",
+        2.56
+      ],
+      [
+        "the",
+        2.78
+      ],
+      [
+        "start:",
+        2.9
+      ],
+      [
+        "NVIDIA",
+        3.72
+      ],
+      [
+        "kept",
+        4.06
+      ],
+      [
+        "about",
+        4.38
+      ],
+      [
+        "fifty-six",
+        4.75
+      ],
+      [
+        "cents",
+        5.12
+      ],
+      [
+        "of",
+        5.48
+      ],
+      [
+        "profit",
+        5.7
+      ],
+      [
+        "from",
+        6.02
+      ],
+      [
+        "every",
+        6.24
+      ],
+      [
+        "dollar",
+        6.56
+      ],
+      [
+        "it",
+        6.82
+      ],
+      [
+        "sold.",
+        7.06
+      ]
+    ]
+  },
+  {
+    "text": "For a company that makes physical hardware, that's extraordinary. And it's a direct result of the CUDA bet. When your customers can't easily switch, you set the price.",
+    "type": "stock",
+    "prompt": "microchip production line",
+    "motion": "pan_right",
+    "id": "ch06_s019",
+    "start": 133.3,
+    "dur": 9.46,
+    "words_t": [
+      [
+        "For",
+        0.0
+      ],
+      [
+        "a",
+        0.16
+      ],
+      [
+        "company",
+        0.3
+      ],
+      [
+        "that",
+        0.48
+      ],
+      [
+        "makes",
+        0.72
+      ],
+      [
+        "physical",
+        0.96
+      ],
+      [
+        "hardware,",
+        1.36
+      ],
+      [
+        "that's",
+        2.04
+      ],
+      [
+        "extraordinary.",
+        2.2
+      ],
+      [
+        "And",
+        3.26
+      ],
+      [
+        "it's",
+        3.48
+      ],
+      [
+        "a",
+        3.62
+      ],
+      [
+        "direct",
+        3.68
+      ],
+      [
+        "result",
+        3.98
+      ],
+      [
+        "of",
+        4.4
+      ],
+      [
+        "the",
+        4.58
+      ],
+      [
+        "CUDA",
+        4.74
+      ],
+      [
+        "bet.",
+        5.3
+      ],
+      [
+        "When",
+        6.06
+      ],
+      [
+        "your",
+        6.16
+      ],
+      [
+        "customers",
+        6.3
+      ],
+      [
+        "can't",
+        6.72
+      ],
+      [
+        "easily",
+        7.18
+      ],
+      [
+        "switch,",
+        7.52
+      ],
+      [
+        "you",
+        8.08
+      ],
+      [
+        "set",
+        8.22
+      ],
+      [
+        "the",
+        8.4
+      ],
+      [
+        "price.",
+        8.56
+      ]
+    ]
+  },
+  {
+    "text": "So what does NVIDIA do with all that cash? A lot of it goes back to shareholders.",
+    "type": "stock",
+    "prompt": "money counting machine",
+    "motion": "zoom_in",
+    "id": "ch06_s020",
+    "start": 142.76,
+    "dur": 5.48,
+    "words_t": [
+      [
+        "So",
+        0.0
+      ],
+      [
+        "what",
+        0.18
+      ],
+      [
+        "does",
+        0.36
+      ],
+      [
+        "NVIDIA",
+        0.58
+      ],
+      [
+        "do",
+        0.84
+      ],
+      [
+        "with",
+        1.18
+      ],
+      [
+        "all",
+        1.34
+      ],
+      [
+        "that",
+        1.52
+      ],
+      [
+        "cash?",
+        1.76
+      ],
+      [
+        "A",
+        2.56
+      ],
+      [
+        "lot",
+        2.68
+      ],
+      [
+        "of",
+        2.78
+      ],
+      [
+        "it",
+        2.88
+      ],
+      [
+        "goes",
+        2.98
+      ],
+      [
+        "back",
+        3.12
+      ],
+      [
+        "to",
+        3.38
+      ],
+      [
+        "shareholders.",
+        3.62
+      ]
+    ]
+  },
+  {
+    "text": "In that one quarter, NVIDIA returned twenty-eight point one billion dollars through buybacks and dividends, and it still had about two hundred and twenty-seven billion dollars left under its buyback authorization.",
+    "type": "stat",
+    "stat": {
+      "value": "$28.1B",
+      "label": "returned to shareholders in one quarter · ~$227B buyback authorization left"
+    },
+    "source": "NVIDIA release",
+    "motion": "zoom_out",
+    "id": "ch06_s021",
+    "start": 148.24,
+    "dur": 10.96,
+    "words_t": [
+      [
+        "In",
+        0.0
+      ],
+      [
+        "that",
+        0.2
+      ],
+      [
+        "one",
+        0.36
+      ],
+      [
+        "quarter,",
+        0.6
+      ],
+      [
+        "NVIDIA",
+        1.46
+      ],
+      [
+        "returned",
+        1.7
+      ],
+      [
+        "twenty-eight",
+        2.07
+      ],
+      [
+        "point",
+        2.44
+      ],
+      [
+        "one",
+        2.81
+      ],
+      [
+        "billion",
+        3.18
+      ],
+      [
+        "dollars",
+        3.35
+      ],
+      [
+        "through",
+        3.52
+      ],
+      [
+        "buybacks",
+        4.12
+      ],
+      [
+        "and",
+        4.56
+      ],
+      [
+        "dividends,",
+        4.84
+      ],
+      [
+        "and",
+        5.66
+      ],
+      [
+        "it",
+        5.84
+      ],
+      [
+        "still",
+        5.94
+      ],
+      [
+        "had",
+        6.12
+      ],
+      [
+        "about",
+        6.28
+      ],
+      [
+        "two",
+        6.516
+      ],
+      [
+        "hundred",
+        6.752
+      ],
+      [
+        "and",
+        6.988
+      ],
+      [
+        "twenty-seven",
+        7.224
+      ],
+      [
+        "billion",
+        7.46
+      ],
+      [
+        "dollars",
+        7.86
+      ],
+      [
+        "left",
+        8.26
+      ],
+      [
+        "under",
+        8.88
+      ],
+      [
+        "its",
+        9.14
+      ],
+      [
+        "buyback",
+        9.3
+      ],
+      [
+        "authorization.",
+        9.66
+      ]
+    ]
+  },
+  {
+    "text": "One more detail shows how tightly Huang's fortune is tied to all this. Before the IPO, he owned about twelve point eight percent of NVIDIA.",
+    "type": "stock",
+    "prompt": "stock ticker board",
+    "motion": "pan_left",
+    "id": "ch06_s022",
+    "start": 159.2,
+    "dur": 8.48,
+    "words_t": [
+      [
+        "One",
+        0.0
+      ],
+      [
+        "more",
+        0.24
+      ],
+      [
+        "detail",
+        0.44
+      ],
+      [
+        "shows",
+        0.84
+      ],
+      [
+        "how",
+        1.2
+      ],
+      [
+        "tightly",
+        1.46
+      ],
+      [
+        "Huang's",
+        1.8
+      ],
+      [
+        "fortune",
+        2.32
+      ],
+      [
+        "is",
+        2.56
+      ],
+      [
+        "tied",
+        2.8
+      ],
+      [
+        "to",
+        3.02
+      ],
+      [
+        "all",
+        3.2
+      ],
+      [
+        "this.",
+        3.38
+      ],
+      [
+        "Before",
+        3.64
+      ],
+      [
+        "the",
+        4.36
+      ],
+      [
+        "IPO,",
+        4.52
+      ],
+      [
+        "he",
+        5.62
+      ],
+      [
+        "owned",
+        5.66
+      ],
+      [
+        "about",
+        5.84
+      ],
+      [
+        "twelve",
+        6.12
+      ],
+      [
+        "point",
+        6.4
+      ],
+      [
+        "eight",
+        6.68
+      ],
+      [
+        "percent",
+        6.96
+      ],
+      [
+        "of",
+        7.24
+      ],
+      [
+        "NVIDIA.",
+        7.38
+      ]
+    ]
+  },
+  {
+    "text": "Years of dilution and share sales cut that to around three and a half percent.",
+    "type": "chart",
+    "chart": {
+      "kind": "bar",
+      "title": "Huang's NVIDIA ownership",
+      "x": [
+        "Before IPO",
+        "Today"
+      ],
+      "y": [
+        12.8,
+        3.5
+      ],
+      "unit": "%",
+      "highlight": 1
+    },
+    "source": "Bloomberg; NVIDIA proxy",
+    "motion": "zoom_in",
+    "id": "ch06_s023",
+    "start": 167.68,
+    "dur": 5.0,
+    "words_t": [
+      [
+        "Years",
+        0.0
+      ],
+      [
+        "of",
+        0.34
+      ],
+      [
+        "dilution",
+        0.54
+      ],
+      [
+        "and",
+        1.02
+      ],
+      [
+        "share",
+        1.26
+      ],
+      [
+        "sales",
+        1.46
+      ],
+      [
+        "cut",
+        1.9
+      ],
+      [
+        "that",
+        2.18
+      ],
+      [
+        "to",
+        2.4
+      ],
+      [
+        "around",
+        2.56
+      ],
+      [
+        "three",
+        2.967
+      ],
+      [
+        "and",
+        3.373
+      ],
+      [
+        "a",
+        3.78
+      ],
+      [
+        "half",
+        4.187
+      ],
+      [
+        "percent.",
+        4.593
+      ]
+    ]
+  },
+  {
+    "text": "Even so, in September 2026 Forbes put his fortune at close to two hundred billion dollars.",
+    "type": "stat",
+    "stat": {
+      "value": "~$200B",
+      "label": "Huang's net worth, September 2026"
+    },
+    "source": "Forbes",
+    "motion": "zoom_out",
+    "id": "ch06_s024",
+    "start": 172.68,
+    "dur": 5.64,
+    "words_t": [
+      [
+        "Even",
+        0.0
+      ],
+      [
+        "so,",
+        0.48
+      ],
+      [
+        "in",
+        0.86
+      ],
+      [
+        "September",
+        0.96
+      ],
+      [
+        "2026",
+        1.28
+      ],
+      [
+        "Forbes",
+        2.38
+      ],
+      [
+        "put",
+        2.5
+      ],
+      [
+        "his",
+        2.74
+      ],
+      [
+        "fortune",
+        2.9
+      ],
+      [
+        "at",
+        3.16
+      ],
+      [
+        "close",
+        3.38
+      ],
+      [
+        "to",
+        3.58
+      ],
+      [
+        "two",
+        3.82
+      ],
+      [
+        "hundred",
+        4.06
+      ],
+      [
+        "billion",
+        4.3
+      ],
+      [
+        "dollars.",
+        4.97
+      ]
+    ]
+  },
+  {
+    "text": "Almost all his wealth is NVIDIA stock. When the stock moves, he moves with it.",
+    "type": "stock",
+    "prompt": "stock chart screen",
+    "motion": "pan_right",
+    "id": "ch06_s025",
+    "start": 178.32,
+    "dur": 4.78,
+    "words_t": [
+      [
+        "Almost",
+        0.0
+      ],
+      [
+        "all",
+        0.38
+      ],
+      [
+        "his",
+        0.6
+      ],
+      [
+        "wealth",
+        0.74
+      ],
+      [
+        "is",
+        0.96
+      ],
+      [
+        "NVIDIA",
+        1.2
+      ],
+      [
+        "stock.",
+        1.6
+      ],
+      [
+        "When",
+        2.58
+      ],
+      [
+        "the",
+        2.68
+      ],
+      [
+        "stock",
+        2.82
+      ],
+      [
+        "moves,",
+        3.06
+      ],
+      [
+        "he",
+        3.64
+      ],
+      [
+        "moves",
+        3.76
+      ],
+      [
+        "with",
+        4.0
+      ],
+      [
+        "it.",
+        4.22
+      ]
+    ]
+  },
+  {
+    "text": "But a machine this profitable has a weak spot, and it's hiding in plain sight.",
+    "type": "text_card",
+    "prompt": "A weak spot, hiding in plain sight",
+    "motion": "zoom_in",
+    "id": "ch06_s026",
+    "start": 183.1,
+    "dur": 4.28,
+    "words_t": [
+      [
+        "But",
+        0.0
+      ],
+      [
+        "a",
+        0.18
+      ],
+      [
+        "machine",
+        0.3
+      ],
+      [
+        "this",
+        0.56
+      ],
+      [
+        "profitable",
+        0.8
+      ],
+      [
+        "has",
+        1.2
+      ],
+      [
+        "a",
+        1.54
+      ],
+      [
+        "weak",
+        1.7
+      ],
+      [
+        "spot,",
+        1.86
+      ],
+      [
+        "and",
+        2.3
+      ],
+      [
+        "it's",
+        2.58
+      ],
+      [
+        "hiding",
+        2.74
+      ],
+      [
+        "in",
+        2.96
+      ],
+      [
+        "plain",
+        3.16
+      ],
+      [
+        "sight.",
+        3.36
+      ]
+    ]
+  },
+  {
+    "text": "To see it, you need to ask a simple question: who exactly is buying all these chips, and where is their money coming from?",
+    "type": "text_card",
+    "prompt": "Who's buying? With whose money?",
+    "motion": "zoom_in",
+    "id": "ch06_s027",
+    "start": 187.38,
+    "dur": 6.44,
+    "words_t": [
+      [
+        "To",
+        0.0
+      ],
+      [
+        "see",
+        0.12
+      ],
+      [
+        "it,",
+        0.34
+      ],
+      [
+        "you",
+        0.52
+      ],
+      [
+        "need",
+        0.62
+      ],
+      [
+        "to",
+        0.76
+      ],
+      [
+        "ask",
+        0.9
+      ],
+      [
+        "a",
+        1.06
+      ],
+      [
+        "simple",
+        1.24
+      ],
+      [
+        "question:",
+        1.5
+      ],
+      [
+        "who",
+        2.32
+      ],
+      [
+        "exactly",
+        2.5
+      ],
+      [
+        "is",
+        2.9
+      ],
+      [
+        "buying",
+        3.22
+      ],
+      [
+        "all",
+        3.48
+      ],
+      [
+        "these",
+        3.78
+      ],
+      [
+        "chips,",
+        4.0
+      ],
+      [
+        "and",
+        4.26
+      ],
+      [
+        "where",
+        4.54
+      ],
+      [
+        "is",
+        4.74
+      ],
+      [
+        "their",
+        4.88
+      ],
+      [
+        "money",
+        5.04
+      ],
+      [
+        "coming",
+        5.28
+      ],
+      [
+        "from?",
+        5.64
+      ]
+    ]
+  },
+  {
+    "text": "The answer to the first part is a short list of giants.",
+    "type": "stock",
+    "prompt": "hyperscale data center aerial",
+    "motion": "pan_left",
+    "id": "ch06_s028",
+    "start": 193.82,
+    "dur": 3.9,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "answer",
+        0.14
+      ],
+      [
+        "to",
+        0.38
+      ],
+      [
+        "the",
+        0.58
+      ],
+      [
+        "first",
+        0.7
+      ],
+      [
+        "part",
+        0.92
+      ],
+      [
+        "is",
+        1.22
+      ],
+      [
+        "a",
+        1.36
+      ],
+      [
+        "short",
+        1.52
+      ],
+      [
+        "list",
+        1.74
+      ],
+      [
+        "of",
+        1.94
+      ],
+      [
+        "giants.",
+        2.16
+      ]
+    ]
+  },
+  {
+    "text": "In that same quarter, roughly sixty billion dollars of NVIDIA's data-center revenue came from the hyperscalers, the huge cloud providers.",
+    "type": "chart",
+    "chart": {
+      "kind": "bar",
+      "title": "Data Center revenue by buyer, Q3 FY27",
+      "x": [
+        "Hyperscalers",
+        "AI clouds, industrial, enterprise"
+      ],
+      "y": [
+        60.1,
+        47.5
+      ],
+      "unit": "$B",
+      "highlight": 0
+    },
+    "source": "NVIDIA CFO commentary via filing",
+    "motion": "zoom_in",
+    "id": "ch06_s029",
+    "start": 197.72,
+    "dur": 9.52,
+    "words_t": [
+      [
+        "In",
+        0.0
+      ],
+      [
+        "that",
+        0.04
+      ],
+      [
+        "same",
+        0.26
+      ],
+      [
+        "quarter,",
+        0.56
+      ],
+      [
+        "roughly",
+        1.52
+      ],
+      [
+        "sixty",
+        1.91
+      ],
+      [
+        "billion",
+        2.3
+      ],
+      [
+        "dollars",
+        2.49
+      ],
+      [
+        "of",
+        2.68
+      ],
+      [
+        "NVIDIA's",
+        3.36
+      ],
+      [
+        "data-center",
+        3.91
+      ],
+      [
+        "revenue",
+        4.46
+      ],
+      [
+        "came",
+        4.86
+      ],
+      [
+        "from",
+        5.2
+      ],
+      [
+        "the",
+        5.44
+      ],
+      [
+        "hyperscalers,",
+        5.56
+      ],
+      [
+        "the",
+        6.8
+      ],
+      [
+        "huge",
+        6.9
+      ],
+      [
+        "cloud",
+        7.26
+      ],
+      [
+        "providers.",
+        7.62
+      ]
+    ]
+  },
+  {
+    "text": "A handful of companies account for a very large share of the money.",
+    "type": "stock",
+    "prompt": "cloud server room",
+    "motion": "pan_right",
+    "id": "ch06_s030",
+    "start": 207.24,
+    "dur": 3.56,
+    "words_t": [
+      [
+        "A",
+        0.0
+      ],
+      [
+        "handful",
+        0.14
+      ],
+      [
+        "of",
+        0.4
+      ],
+      [
+        "companies",
+        0.64
+      ],
+      [
+        "account",
+        1.0
+      ],
+      [
+        "for",
+        1.36
+      ],
+      [
+        "a",
+        1.58
+      ],
+      [
+        "very",
+        1.66
+      ],
+      [
+        "large",
+        1.88
+      ],
+      [
+        "share",
+        2.24
+      ],
+      [
+        "of",
+        2.52
+      ],
+      [
+        "the",
+        2.68
+      ],
+      [
+        "money.",
+        2.78
+      ]
+    ]
+  },
+  {
+    "text": "The rest, about forty-seven and a half billion, came from a newer group: specialist AI cloud companies, industrial firms and enterprises.",
+    "type": "chart",
+    "chart": {
+      "kind": "donut",
+      "title": "Data Center revenue by buyer, Q3 FY27",
+      "x": [
+        "Hyperscalers",
+        "AI clouds, industrial, enterprise"
+      ],
+      "y": [
+        60.1,
+        47.5
+      ],
+      "unit": "$B",
+      "highlight": 1
+    },
+    "source": "NVIDIA CFO commentary via filing",
+    "motion": "zoom_out",
+    "id": "ch06_s031",
+    "start": 210.8,
+    "dur": 8.44,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "rest,",
+        0.18
+      ],
+      [
+        "about",
+        0.7
+      ],
+      [
+        "forty-seven",
+        0.944
+      ],
+      [
+        "and",
+        1.188
+      ],
+      [
+        "a",
+        1.432
+      ],
+      [
+        "half",
+        1.676
+      ],
+      [
+        "billion,",
+        1.92
+      ],
+      [
+        "came",
+        2.48
+      ],
+      [
+        "from",
+        2.74
+      ],
+      [
+        "a",
+        2.92
+      ],
+      [
+        "newer",
+        3.06
+      ],
+      [
+        "group:",
+        3.22
+      ],
+      [
+        "specialist",
+        4.44
+      ],
+      [
+        "AI",
+        4.44
+      ],
+      [
+        "cloud",
+        4.96
+      ],
+      [
+        "companies,",
+        5.34
+      ],
+      [
+        "industrial",
+        6.08
+      ],
+      [
+        "firms",
+        6.42
+      ],
+      [
+        "and",
+        6.96
+      ],
+      [
+        "enterprises.",
+        7.22
+      ]
+    ]
+  },
+  {
+    "text": "Measured in dollars of growth, that newer group was actually growing faster than the hyperscalers.",
+    "type": "text_card",
+    "prompt": "Newer buyers, growing faster",
+    "motion": "zoom_in",
+    "id": "ch06_s032",
+    "start": 219.24,
+    "dur": 5.28,
+    "words_t": [
+      [
+        "Measured",
+        0.0
+      ],
+      [
+        "in",
+        0.26
+      ],
+      [
+        "dollars",
+        0.54
+      ],
+      [
+        "of",
+        0.8
+      ],
+      [
+        "growth,",
+        1.06
+      ],
+      [
+        "that",
+        1.38
+      ],
+      [
+        "newer",
+        1.72
+      ],
+      [
+        "group",
+        1.96
+      ],
+      [
+        "was",
+        2.24
+      ],
+      [
+        "actually",
+        2.4
+      ],
+      [
+        "growing",
+        2.84
+      ],
+      [
+        "faster",
+        3.16
+      ],
+      [
+        "than",
+        3.56
+      ],
+      [
+        "the",
+        3.84
+      ],
+      [
+        "hyperscalers.",
+        4.0
+      ]
+    ]
+  },
+  {
+    "text": "The second part is more uncomfortable. Many of the newer AI companies buying NVIDIA's chips are losing money.",
+    "type": "stock",
+    "prompt": "empty startup office",
+    "motion": "pan_left",
+    "id": "ch06_s033",
+    "start": 224.52,
+    "dur": 7.22,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "second",
+        0.2
+      ],
+      [
+        "part",
+        0.44
+      ],
+      [
+        "is",
+        0.74
+      ],
+      [
+        "more",
+        0.88
+      ],
+      [
+        "uncomfortable.",
+        1.1
+      ],
+      [
+        "Many",
+        2.42
+      ],
+      [
+        "of",
+        2.52
+      ],
+      [
+        "the",
+        2.66
+      ],
+      [
+        "newer",
+        2.78
+      ],
+      [
+        "AI",
+        3.02
+      ],
+      [
+        "companies",
+        3.4
+      ],
+      [
+        "buying",
+        3.84
+      ],
+      [
+        "NVIDIA's",
+        4.28
+      ],
+      [
+        "chips",
+        4.9
+      ],
+      [
+        "are",
+        5.08
+      ],
+      [
+        "losing",
+        5.34
+      ],
+      [
+        "money.",
+        5.58
+      ]
+    ]
+  },
+  {
+    "text": "To keep building, they need financing, and increasingly some of that support has come from NVIDIA itself.",
+    "type": "text_card",
+    "prompt": "NVIDIA invests → customer buys NVIDIA chips",
+    "motion": "zoom_in",
+    "id": "ch06_s034",
+    "start": 231.74,
+    "dur": 6.0,
+    "words_t": [
+      [
+        "To",
+        0.0
+      ],
+      [
+        "keep",
+        0.14
+      ],
+      [
+        "building,",
+        0.32
+      ],
+      [
+        "they",
+        1.06
+      ],
+      [
+        "need",
+        1.16
+      ],
+      [
+        "financing,",
+        1.34
+      ],
+      [
+        "and",
+        1.88
+      ],
+      [
+        "increasingly",
+        2.36
+      ],
+      [
+        "some",
+        2.8
+      ],
+      [
+        "of",
+        3.14
+      ],
+      [
+        "that",
+        3.26
+      ],
+      [
+        "support",
+        3.42
+      ],
+      [
+        "has",
+        3.8
+      ],
+      [
+        "come",
+        4.0
+      ],
+      [
+        "from",
+        4.24
+      ],
+      [
+        "NVIDIA",
+        4.44
+      ],
+      [
+        "itself.",
+        4.78
+      ]
+    ]
+  },
+  {
+    "text": "In September 2025, NVIDIA announced it would invest up to a hundred billion dollars in OpenAI.",
+    "type": "stat",
+    "stat": {
+      "value": "up to $100B",
+      "label": "NVIDIA's planned investment in OpenAI, Sept 2025"
+    },
+    "source": "NVIDIA announcement",
+    "motion": "zoom_out",
+    "id": "ch06_s035",
+    "start": 237.74,
+    "dur": 6.22,
+    "words_t": [
+      [
+        "In",
+        0.0
+      ],
+      [
+        "September",
+        0.14
+      ],
+      [
+        "2025,",
+        0.46
+      ],
+      [
+        "NVIDIA",
+        1.98
+      ],
+      [
+        "announced",
+        2.22
+      ],
+      [
+        "it",
+        2.6
+      ],
+      [
+        "would",
+        2.76
+      ],
+      [
+        "invest",
+        2.86
+      ],
+      [
+        "up",
+        3.16
+      ],
+      [
+        "to",
+        3.34
+      ],
+      [
+        "a",
+        3.52
+      ],
+      [
+        "hundred",
+        3.7
+      ],
+      [
+        "billion",
+        3.88
+      ],
+      [
+        "dollars",
+        4.06
+      ],
+      [
+        "in",
+        4.24
+      ],
+      [
+        "OpenAI.",
+        5.23
+      ]
+    ]
+  },
+  {
+    "text": "In 2026, according to the Wall Street Journal, it held talks about guaranteeing a reported two hundred and fifty billion dollars of financing for an OpenAI data-center project.",
+    "type": "stat",
+    "stat": {
+      "value": "$250B",
+      "label": "reported financing guarantee under discussion (talks)"
+    },
+    "source": "Wall Street Journal",
+    "motion": "zoom_in",
+    "id": "ch06_s036",
+    "start": 243.96,
+    "dur": 10.9,
+    "words_t": [
+      [
+        "In",
+        0.0
+      ],
+      [
+        "2026,",
+        0.18
+      ],
+      [
+        "according",
+        1.36
+      ],
+      [
+        "to",
+        1.6
+      ],
+      [
+        "the",
+        1.84
+      ],
+      [
+        "Wall",
+        1.94
+      ],
+      [
+        "Street",
+        2.14
+      ],
+      [
+        "Journal,",
+        2.46
+      ],
+      [
+        "it",
+        2.86
+      ],
+      [
+        "held",
+        3.38
+      ],
+      [
+        "talks",
+        3.58
+      ],
+      [
+        "about",
+        3.94
+      ],
+      [
+        "guaranteeing",
+        4.24
+      ],
+      [
+        "a",
+        4.72
+      ],
+      [
+        "reported",
+        4.92
+      ],
+      [
+        "two",
+        5.148
+      ],
+      [
+        "hundred",
+        5.376
+      ],
+      [
+        "and",
+        5.604
+      ],
+      [
+        "fifty",
+        5.832
+      ],
+      [
+        "billion",
+        6.06
+      ],
+      [
+        "dollars",
+        6.47
+      ],
+      [
+        "of",
+        6.88
+      ],
+      [
+        "financing",
+        7.46
+      ],
+      [
+        "for",
+        7.84
+      ],
+      [
+        "an",
+        8.28
+      ],
+      [
+        "OpenAI",
+        8.707
+      ],
+      [
+        "data-center",
+        9.133
+      ],
+      [
+        "project.",
+        9.56
+      ]
+    ]
+  },
+  {
+    "text": "NVIDIA has also taken stakes in customers like CoreWeave.",
+    "type": "stock",
+    "prompt": "data center construction",
+    "motion": "pan_right",
+    "id": "ch06_s037",
+    "start": 254.86,
+    "dur": 4.7,
+    "words_t": [
+      [
+        "NVIDIA",
+        0.0
+      ],
+      [
+        "has",
+        0.18
+      ],
+      [
+        "also",
+        0.52
+      ],
+      [
+        "taken",
+        0.86
+      ],
+      [
+        "stakes",
+        1.12
+      ],
+      [
+        "in",
+        1.54
+      ],
+      [
+        "customers",
+        1.8
+      ],
+      [
+        "like",
+        2.24
+      ],
+      [
+        "CoreWeave.",
+        2.56
+      ]
+    ]
+  },
+  {
+    "text": "Critics call this circular financing: you buy from me, I invest in you. It can make demand look stronger than end-user appetite really is.",
+    "type": "text_card",
+    "prompt": "Circular financing: critics vs NVIDIA's position",
+    "motion": "zoom_in",
+    "id": "ch06_s038",
+    "start": 259.56,
+    "dur": 7.84,
+    "words_t": [
+      [
+        "Critics",
+        0.0
+      ],
+      [
+        "call",
+        0.0
+      ],
+      [
+        "this",
+        0.32
+      ],
+      [
+        "circular",
+        0.5
+      ],
+      [
+        "financing:",
+        0.86
+      ],
+      [
+        "you",
+        1.98
+      ],
+      [
+        "buy",
+        2.06
+      ],
+      [
+        "from",
+        2.24
+      ],
+      [
+        "me,",
+        2.44
+      ],
+      [
+        "I",
+        2.68
+      ],
+      [
+        "invest",
+        2.78
+      ],
+      [
+        "in",
+        3.1
+      ],
+      [
+        "you.",
+        3.4
+      ],
+      [
+        "It",
+        3.98
+      ],
+      [
+        "can",
+        4.06
+      ],
+      [
+        "make",
+        4.18
+      ],
+      [
+        "demand",
+        4.34
+      ],
+      [
+        "look",
+        4.7
+      ],
+      [
+        "stronger",
+        4.92
+      ],
+      [
+        "than",
+        5.34
+      ],
+      [
+        "end-user",
+        5.7
+      ],
+      [
+        "appetite",
+        6.06
+      ],
+      [
+        "really",
+        6.5
+      ],
+      [
+        "is.",
+        6.84
+      ]
+    ]
+  },
+  {
+    "text": "In mid-2026, the price of insuring NVIDIA's own bonds against default hit a record.",
+    "type": "stock",
+    "prompt": "financial trading screens",
+    "motion": "pan_left",
+    "id": "ch06_s039",
+    "start": 267.4,
+    "dur": 5.66,
+    "words_t": [
+      [
+        "In",
+        0.0
+      ],
+      [
+        "mid-2026,",
+        0.75
+      ],
+      [
+        "the",
+        1.5
+      ],
+      [
+        "price",
+        1.52
+      ],
+      [
+        "of",
+        1.74
+      ],
+      [
+        "insuring",
+        2.02
+      ],
+      [
+        "NVIDIA's",
+        2.3
+      ],
+      [
+        "own",
+        2.92
+      ],
+      [
+        "bonds",
+        3.14
+      ],
+      [
+        "against",
+        3.5
+      ],
+      [
+        "default",
+        3.76
+      ],
+      [
+        "hit",
+        4.18
+      ],
+      [
+        "a",
+        4.44
+      ],
+      [
+        "record.",
+        4.54
+      ]
+    ]
+  },
+  {
+    "text": "Huang has called the circularity charge \"ridiculous\", and NVIDIA has said it doesn't rely on vendor financing to grow revenue.",
+    "type": "quote",
+    "quote": {
+      "text": "Ridiculous.",
+      "who": "Jensen Huang, on the circular-financing charge"
+    },
+    "motion": "zoom_in",
+    "id": "ch06_s040",
+    "start": 273.06,
+    "dur": 7.5,
+    "words_t": [
+      [
+        "Huang",
+        0.0
+      ],
+      [
+        "has",
+        0.0
+      ],
+      [
+        "called",
+        0.26
+      ],
+      [
+        "the",
+        0.48
+      ],
+      [
+        "circularity",
+        0.66
+      ],
+      [
+        "charge",
+        1.3
+      ],
+      [
+        "\"ridiculous\",",
+        1.68
+      ],
+      [
+        "and",
+        3.02
+      ],
+      [
+        "NVIDIA",
+        3.18
+      ],
+      [
+        "has",
+        3.46
+      ],
+      [
+        "said",
+        3.82
+      ],
+      [
+        "it",
+        4.02
+      ],
+      [
+        "doesn't",
+        4.16
+      ],
+      [
+        "rely",
+        4.42
+      ],
+      [
+        "on",
+        4.76
+      ],
+      [
+        "vendor",
+        5.02
+      ],
+      [
+        "financing",
+        5.36
+      ],
+      [
+        "to",
+        5.88
+      ],
+      [
+        "grow",
+        6.2
+      ],
+      [
+        "revenue.",
+        6.44
+      ]
+    ]
+  },
+  {
+    "text": "Here's why investors take the worry seriously anyway.",
+    "type": "stock",
+    "prompt": "stock market crash",
+    "motion": "zoom_out",
+    "id": "ch06_s041",
+    "start": 280.56,
+    "dur": 3.94,
+    "words_t": [
+      [
+        "Here's",
+        0.0
+      ],
+      [
+        "why",
+        0.26
+      ],
+      [
+        "investors",
+        0.44
+      ],
+      [
+        "take",
+        0.92
+      ],
+      [
+        "the",
+        1.22
+      ],
+      [
+        "worry",
+        1.38
+      ],
+      [
+        "seriously",
+        1.64
+      ],
+      [
+        "anyway.",
+        2.18
+      ]
+    ]
+  },
+  {
+    "text": "Fortune pointed out that just before the dot-com crash, networking giants like Cisco and Nortel had extended financing to their customers worth more than ten percent of their annual revenue.",
+    "type": "stat",
+    "stat": {
+      "value": ">10%",
+      "label": "customer financing vs annual revenue · Cisco & Nortel, pre dot-com crash"
+    },
+    "source": "Fortune",
+    "motion": "zoom_in",
+    "id": "ch06_s042",
+    "start": 284.5,
+    "dur": 10.1,
+    "words_t": [
+      [
+        "Fortune",
+        0.0
+      ],
+      [
+        "pointed",
+        0.42
+      ],
+      [
+        "out",
+        0.74
+      ],
+      [
+        "that",
+        0.96
+      ],
+      [
+        "just",
+        1.16
+      ],
+      [
+        "before",
+        1.32
+      ],
+      [
+        "the",
+        1.64
+      ],
+      [
+        "dot-com",
+        1.9
+      ],
+      [
+        "crash,",
+        2.16
+      ],
+      [
+        "networking",
+        3.06
+      ],
+      [
+        "giants",
+        3.38
+      ],
+      [
+        "like",
+        3.86
+      ],
+      [
+        "Cisco",
+        4.14
+      ],
+      [
+        "and",
+        4.44
+      ],
+      [
+        "Nortel",
+        4.74
+      ],
+      [
+        "had",
+        5.04
+      ],
+      [
+        "extended",
+        5.18
+      ],
+      [
+        "financing",
+        5.56
+      ],
+      [
+        "to",
+        6.14
+      ],
+      [
+        "their",
+        6.4
+      ],
+      [
+        "customers",
+        6.58
+      ],
+      [
+        "worth",
+        7.02
+      ],
+      [
+        "more",
+        7.28
+      ],
+      [
+        "than",
+        7.54
+      ],
+      [
+        "ten",
+        7.793
+      ],
+      [
+        "percent",
+        8.047
+      ],
+      [
+        "of",
+        8.3
+      ],
+      [
+        "their",
+        8.46
+      ],
+      [
+        "annual",
+        8.6
+      ],
+      [
+        "revenue.",
+        9.0
+      ]
+    ]
+  },
+  {
+    "text": "When the bubble popped, those loans and the revenue built on them collapsed together.",
+    "type": "stock",
+    "prompt": "soap bubble popping",
+    "motion": "pan_right",
+    "id": "ch06_s043",
+    "start": 294.6,
+    "dur": 4.36,
+    "words_t": [
+      [
+        "When",
+        0.0
+      ],
+      [
+        "the",
+        0.1
+      ],
+      [
+        "bubble",
+        0.22
+      ],
+      [
+        "popped,",
+        0.44
+      ],
+      [
+        "those",
+        1.16
+      ],
+      [
+        "loans",
+        1.32
+      ],
+      [
+        "and",
+        1.74
+      ],
+      [
+        "the",
+        1.98
+      ],
+      [
+        "revenue",
+        2.08
+      ],
+      [
+        "built",
+        2.38
+      ],
+      [
+        "on",
+        2.64
+      ],
+      [
+        "them",
+        2.82
+      ],
+      [
+        "collapsed",
+        3.02
+      ],
+      [
+        "together.",
+        3.34
+      ]
+    ]
+  },
+  {
+    "text": "That doesn't mean NVIDIA is Cisco. NVIDIA is far more profitable and its products are in genuine shortage. But it does mean the market is jumpy.",
+    "type": "stock",
+    "prompt": "stock exchange trading floor",
+    "motion": "zoom_in",
+    "id": "ch06_s044",
+    "start": 298.96,
+    "dur": 8.8,
+    "words_t": [
+      [
+        "That",
+        0.0
+      ],
+      [
+        "doesn't",
+        0.18
+      ],
+      [
+        "mean",
+        0.46
+      ],
+      [
+        "NVIDIA",
+        0.62
+      ],
+      [
+        "is",
+        1.04
+      ],
+      [
+        "Cisco.",
+        1.32
+      ],
+      [
+        "NVIDIA",
+        2.32
+      ],
+      [
+        "is",
+        2.62
+      ],
+      [
+        "far",
+        2.9
+      ],
+      [
+        "more",
+        3.16
+      ],
+      [
+        "profitable",
+        3.42
+      ],
+      [
+        "and",
+        3.9
+      ],
+      [
+        "its",
+        4.2
+      ],
+      [
+        "products",
+        4.32
+      ],
+      [
+        "are",
+        4.72
+      ],
+      [
+        "in",
+        4.96
+      ],
+      [
+        "genuine",
+        5.1
+      ],
+      [
+        "shortage.",
+        5.52
+      ],
+      [
+        "But",
+        6.6
+      ],
+      [
+        "it",
+        6.68
+      ],
+      [
+        "does",
+        6.8
+      ],
+      [
+        "mean",
+        6.98
+      ],
+      [
+        "the",
+        7.2
+      ],
+      [
+        "market",
+        7.36
+      ],
+      [
+        "is",
+        7.6
+      ],
+      [
+        "jumpy.",
+        7.88
+      ]
+    ]
+  },
+  {
+    "text": "We'd already seen how jumpy. On January 27th, 2025, when a Chinese startup called DeepSeek claimed it had trained a competitive AI model for a fraction of the usual cost,",
+    "type": "stock",
+    "prompt": "red stock ticker",
+    "motion": "pan_left",
+    "id": "ch06_s045",
+    "start": 307.76,
+    "dur": 11.96,
+    "words_t": [
+      [
+        "We'd",
+        0.0
+      ],
+      [
+        "already",
+        0.1
+      ],
+      [
+        "seen",
+        0.32
+      ],
+      [
+        "how",
+        0.64
+      ],
+      [
+        "jumpy.",
+        0.86
+      ],
+      [
+        "On",
+        2.6
+      ],
+      [
+        "January",
+        2.68
+      ],
+      [
+        "27th,",
+        3.42
+      ],
+      [
+        "2025,",
+        4.16
+      ],
+      [
+        "when",
+        5.42
+      ],
+      [
+        "a",
+        5.64
+      ],
+      [
+        "Chinese",
+        5.78
+      ],
+      [
+        "startup",
+        6.1
+      ],
+      [
+        "called",
+        6.58
+      ],
+      [
+        "DeepSeek",
+        6.94
+      ],
+      [
+        "claimed",
+        7.52
+      ],
+      [
+        "it",
+        7.8
+      ],
+      [
+        "had",
+        7.98
+      ],
+      [
+        "trained",
+        8.08
+      ],
+      [
+        "a",
+        8.32
+      ],
+      [
+        "competitive",
+        8.48
+      ],
+      [
+        "AI",
+        8.9
+      ],
+      [
+        "model",
+        9.38
+      ],
+      [
+        "for",
+        9.76
+      ],
+      [
+        "a",
+        9.96
+      ],
+      [
+        "fraction",
+        10.1
+      ],
+      [
+        "of",
+        10.34
+      ],
+      [
+        "the",
+        10.5
+      ],
+      [
+        "usual",
+        10.6
+      ],
+      [
+        "cost,",
+        10.88
+      ]
+    ]
+  },
+  {
+    "text": "NVIDIA's stock fell seventeen percent in one day.",
+    "type": "stat",
+    "stat": {
+      "value": "−17%",
+      "label": "NVDA in one day · January 27, 2025"
+    },
+    "source": "market data",
+    "motion": "zoom_in",
+    "id": "ch06_s046",
+    "start": 319.72,
+    "dur": 2.72,
+    "words_t": [
+      [
+        "NVIDIA's",
+        0.0
+      ],
+      [
+        "stock",
+        0.36
+      ],
+      [
+        "fell",
+        0.64
+      ],
+      [
+        "seventeen",
+        1.013
+      ],
+      [
+        "percent",
+        1.387
+      ],
+      [
+        "in",
+        1.76
+      ],
+      [
+        "one",
+        2.14
+      ],
+      [
+        "day.",
+        2.36
+      ]
+    ]
+  },
+  {
+    "text": "Five hundred and eighty-nine billion dollars disappeared, the largest single-day loss in US stock-market history at the time.",
+    "type": "stat",
+    "source": "Bloomberg",
+    "motion": "zoom_out",
+    "stat": {
+      "value": "−$589B",
+      "label": "Largest one-day market-cap loss (at the time)"
+    },
+    "id": "ch06_s047",
+    "start": 322.44,
+    "dur": 7.64,
+    "words_t": [
+      [
+        "Five",
+        0.0
+      ],
+      [
+        "hundred",
+        0.36
+      ],
+      [
+        "and",
+        0.72
+      ],
+      [
+        "eighty-nine",
+        1.08
+      ],
+      [
+        "billion",
+        1.44
+      ],
+      [
+        "dollars",
+        1.93
+      ],
+      [
+        "disappeared,",
+        2.42
+      ],
+      [
+        "the",
+        3.98
+      ],
+      [
+        "largest",
+        4.08
+      ],
+      [
+        "single-day",
+        4.57
+      ],
+      [
+        "loss",
+        5.06
+      ],
+      [
+        "in",
+        5.38
+      ],
+      [
+        "US",
+        5.793
+      ],
+      [
+        "stock-market",
+        6.207
+      ],
+      [
+        "history",
+        6.62
+      ],
+      [
+        "at",
+        6.98
+      ],
+      [
+        "the",
+        7.16
+      ],
+      [
+        "time.",
+        7.28
+      ]
+    ]
+  },
+  {
+    "text": "So by autumn 2026 the picture was this. A company making more money than almost any business on Earth, priced for continued explosive growth,",
+    "type": "stock",
+    "prompt": "data center aerial night",
+    "motion": "pan_right",
+    "id": "ch06_s048",
+    "start": 330.08,
+    "dur": 10.34,
+    "words_t": [
+      [
+        "So",
+        0.0
+      ],
+      [
+        "by",
+        0.78
+      ],
+      [
+        "autumn",
+        0.98
+      ],
+      [
+        "2026",
+        1.28
+      ],
+      [
+        "the",
+        2.38
+      ],
+      [
+        "picture",
+        2.42
+      ],
+      [
+        "was",
+        2.68
+      ],
+      [
+        "this.",
+        2.96
+      ],
+      [
+        "A",
+        4.52
+      ],
+      [
+        "company",
+        4.64
+      ],
+      [
+        "making",
+        4.88
+      ],
+      [
+        "more",
+        5.28
+      ],
+      [
+        "money",
+        5.56
+      ],
+      [
+        "than",
+        5.82
+      ],
+      [
+        "almost",
+        6.0
+      ],
+      [
+        "any",
+        6.32
+      ],
+      [
+        "business",
+        6.6
+      ],
+      [
+        "on",
+        6.96
+      ],
+      [
+        "Earth,",
+        7.22
+      ],
+      [
+        "priced",
+        7.94
+      ],
+      [
+        "for",
+        8.18
+      ],
+      [
+        "continued",
+        8.42
+      ],
+      [
+        "explosive",
+        8.84
+      ],
+      [
+        "growth,",
+        9.4
+      ]
+    ]
+  },
+  {
+    "text": "with heavy customer concentration, questions about customer financing, and one more pressure point that would turn out to matter most of all: China.",
+    "type": "text_card",
+    "prompt": "The last pressure point: China",
+    "motion": "zoom_in",
+    "id": "ch06_s049",
+    "start": 340.42,
+    "dur": 9.505,
+    "words_t": [
+      [
+        "with",
+        0.0
+      ],
+      [
+        "heavy",
+        0.12
+      ],
+      [
+        "customer",
+        0.38
+      ],
+      [
+        "concentration,",
+        0.88
+      ],
+      [
+        "questions",
+        2.28
+      ],
+      [
+        "about",
+        2.58
+      ],
+      [
+        "customer",
+        2.94
+      ],
+      [
+        "financing,",
+        3.44
+      ],
+      [
+        "and",
+        4.46
+      ],
+      [
+        "one",
+        4.58
+      ],
+      [
+        "more",
+        4.78
+      ],
+      [
+        "pressure",
+        5.0
+      ],
+      [
+        "point",
+        5.32
+      ],
+      [
+        "that",
+        5.68
+      ],
+      [
+        "would",
+        5.86
+      ],
+      [
+        "turn",
+        5.98
+      ],
+      [
+        "out",
+        6.18
+      ],
+      [
+        "to",
+        6.4
+      ],
+      [
+        "matter",
+        6.54
+      ],
+      [
+        "most",
+        6.84
+      ],
+      [
+        "of",
+        7.08
+      ],
+      [
+        "all:",
+        7.26
+      ],
+      [
+        "China.",
+        8.1
+      ]
+    ]
+  }
+]

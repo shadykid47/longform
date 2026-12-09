@@ -1,0 +1,650 @@
+[
+  {
+    "text": "This is the story of Jensen Huang and NVIDIA.",
+    "type": "title",
+    "prompt": "Jensen Huang and NVIDIA",
+    "motion": "zoom_in",
+    "id": "ch02_s000",
+    "start": 0.0,
+    "dur": 3.26,
+    "words_t": [
+      [
+        "This",
+        0.0
+      ],
+      [
+        "is",
+        0.4
+      ],
+      [
+        "the",
+        0.56
+      ],
+      [
+        "story",
+        0.74
+      ],
+      [
+        "of",
+        0.98
+      ],
+      [
+        "Jensen",
+        1.24
+      ],
+      [
+        "Huang",
+        1.52
+      ],
+      [
+        "and",
+        1.96
+      ],
+      [
+        "NVIDIA.",
+        2.61
+      ]
+    ]
+  },
+  {
+    "text": "It's a story of three bets that nobody else would make, a company that came within thirty days of dying,",
+    "type": "text_card",
+    "prompt": "1996 — 30 days of cash",
+    "motion": "zoom_in",
+    "id": "ch02_s001",
+    "start": 3.26,
+    "dur": 5.58,
+    "words_t": [
+      [
+        "It's",
+        0.0
+      ],
+      [
+        "a",
+        0.16
+      ],
+      [
+        "story",
+        0.3
+      ],
+      [
+        "of",
+        0.48
+      ],
+      [
+        "three",
+        0.7
+      ],
+      [
+        "bets",
+        0.92
+      ],
+      [
+        "that",
+        1.18
+      ],
+      [
+        "nobody",
+        1.42
+      ],
+      [
+        "else",
+        1.66
+      ],
+      [
+        "would",
+        1.98
+      ],
+      [
+        "make,",
+        2.16
+      ],
+      [
+        "a",
+        2.84
+      ],
+      [
+        "company",
+        2.98
+      ],
+      [
+        "that",
+        3.24
+      ],
+      [
+        "came",
+        3.52
+      ],
+      [
+        "within",
+        3.7
+      ],
+      [
+        "thirty",
+        4.03
+      ],
+      [
+        "days",
+        4.36
+      ],
+      [
+        "of",
+        4.64
+      ],
+      [
+        "dying,",
+        4.84
+      ]
+    ]
+  },
+  {
+    "text": "and a money machine that now keeps fifty-six cents of profit from every dollar it sells.",
+    "type": "stat",
+    "stat": {
+      "value": "56¢",
+      "label": "profit kept from every $1 of revenue"
+    },
+    "source": "NVIDIA release; our arithmetic",
+    "motion": "zoom_out",
+    "id": "ch02_s002",
+    "start": 8.84,
+    "dur": 5.02,
+    "words_t": [
+      [
+        "and",
+        0.0
+      ],
+      [
+        "a",
+        0.14
+      ],
+      [
+        "money",
+        0.26
+      ],
+      [
+        "machine",
+        0.4
+      ],
+      [
+        "that",
+        0.78
+      ],
+      [
+        "now",
+        1.06
+      ],
+      [
+        "keeps",
+        1.32
+      ],
+      [
+        "fifty-six",
+        1.7
+      ],
+      [
+        "cents",
+        2.08
+      ],
+      [
+        "of",
+        2.38
+      ],
+      [
+        "profit",
+        2.6
+      ],
+      [
+        "from",
+        2.92
+      ],
+      [
+        "every",
+        3.16
+      ],
+      [
+        "dollar",
+        3.5
+      ],
+      [
+        "it",
+        3.72
+      ],
+      [
+        "sells.",
+        3.98
+      ]
+    ]
+  },
+  {
+    "text": "It's also the story of twelve days in November 2026 that showed how fragile all of that can be.",
+    "type": "stock",
+    "prompt": "falling stock chart screen",
+    "motion": "pan_right",
+    "id": "ch02_s003",
+    "start": 13.86,
+    "dur": 6.12,
+    "words_t": [
+      [
+        "It's",
+        0.0
+      ],
+      [
+        "also",
+        0.16
+      ],
+      [
+        "the",
+        0.4
+      ],
+      [
+        "story",
+        0.58
+      ],
+      [
+        "of",
+        0.86
+      ],
+      [
+        "twelve",
+        1.07
+      ],
+      [
+        "days",
+        1.28
+      ],
+      [
+        "in",
+        1.64
+      ],
+      [
+        "November",
+        1.88
+      ],
+      [
+        "2026",
+        2.18
+      ],
+      [
+        "that",
+        3.14
+      ],
+      [
+        "showed",
+        3.46
+      ],
+      [
+        "how",
+        3.74
+      ],
+      [
+        "fragile",
+        4.0
+      ],
+      [
+        "all",
+        4.4
+      ],
+      [
+        "of",
+        4.66
+      ],
+      [
+        "that",
+        4.8
+      ],
+      [
+        "can",
+        4.94
+      ],
+      [
+        "be.",
+        5.16
+      ]
+    ]
+  },
+  {
+    "text": "One quick note first. Parts of this story involve allegations that are still being investigated by Congress, by NVIDIA's own board, and by federal authorities.",
+    "type": "text_card",
+    "prompt": "Alleged — not proven",
+    "motion": "zoom_in",
+    "id": "ch02_s004",
+    "start": 19.98,
+    "dur": 10.04,
+    "words_t": [
+      [
+        "One",
+        0.0
+      ],
+      [
+        "quick",
+        0.14
+      ],
+      [
+        "note",
+        0.38
+      ],
+      [
+        "first.",
+        0.62
+      ],
+      [
+        "Parts",
+        2.36
+      ],
+      [
+        "of",
+        2.48
+      ],
+      [
+        "this",
+        2.66
+      ],
+      [
+        "story",
+        2.78
+      ],
+      [
+        "involve",
+        3.14
+      ],
+      [
+        "allegations",
+        3.52
+      ],
+      [
+        "that",
+        4.12
+      ],
+      [
+        "are",
+        4.42
+      ],
+      [
+        "still",
+        4.5
+      ],
+      [
+        "being",
+        4.72
+      ],
+      [
+        "investigated",
+        4.98
+      ],
+      [
+        "by",
+        5.64
+      ],
+      [
+        "Congress,",
+        5.96
+      ],
+      [
+        "by",
+        6.4
+      ],
+      [
+        "NVIDIA's",
+        6.95
+      ],
+      [
+        "own",
+        7.5
+      ],
+      [
+        "board,",
+        7.68
+      ],
+      [
+        "and",
+        8.2
+      ],
+      [
+        "by",
+        8.24
+      ],
+      [
+        "federal",
+        8.42
+      ],
+      [
+        "authorities.",
+        8.76
+      ]
+    ]
+  },
+  {
+    "text": "I'll tell you exactly who is alleging what, and what has and hasn't been proven. Where the facts aren't in yet, I'll say so.",
+    "type": "stock",
+    "prompt": "legal documents desk",
+    "motion": "pan_left",
+    "id": "ch02_s005",
+    "start": 30.02,
+    "dur": 6.9,
+    "words_t": [
+      [
+        "I'll",
+        0.0
+      ],
+      [
+        "tell",
+        0.16
+      ],
+      [
+        "you",
+        0.28
+      ],
+      [
+        "exactly",
+        0.46
+      ],
+      [
+        "who",
+        0.8
+      ],
+      [
+        "is",
+        1.16
+      ],
+      [
+        "alleging",
+        1.28
+      ],
+      [
+        "what,",
+        1.64
+      ],
+      [
+        "and",
+        2.26
+      ],
+      [
+        "what",
+        2.38
+      ],
+      [
+        "has",
+        2.52
+      ],
+      [
+        "and",
+        2.82
+      ],
+      [
+        "hasn't",
+        3.02
+      ],
+      [
+        "been",
+        3.34
+      ],
+      [
+        "proven.",
+        3.48
+      ],
+      [
+        "Where",
+        4.4
+      ],
+      [
+        "the",
+        4.54
+      ],
+      [
+        "facts",
+        4.68
+      ],
+      [
+        "aren't",
+        4.94
+      ],
+      [
+        "in",
+        5.18
+      ],
+      [
+        "yet,",
+        5.34
+      ],
+      [
+        "I'll",
+        5.72
+      ],
+      [
+        "say",
+        5.86
+      ],
+      [
+        "so.",
+        6.04
+      ]
+    ]
+  },
+  {
+    "text": "To understand why the market panicked, you have to understand how much of NVIDIA is Jensen Huang.",
+    "type": "stock",
+    "prompt": "silicon valley aerial",
+    "motion": "zoom_out",
+    "id": "ch02_s006",
+    "start": 36.92,
+    "dur": 5.36,
+    "words_t": [
+      [
+        "To",
+        0.0
+      ],
+      [
+        "understand",
+        0.1
+      ],
+      [
+        "why",
+        0.5
+      ],
+      [
+        "the",
+        0.76
+      ],
+      [
+        "market",
+        0.86
+      ],
+      [
+        "panicked,",
+        1.08
+      ],
+      [
+        "you",
+        1.82
+      ],
+      [
+        "have",
+        1.9
+      ],
+      [
+        "to",
+        2.04
+      ],
+      [
+        "understand",
+        2.16
+      ],
+      [
+        "how",
+        2.56
+      ],
+      [
+        "much",
+        2.84
+      ],
+      [
+        "of",
+        3.02
+      ],
+      [
+        "NVIDIA",
+        3.35
+      ],
+      [
+        "is",
+        3.68
+      ],
+      [
+        "Jensen",
+        3.92
+      ],
+      [
+        "Huang.",
+        4.3
+      ]
+    ]
+  },
+  {
+    "text": "And that starts a long way from Silicon Valley.",
+    "type": "stock",
+    "prompt": "taipei old street",
+    "motion": "pan_right",
+    "id": "ch02_s007",
+    "start": 42.28,
+    "dur": 3.405,
+    "words_t": [
+      [
+        "And",
+        0.0
+      ],
+      [
+        "that",
+        0.12
+      ],
+      [
+        "starts",
+        0.3
+      ],
+      [
+        "a",
+        0.54
+      ],
+      [
+        "long",
+        0.8
+      ],
+      [
+        "way",
+        1.0
+      ],
+      [
+        "from",
+        1.26
+      ],
+      [
+        "Silicon",
+        1.48
+      ],
+      [
+        "Valley.",
+        1.84
+      ]
+    ]
+  }
+]

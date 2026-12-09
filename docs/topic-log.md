@@ -1,0 +1,9 @@
+# Topic log
+
+| Date | Channel | Topic | Score /30 | Runners-up | Signals |
+|---|---|---|---|---|---|
+| 2026-12-07 | Mark2Market | Jensen Huang: The 12 Days That Nearly Broke NVIDIA | 26 (demand 5, format 5, depth 5, shelf life 3, originality 4, safety 4) | Why every AI startup is losing money; The fall of Intel; How SoftBank lost $100B; Why AI data centers are running out of power | ColdFusion NVIDIA scandal video at 3.0× median; tycoon biographies at 9–13×; "ai documentary" searches rising; Huang resigned, reinstated and testified Nov–Dec 2026 |
+| 2026-12-07 | Mark2Market | Why AI Startups Lose Money on You (and the one that stopped). For 17 Dec | — | The fall of Intel; How SoftBank lost $100B; Why AI data centers are running out of power | "China's AI bubble popped" 3.2× (How Money Works); "No one can prove AI made them money" 2.2× (Logically Answered); Character.AI bankruptcy Oct 2026; OpenAI $45B burn report Dec 1 |
+| 2026-12-09 | Mark2Market | proposed (Telegram), Mon 21 Dec, `1209-anchor-3-dec-21`: SoftBank's $100B OpenAI bet / The Fall of Intel / Why AI data centers are running out of power | — | — | SoftBank bond spread record + 17-yr credit-risk high; Intel PC-slump warning; MIT/IEEE data-centre grid stories; How Money Works AI-bubble 3.2× |
+| 2026-12-09 | Mark2Market | proposed (Telegram), Thu 24 Dec, `1209-anchor-4-dec-24`: Jane Street vs SEBI / LTCM / Why the Fed is raising rates in an AI boom | — | — | Indian court orders SEBI docs to Jane Street (Reuters); Economics Explained India 3.7×; "fed rate decision" top Google Trends US; Modern MBA hedge-fund 2.0× |
+| 2026-12-10 | Fallen Crowns | proposed (dashboard), `1210-next`: The Habsburgs (1273–1918) / Why Rome Actually Fell / The Maratha Empire | — | — | HistoryMarche Königgrätz 8.3× + Vienna 1683 4.6×; autocomplete "why did rome actually fall"; autocomplete "history of the marathas" (radar 9 Dec) |

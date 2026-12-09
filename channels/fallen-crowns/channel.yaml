@@ -1,0 +1,94 @@
+# Fallen Crowns (channel 1): overrides on top of the root config.yaml. Draft, set up 8 Dec 2026.
+# The `ops:` block at the end is read by the scheduler (tools/ops.py); the rest is not read by run.py yet.
+# LIVE since 9 Dec 2026: Shubham lifted the launch gate. Uploads and posts still need his approval, item by item.
+channel:
+  name: "Fallen Crowns"
+  handle: "@FallenCrownsYT"
+  youtube_channel_id: "UCIzVSu6xupXTanDQgyT9AFw"   # same id publish.py checks tokens against
+  niche: "long-form documentaries on the rise and collapse of empires, dynasties and kingdoms"
+  audience: "history-curious adults who want causes, not just dates; happy to watch an hour"
+  tone: "measured, unhurried deep-documentary narrator; causes over battles; dates and places exact; no gore, no glory"
+  language: en
+
+video:
+  target_minutes: 45            # format is 40-60 min
+  chapters: 8
+  words_per_minute: 135         # slower than Mark2Market (150)
+  scene_seconds: [8, 16]        # maps hold longer than charts
+
+tts:
+  provider: kokoro
+  kokoro_voice: bm_george       # PROVISIONAL until Shubham picks from samples/fallen-crowns/voices/
+  kokoro_lang: b                # British English (must match the voice prefix)
+  kokoro_speed: 0.88
+  kokoro_pause: 0.28            # between sentences; 0.75 s between paragraphs
+
+style:                          # docs/channel-branding.md palette
+  paper: "#E8D9B5"
+  ink: "#2B2118"
+  oxblood: "#7A1F1F"
+  gold: "#A8843A"
+  renderer: channels/fallen-crowns/style   # parchment-map renderer (not the Mark2Market dossier)
+
+render:
+  audio:
+    profile: fallen-crowns
+    profiles:
+      fallen-crowns:
+        moods: [somber, ambient, tense, triumphant]
+        sfx:
+          transition: [paper]   # parchment rustle between chapters
+          transition_on: chapter
+          reveal: []
+          rehook: [hit]         # low drum on battles only
+        # BLOCKER: the Epidemic Sound Creator plan clears ONE channel per platform (Mark2Market).
+        # 8 Dec 2026: Shubham said he will add Fallen Crowns to Epidemic too (may need a plan that covers more channels).
+        # Until he confirms it is on the safelist, nothing with Epidemic music is uploaded to Fallen Crowns.
+
+youtube:
+  category_id: "27"             # Education
+  made_for_kids: false
+  contains_synthetic_media: true
+
+
+# Trend radar inputs (tools/research/radar.py). Public channel pages only.
+research:
+  competitors:
+    - https://www.youtube.com/@KingsandGenerals
+    - https://www.youtube.com/@EpicHistoryTV
+    - https://www.youtube.com/@TheArmchairHistorian
+    - https://www.youtube.com/@HistoryMarche
+    - https://www.youtube.com/@historiacivilis
+    - https://www.youtube.com/@FallofCivilizationsPodcast
+    - https://www.youtube.com/@Kraut_the_Parrot
+  keywords: [empire, dynasty, kingdom, emperor, king, queen, sultan, khan, collapse, fall, rome, roman, byzantine, ottoman,
+             mongol, persian, mughal, aztec, inca, maya, egypt, pharaoh, han, ming, qing, napoleon, crusade, viking, history]
+  suggest: [fall of the, rise of the, empire, dynasty, why did rome, history of the, ancient, medieval]
+  wiki_seeds: [Mongol Empire, Roman Empire, Byzantine Empire, Ottoman Empire, Mughal Empire, Fall of the Western Roman Empire]
+  trends_geo: [US, IN, GB]
+  hn: false
+  news: false                   # evergreen niche: headlines on 'king' or 'empire' are noise
+  exclude: [telescope, godzilla, film, movie, season, album, video game, tv series, song, nfl, nba, football, basketball, stock]
+  min_outlier: 2.0
+
+# Scheduler + registry (pipeline/channels.py, tools/ops.py). One block per channel; see docs/ops/README.md.
+ops:
+  code: fc
+  cb: f
+  emoji: "👑"
+  status: live                  # launch gate lifted by Shubham 9 Dec 2026; every upload/post still needs his approval
+  video_marker: narration.txt   # build.py pipeline
+  social:
+    ig_env: FC_IG_ID
+    page_env: FC_PAGE_ID
+    token_env: FC_META_TOKEN
+    tag: "FC social"
+  tasks:
+    daily:     {at: "01:07", prompt: docs/daily-run-prompt-fallen-crowns.md, heavy: true, lock_wait_h: 4, enabled: false}   # paused 10 Dec 2026 03:00 (Shubham: samples first); remove enabled: false to resume
+    social:    {every: 15m, cmd: "python3 tools/social/publish.py run --channel {slug}"}
+    shorts-upload: {every: 15m, cmd: "python tools/shorts_upload.py {slug}"}   # approved + slotted Shorts -> YouTube private with publishAt, 24 h ahead
+    comments:  {at: "18:20", prompt: docs/ops/comments-prompt.md, requires: published}
+    analytics: {at: "10:30", days: [sun], prompt: docs/ops/analytics-prompt.md, requires: published}
+    metrics:      {at: "07:10", cmd: "python tools/research/metrics.py --channel {slug}"}
+    radar-deep:   {at: "09:20", days: [sun], cmd: "python tools/research/radar.py --channel {slug}"}
+    shorts-batch: {at: "19:30", prompt: docs/ops/shorts-batch-prompt.md, heavy: true, lock_wait_h: 2, statuses: [live], enabled: false}   # paused 10 Dec 2026 03:00 (Shubham: samples first); remove enabled: false to resume

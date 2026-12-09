@@ -1,0 +1,123 @@
+# Lean Postiz for a 1 GB Oracle Always Free VM (Mark2Market).
+# Differences from gitroomhq/postiz-docker-compose: no Elasticsearch (Temporal uses SQL visibility),
+# one Postgres shared by Postiz and Temporal, no Temporal UI/admin tools/Spotlight, Caddy for HTTPS.
+# Secrets come from .env next to this file (created on the server, never committed).
+services:
+  caddy:
+    image: caddy:2-alpine
+    container_name: caddy
+    restart: always
+    environment:
+      DOMAIN: '${DOMAIN}'
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks: [postiz-network]
+    mem_limit: 64m
+
+  postiz:
+    image: ghcr.io/gitroomhq/postiz-app:latest
+    container_name: postiz
+    restart: always
+    environment:
+      MAIN_URL: 'https://${DOMAIN}'
+      FRONTEND_URL: 'https://${DOMAIN}'
+      NEXT_PUBLIC_BACKEND_URL: 'https://${DOMAIN}/api'
+      BACKEND_INTERNAL_URL: 'http://localhost:3000'
+      JWT_SECRET: '${JWT_SECRET}'
+      DATABASE_URL: 'postgresql://postiz:${PG_PASSWORD}@postiz-postgres:5432/postiz'
+      REDIS_URL: 'redis://postiz-redis:6379'
+      TEMPORAL_ADDRESS: 'temporal:7233'
+      IS_GENERAL: 'true'
+      DISABLE_REGISTRATION: '${DISABLE_REGISTRATION:-false}'
+      RUN_CRON: 'true'
+      STORAGE_PROVIDER: 'local'
+      UPLOAD_DIRECTORY: '/uploads'
+      NEXT_PUBLIC_UPLOAD_DIRECTORY: '/uploads'
+      FACEBOOK_APP_ID: '${FACEBOOK_APP_ID:-}'
+      FACEBOOK_APP_SECRET: '${FACEBOOK_APP_SECRET:-}'
+      YOUTUBE_CLIENT_ID: '${YOUTUBE_CLIENT_ID:-}'
+      YOUTUBE_CLIENT_SECRET: '${YOUTUBE_CLIENT_SECRET:-}'
+      API_LIMIT: 30
+      NX_ADD_PLUGINS: 'false'
+      NODE_OPTIONS: '--max-old-space-size=512'
+    volumes:
+      - postiz-config:/config/
+      - postiz-uploads:/uploads/
+    networks: [postiz-network]
+    depends_on:
+      postiz-postgres: {condition: service_healthy}
+      postiz-redis: {condition: service_healthy}
+      temporal: {condition: service_healthy}
+
+  postiz-postgres:
+    image: postgres:17-alpine
+    container_name: postiz-postgres
+    restart: always
+    command: ["postgres", "-c", "shared_buffers=32MB", "-c", "max_connections=60", "-c", "work_mem=2MB"]
+    environment:
+      POSTGRES_USER: postiz
+      POSTGRES_PASSWORD: '${PG_PASSWORD}'
+      POSTGRES_DB: postiz
+    volumes:
+      - postgres-volume:/var/lib/postgresql/data
+    networks: [postiz-network]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postiz -d postiz"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  postiz-redis:
+    image: redis:7.2-alpine
+    container_name: postiz-redis
+    restart: always
+    command: ["redis-server", "--maxmemory", "48mb", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - postiz-redis-data:/data
+    networks: [postiz-network]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  temporal:
+    image: temporalio/auto-setup:1.28.1
+    container_name: temporal
+    restart: always
+    environment:
+      - DB=postgres12
+      - DB_PORT=5432
+      - POSTGRES_USER=postiz
+      - POSTGRES_PWD=${PG_PASSWORD}
+      - POSTGRES_SEEDS=postiz-postgres
+      - DBNAME=temporal
+      - VISIBILITY_DBNAME=temporal_visibility
+      - DYNAMIC_CONFIG_FILE_PATH=config/dynamicconfig/development-sql.yaml
+      - TEMPORAL_NAMESPACE=default
+    volumes:
+      - ./dynamicconfig:/etc/temporal/config/dynamicconfig
+    networks: [postiz-network]
+    depends_on:
+      postiz-postgres: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "temporal", "operator", "cluster", "health", "--address", "temporal:7233"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 90s
+
+volumes:
+  postgres-volume:
+  postiz-redis-data:
+  postiz-config:
+  postiz-uploads:
+  caddy-data:
+  caddy-config:
+
+networks:
+  postiz-network:

@@ -1,0 +1,1422 @@
+[
+  {
+    "text": "At this point you might be wondering why anyone funds this.",
+    "type": "title",
+    "prompt": "Why investors keep paying anyway",
+    "motion": "zoom_in",
+    "id": "ch07_s000",
+    "start": 0.0,
+    "dur": 3.42,
+    "words_t": [
+      [
+        "At",
+        0.0
+      ],
+      [
+        "this",
+        0.4
+      ],
+      [
+        "point",
+        0.56
+      ],
+      [
+        "you",
+        0.92
+      ],
+      [
+        "might",
+        0.96
+      ],
+      [
+        "be",
+        1.1
+      ],
+      [
+        "wondering",
+        1.3
+      ],
+      [
+        "why",
+        1.6
+      ],
+      [
+        "anyone",
+        1.88
+      ],
+      [
+        "funds",
+        2.22
+      ],
+      [
+        "this.",
+        2.54
+      ]
+    ]
+  },
+  {
+    "text": "If so many AI apps lose money on their users, why did investors pour billions into them?",
+    "type": "stock",
+    "prompt": "venture capital desk",
+    "motion": "pan_right",
+    "id": "ch07_s001",
+    "start": 3.42,
+    "dur": 4.96,
+    "words_t": [
+      [
+        "If",
+        0.0
+      ],
+      [
+        "so",
+        0.1
+      ],
+      [
+        "many",
+        0.26
+      ],
+      [
+        "AI",
+        0.46
+      ],
+      [
+        "apps",
+        0.84
+      ],
+      [
+        "lose",
+        1.18
+      ],
+      [
+        "money",
+        1.38
+      ],
+      [
+        "on",
+        1.62
+      ],
+      [
+        "their",
+        1.82
+      ],
+      [
+        "users,",
+        1.96
+      ],
+      [
+        "why",
+        2.52
+      ],
+      [
+        "did",
+        2.62
+      ],
+      [
+        "investors",
+        2.8
+      ],
+      [
+        "pour",
+        3.2
+      ],
+      [
+        "billions",
+        3.56
+      ],
+      [
+        "into",
+        3.92
+      ],
+      [
+        "them?",
+        4.26
+      ]
+    ]
+  },
+  {
+    "text": "The answer is how venture capital works. A venture fund expects most of its bets to fail.",
+    "type": "text_card",
+    "prompt": "Most bets fail. That's the plan.",
+    "motion": "zoom_out",
+    "id": "ch07_s002",
+    "start": 8.38,
+    "dur": 5.3,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "answer",
+        0.1
+      ],
+      [
+        "is",
+        0.34
+      ],
+      [
+        "how",
+        0.58
+      ],
+      [
+        "venture",
+        0.74
+      ],
+      [
+        "capital",
+        1.04
+      ],
+      [
+        "works.",
+        1.48
+      ],
+      [
+        "A",
+        2.44
+      ],
+      [
+        "venture",
+        2.52
+      ],
+      [
+        "fund",
+        2.76
+      ],
+      [
+        "expects",
+        3.08
+      ],
+      [
+        "most",
+        3.48
+      ],
+      [
+        "of",
+        3.78
+      ],
+      [
+        "its",
+        3.94
+      ],
+      [
+        "bets",
+        4.08
+      ],
+      [
+        "to",
+        4.28
+      ],
+      [
+        "fail.",
+        4.52
+      ]
+    ]
+  },
+  {
+    "text": "It needs one or two to become so enormous that they pay for everything else.",
+    "type": "chart",
+    "chart": {
+      "kind": "donut",
+      "title": "Illustrative venture portfolio (20 bets)",
+      "x": [
+        "Fail",
+        "Stay small",
+        "Breakout"
+      ],
+      "y": [
+        15,
+        4,
+        1
+      ],
+      "unit": "startups",
+      "highlight": 2
+    },
+    "source": "Illustrative",
+    "motion": "zoom_in",
+    "id": "ch07_s003",
+    "start": 13.68,
+    "dur": 4.12,
+    "words_t": [
+      [
+        "It",
+        0.0
+      ],
+      [
+        "needs",
+        0.1
+      ],
+      [
+        "one",
+        0.28
+      ],
+      [
+        "or",
+        0.48
+      ],
+      [
+        "two",
+        0.6
+      ],
+      [
+        "to",
+        0.8
+      ],
+      [
+        "become",
+        0.92
+      ],
+      [
+        "so",
+        1.2
+      ],
+      [
+        "enormous",
+        1.52
+      ],
+      [
+        "that",
+        1.98
+      ],
+      [
+        "they",
+        2.22
+      ],
+      [
+        "pay",
+        2.42
+      ],
+      [
+        "for",
+        2.64
+      ],
+      [
+        "everything",
+        2.86
+      ],
+      [
+        "else.",
+        3.26
+      ]
+    ]
+  },
+  {
+    "text": "So investors don't mainly ask \"is this profitable?\" They ask \"could this become the default for millions of people?\"",
+    "type": "text_card",
+    "prompt": "The real question: could this become default?",
+    "motion": "pan_left",
+    "id": "ch07_s004",
+    "start": 17.8,
+    "dur": 7.34,
+    "words_t": [
+      [
+        "So",
+        0.0
+      ],
+      [
+        "investors",
+        0.14
+      ],
+      [
+        "don't",
+        0.54
+      ],
+      [
+        "mainly",
+        0.94
+      ],
+      [
+        "ask",
+        1.2
+      ],
+      [
+        "\"is",
+        1.8
+      ],
+      [
+        "this",
+        1.86
+      ],
+      [
+        "profitable?\"",
+        2.1
+      ],
+      [
+        "They",
+        3.2
+      ],
+      [
+        "ask",
+        3.3
+      ],
+      [
+        "\"could",
+        4.02
+      ],
+      [
+        "this",
+        4.06
+      ],
+      [
+        "become",
+        4.28
+      ],
+      [
+        "the",
+        4.6
+      ],
+      [
+        "default",
+        4.76
+      ],
+      [
+        "for",
+        5.08
+      ],
+      [
+        "millions",
+        5.36
+      ],
+      [
+        "of",
+        5.68
+      ],
+      [
+        "people?\"",
+        5.9
+      ]
+    ]
+  },
+  {
+    "text": "If the answer is yes, losing money for a few years is the cost of getting there.",
+    "type": "stock",
+    "prompt": "city skyline sunrise",
+    "motion": "zoom_in",
+    "id": "ch07_s005",
+    "start": 25.14,
+    "dur": 3.86,
+    "words_t": [
+      [
+        "If",
+        0.0
+      ],
+      [
+        "the",
+        0.24
+      ],
+      [
+        "answer",
+        0.38
+      ],
+      [
+        "is",
+        0.68
+      ],
+      [
+        "yes,",
+        0.9
+      ],
+      [
+        "losing",
+        1.46
+      ],
+      [
+        "money",
+        1.62
+      ],
+      [
+        "for",
+        1.9
+      ],
+      [
+        "a",
+        2.1
+      ],
+      [
+        "few",
+        2.22
+      ],
+      [
+        "years",
+        2.34
+      ],
+      [
+        "is",
+        2.6
+      ],
+      [
+        "the",
+        2.78
+      ],
+      [
+        "cost",
+        2.9
+      ],
+      [
+        "of",
+        3.12
+      ],
+      [
+        "getting",
+        3.32
+      ],
+      [
+        "there.",
+        3.48
+      ]
+    ]
+  },
+  {
+    "text": "And there's history on their side. Amazon lost money for years before its profits arrived.",
+    "type": "stock",
+    "prompt": "Amazon warehouse",
+    "motion": "pan_right",
+    "id": "ch07_s006",
+    "start": 29.0,
+    "dur": 5.8,
+    "words_t": [
+      [
+        "And",
+        0.0
+      ],
+      [
+        "there's",
+        0.52
+      ],
+      [
+        "history",
+        0.74
+      ],
+      [
+        "on",
+        1.06
+      ],
+      [
+        "their",
+        1.24
+      ],
+      [
+        "side.",
+        1.4
+      ],
+      [
+        "Amazon",
+        2.62
+      ],
+      [
+        "lost",
+        2.66
+      ],
+      [
+        "money",
+        3.0
+      ],
+      [
+        "for",
+        3.3
+      ],
+      [
+        "years",
+        3.54
+      ],
+      [
+        "before",
+        3.82
+      ],
+      [
+        "its",
+        4.2
+      ],
+      [
+        "profits",
+        4.38
+      ],
+      [
+        "arrived.",
+        4.7
+      ]
+    ]
+  },
+  {
+    "text": "Uber lost billions before it finally turned an annual profit.",
+    "type": "stock",
+    "prompt": "rideshare car night",
+    "motion": "zoom_out",
+    "id": "ch07_s007",
+    "start": 34.8,
+    "dur": 3.38,
+    "words_t": [
+      [
+        "Uber",
+        0.0
+      ],
+      [
+        "lost",
+        0.08
+      ],
+      [
+        "billions",
+        0.42
+      ],
+      [
+        "before",
+        0.86
+      ],
+      [
+        "it",
+        1.28
+      ],
+      [
+        "finally",
+        1.44
+      ],
+      [
+        "turned",
+        1.7
+      ],
+      [
+        "an",
+        2.02
+      ],
+      [
+        "annual",
+        2.2
+      ],
+      [
+        "profit.",
+        2.5
+      ]
+    ]
+  },
+  {
+    "text": "Both looked reckless at the time. Both worked because, eventually, scale brought costs down and the companies could raise prices.",
+    "type": "text_card",
+    "prompt": "Amazon, Uber: scale lowered costs",
+    "motion": "pan_left",
+    "id": "ch07_s008",
+    "start": 38.18,
+    "dur": 6.92,
+    "words_t": [
+      [
+        "Both",
+        0.0
+      ],
+      [
+        "looked",
+        0.14
+      ],
+      [
+        "reckless",
+        0.42
+      ],
+      [
+        "at",
+        0.8
+      ],
+      [
+        "the",
+        0.96
+      ],
+      [
+        "time.",
+        1.08
+      ],
+      [
+        "Both",
+        1.94
+      ],
+      [
+        "worked",
+        2.08
+      ],
+      [
+        "because,",
+        2.34
+      ],
+      [
+        "eventually,",
+        2.64
+      ],
+      [
+        "scale",
+        3.38
+      ],
+      [
+        "brought",
+        3.58
+      ],
+      [
+        "costs",
+        3.88
+      ],
+      [
+        "down",
+        4.32
+      ],
+      [
+        "and",
+        4.66
+      ],
+      [
+        "the",
+        4.84
+      ],
+      [
+        "companies",
+        4.96
+      ],
+      [
+        "could",
+        5.34
+      ],
+      [
+        "raise",
+        5.58
+      ],
+      [
+        "prices.",
+        5.88
+      ]
+    ]
+  },
+  {
+    "text": "The excitement around AI made that logic even stronger.",
+    "type": "stock",
+    "prompt": "tech conference crowd",
+    "motion": "zoom_in",
+    "id": "ch07_s009",
+    "start": 45.1,
+    "dur": 3.42,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "excitement",
+        0.08
+      ],
+      [
+        "around",
+        0.46
+      ],
+      [
+        "AI",
+        0.84
+      ],
+      [
+        "made",
+        1.3
+      ],
+      [
+        "that",
+        1.6
+      ],
+      [
+        "logic",
+        1.88
+      ],
+      [
+        "even",
+        2.18
+      ],
+      [
+        "stronger.",
+        2.46
+      ]
+    ]
+  },
+  {
+    "text": "When Andreessen Horowitz led Character.AI's round in 2023, one of its partners called it the iPhone moment of AI.",
+    "type": "quote",
+    "quote": {
+      "text": "the iPhone moment of AI",
+      "who": "a16z partner, 2023"
+    },
+    "source": "TechFlow",
+    "motion": "pan_right",
+    "id": "ch07_s010",
+    "start": 48.52,
+    "dur": 8.0,
+    "words_t": [
+      [
+        "When",
+        0.0
+      ],
+      [
+        "Andreessen",
+        0.14
+      ],
+      [
+        "Horowitz",
+        0.68
+      ],
+      [
+        "led",
+        1.04
+      ],
+      [
+        "Character.AI's",
+        2.36
+      ],
+      [
+        "round",
+        3.68
+      ],
+      [
+        "in",
+        3.94
+      ],
+      [
+        "2023,",
+        4.1
+      ],
+      [
+        "one",
+        4.96
+      ],
+      [
+        "of",
+        5.04
+      ],
+      [
+        "its",
+        5.14
+      ],
+      [
+        "partners",
+        5.24
+      ],
+      [
+        "called",
+        5.64
+      ],
+      [
+        "it",
+        5.96
+      ],
+      [
+        "the",
+        6.12
+      ],
+      [
+        "iPhone",
+        6.2
+      ],
+      [
+        "moment",
+        6.64
+      ],
+      [
+        "of",
+        6.96
+      ],
+      [
+        "AI.",
+        7.14
+      ]
+    ]
+  },
+  {
+    "text": "In a moment like that, the biggest fear isn't losing money. It's missing the next Google.",
+    "type": "text_card",
+    "prompt": "Biggest fear: missing the next Google",
+    "motion": "zoom_out",
+    "id": "ch07_s011",
+    "start": 56.52,
+    "dur": 4.76,
+    "words_t": [
+      [
+        "In",
+        0.0
+      ],
+      [
+        "a",
+        0.28
+      ],
+      [
+        "moment",
+        0.36
+      ],
+      [
+        "like",
+        0.54
+      ],
+      [
+        "that,",
+        0.8
+      ],
+      [
+        "the",
+        1.18
+      ],
+      [
+        "biggest",
+        1.22
+      ],
+      [
+        "fear",
+        1.46
+      ],
+      [
+        "isn't",
+        1.78
+      ],
+      [
+        "losing",
+        2.08
+      ],
+      [
+        "money.",
+        2.34
+      ],
+      [
+        "It's",
+        3.16
+      ],
+      [
+        "missing",
+        3.26
+      ],
+      [
+        "the",
+        3.48
+      ],
+      [
+        "next",
+        3.64
+      ],
+      [
+        "Google.",
+        3.88
+      ]
+    ]
+  },
+  {
+    "text": "The difference with AI is the cost curve. Amazon's warehouses got cheaper per package as it grew.",
+    "type": "stock",
+    "prompt": "warehouse packages conveyor",
+    "motion": "pan_left",
+    "id": "ch07_s012",
+    "start": 61.28,
+    "dur": 5.54,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "difference",
+        0.0
+      ],
+      [
+        "with",
+        0.24
+      ],
+      [
+        "AI",
+        0.46
+      ],
+      [
+        "is",
+        0.78
+      ],
+      [
+        "the",
+        1.06
+      ],
+      [
+        "cost",
+        1.18
+      ],
+      [
+        "curve.",
+        1.46
+      ],
+      [
+        "Amazon's",
+        2.38
+      ],
+      [
+        "warehouses",
+        2.84
+      ],
+      [
+        "got",
+        3.22
+      ],
+      [
+        "cheaper",
+        3.52
+      ],
+      [
+        "per",
+        3.84
+      ],
+      [
+        "package",
+        4.04
+      ],
+      [
+        "as",
+        4.36
+      ],
+      [
+        "it",
+        4.58
+      ],
+      [
+        "grew.",
+        4.74
+      ]
+    ]
+  },
+  {
+    "text": "Uber's drivers didn't get more expensive per ride.",
+    "type": "stock",
+    "prompt": "driver steering wheel",
+    "motion": "zoom_in",
+    "id": "ch07_s013",
+    "start": 66.82,
+    "dur": 2.94,
+    "words_t": [
+      [
+        "Uber's",
+        0.0
+      ],
+      [
+        "drivers",
+        0.3
+      ],
+      [
+        "didn't",
+        0.64
+      ],
+      [
+        "get",
+        0.96
+      ],
+      [
+        "more",
+        1.1
+      ],
+      [
+        "expensive",
+        1.28
+      ],
+      [
+        "per",
+        1.74
+      ],
+      [
+        "ride.",
+        2.08
+      ]
+    ]
+  },
+  {
+    "text": "With AI, the per-use cost has fallen fast for any given level of quality.",
+    "type": "text_card",
+    "prompt": "Cost per token at fixed quality ↓",
+    "motion": "pan_right",
+    "id": "ch07_s014",
+    "start": 69.76,
+    "dur": 4.34,
+    "words_t": [
+      [
+        "With",
+        0.0
+      ],
+      [
+        "AI,",
+        0.1
+      ],
+      [
+        "the",
+        0.82
+      ],
+      [
+        "per-use",
+        0.86
+      ],
+      [
+        "cost",
+        1.16
+      ],
+      [
+        "has",
+        1.44
+      ],
+      [
+        "fallen",
+        1.68
+      ],
+      [
+        "fast",
+        1.98
+      ],
+      [
+        "for",
+        2.36
+      ],
+      [
+        "any",
+        2.58
+      ],
+      [
+        "given",
+        2.76
+      ],
+      [
+        "level",
+        2.98
+      ],
+      [
+        "of",
+        3.28
+      ],
+      [
+        "quality.",
+        3.48
+      ]
+    ]
+  },
+  {
+    "text": "But customers keep demanding the newest, most capable models, which cost more to run.",
+    "type": "text_card",
+    "prompt": "Tokens used per customer ↑",
+    "motion": "zoom_out",
+    "id": "ch07_s015",
+    "start": 74.1,
+    "dur": 5.58,
+    "words_t": [
+      [
+        "But",
+        0.0
+      ],
+      [
+        "customers",
+        0.14
+      ],
+      [
+        "keep",
+        0.56
+      ],
+      [
+        "demanding",
+        0.84
+      ],
+      [
+        "the",
+        1.28
+      ],
+      [
+        "newest,",
+        1.48
+      ],
+      [
+        "most",
+        2.1
+      ],
+      [
+        "capable",
+        2.2
+      ],
+      [
+        "models,",
+        2.56
+      ],
+      [
+        "which",
+        3.06
+      ],
+      [
+        "cost",
+        3.34
+      ],
+      [
+        "more",
+        3.66
+      ],
+      [
+        "to",
+        3.94
+      ],
+      [
+        "run.",
+        4.14
+      ]
+    ]
+  },
+  {
+    "text": "So the cost of serving a customer doesn't automatically fall.",
+    "type": "stock",
+    "prompt": "calculator receipts",
+    "motion": "pan_left",
+    "id": "ch07_s016",
+    "start": 79.68,
+    "dur": 3.37,
+    "words_t": [
+      [
+        "So",
+        0.0
+      ],
+      [
+        "the",
+        0.2
+      ],
+      [
+        "cost",
+        0.32
+      ],
+      [
+        "of",
+        0.54
+      ],
+      [
+        "serving",
+        0.72
+      ],
+      [
+        "a",
+        1.02
+      ],
+      [
+        "customer",
+        1.2
+      ],
+      [
+        "doesn't",
+        1.56
+      ],
+      [
+        "automatically",
+        1.98
+      ],
+      [
+        "fall.",
+        2.52
+      ]
+    ]
+  },
+  {
+    "text": "It depends on whether efficiency gains outrun the appetite for more powerful AI. That race is the whole ballgame.",
+    "type": "stock",
+    "prompt": "sprinters race track",
+    "motion": "zoom_in",
+    "id": "ch07_s017",
+    "start": 83.05,
+    "dur": 7.09,
+    "words_t": [
+      [
+        "It",
+        0.0
+      ],
+      [
+        "depends",
+        0.27
+      ],
+      [
+        "on",
+        0.53
+      ],
+      [
+        "whether",
+        0.73
+      ],
+      [
+        "efficiency",
+        0.97
+      ],
+      [
+        "gains",
+        1.49
+      ],
+      [
+        "outrun",
+        1.91
+      ],
+      [
+        "the",
+        2.29
+      ],
+      [
+        "appetite",
+        2.43
+      ],
+      [
+        "for",
+        2.85
+      ],
+      [
+        "more",
+        3.11
+      ],
+      [
+        "powerful",
+        3.31
+      ],
+      [
+        "AI.",
+        3.79
+      ],
+      [
+        "That",
+        4.83
+      ],
+      [
+        "race",
+        5.05
+      ],
+      [
+        "is",
+        5.27
+      ],
+      [
+        "the",
+        5.49
+      ],
+      [
+        "whole",
+        5.73
+      ],
+      [
+        "ballgame.",
+        5.97
+      ]
+    ]
+  },
+  {
+    "text": "So far we've looked at apps renting someone else's brain. Surely the companies that own the brains are the ones making the money?",
+    "type": "stock",
+    "prompt": "data center night",
+    "motion": "pan_right",
+    "id": "ch07_s018",
+    "start": 90.14,
+    "dur": 7.0,
+    "words_t": [
+      [
+        "So",
+        0.0
+      ],
+      [
+        "far",
+        0.14
+      ],
+      [
+        "we've",
+        0.4
+      ],
+      [
+        "looked",
+        0.66
+      ],
+      [
+        "at",
+        0.78
+      ],
+      [
+        "apps",
+        0.98
+      ],
+      [
+        "renting",
+        1.24
+      ],
+      [
+        "someone",
+        1.5
+      ],
+      [
+        "else's",
+        1.9
+      ],
+      [
+        "brain.",
+        2.3
+      ],
+      [
+        "Surely",
+        3.34
+      ],
+      [
+        "the",
+        3.5
+      ],
+      [
+        "companies",
+        3.78
+      ],
+      [
+        "that",
+        4.12
+      ],
+      [
+        "own",
+        4.44
+      ],
+      [
+        "the",
+        4.62
+      ],
+      [
+        "brains",
+        4.78
+      ],
+      [
+        "are",
+        5.1
+      ],
+      [
+        "the",
+        5.36
+      ],
+      [
+        "ones",
+        5.46
+      ],
+      [
+        "making",
+        5.64
+      ],
+      [
+        "the",
+        5.94
+      ],
+      [
+        "money?",
+        6.18
+      ]
+    ]
+  },
+  {
+    "text": "Mostly, they're losing even more.",
+    "type": "text_card",
+    "prompt": "Mostly, they're losing even more.",
+    "motion": "zoom_out",
+    "id": "ch07_s019",
+    "start": 97.14,
+    "dur": 2.88,
+    "words_t": [
+      [
+        "Mostly,",
+        0.0
+      ],
+      [
+        "they're",
+        0.62
+      ],
+      [
+        "losing",
+        0.86
+      ],
+      [
+        "even",
+        1.12
+      ],
+      [
+        "more.",
+        1.48
+      ]
+    ]
+  }
+]

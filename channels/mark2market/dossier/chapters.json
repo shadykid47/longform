@@ -1,0 +1,56 @@
+{
+ "ch01": {
+  "no": 1,
+  "chapter": "COLD OPEN",
+  "file": "CASE FILE: THE 12 DAYS",
+  "docket": true
+ },
+ "ch02": {
+  "no": 2,
+  "chapter": "THE PROMISE",
+  "file": "CASE FILE: THE 12 DAYS",
+  "docket": false
+ },
+ "ch03": {
+  "no": 3,
+  "chapter": "ACT 1: THE OUTSIDER",
+  "file": "CASE FILE: THE 12 DAYS",
+  "docket": false
+ },
+ "ch04": {
+  "no": 4,
+  "chapter": "ACT 2: THIRTY DAYS FROM DEATH",
+  "file": "CASE FILE: THE 12 DAYS",
+  "docket": false
+ },
+ "ch05": {
+  "no": 5,
+  "chapter": "ACT 3: THE BET NOBODY WANTED",
+  "file": "CASE FILE: THE 12 DAYS",
+  "docket": false
+ },
+ "ch06": {
+  "no": 6,
+  "chapter": "ACT 4: THE MACHINE",
+  "file": "CASE FILE: THE 12 DAYS",
+  "docket": false
+ },
+ "ch07": {
+  "no": 7,
+  "chapter": "ACT 5: THE TWELVE DAYS",
+  "file": "CASE FILE: THE 12 DAYS",
+  "docket": true
+ },
+ "ch08": {
+  "no": 8,
+  "chapter": "ACT 6: WHAT ONE MAN IS WORTH",
+  "file": "CASE FILE: THE 12 DAYS",
+  "docket": false
+ },
+ "ch09": {
+  "no": 9,
+  "chapter": "ENDING",
+  "file": "CASE FILE: THE 12 DAYS",
+  "docket": false
+ }
+}

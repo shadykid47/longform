@@ -1,0 +1,55 @@
+# Narration pronunciation lexicon (pipeline/narrate.py). Shared by every channel.
+#
+# Each entry maps a word as written in the script to how the voice should say it:
+#   say: a respelling in plain words ("eye-con-ick")      -> the text is replaced before TTS
+#   ipa: Kokoro/misaki phonemes ("ˈIkɑnɪk")               -> sent as [word](/ipa/), exact
+# Matching is whole-word and case-sensitive. Add a word when the narration QA report (audio/narration-qa.md)
+# flags it, or when a new name appears in a script. Channel-only words go in channels/<slug>/brand/lexicon.yaml.
+words:
+  ICONIQ: {say: "Icon-ick"}
+  Tunguz: {ipa: "tˈʌŋɡʊz"}
+  Anysphere: {say: "Any-sphere"}
+  Truell: {say: "True-ell"}
+  SimpleClosure: {say: "Simple Closure"}
+  DeepSeek: {say: "Deep Seek"}
+  OpenAI: {say: "Open A I"}
+  NVIDIA: {ipa: "ɛnvˈɪdiə"}
+  Nvidia: {ipa: "ɛnvˈɪdiə"}
+  NVIDIA's: {ipa: "ɛnvˈɪdiəz"}
+  Anthropic: {ipa: "ænθɹˈɑpɪk"}
+  Anthropic's: {ipa: "ænθɹˈɑpɪks"}
+  Character.AI: {say: "Character A I"}
+  capex: {say: "cap-ex"}
+  SaaS: {say: "sass"}
+  CoreWeave: {say: "Core Weave"}
+  xAI: {say: "X A I"}
+  Mistral: {ipa: "mɪstɹˈɑl"}
+  Genghis: {ipa: "ɡˈɛŋɡɪs"}
+  Khan: {ipa: "kˈɑn"}
+  Temüjin: {say: "Teh-moo-jin"}
+  Ögedei: {say: "Oh-geh-day"}
+  Möngke: {say: "Mung-keh"}
+  Kublai: {say: "Koo-bly"}
+  Khwarazmian: {say: "Kwa-raz-mian"}
+  Karakorum: {say: "Kara-koram"}
+  Byzantium: {ipa: "bɪzˈæntiəm"}
+  Constantinople: {ipa: "kˌɑnstæntənˈOpəl"}
+  Charlemagne: {ipa: "ʃˈɑɹləmˌAn"}
+  Carolingian: {say: "Carol-in-jian"}
+  Habsburg: {ipa: "hˈæpsbɜɹɡ"}
+  Ottoman: {ipa: "ˈɑtəmən"}
+  CUDA: {say: "Koo-da"}
+  RIVA: {say: "Reeva"}
+  GeForce: {say: "Gee Force"}
+  AlexNet: {say: "Alex Net"}
+  AlphaFold: {say: "Alpha Fold"}
+  ImageNet: {say: "Image Net"}
+  DirectX: {say: "Direct X"}
+  TechCrunch: {say: "Tech Crunch"}
+  SpaceX: {say: "Space X"}
+  iPhone: {say: "eye-phone"}
+  ChatGPT: {say: "Chat G P T"}
+  CoreWare: {say: "Core Ware"}
+
+# Read letter by letter (Kokoro does this for unknown capitals already); listed so the QA report doesn't flag them.
+acronyms: [AMD, ATI, CPU, GTX, CNBC, ZTE, ABC, CES, NPR, SEC, LSI, FT, MIT, GPU, TSMC, IPO, CEO, CFO, AI]

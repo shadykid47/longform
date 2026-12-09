@@ -1,0 +1,2692 @@
+[
+  {
+    "text": "Three groups are paying. You're probably in at least one of them.",
+    "type": "title",
+    "prompt": "Act 7 — Who pays for all of this?",
+    "motion": "zoom_in",
+    "id": "ch10_s000",
+    "start": 0.0,
+    "dur": 3.46,
+    "words_t": [
+      [
+        "Three",
+        0.0
+      ],
+      [
+        "groups",
+        0.5
+      ],
+      [
+        "are",
+        0.78
+      ],
+      [
+        "paying.",
+        0.92
+      ],
+      [
+        "You're",
+        1.62
+      ],
+      [
+        "probably",
+        1.76
+      ],
+      [
+        "in",
+        2.02
+      ],
+      [
+        "at",
+        2.3
+      ],
+      [
+        "least",
+        2.4
+      ],
+      [
+        "one",
+        2.58
+      ],
+      [
+        "of",
+        2.78
+      ],
+      [
+        "them.",
+        2.9
+      ]
+    ]
+  },
+  {
+    "text": "The first is venture capital. SimpleClosure estimates AI took eighty-six cents of every US venture dollar in the first half of 2026.",
+    "type": "stat",
+    "stat": {
+      "value": "86¢",
+      "label": "of every US venture dollar went to AI (H1 2026)"
+    },
+    "source": "SimpleClosure",
+    "motion": "pan_right",
+    "id": "ch10_s001",
+    "start": 3.46,
+    "dur": 8.44,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "first",
+        0.12
+      ],
+      [
+        "is",
+        0.36
+      ],
+      [
+        "venture",
+        0.58
+      ],
+      [
+        "capital.",
+        0.9
+      ],
+      [
+        "SimpleClosure",
+        1.64
+      ],
+      [
+        "estimates",
+        2.38
+      ],
+      [
+        "AI",
+        2.94
+      ],
+      [
+        "took",
+        3.3
+      ],
+      [
+        "eighty-six",
+        3.72
+      ],
+      [
+        "cents",
+        4.14
+      ],
+      [
+        "of",
+        4.5
+      ],
+      [
+        "every",
+        4.7
+      ],
+      [
+        "US",
+        4.98
+      ],
+      [
+        "venture",
+        5.32
+      ],
+      [
+        "dollar",
+        5.7
+      ],
+      [
+        "in",
+        5.98
+      ],
+      [
+        "the",
+        6.18
+      ],
+      [
+        "first",
+        6.3
+      ],
+      [
+        "half",
+        6.52
+      ],
+      [
+        "of",
+        6.76
+      ],
+      [
+        "2026.",
+        6.9
+      ]
+    ]
+  },
+  {
+    "text": "That's the money keeping companies like Cursor and Character.AI alive while they lose money.",
+    "type": "stock",
+    "prompt": "startup office laptops",
+    "motion": "zoom_out",
+    "id": "ch10_s002",
+    "start": 11.9,
+    "dur": 5.36,
+    "words_t": [
+      [
+        "That's",
+        0.0
+      ],
+      [
+        "the",
+        0.26
+      ],
+      [
+        "money",
+        0.38
+      ],
+      [
+        "keeping",
+        0.56
+      ],
+      [
+        "companies",
+        0.76
+      ],
+      [
+        "like",
+        1.34
+      ],
+      [
+        "Cursor",
+        1.66
+      ],
+      [
+        "and",
+        2.0
+      ],
+      [
+        "Character.AI",
+        2.69
+      ],
+      [
+        "alive",
+        3.38
+      ],
+      [
+        "while",
+        3.76
+      ],
+      [
+        "they",
+        4.08
+      ],
+      [
+        "lose",
+        4.28
+      ],
+      [
+        "money.",
+        4.46
+      ]
+    ]
+  },
+  {
+    "text": "And behind venture funds stand pension funds, university endowments and other big institutions.",
+    "type": "stock",
+    "prompt": "university campus building",
+    "motion": "pan_left",
+    "id": "ch10_s003",
+    "start": 17.26,
+    "dur": 5.5,
+    "words_t": [
+      [
+        "And",
+        0.0
+      ],
+      [
+        "behind",
+        0.1
+      ],
+      [
+        "venture",
+        0.4
+      ],
+      [
+        "funds",
+        0.78
+      ],
+      [
+        "stand",
+        1.12
+      ],
+      [
+        "pension",
+        1.46
+      ],
+      [
+        "funds,",
+        1.84
+      ],
+      [
+        "university",
+        2.5
+      ],
+      [
+        "endowments",
+        2.86
+      ],
+      [
+        "and",
+        3.64
+      ],
+      [
+        "other",
+        3.82
+      ],
+      [
+        "big",
+        4.08
+      ],
+      [
+        "institutions.",
+        4.32
+      ]
+    ]
+  },
+  {
+    "text": "The second is Big Tech. Microsoft, Alphabet, Amazon and Meta",
+    "type": "text_card",
+    "prompt": "Payer 2: Big Tech",
+    "motion": "zoom_in",
+    "id": "ch10_s004",
+    "start": 22.76,
+    "dur": 4.66,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "second",
+        0.1
+      ],
+      [
+        "is",
+        0.34
+      ],
+      [
+        "Big",
+        0.6
+      ],
+      [
+        "Tech.",
+        0.82
+      ],
+      [
+        "Microsoft,",
+        2.34
+      ],
+      [
+        "Alphabet,",
+        3.22
+      ],
+      [
+        "Amazon",
+        3.88
+      ],
+      [
+        "and",
+        4.24
+      ],
+      [
+        "Meta",
+        4.48
+      ]
+    ]
+  },
+  {
+    "text": "together planned roughly seven hundred and twenty-five billion dollars of capital spending for 2026, up about seventy-seven percent from 2025's record.",
+    "type": "chart",
+    "chart": {
+      "kind": "bar",
+      "title": "Big Tech capital spending",
+      "x": [
+        "2025",
+        "2026 (planned)"
+      ],
+      "y": [
+        410,
+        725
+      ],
+      "unit": "$B",
+      "highlight": 1,
+      "annotations": [
+        [
+          1,
+          "+77%"
+        ]
+      ]
+    },
+    "source": "FT via Tom's Hardware",
+    "motion": "pan_right",
+    "id": "ch10_s005",
+    "start": 27.42,
+    "dur": 8.94,
+    "words_t": [
+      [
+        "together",
+        0.0
+      ],
+      [
+        "planned",
+        0.38
+      ],
+      [
+        "roughly",
+        0.72
+      ],
+      [
+        "seven",
+        0.908
+      ],
+      [
+        "hundred",
+        1.096
+      ],
+      [
+        "and",
+        1.284
+      ],
+      [
+        "twenty-five",
+        1.472
+      ],
+      [
+        "billion",
+        1.66
+      ],
+      [
+        "dollars",
+        2.18
+      ],
+      [
+        "of",
+        2.7
+      ],
+      [
+        "capital",
+        3.34
+      ],
+      [
+        "spending",
+        3.66
+      ],
+      [
+        "for",
+        4.02
+      ],
+      [
+        "2026,",
+        4.28
+      ],
+      [
+        "up",
+        5.46
+      ],
+      [
+        "about",
+        5.58
+      ],
+      [
+        "seventy-seven",
+        6.013
+      ],
+      [
+        "percent",
+        6.447
+      ],
+      [
+        "from",
+        6.88
+      ],
+      [
+        "2025's",
+        7.12
+      ],
+      [
+        "record.",
+        8.16
+      ]
+    ]
+  },
+  {
+    "text": "That's according to figures compiled by the Financial Times. Most of it goes into data centers and chips.",
+    "type": "stock",
+    "prompt": "data center construction",
+    "motion": "zoom_out",
+    "id": "ch10_s006",
+    "start": 36.36,
+    "dur": 6.04,
+    "words_t": [
+      [
+        "That's",
+        0.0
+      ],
+      [
+        "according",
+        0.38
+      ],
+      [
+        "to",
+        0.58
+      ],
+      [
+        "figures",
+        1.16
+      ],
+      [
+        "compiled",
+        1.16
+      ],
+      [
+        "by",
+        1.54
+      ],
+      [
+        "the",
+        1.84
+      ],
+      [
+        "Financial",
+        1.96
+      ],
+      [
+        "Times.",
+        2.32
+      ],
+      [
+        "Most",
+        3.38
+      ],
+      [
+        "of",
+        3.48
+      ],
+      [
+        "it",
+        3.64
+      ],
+      [
+        "goes",
+        3.72
+      ],
+      [
+        "into",
+        3.9
+      ],
+      [
+        "data",
+        4.16
+      ],
+      [
+        "centers",
+        4.42
+      ],
+      [
+        "and",
+        4.74
+      ],
+      [
+        "chips.",
+        5.1
+      ]
+    ]
+  },
+  {
+    "text": "These companies can afford it because they have other, very profitable businesses.",
+    "type": "text_card",
+    "prompt": "Funded by other, very profitable businesses",
+    "motion": "pan_left",
+    "id": "ch10_s007",
+    "start": 42.4,
+    "dur": 4.22,
+    "words_t": [
+      [
+        "These",
+        0.0
+      ],
+      [
+        "companies",
+        0.14
+      ],
+      [
+        "can",
+        0.44
+      ],
+      [
+        "afford",
+        0.8
+      ],
+      [
+        "it",
+        1.12
+      ],
+      [
+        "because",
+        1.32
+      ],
+      [
+        "they",
+        1.54
+      ],
+      [
+        "have",
+        1.7
+      ],
+      [
+        "other,",
+        1.9
+      ],
+      [
+        "very",
+        2.3
+      ],
+      [
+        "profitable",
+        2.54
+      ],
+      [
+        "businesses.",
+        3.02
+      ]
+    ]
+  },
+  {
+    "text": "If you own an index fund, you own a piece of that bet.",
+    "type": "stock",
+    "prompt": "stock market app",
+    "motion": "zoom_in",
+    "id": "ch10_s008",
+    "start": 46.62,
+    "dur": 3.1,
+    "words_t": [
+      [
+        "If",
+        0.0
+      ],
+      [
+        "you",
+        0.12
+      ],
+      [
+        "own",
+        0.26
+      ],
+      [
+        "an",
+        0.42
+      ],
+      [
+        "index",
+        0.56
+      ],
+      [
+        "fund,",
+        0.88
+      ],
+      [
+        "you",
+        1.4
+      ],
+      [
+        "own",
+        1.5
+      ],
+      [
+        "a",
+        1.64
+      ],
+      [
+        "piece",
+        1.8
+      ],
+      [
+        "of",
+        1.96
+      ],
+      [
+        "that",
+        2.12
+      ],
+      [
+        "bet.",
+        2.34
+      ]
+    ]
+  },
+  {
+    "text": "The pace hasn't slowed. In the third quarter of 2026 alone, those four companies",
+    "type": "stock",
+    "prompt": "construction cranes skyline",
+    "motion": "pan_right",
+    "id": "ch10_s009",
+    "start": 49.72,
+    "dur": 5.42,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "pace",
+        0.08
+      ],
+      [
+        "hasn't",
+        0.34
+      ],
+      [
+        "slowed.",
+        0.72
+      ],
+      [
+        "In",
+        1.98
+      ],
+      [
+        "the",
+        2.54
+      ],
+      [
+        "third",
+        2.64
+      ],
+      [
+        "quarter",
+        2.86
+      ],
+      [
+        "of",
+        3.18
+      ],
+      [
+        "2026",
+        3.3
+      ],
+      [
+        "alone,",
+        3.98
+      ],
+      [
+        "those",
+        4.72
+      ],
+      [
+        "four",
+        4.78
+      ],
+      [
+        "companies",
+        5.02
+      ]
+    ]
+  },
+  {
+    "text": "spent a combined two hundred and eight point seven billion dollars on capital expenditure.",
+    "type": "stat",
+    "stat": {
+      "value": "$208.7B",
+      "label": "Q3 2026 capex, four companies combined"
+    },
+    "source": "Motley Fool",
+    "motion": "zoom_out",
+    "id": "ch10_s010",
+    "start": 55.14,
+    "dur": 5.24,
+    "words_t": [
+      [
+        "spent",
+        0.0
+      ],
+      [
+        "a",
+        0.26
+      ],
+      [
+        "combined",
+        0.38
+      ],
+      [
+        "two",
+        0.669
+      ],
+      [
+        "hundred",
+        0.957
+      ],
+      [
+        "and",
+        1.246
+      ],
+      [
+        "eight",
+        1.534
+      ],
+      [
+        "point",
+        1.823
+      ],
+      [
+        "seven",
+        2.111
+      ],
+      [
+        "billion",
+        2.4
+      ],
+      [
+        "dollars",
+        2.58
+      ],
+      [
+        "on",
+        2.76
+      ],
+      [
+        "capital",
+        3.34
+      ],
+      [
+        "expenditure.",
+        3.74
+      ]
+    ]
+  },
+  {
+    "text": "Goldman Sachs expects the same four to spend around five point three trillion dollars between 2025 and 2030.",
+    "type": "stat",
+    "stat": {
+      "value": "~$5.3T",
+      "label": "Goldman Sachs est. capex by the same four, 2025–2030"
+    },
+    "source": "Goldman Sachs via Yahoo Finance",
+    "motion": "pan_left",
+    "id": "ch10_s011",
+    "start": 60.38,
+    "dur": 6.54,
+    "words_t": [
+      [
+        "Goldman",
+        0.0
+      ],
+      [
+        "Sachs",
+        0.16
+      ],
+      [
+        "expects",
+        0.5
+      ],
+      [
+        "the",
+        0.9
+      ],
+      [
+        "same",
+        1.1
+      ],
+      [
+        "four",
+        1.32
+      ],
+      [
+        "to",
+        1.6
+      ],
+      [
+        "spend",
+        1.72
+      ],
+      [
+        "around",
+        1.94
+      ],
+      [
+        "five",
+        2.245
+      ],
+      [
+        "point",
+        2.55
+      ],
+      [
+        "three",
+        2.855
+      ],
+      [
+        "trillion",
+        3.16
+      ],
+      [
+        "dollars",
+        3.36
+      ],
+      [
+        "between",
+        3.56
+      ],
+      [
+        "2025",
+        4.22
+      ],
+      [
+        "and",
+        5.0
+      ],
+      [
+        "2030.",
+        5.3
+      ]
+    ]
+  },
+  {
+    "text": "Here's why that matters for this story. All that spending turns into data-center capacity that someone has to rent.",
+    "type": "text_card",
+    "prompt": "Someone has to rent it",
+    "motion": "zoom_in",
+    "id": "ch10_s012",
+    "start": 66.92,
+    "dur": 6.16,
+    "words_t": [
+      [
+        "Here's",
+        0.0
+      ],
+      [
+        "why",
+        0.2
+      ],
+      [
+        "that",
+        0.36
+      ],
+      [
+        "matters",
+        0.58
+      ],
+      [
+        "for",
+        0.96
+      ],
+      [
+        "this",
+        1.18
+      ],
+      [
+        "story.",
+        1.32
+      ],
+      [
+        "All",
+        2.18
+      ],
+      [
+        "that",
+        2.3
+      ],
+      [
+        "spending",
+        2.44
+      ],
+      [
+        "turns",
+        2.76
+      ],
+      [
+        "into",
+        3.1
+      ],
+      [
+        "data-center",
+        3.5
+      ],
+      [
+        "capacity",
+        3.9
+      ],
+      [
+        "that",
+        4.46
+      ],
+      [
+        "someone",
+        4.78
+      ],
+      [
+        "has",
+        5.04
+      ],
+      [
+        "to",
+        5.26
+      ],
+      [
+        "rent.",
+        5.46
+      ]
+    ]
+  },
+  {
+    "text": "The labs rent it. The labs pass the cost to the apps. The apps pass it to you.",
+    "type": "map",
+    "prompt": "Data centers -> Labs -> Apps -> You",
+    "motion": "pan_right",
+    "id": "ch10_s013",
+    "start": 73.08,
+    "dur": 5.8,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "labs",
+        0.14
+      ],
+      [
+        "rent",
+        0.42
+      ],
+      [
+        "it.",
+        0.8
+      ],
+      [
+        "The",
+        1.36
+      ],
+      [
+        "labs",
+        1.5
+      ],
+      [
+        "pass",
+        1.84
+      ],
+      [
+        "the",
+        2.18
+      ],
+      [
+        "cost",
+        2.42
+      ],
+      [
+        "to",
+        2.66
+      ],
+      [
+        "the",
+        2.88
+      ],
+      [
+        "apps.",
+        3.02
+      ],
+      [
+        "The",
+        3.78
+      ],
+      [
+        "apps",
+        3.94
+      ],
+      [
+        "pass",
+        4.18
+      ],
+      [
+        "it",
+        4.5
+      ],
+      [
+        "to",
+        4.7
+      ],
+      [
+        "you.",
+        4.84
+      ]
+    ]
+  },
+  {
+    "text": "The whole chain only pays off if, at the end of it,",
+    "type": "stock",
+    "prompt": "chain links closeup",
+    "motion": "zoom_out",
+    "id": "ch10_s014",
+    "start": 78.88,
+    "dur": 3.3,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "whole",
+        0.56
+      ],
+      [
+        "chain",
+        0.76
+      ],
+      [
+        "only",
+        1.1
+      ],
+      [
+        "pays",
+        1.4
+      ],
+      [
+        "off",
+        1.76
+      ],
+      [
+        "if,",
+        2.06
+      ],
+      [
+        "at",
+        2.36
+      ],
+      [
+        "the",
+        2.44
+      ],
+      [
+        "end",
+        2.56
+      ],
+      [
+        "of",
+        2.74
+      ],
+      [
+        "it,",
+        2.86
+      ]
+    ]
+  },
+  {
+    "text": "enough people and businesses pay enough for AI to cover everything above them. That's the single question underneath every number in this video.",
+    "type": "text_card",
+    "prompt": "$20 on top. $725B below. Enough?",
+    "source": "FT via Tom's Hardware",
+    "motion": "pan_left",
+    "id": "ch10_s015",
+    "start": 82.18,
+    "dur": 8.08,
+    "words_t": [
+      [
+        "enough",
+        0.0
+      ],
+      [
+        "people",
+        0.16
+      ],
+      [
+        "and",
+        0.46
+      ],
+      [
+        "businesses",
+        0.66
+      ],
+      [
+        "pay",
+        1.04
+      ],
+      [
+        "enough",
+        1.42
+      ],
+      [
+        "for",
+        1.68
+      ],
+      [
+        "AI",
+        1.88
+      ],
+      [
+        "to",
+        2.14
+      ],
+      [
+        "cover",
+        2.48
+      ],
+      [
+        "everything",
+        2.76
+      ],
+      [
+        "above",
+        3.26
+      ],
+      [
+        "them.",
+        3.56
+      ],
+      [
+        "That's",
+        4.5
+      ],
+      [
+        "the",
+        4.72
+      ],
+      [
+        "single",
+        4.9
+      ],
+      [
+        "question",
+        5.18
+      ],
+      [
+        "underneath",
+        5.58
+      ],
+      [
+        "every",
+        6.06
+      ],
+      [
+        "number",
+        6.5
+      ],
+      [
+        "in",
+        6.74
+      ],
+      [
+        "this",
+        6.96
+      ],
+      [
+        "video.",
+        7.1
+      ]
+    ]
+  },
+  {
+    "text": "The third group is everyone who buys AI, including the businesses buying it for their staff.",
+    "type": "text_card",
+    "prompt": "Payer 3: everyone who buys AI",
+    "motion": "zoom_in",
+    "id": "ch10_s016",
+    "start": 90.26,
+    "dur": 5.78,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "third",
+        0.16
+      ],
+      [
+        "group",
+        0.42
+      ],
+      [
+        "is",
+        0.66
+      ],
+      [
+        "everyone",
+        0.9
+      ],
+      [
+        "who",
+        1.26
+      ],
+      [
+        "buys",
+        1.52
+      ],
+      [
+        "AI,",
+        1.84
+      ],
+      [
+        "including",
+        2.88
+      ],
+      [
+        "the",
+        3.16
+      ],
+      [
+        "businesses",
+        3.4
+      ],
+      [
+        "buying",
+        3.8
+      ],
+      [
+        "it",
+        4.24
+      ],
+      [
+        "for",
+        4.46
+      ],
+      [
+        "their",
+        4.6
+      ],
+      [
+        "staff.",
+        4.78
+      ]
+    ]
+  },
+  {
+    "text": "And here, the evidence on returns is mixed.",
+    "type": "stock",
+    "prompt": "office meeting laptops",
+    "motion": "pan_right",
+    "id": "ch10_s017",
+    "start": 96.04,
+    "dur": 3.6,
+    "words_t": [
+      [
+        "And",
+        0.0
+      ],
+      [
+        "here,",
+        0.12
+      ],
+      [
+        "the",
+        0.66
+      ],
+      [
+        "evidence",
+        0.78
+      ],
+      [
+        "on",
+        1.1
+      ],
+      [
+        "returns",
+        1.38
+      ],
+      [
+        "is",
+        1.84
+      ],
+      [
+        "mixed.",
+        2.1
+      ]
+    ]
+  },
+  {
+    "text": "In 2025, a widely cited MIT report found that about ninety-five percent of the corporate generative-AI pilots it studied weren't producing a measurable profit impact.",
+    "type": "stat",
+    "stat": {
+      "value": "~95%",
+      "label": "of studied enterprise GenAI pilots showed no measurable P&L impact"
+    },
+    "source": "MIT NANDA, 2025 (methodology debated)",
+    "motion": "zoom_out",
+    "id": "ch10_s018",
+    "start": 99.64,
+    "dur": 10.12,
+    "words_t": [
+      [
+        "In",
+        0.0
+      ],
+      [
+        "2025,",
+        0.52
+      ],
+      [
+        "a",
+        1.66
+      ],
+      [
+        "widely",
+        1.72
+      ],
+      [
+        "cited",
+        2.04
+      ],
+      [
+        "MIT",
+        2.48
+      ],
+      [
+        "report",
+        2.86
+      ],
+      [
+        "found",
+        3.4
+      ],
+      [
+        "that",
+        3.74
+      ],
+      [
+        "about",
+        3.9
+      ],
+      [
+        "ninety-five",
+        4.3
+      ],
+      [
+        "percent",
+        4.7
+      ],
+      [
+        "of",
+        5.1
+      ],
+      [
+        "the",
+        5.28
+      ],
+      [
+        "corporate",
+        5.38
+      ],
+      [
+        "generative-AI",
+        5.9
+      ],
+      [
+        "pilots",
+        6.42
+      ],
+      [
+        "it",
+        6.78
+      ],
+      [
+        "studied",
+        7.02
+      ],
+      [
+        "weren't",
+        7.34
+      ],
+      [
+        "producing",
+        7.56
+      ],
+      [
+        "a",
+        7.94
+      ],
+      [
+        "measurable",
+        8.12
+      ],
+      [
+        "profit",
+        8.46
+      ],
+      [
+        "impact.",
+        8.92
+      ]
+    ]
+  },
+  {
+    "text": "The study has its critics, and it's from before the latest models.",
+    "type": "text_card",
+    "prompt": "2025 study; methodology debated",
+    "motion": "pan_left",
+    "id": "ch10_s019",
+    "start": 109.76,
+    "dur": 3.18,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "study",
+        0.04
+      ],
+      [
+        "has",
+        0.26
+      ],
+      [
+        "its",
+        0.5
+      ],
+      [
+        "critics,",
+        0.68
+      ],
+      [
+        "and",
+        1.0
+      ],
+      [
+        "it's",
+        1.28
+      ],
+      [
+        "from",
+        1.42
+      ],
+      [
+        "before",
+        1.52
+      ],
+      [
+        "the",
+        1.8
+      ],
+      [
+        "latest",
+        1.94
+      ],
+      [
+        "models.",
+        2.2
+      ]
+    ]
+  },
+  {
+    "text": "But it's a reminder that spending on AI and making money from AI are not the same thing.",
+    "type": "stock",
+    "prompt": "stack of coins",
+    "motion": "zoom_in",
+    "id": "ch10_s020",
+    "start": 112.94,
+    "dur": 4.76,
+    "words_t": [
+      [
+        "But",
+        0.0
+      ],
+      [
+        "it's",
+        0.1
+      ],
+      [
+        "a",
+        0.22
+      ],
+      [
+        "reminder",
+        0.3
+      ],
+      [
+        "that",
+        0.6
+      ],
+      [
+        "spending",
+        0.88
+      ],
+      [
+        "on",
+        1.2
+      ],
+      [
+        "AI",
+        1.42
+      ],
+      [
+        "and",
+        1.82
+      ],
+      [
+        "making",
+        2.06
+      ],
+      [
+        "money",
+        2.3
+      ],
+      [
+        "from",
+        2.56
+      ],
+      [
+        "AI",
+        2.78
+      ],
+      [
+        "are",
+        3.16
+      ],
+      [
+        "not",
+        3.4
+      ],
+      [
+        "the",
+        3.56
+      ],
+      [
+        "same",
+        3.72
+      ],
+      [
+        "thing.",
+        3.98
+      ]
+    ]
+  },
+  {
+    "text": "Let's stress-test the whole picture the way a risk analyst would. These are illustrations, not forecasts.",
+    "type": "text_card",
+    "prompt": "Stress test: illustrations, not forecasts",
+    "motion": "pan_right",
+    "id": "ch10_s021",
+    "start": 117.7,
+    "dur": 6.24,
+    "words_t": [
+      [
+        "Let's",
+        0.0
+      ],
+      [
+        "stress-test",
+        0.32
+      ],
+      [
+        "the",
+        0.64
+      ],
+      [
+        "whole",
+        0.84
+      ],
+      [
+        "picture",
+        1.06
+      ],
+      [
+        "the",
+        1.32
+      ],
+      [
+        "way",
+        1.54
+      ],
+      [
+        "a",
+        1.74
+      ],
+      [
+        "risk",
+        1.94
+      ],
+      [
+        "analyst",
+        2.16
+      ],
+      [
+        "would.",
+        2.54
+      ],
+      [
+        "These",
+        3.54
+      ],
+      [
+        "are",
+        3.68
+      ],
+      [
+        "illustrations,",
+        3.84
+      ],
+      [
+        "not",
+        4.7
+      ],
+      [
+        "forecasts.",
+        4.88
+      ]
+    ]
+  },
+  {
+    "text": "Scenario one: demand keeps compounding. AI usage grows faster than costs fall, the labs fill their data centers,",
+    "type": "text_card",
+    "prompt": "Scenario 1: demand keeps compounding",
+    "motion": "zoom_out",
+    "id": "ch10_s022",
+    "start": 123.94,
+    "dur": 8.66,
+    "words_t": [
+      [
+        "Scenario",
+        0.0
+      ],
+      [
+        "one:",
+        0.2
+      ],
+      [
+        "demand",
+        1.1
+      ],
+      [
+        "keeps",
+        1.32
+      ],
+      [
+        "compounding.",
+        1.7
+      ],
+      [
+        "AI",
+        3.24
+      ],
+      [
+        "usage",
+        3.84
+      ],
+      [
+        "grows",
+        4.34
+      ],
+      [
+        "faster",
+        4.72
+      ],
+      [
+        "than",
+        5.1
+      ],
+      [
+        "costs",
+        5.42
+      ],
+      [
+        "fall,",
+        5.74
+      ],
+      [
+        "the",
+        6.66
+      ],
+      [
+        "labs",
+        6.72
+      ],
+      [
+        "fill",
+        7.04
+      ],
+      [
+        "their",
+        7.38
+      ],
+      [
+        "data",
+        7.58
+      ],
+      [
+        "centers,",
+        7.84
+      ]
+    ]
+  },
+  {
+    "text": "and the apps that survive push their gross margins up by owning more of their own models.",
+    "type": "stock",
+    "prompt": "software developers office",
+    "motion": "pan_left",
+    "id": "ch10_s023",
+    "start": 132.6,
+    "dur": 5.14,
+    "words_t": [
+      [
+        "and",
+        0.0
+      ],
+      [
+        "the",
+        0.16
+      ],
+      [
+        "apps",
+        0.28
+      ],
+      [
+        "that",
+        0.54
+      ],
+      [
+        "survive",
+        0.76
+      ],
+      [
+        "push",
+        1.2
+      ],
+      [
+        "their",
+        1.5
+      ],
+      [
+        "gross",
+        1.76
+      ],
+      [
+        "margins",
+        2.06
+      ],
+      [
+        "up",
+        2.44
+      ],
+      [
+        "by",
+        2.72
+      ],
+      [
+        "owning",
+        2.92
+      ],
+      [
+        "more",
+        3.2
+      ],
+      [
+        "of",
+        3.46
+      ],
+      [
+        "their",
+        3.6
+      ],
+      [
+        "own",
+        3.7
+      ],
+      [
+        "models.",
+        3.98
+      ]
+    ]
+  },
+  {
+    "text": "The losses we've seen were the price of building a new industry, like the early years of cloud computing.",
+    "type": "stock",
+    "prompt": "cloud computing servers",
+    "motion": "zoom_in",
+    "id": "ch10_s024",
+    "start": 137.74,
+    "dur": 6.12,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "losses",
+        0.16
+      ],
+      [
+        "we've",
+        0.48
+      ],
+      [
+        "seen",
+        0.84
+      ],
+      [
+        "were",
+        1.1
+      ],
+      [
+        "the",
+        1.4
+      ],
+      [
+        "price",
+        1.5
+      ],
+      [
+        "of",
+        1.72
+      ],
+      [
+        "building",
+        1.9
+      ],
+      [
+        "a",
+        2.16
+      ],
+      [
+        "new",
+        2.34
+      ],
+      [
+        "industry,",
+        2.5
+      ],
+      [
+        "like",
+        3.44
+      ],
+      [
+        "the",
+        3.54
+      ],
+      [
+        "early",
+        3.7
+      ],
+      [
+        "years",
+        4.02
+      ],
+      [
+        "of",
+        4.4
+      ],
+      [
+        "cloud",
+        4.58
+      ],
+      [
+        "computing.",
+        4.9
+      ]
+    ]
+  },
+  {
+    "text": "We've already seen a preview of how fast sentiment can flip.",
+    "type": "text_card",
+    "prompt": "Sentiment can flip fast",
+    "motion": "pan_right",
+    "id": "ch10_s025",
+    "start": 143.86,
+    "dur": 3.74,
+    "words_t": [
+      [
+        "We've",
+        0.0
+      ],
+      [
+        "already",
+        0.14
+      ],
+      [
+        "seen",
+        0.38
+      ],
+      [
+        "a",
+        0.66
+      ],
+      [
+        "preview",
+        0.82
+      ],
+      [
+        "of",
+        1.12
+      ],
+      [
+        "how",
+        1.36
+      ],
+      [
+        "fast",
+        1.54
+      ],
+      [
+        "sentiment",
+        1.94
+      ],
+      [
+        "can",
+        2.4
+      ],
+      [
+        "flip.",
+        2.7
+      ]
+    ]
+  },
+  {
+    "text": "In January 2025, when the Chinese startup DeepSeek claimed it had trained a competitive model for a fraction of the usual cost,",
+    "type": "stock",
+    "prompt": "stock market crash",
+    "motion": "zoom_out",
+    "id": "ch10_s026",
+    "start": 147.6,
+    "dur": 7.82,
+    "words_t": [
+      [
+        "In",
+        0.0
+      ],
+      [
+        "January",
+        0.6
+      ],
+      [
+        "2025,",
+        1.0
+      ],
+      [
+        "when",
+        2.42
+      ],
+      [
+        "the",
+        2.48
+      ],
+      [
+        "Chinese",
+        2.62
+      ],
+      [
+        "startup",
+        2.92
+      ],
+      [
+        "DeepSeek",
+        3.34
+      ],
+      [
+        "claimed",
+        3.82
+      ],
+      [
+        "it",
+        4.08
+      ],
+      [
+        "had",
+        4.24
+      ],
+      [
+        "trained",
+        4.38
+      ],
+      [
+        "a",
+        4.58
+      ],
+      [
+        "competitive",
+        4.74
+      ],
+      [
+        "model",
+        5.12
+      ],
+      [
+        "for",
+        5.56
+      ],
+      [
+        "a",
+        5.76
+      ],
+      [
+        "fraction",
+        5.9
+      ],
+      [
+        "of",
+        6.14
+      ],
+      [
+        "the",
+        6.3
+      ],
+      [
+        "usual",
+        6.4
+      ],
+      [
+        "cost,",
+        6.66
+      ]
+    ]
+  },
+  {
+    "text": "NVIDIA lost about five hundred and eighty-nine billion dollars of market value in a single day.",
+    "type": "stat",
+    "stat": {
+      "value": "−$589B",
+      "label": "NVIDIA market value lost in one day (Jan 27, 2025)"
+    },
+    "source": "Bloomberg",
+    "motion": "pan_left",
+    "id": "ch10_s027",
+    "start": 155.42,
+    "dur": 5.32,
+    "words_t": [
+      [
+        "NVIDIA",
+        0.0
+      ],
+      [
+        "lost",
+        0.0
+      ],
+      [
+        "about",
+        0.38
+      ],
+      [
+        "five",
+        0.58
+      ],
+      [
+        "hundred",
+        0.78
+      ],
+      [
+        "and",
+        0.98
+      ],
+      [
+        "eighty-nine",
+        1.18
+      ],
+      [
+        "billion",
+        1.38
+      ],
+      [
+        "dollars",
+        1.87
+      ],
+      [
+        "of",
+        2.36
+      ],
+      [
+        "market",
+        3.06
+      ],
+      [
+        "value",
+        3.28
+      ],
+      [
+        "in",
+        3.76
+      ],
+      [
+        "a",
+        3.9
+      ],
+      [
+        "single",
+        4.02
+      ],
+      [
+        "day.",
+        4.24
+      ]
+    ]
+  },
+  {
+    "text": "Investors suddenly asked whether the whole stack was overbuilt.",
+    "type": "stock",
+    "prompt": "empty server room",
+    "motion": "zoom_in",
+    "id": "ch10_s028",
+    "start": 160.74,
+    "dur": 3.24,
+    "words_t": [
+      [
+        "Investors",
+        0.0
+      ],
+      [
+        "suddenly",
+        0.26
+      ],
+      [
+        "asked",
+        0.66
+      ],
+      [
+        "whether",
+        1.04
+      ],
+      [
+        "the",
+        1.26
+      ],
+      [
+        "whole",
+        1.4
+      ],
+      [
+        "stack",
+        1.6
+      ],
+      [
+        "was",
+        1.92
+      ],
+      [
+        "overbuilt.",
+        2.08
+      ]
+    ]
+  },
+  {
+    "text": "Scenario two: prices get competed away. Models become a commodity.",
+    "type": "text_card",
+    "prompt": "Scenario 2: prices competed away",
+    "motion": "pan_right",
+    "id": "ch10_s029",
+    "start": 163.98,
+    "dur": 4.84,
+    "words_t": [
+      [
+        "Scenario",
+        0.0
+      ],
+      [
+        "two:",
+        0.24
+      ],
+      [
+        "prices",
+        1.06
+      ],
+      [
+        "get",
+        1.28
+      ],
+      [
+        "competed",
+        1.56
+      ],
+      [
+        "away.",
+        1.96
+      ],
+      [
+        "Models",
+        3.28
+      ],
+      [
+        "become",
+        3.28
+      ],
+      [
+        "a",
+        3.6
+      ],
+      [
+        "commodity.",
+        3.74
+      ]
+    ]
+  },
+  {
+    "text": "Cheaper open models keep closing the gap, customers switch to whatever is cheapest, and nobody above the chip layer earns much.",
+    "type": "stock",
+    "prompt": "price tag discount",
+    "motion": "zoom_out",
+    "id": "ch10_s030",
+    "start": 168.82,
+    "dur": 7.1,
+    "words_t": [
+      [
+        "Cheaper",
+        0.0
+      ],
+      [
+        "open",
+        0.16
+      ],
+      [
+        "models",
+        0.38
+      ],
+      [
+        "keep",
+        0.82
+      ],
+      [
+        "closing",
+        1.04
+      ],
+      [
+        "the",
+        1.42
+      ],
+      [
+        "gap,",
+        1.6
+      ],
+      [
+        "customers",
+        2.12
+      ],
+      [
+        "switch",
+        2.4
+      ],
+      [
+        "to",
+        2.74
+      ],
+      [
+        "whatever",
+        2.98
+      ],
+      [
+        "is",
+        3.18
+      ],
+      [
+        "cheapest,",
+        3.46
+      ],
+      [
+        "and",
+        4.14
+      ],
+      [
+        "nobody",
+        4.28
+      ],
+      [
+        "above",
+        4.62
+      ],
+      [
+        "the",
+        4.98
+      ],
+      [
+        "chip",
+        5.14
+      ],
+      [
+        "layer",
+        5.34
+      ],
+      [
+        "earns",
+        5.6
+      ],
+      [
+        "much.",
+        5.96
+      ]
+    ]
+  },
+  {
+    "text": "The labs end up with long compute contracts and falling prices at the same time.",
+    "type": "stock",
+    "prompt": "contract papers desk",
+    "motion": "pan_left",
+    "id": "ch10_s031",
+    "start": 175.92,
+    "dur": 5.46,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "labs",
+        0.56
+      ],
+      [
+        "end",
+        0.9
+      ],
+      [
+        "up",
+        1.16
+      ],
+      [
+        "with",
+        1.34
+      ],
+      [
+        "long",
+        1.52
+      ],
+      [
+        "compute",
+        1.82
+      ],
+      [
+        "contracts",
+        2.26
+      ],
+      [
+        "and",
+        2.8
+      ],
+      [
+        "falling",
+        3.02
+      ],
+      [
+        "prices",
+        3.32
+      ],
+      [
+        "at",
+        3.76
+      ],
+      [
+        "the",
+        3.94
+      ],
+      [
+        "same",
+        4.06
+      ],
+      [
+        "time.",
+        4.28
+      ]
+    ]
+  },
+  {
+    "text": "Scenario three: a stall. Corporate buyers decide the returns aren't there yet and slow their spending for a year or two.",
+    "type": "text_card",
+    "prompt": "Scenario 3: a stall",
+    "motion": "zoom_in",
+    "id": "ch10_s032",
+    "start": 181.38,
+    "dur": 6.8,
+    "words_t": [
+      [
+        "Scenario",
+        0.0
+      ],
+      [
+        "three:",
+        0.26
+      ],
+      [
+        "a",
+        1.18
+      ],
+      [
+        "stall.",
+        1.26
+      ],
+      [
+        "Corporate",
+        2.38
+      ],
+      [
+        "buyers",
+        2.38
+      ],
+      [
+        "decide",
+        2.74
+      ],
+      [
+        "the",
+        3.16
+      ],
+      [
+        "returns",
+        3.32
+      ],
+      [
+        "aren't",
+        3.7
+      ],
+      [
+        "there",
+        3.88
+      ],
+      [
+        "yet",
+        4.1
+      ],
+      [
+        "and",
+        4.28
+      ],
+      [
+        "slow",
+        4.46
+      ],
+      [
+        "their",
+        4.74
+      ],
+      [
+        "spending",
+        4.94
+      ],
+      [
+        "for",
+        5.34
+      ],
+      [
+        "a",
+        5.58
+      ],
+      [
+        "year",
+        5.68
+      ],
+      [
+        "or",
+        5.8
+      ],
+      [
+        "two.",
+        5.9
+      ]
+    ]
+  },
+  {
+    "text": "The apps funded by venture money run short first, and the data-center commitments start to look heavy.",
+    "type": "stock",
+    "prompt": "empty office desks",
+    "motion": "pan_right",
+    "id": "ch10_s033",
+    "start": 188.18,
+    "dur": 5.08,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "apps",
+        0.1
+      ],
+      [
+        "funded",
+        0.32
+      ],
+      [
+        "by",
+        0.64
+      ],
+      [
+        "venture",
+        0.86
+      ],
+      [
+        "money",
+        1.1
+      ],
+      [
+        "run",
+        1.46
+      ],
+      [
+        "short",
+        1.7
+      ],
+      [
+        "first,",
+        2.02
+      ],
+      [
+        "and",
+        2.36
+      ],
+      [
+        "the",
+        2.64
+      ],
+      [
+        "data-center",
+        2.96
+      ],
+      [
+        "commitments",
+        3.28
+      ],
+      [
+        "start",
+        3.68
+      ],
+      [
+        "to",
+        4.04
+      ],
+      [
+        "look",
+        4.2
+      ],
+      [
+        "heavy.",
+        4.34
+      ]
+    ]
+  },
+  {
+    "text": "You don't have to pick one. But if you own anything tied to AI, it's worth knowing which scenario your investment needs.",
+    "type": "text_card",
+    "prompt": "Compounding · Commoditization · Stall — illustrative only",
+    "motion": "zoom_out",
+    "id": "ch10_s034",
+    "start": 193.26,
+    "dur": 7.13,
+    "words_t": [
+      [
+        "You",
+        0.0
+      ],
+      [
+        "don't",
+        0.12
+      ],
+      [
+        "have",
+        0.24
+      ],
+      [
+        "to",
+        0.38
+      ],
+      [
+        "pick",
+        0.52
+      ],
+      [
+        "one.",
+        0.66
+      ],
+      [
+        "But",
+        1.4
+      ],
+      [
+        "if",
+        1.54
+      ],
+      [
+        "you",
+        1.64
+      ],
+      [
+        "own",
+        1.76
+      ],
+      [
+        "anything",
+        1.94
+      ],
+      [
+        "tied",
+        2.3
+      ],
+      [
+        "to",
+        2.58
+      ],
+      [
+        "AI,",
+        2.78
+      ],
+      [
+        "it's",
+        3.38
+      ],
+      [
+        "worth",
+        3.62
+      ],
+      [
+        "knowing",
+        3.78
+      ],
+      [
+        "which",
+        4.14
+      ],
+      [
+        "scenario",
+        4.42
+      ],
+      [
+        "your",
+        4.88
+      ],
+      [
+        "investment",
+        5.16
+      ],
+      [
+        "needs.",
+        5.58
+      ]
+    ]
+  }
+]

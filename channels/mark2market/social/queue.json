@@ -1,0 +1,352 @@
+{
+  "note": "Mark2Market Instagram + Facebook queue. tools/social/publish.py publishes a post only when approved is true and publish_at has passed. Times are US Eastern (-05:00). Set approved only on Shubham's word.",
+  "posts": [
+    {
+      "id": "nvidia-s1-30days",
+      "video": "nvidia-doc",
+      "kind": "reel",
+      "type": "STORY",
+      "hook": 21,
+      "files": [
+        "videos/nvidia-doc/shorts/s1_30days.mp4"
+      ],
+      "caption": "...and that's when Jensen Huang flew to Japan. NVIDIA had bet on the wrong chip design and had about 30 days of cash left. He went to Sega and told them the truth.\n\nThe full 34-minute documentary is on YouTube: @mark2market-yt (link in bio).\n\nNot financial advice. Narration and some visuals are AI-generated.\n\n#nvidia #jensenhuang #sega #business #tech",
+      "fb_link": null,
+      "publish_at": "2026-12-10T19:30:00-05:00",
+      "targets": [
+        "instagram",
+        "facebook"
+      ],
+      "approved": false,
+      "approved_via": "dashboard 2026-12-09 19:07",
+      "approved_before_hold": true,
+      "held": "2026-12-09: cut from a withdrawn old-style Short (Shubham: don't publish the older videos). Re-cut from final_iso.mp4 before posting."
+    },
+    {
+      "id": "nvidia-s2-56cents",
+      "video": "nvidia-doc",
+      "kind": "reel",
+      "type": "PROOF",
+      "hook": 23,
+      "files": [
+        "videos/nvidia-doc/shorts/s2_56cents.mp4"
+      ],
+      "caption": "NVIDIA keeps about 56 cents of every dollar it sells. 74.8% gross margin. $65.3 billion of profit in one quarter. Here's why its customers can't easily switch.\n\nThe full 34-minute documentary is on YouTube: @mark2market-yt (link in bio).\n\nNot financial advice. Narration and some visuals are AI-generated.\n\n#nvidia #nvda #cuda #stocks #business #ai",
+      "fb_link": null,
+      "publish_at": "2026-12-12T19:30:00-05:00",
+      "targets": [
+        "instagram",
+        "facebook"
+      ],
+      "approved": false,
+      "held": "2026-12-09: cut from a withdrawn old-style Short (Shubham: don't publish the older videos). Re-cut from final_iso.mp4 before posting."
+    },
+    {
+      "id": "nvidia-carousel-material-weakness",
+      "video": "nvidia-doc",
+      "kind": "carousel",
+      "type": "TEACH",
+      "hook": null,
+      "files": [
+        "social/nvidia-material-weakness/01.jpg",
+        "social/nvidia-material-weakness/02.jpg",
+        "social/nvidia-material-weakness/03.jpg",
+        "social/nvidia-material-weakness/04.jpg",
+        "social/nvidia-material-weakness/05.jpg",
+        "social/nvidia-material-weakness/06.jpg"
+      ],
+      "caption": "NVIDIA told the SEC its internal controls had a material weakness. Here is what that term means, what the filing did and did not say, and where to check any company yourself.\n\nSource: NVIDIA Form 12b-25 (NT 10-Q), filed Dec 4, 2026. If the 10-Q itself has since been filed, read that too.\n\nThe full NVIDIA documentary is on YouTube: @mark2market-yt (link in bio).\n\nNot financial advice. Narration and some visuals are AI-generated.\n\n#nvidia #nvda #investing #sec #stocks #business",
+      "fb_link": null,
+      "publish_at": "2026-12-13T18:00:00-05:00",
+      "targets": [
+        "instagram",
+        "facebook"
+      ],
+      "approved": false
+    },
+    {
+      "id": "nvidia-s3-record-low",
+      "video": "nvidia-doc",
+      "kind": "reel",
+      "type": "OPINION",
+      "hook": 3,
+      "files": [
+        "videos/nvidia-doc/shorts/s3_record_low.mp4"
+      ],
+      "caption": "Nobody tells you a record quarter can't save a stock priced on one man. Six days after Jensen Huang left, NVIDIA reported the best quarter in its history. Three days later the stock closed at a 52-week low.\n\nThe full 34-minute documentary is on YouTube: @mark2market-yt (link in bio).\n\nNot financial advice. Narration and some visuals are AI-generated.\n\n#nvidia #jensenhuang #nvda #stockmarket #business",
+      "fb_link": null,
+      "publish_at": "2026-12-14T19:30:00-05:00",
+      "targets": [
+        "instagram",
+        "facebook"
+      ],
+      "approved": false,
+      "held": "2026-12-09: cut from a withdrawn old-style Short (Shubham: don't publish the older videos). Re-cut from final_iso.mp4 before posting."
+    },
+    {
+      "id": "reel-radar-261210-ai-trillion",
+      "video": "radar-261210-ai-trillion",
+      "kind": "reel",
+      "type": "PROOF",
+      "hook": null,
+      "files": [
+        "videos/_radar/shorts/radar-261210-ai-trillion.mp4"
+      ],
+      "caption": "Six companies, more than $1 trillion on AI in one year: Moody's forecast for 2027, reported by Bloomberg. It's a bet that AI revenue arrives fast enough to pay for it.\n\nNot financial advice. Full NVIDIA documentary on YouTube: Mark2Market.\n\n#ai #bigtech #nvidia #datacenters #business\n\nNarration and some visuals are AI-generated.",
+      "fb_link": null,
+      "publish_at": "2026-12-10T05:00:00-05:00",
+      "targets": [
+        "instagram",
+        "facebook"
+      ],
+      "approved": false,
+      "note": "1 h after the YouTube Short slot (Thu 10 Dec 14:30 IST = 04:00 ET).",
+      "notes": [
+        {
+          "at": "2026-12-09 19:21",
+          "via": "dashboard",
+          "text": "its not following the design pattern specified for marktomarket"
+        }
+      ]
+    },
+    {
+      "id": "nvidia-doc-reel-nv-dennys",
+      "video": "nvidia-doc",
+      "kind": "reel",
+      "files": [
+        "videos/nvidia-doc/shorts/nv-dennys.mp4"
+      ],
+      "targets": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "NVIDIA began in a Denny's booth in San Jose. \"None of us knew how to do anything,\" Jensen Huang said later. The name comes from invidia, Latin for envy.\n\nFull documentary on YouTube: Mark2Market.\n\n#nvidia #jensenhuang #startup #business #tech\n\nNarration and some visuals are AI-generated.",
+      "publish_at": "2026-12-11T21:30:00+05:30",
+      "approved": true,
+      "approved_via": "Short approved (dashboard 2026-12-09 19:17) for youtube+instagram+facebook; scheduled by Shubham 2026-12-09",
+      "after_short": {
+        "video": "nvidia-doc",
+        "id": "nv-dennys"
+      }
+    },
+    {
+      "id": "nvidia-doc-reel-nv-sega-flight",
+      "video": "nvidia-doc",
+      "kind": "reel",
+      "files": [
+        "videos/nvidia-doc/shorts/nv-sega-flight.mp4"
+      ],
+      "targets": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "NVIDIA's chip couldn't do what Sega needed. Jensen Huang flew to Japan, told Sega's boss the truth, and asked for a $5 million investment anyway. He said yes.\n\nFull documentary on YouTube: Mark2Market.\n\n#nvidia #jensenhuang #sega #business #tech\n\nNarration and some visuals are AI-generated.",
+      "publish_at": "2026-12-10T21:30:00+05:30",
+      "approved": true,
+      "approved_via": "Short approved (dashboard 2026-12-09 19:18) for youtube+instagram+facebook; scheduled by Shubham 2026-12-09",
+      "after_short": {
+        "video": "nvidia-doc",
+        "id": "nv-sega-flight"
+      }
+    },
+    {
+      "id": "nvidia-doc-reel-nv-riva-blind",
+      "video": "nvidia-doc",
+      "kind": "reel",
+      "files": [
+        "videos/nvidia-doc/shorts/nv-riva-blind.mp4"
+      ],
+      "targets": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "With money for about a month of payroll, NVIDIA designed the RIVA 128 on an emulator and sent it to the factory without a test chip. It sold around a million units in four months.\n\nFull documentary on YouTube: Mark2Market.\n\n#nvidia #semiconductors #jensenhuang #business #tech\n\nNarration and some visuals are AI-generated.",
+      "publish_at": "2026-12-14T09:30:00+05:30",
+      "approved": true,
+      "approved_via": "Short approved (dashboard 2026-12-09 19:19) for youtube+instagram+facebook; scheduled by Shubham 2026-12-09",
+      "after_short": {
+        "video": "nvidia-doc",
+        "id": "nv-riva-blind"
+      }
+    },
+    {
+      "id": "nvidia-doc-reel-nv-cuda-hobby",
+      "video": "nvidia-doc",
+      "kind": "reel",
+      "files": [
+        "videos/nvidia-doc/shorts/nv-cuda-hobby.mp4"
+      ],
+      "targets": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "In 2006 NVIDIA put CUDA on every graphics chip it sold, for a market of scientists that barely existed. For years investors saw only the cost.\n\nFull documentary on YouTube: Mark2Market.\n\n#nvidia #cuda #ai #business #tech\n\nNarration and some visuals are AI-generated.",
+      "publish_at": "2026-12-13T09:30:00+05:30",
+      "approved": true,
+      "approved_via": "Short approved (dashboard 2026-12-09 19:19) for youtube+instagram+facebook; scheduled by Shubham 2026-12-09",
+      "after_short": {
+        "video": "nvidia-doc",
+        "id": "nv-cuda-hobby"
+      }
+    },
+    {
+      "id": "nvidia-doc-reel-nv-alexnet",
+      "video": "nvidia-doc",
+      "kind": "reel",
+      "files": [
+        "videos/nvidia-doc/shorts/nv-alexnet.mp4"
+      ],
+      "targets": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "AlexNet was trained on two NVIDIA gaming cards, about $500 each, at a grad student's parents' house. It won ImageNet 2012 by a huge margin and kicked off deep learning.\n\nFull documentary on YouTube: Mark2Market.\n\n#nvidia #ai #deeplearning #tech #history\n\nNarration and some visuals are AI-generated.",
+      "publish_at": "2026-12-13T21:30:00+05:30",
+      "approved": true,
+      "approved_via": "Short approved (dashboard 2026-12-09 19:19) for youtube+instagram+facebook; scheduled by Shubham 2026-12-09",
+      "after_short": {
+        "video": "nvidia-doc",
+        "id": "nv-alexnet"
+      }
+    },
+    {
+      "id": "nvidia-doc-reel-nv-moat",
+      "video": "nvidia-doc",
+      "kind": "reel",
+      "files": [
+        "videos/nvidia-doc/shorts/nv-moat.mp4"
+      ],
+      "targets": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "A rival can build a fast chip. What it can't easily copy is 20 years of software, tools and habits: CUDA has roughly 11 million developers.\n\nFull documentary on YouTube: Mark2Market.\n\n#nvidia #cuda #ai #business #tech\n\nNarration and some visuals are AI-generated.",
+      "publish_at": "2026-12-14T21:30:00+05:30",
+      "approved": true,
+      "approved_via": "Short approved (dashboard 2026-12-09 19:20) for youtube+instagram+facebook; scheduled by Shubham 2026-12-09",
+      "after_short": {
+        "video": "nvidia-doc",
+        "id": "nv-moat"
+      }
+    },
+    {
+      "id": "nvidia-doc-reel-nv-oneida",
+      "video": "nvidia-doc",
+      "kind": "reel",
+      "files": [
+        "videos/nvidia-doc/shorts/nv-oneida.mp4"
+      ],
+      "targets": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "Jensen Huang's uncle picked a Kentucky boarding school he thought was prestigious. It was a religious reform academy. Huang has called it formative, and later gave it $2 million.\n\nFull documentary on YouTube: Mark2Market.\n\n#jensenhuang #nvidia #biography #business\n\nNarration and some visuals are AI-generated.",
+      "publish_at": "2026-12-15T09:30:00+05:30",
+      "approved": true,
+      "approved_via": "Short approved (dashboard 2026-12-09 19:20) for youtube+instagram+facebook; scheduled by Shubham 2026-12-09",
+      "after_short": {
+        "video": "nvidia-doc",
+        "id": "nv-oneida"
+      }
+    },
+    {
+      "id": "nvidia-doc-reel-nv-trillion-run",
+      "video": "nvidia-doc",
+      "kind": "reel",
+      "files": [
+        "videos/nvidia-doc/shorts/nv-trillion-run.mp4"
+      ],
+      "targets": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "One revenue forecast in May 2023 started it: $11 billion against about $7 billion expected. A week later NVIDIA was worth $1 trillion. At its October 2026 peak, more than $5.8 trillion.\n\nNot financial advice. Full documentary on YouTube: Mark2Market.\n\n#nvidia #nvda #ai #stockmarket #business\n\nNarration and some visuals are AI-generated.",
+      "publish_at": "2026-12-11T09:30:00+05:30",
+      "approved": true,
+      "approved_via": "Short approved (dashboard 2026-12-09 19:20) for youtube+instagram+facebook; scheduled by Shubham 2026-12-09",
+      "after_short": {
+        "video": "nvidia-doc",
+        "id": "nv-trillion-run"
+      }
+    },
+    {
+      "id": "nvidia-doc-reel-nv-margin",
+      "video": "nvidia-doc",
+      "kind": "reel",
+      "files": [
+        "videos/nvidia-doc/shorts/nv-margin.mp4"
+      ],
+      "targets": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "NVIDIA's gross margin was 74.8%: for every $100 of chips, about $25 to make them. Net income for the quarter: $65.3 billion.\n\nNot financial advice. Full documentary on YouTube: Mark2Market.\n\n#nvidia #nvda #stocks #business #ai\n\nNarration and some visuals are AI-generated.",
+      "publish_at": "2026-12-12T09:30:00+05:30",
+      "approved": true,
+      "approved_via": "Short approved (dashboard 2026-12-09 19:21) for youtube+instagram+facebook; scheduled by Shubham 2026-12-09",
+      "after_short": {
+        "video": "nvidia-doc",
+        "id": "nv-margin"
+      }
+    },
+    {
+      "id": "nvidia-doc-reel-nv-circular",
+      "video": "nvidia-doc",
+      "kind": "reel",
+      "files": [
+        "videos/nvidia-doc/shorts/nv-circular.mp4"
+      ],
+      "targets": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "Critics call it circular financing: NVIDIA invests in customers who buy its chips. Huang calls the charge ridiculous, and NVIDIA says it doesn't rely on vendor financing.\n\nNot financial advice. Full documentary on YouTube: Mark2Market.\n\n#nvidia #openai #ai #business #stocks\n\nNarration and some visuals are AI-generated.",
+      "publish_at": "2026-12-12T21:30:00+05:30",
+      "approved": true,
+      "approved_via": "Short approved (dashboard 2026-12-09 19:21) for youtube+instagram+facebook; scheduled by Shubham 2026-12-09",
+      "after_short": {
+        "video": "nvidia-doc",
+        "id": "nv-circular"
+      }
+    },
+    {
+      "id": "ai-startups-fb-long",
+      "video": "ai-startups",
+      "kind": "long",
+      "title": "Why AI Startups Lose Money on You (And the One That Stopped)",
+      "files": [
+        "videos/ai-startups/final_iso.mp4"
+      ],
+      "targets": [
+        "facebook"
+      ],
+      "caption": "Why AI Startups Lose Money on You (And the One That Stopped)\n\nYou pay twenty dollars a month for AI. So why do the companies serving you lose money before paying a single salary?\n\nNarration and some visuals are AI-generated.",
+      "fb_link": "",
+      "publish_at": "2026-12-17T22:30:00+05:30",
+      "approved": false
+    },
+    {
+      "id": "ai-startups-carousel",
+      "video": "ai-startups",
+      "kind": "carousel",
+      "files": [
+        "videos/ai-startups/carousel/00.jpg",
+        "videos/ai-startups/carousel/01.jpg",
+        "videos/ai-startups/carousel/02.jpg",
+        "videos/ai-startups/carousel/03.jpg",
+        "videos/ai-startups/carousel/04.jpg",
+        "videos/ai-startups/carousel/05.jpg",
+        "videos/ai-startups/carousel/06.jpg",
+        "videos/ai-startups/carousel/07.jpg"
+      ],
+      "targets": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "Why AI Startups Lose Money on You (And the One That Stopped): the numbers.\n\nFull documentary on YouTube (link in bio).\n\nNarration and some visuals are AI-generated.",
+      "fb_link": "",
+      "publish_at": "2026-12-19T22:30:00+05:30",
+      "approved": false
+    }
+  ]
+}

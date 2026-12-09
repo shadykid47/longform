@@ -1,0 +1,10 @@
+{
+  "state": "queued",
+  "job": "q-1210-024336-fc42",
+  "queued": "2026-12-10 03:06:03",
+  "started": "2026-12-09 20:52:24",
+  "ended": "2026-12-09 20:55:59",
+  "rc": 1,
+  "tries": 0,
+  "note": "failed at mux.sh (ffmpeg 6); ffmpeg 7 installed 10 Dec"
+}

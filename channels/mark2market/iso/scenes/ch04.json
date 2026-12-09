@@ -1,0 +1,3086 @@
+[
+  {
+    "text": "When you pay an AI app, your money falls through a stack of companies, and each one takes a cut.",
+    "type": "title",
+    "prompt": "Follow the Dollar",
+    "motion": "zoom_in",
+    "id": "ch04_s000",
+    "start": 0.0,
+    "dur": 5.12,
+    "words_t": [
+      [
+        "When",
+        0.0
+      ],
+      [
+        "you",
+        0.4
+      ],
+      [
+        "pay",
+        0.5
+      ],
+      [
+        "an",
+        0.66
+      ],
+      [
+        "AI",
+        0.82
+      ],
+      [
+        "app,",
+        1.12
+      ],
+      [
+        "your",
+        1.6
+      ],
+      [
+        "money",
+        1.68
+      ],
+      [
+        "falls",
+        1.86
+      ],
+      [
+        "through",
+        2.2
+      ],
+      [
+        "a",
+        2.48
+      ],
+      [
+        "stack",
+        2.64
+      ],
+      [
+        "of",
+        2.82
+      ],
+      [
+        "companies,",
+        3.0
+      ],
+      [
+        "and",
+        3.36
+      ],
+      [
+        "each",
+        3.6
+      ],
+      [
+        "one",
+        3.8
+      ],
+      [
+        "takes",
+        4.0
+      ],
+      [
+        "a",
+        4.18
+      ],
+      [
+        "cut.",
+        4.4
+      ]
+    ]
+  },
+  {
+    "text": "At the top is the app, the thing you actually use.",
+    "type": "text_card",
+    "prompt": "Layer 1: the app",
+    "motion": "pan_right",
+    "id": "ch04_s001",
+    "start": 5.12,
+    "dur": 2.66,
+    "words_t": [
+      [
+        "At",
+        0.0
+      ],
+      [
+        "the",
+        0.16
+      ],
+      [
+        "top",
+        0.28
+      ],
+      [
+        "is",
+        0.46
+      ],
+      [
+        "the",
+        0.62
+      ],
+      [
+        "app,",
+        0.76
+      ],
+      [
+        "the",
+        1.1
+      ],
+      [
+        "thing",
+        1.14
+      ],
+      [
+        "you",
+        1.3
+      ],
+      [
+        "actually",
+        1.46
+      ],
+      [
+        "use.",
+        1.8
+      ]
+    ]
+  },
+  {
+    "text": "That could be a coding assistant, a writing tool, or a chatbot with a personality.",
+    "type": "stock",
+    "prompt": "smartphone chatbot app",
+    "motion": "zoom_out",
+    "id": "ch04_s002",
+    "start": 7.78,
+    "dur": 4.44,
+    "words_t": [
+      [
+        "That",
+        0.0
+      ],
+      [
+        "could",
+        0.22
+      ],
+      [
+        "be",
+        0.36
+      ],
+      [
+        "a",
+        0.48
+      ],
+      [
+        "coding",
+        0.62
+      ],
+      [
+        "assistant,",
+        0.88
+      ],
+      [
+        "a",
+        1.56
+      ],
+      [
+        "writing",
+        1.66
+      ],
+      [
+        "tool,",
+        1.88
+      ],
+      [
+        "or",
+        2.32
+      ],
+      [
+        "a",
+        2.52
+      ],
+      [
+        "chatbot",
+        2.62
+      ],
+      [
+        "with",
+        3.0
+      ],
+      [
+        "a",
+        3.18
+      ],
+      [
+        "personality.",
+        3.28
+      ]
+    ]
+  },
+  {
+    "text": "Many of these apps don't build their own AI model.",
+    "type": "stock",
+    "prompt": "developer laptop code",
+    "motion": "pan_left",
+    "id": "ch04_s003",
+    "start": 12.22,
+    "dur": 2.74,
+    "words_t": [
+      [
+        "Many",
+        0.0
+      ],
+      [
+        "of",
+        0.12
+      ],
+      [
+        "these",
+        0.28
+      ],
+      [
+        "apps",
+        0.4
+      ],
+      [
+        "don't",
+        0.64
+      ],
+      [
+        "build",
+        0.92
+      ],
+      [
+        "their",
+        1.12
+      ],
+      [
+        "own",
+        1.3
+      ],
+      [
+        "AI",
+        1.56
+      ],
+      [
+        "model.",
+        1.92
+      ]
+    ]
+  },
+  {
+    "text": "They send your request to a model built by a lab like OpenAI, Anthropic or Google,",
+    "type": "text_card",
+    "prompt": "App → pays per token → Model lab",
+    "motion": "zoom_in",
+    "id": "ch04_s004",
+    "start": 14.96,
+    "dur": 4.7,
+    "words_t": [
+      [
+        "They",
+        0.0
+      ],
+      [
+        "send",
+        0.12
+      ],
+      [
+        "your",
+        0.32
+      ],
+      [
+        "request",
+        0.48
+      ],
+      [
+        "to",
+        0.78
+      ],
+      [
+        "a",
+        1.0
+      ],
+      [
+        "model",
+        1.1
+      ],
+      [
+        "built",
+        1.32
+      ],
+      [
+        "by",
+        1.58
+      ],
+      [
+        "a",
+        1.8
+      ],
+      [
+        "lab",
+        1.96
+      ],
+      [
+        "like",
+        2.2
+      ],
+      [
+        "OpenAI,",
+        2.5
+      ],
+      [
+        "Anthropic",
+        3.34
+      ],
+      [
+        "or",
+        3.94
+      ],
+      [
+        "Google,",
+        4.1
+      ]
+    ]
+  },
+  {
+    "text": "and pay for every piece of text that comes back. That text is measured in tokens, roughly chunks of words.",
+    "type": "text_card",
+    "prompt": "Tokens: roughly chunks of words",
+    "motion": "pan_right",
+    "id": "ch04_s005",
+    "start": 19.66,
+    "dur": 6.92,
+    "words_t": [
+      [
+        "and",
+        0.0
+      ],
+      [
+        "pay",
+        0.22
+      ],
+      [
+        "for",
+        0.4
+      ],
+      [
+        "every",
+        0.56
+      ],
+      [
+        "piece",
+        0.82
+      ],
+      [
+        "of",
+        1.06
+      ],
+      [
+        "text",
+        1.24
+      ],
+      [
+        "that",
+        1.48
+      ],
+      [
+        "comes",
+        1.72
+      ],
+      [
+        "back.",
+        1.9
+      ],
+      [
+        "That",
+        2.94
+      ],
+      [
+        "text",
+        3.12
+      ],
+      [
+        "is",
+        3.4
+      ],
+      [
+        "measured",
+        3.58
+      ],
+      [
+        "in",
+        3.88
+      ],
+      [
+        "tokens,",
+        4.14
+      ],
+      [
+        "roughly",
+        4.88
+      ],
+      [
+        "chunks",
+        5.08
+      ],
+      [
+        "of",
+        5.4
+      ],
+      [
+        "words.",
+        5.62
+      ]
+    ]
+  },
+  {
+    "text": "The lab, in turn, needs enormous amounts of computing power.",
+    "type": "stock",
+    "prompt": "data center aisle",
+    "motion": "zoom_out",
+    "id": "ch04_s006",
+    "start": 26.58,
+    "dur": 3.98,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "lab,",
+        0.46
+      ],
+      [
+        "in",
+        0.84
+      ],
+      [
+        "turn,",
+        0.92
+      ],
+      [
+        "needs",
+        1.46
+      ],
+      [
+        "enormous",
+        1.66
+      ],
+      [
+        "amounts",
+        2.04
+      ],
+      [
+        "of",
+        2.46
+      ],
+      [
+        "computing",
+        2.66
+      ],
+      [
+        "power.",
+        2.94
+      ]
+    ]
+  },
+  {
+    "text": "It either rents that from a cloud provider like Amazon, Microsoft or Google, or signs long contracts to build it.",
+    "type": "text_card",
+    "prompt": "Model lab → pays for compute → Cloud",
+    "motion": "pan_left",
+    "id": "ch04_s007",
+    "start": 30.56,
+    "dur": 6.52,
+    "words_t": [
+      [
+        "It",
+        0.0
+      ],
+      [
+        "either",
+        0.14
+      ],
+      [
+        "rents",
+        0.34
+      ],
+      [
+        "that",
+        0.54
+      ],
+      [
+        "from",
+        0.76
+      ],
+      [
+        "a",
+        0.92
+      ],
+      [
+        "cloud",
+        1.1
+      ],
+      [
+        "provider",
+        1.28
+      ],
+      [
+        "like",
+        1.7
+      ],
+      [
+        "Amazon,",
+        1.96
+      ],
+      [
+        "Microsoft",
+        2.76
+      ],
+      [
+        "or",
+        3.44
+      ],
+      [
+        "Google,",
+        3.56
+      ],
+      [
+        "or",
+        4.18
+      ],
+      [
+        "signs",
+        4.32
+      ],
+      [
+        "long",
+        4.68
+      ],
+      [
+        "contracts",
+        4.96
+      ],
+      [
+        "to",
+        5.52
+      ],
+      [
+        "build",
+        5.76
+      ],
+      [
+        "it.",
+        5.92
+      ]
+    ]
+  },
+  {
+    "text": "And the cloud provider has to buy the chips. Most of the best AI chips come from one company.",
+    "type": "stock",
+    "prompt": "GPU circuit board",
+    "motion": "zoom_in",
+    "id": "ch04_s008",
+    "start": 37.08,
+    "dur": 5.44,
+    "words_t": [
+      [
+        "And",
+        0.0
+      ],
+      [
+        "the",
+        0.14
+      ],
+      [
+        "cloud",
+        0.26
+      ],
+      [
+        "provider",
+        0.48
+      ],
+      [
+        "has",
+        0.9
+      ],
+      [
+        "to",
+        1.1
+      ],
+      [
+        "buy",
+        1.28
+      ],
+      [
+        "the",
+        1.44
+      ],
+      [
+        "chips.",
+        1.62
+      ],
+      [
+        "Most",
+        2.64
+      ],
+      [
+        "of",
+        2.76
+      ],
+      [
+        "the",
+        2.9
+      ],
+      [
+        "best",
+        3.02
+      ],
+      [
+        "AI",
+        3.24
+      ],
+      [
+        "chips",
+        3.6
+      ],
+      [
+        "come",
+        3.92
+      ],
+      [
+        "from",
+        4.18
+      ],
+      [
+        "one",
+        4.38
+      ],
+      [
+        "company.",
+        4.58
+      ]
+    ]
+  },
+  {
+    "text": "If you watched our NVIDIA documentary, you know the bottom of this stack is extraordinarily profitable.",
+    "type": "stock",
+    "prompt": "semiconductor wafer",
+    "motion": "pan_right",
+    "id": "ch04_s009",
+    "start": 42.52,
+    "dur": 5.36,
+    "words_t": [
+      [
+        "If",
+        0.0
+      ],
+      [
+        "you",
+        0.08
+      ],
+      [
+        "watched",
+        0.24
+      ],
+      [
+        "our",
+        0.5
+      ],
+      [
+        "NVIDIA",
+        0.68
+      ],
+      [
+        "documentary,",
+        0.96
+      ],
+      [
+        "you",
+        1.88
+      ],
+      [
+        "know",
+        2.0
+      ],
+      [
+        "the",
+        2.1
+      ],
+      [
+        "bottom",
+        2.26
+      ],
+      [
+        "of",
+        2.5
+      ],
+      [
+        "this",
+        2.7
+      ],
+      [
+        "stack",
+        2.84
+      ],
+      [
+        "is",
+        3.16
+      ],
+      [
+        "extraordinarily",
+        3.36
+      ],
+      [
+        "profitable.",
+        4.04
+      ]
+    ]
+  },
+  {
+    "text": "In its most recent quarter, NVIDIA's gross margin was about seventy-five percent. Revenue more than doubled from a year earlier.",
+    "type": "stat",
+    "stat": {
+      "value": "~75%",
+      "label": "NVIDIA gross margin, Q3 FY2027; revenue more than doubled"
+    },
+    "source": "NVIDIA results",
+    "motion": "zoom_out",
+    "id": "ch04_s010",
+    "start": 47.88,
+    "dur": 8.22,
+    "words_t": [
+      [
+        "In",
+        0.0
+      ],
+      [
+        "its",
+        0.14
+      ],
+      [
+        "most",
+        0.24
+      ],
+      [
+        "recent",
+        0.46
+      ],
+      [
+        "quarter,",
+        0.84
+      ],
+      [
+        "NVIDIA's",
+        1.58
+      ],
+      [
+        "gross",
+        2.04
+      ],
+      [
+        "margin",
+        2.3
+      ],
+      [
+        "was",
+        2.74
+      ],
+      [
+        "about",
+        2.94
+      ],
+      [
+        "seventy-five",
+        3.8
+      ],
+      [
+        "percent.",
+        4.66
+      ],
+      [
+        "Revenue",
+        5.52
+      ],
+      [
+        "more",
+        6.0
+      ],
+      [
+        "than",
+        6.3
+      ],
+      [
+        "doubled",
+        6.52
+      ],
+      [
+        "from",
+        6.76
+      ],
+      [
+        "a",
+        7.0
+      ],
+      [
+        "year",
+        7.12
+      ],
+      [
+        "earlier.",
+        7.26
+      ]
+    ]
+  },
+  {
+    "text": "One analyst's way of putting the whole stack: chipmakers at roughly seventy-five percent gross margins,",
+    "type": "text_card",
+    "prompt": "One analyst's framing (illustrative)",
+    "motion": "pan_left",
+    "id": "ch04_s011",
+    "start": 56.1,
+    "dur": 5.36,
+    "words_t": [
+      [
+        "One",
+        0.0
+      ],
+      [
+        "analyst's",
+        0.2
+      ],
+      [
+        "way",
+        0.82
+      ],
+      [
+        "of",
+        0.9
+      ],
+      [
+        "putting",
+        1.02
+      ],
+      [
+        "the",
+        1.18
+      ],
+      [
+        "whole",
+        1.36
+      ],
+      [
+        "stack:",
+        1.56
+      ],
+      [
+        "chipmakers",
+        2.15
+      ],
+      [
+        "at",
+        2.74
+      ],
+      [
+        "roughly",
+        2.96
+      ],
+      [
+        "seventy-five",
+        3.4
+      ],
+      [
+        "percent",
+        3.84
+      ],
+      [
+        "gross",
+        4.28
+      ],
+      [
+        "margins,",
+        4.58
+      ]
+    ]
+  },
+  {
+    "text": "model labs around fifty, and many application companies thin or even negative.",
+    "type": "chart",
+    "chart": {
+      "kind": "hbar",
+      "title": "Gross margin by layer (one analyst's framing)",
+      "x": [
+        "Chips",
+        "Model labs"
+      ],
+      "y": [
+        75,
+        50
+      ],
+      "unit": "%",
+      "highlight": 0,
+      "annotations": [
+        [
+          1,
+          "Apps: thin to negative"
+        ]
+      ]
+    },
+    "source": "Dadalogue Substack (illustrative)",
+    "motion": "zoom_in",
+    "id": "ch04_s012",
+    "start": 61.46,
+    "dur": 4.34,
+    "words_t": [
+      [
+        "model",
+        0.0
+      ],
+      [
+        "labs",
+        0.18
+      ],
+      [
+        "around",
+        0.56
+      ],
+      [
+        "fifty,",
+        0.98
+      ],
+      [
+        "and",
+        1.4
+      ],
+      [
+        "many",
+        1.48
+      ],
+      [
+        "application",
+        1.66
+      ],
+      [
+        "companies",
+        2.26
+      ],
+      [
+        "thin",
+        2.76
+      ],
+      [
+        "or",
+        3.06
+      ],
+      [
+        "even",
+        3.22
+      ],
+      [
+        "negative.",
+        3.44
+      ]
+    ]
+  },
+  {
+    "text": "The exact numbers move every quarter, but the shape has held.",
+    "type": "stock",
+    "prompt": "stock ticker screen",
+    "motion": "pan_right",
+    "id": "ch04_s013",
+    "start": 65.8,
+    "dur": 3.28,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "exact",
+        0.16
+      ],
+      [
+        "numbers",
+        0.48
+      ],
+      [
+        "move",
+        0.88
+      ],
+      [
+        "every",
+        1.12
+      ],
+      [
+        "quarter,",
+        1.46
+      ],
+      [
+        "but",
+        1.92
+      ],
+      [
+        "the",
+        2.02
+      ],
+      [
+        "shape",
+        2.16
+      ],
+      [
+        "has",
+        2.34
+      ],
+      [
+        "held.",
+        2.52
+      ]
+    ]
+  },
+  {
+    "text": "The further you are from the chip, the less of the dollar you keep.",
+    "type": "text_card",
+    "prompt": "Further from the chip, less you keep",
+    "motion": "zoom_out",
+    "id": "ch04_s014",
+    "start": 69.08,
+    "dur": 3.16,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "further",
+        0.14
+      ],
+      [
+        "you",
+        0.36
+      ],
+      [
+        "are",
+        0.6
+      ],
+      [
+        "from",
+        0.74
+      ],
+      [
+        "the",
+        0.9
+      ],
+      [
+        "chip,",
+        1.02
+      ],
+      [
+        "the",
+        1.42
+      ],
+      [
+        "less",
+        1.52
+      ],
+      [
+        "of",
+        1.66
+      ],
+      [
+        "the",
+        1.8
+      ],
+      [
+        "dollar",
+        1.92
+      ],
+      [
+        "you",
+        2.1
+      ],
+      [
+        "keep.",
+        2.38
+      ]
+    ]
+  },
+  {
+    "text": "There's a reason for that shape. Each layer has some power over the one above it.",
+    "type": "stock",
+    "prompt": "stacked building blocks",
+    "motion": "pan_left",
+    "id": "ch04_s015",
+    "start": 72.24,
+    "dur": 4.4,
+    "words_t": [
+      [
+        "There's",
+        0.0
+      ],
+      [
+        "a",
+        0.12
+      ],
+      [
+        "reason",
+        0.22
+      ],
+      [
+        "for",
+        0.4
+      ],
+      [
+        "that",
+        0.66
+      ],
+      [
+        "shape.",
+        0.88
+      ],
+      [
+        "Each",
+        1.66
+      ],
+      [
+        "layer",
+        1.84
+      ],
+      [
+        "has",
+        2.2
+      ],
+      [
+        "some",
+        2.48
+      ],
+      [
+        "power",
+        2.7
+      ],
+      [
+        "over",
+        3.06
+      ],
+      [
+        "the",
+        3.28
+      ],
+      [
+        "one",
+        3.42
+      ],
+      [
+        "above",
+        3.56
+      ],
+      [
+        "it.",
+        3.8
+      ]
+    ]
+  },
+  {
+    "text": "The chipmaker has a near-monopoly on the best hardware. The labs own the best models, and there are only a few of them.",
+    "type": "stock",
+    "prompt": "microchip closeup",
+    "motion": "zoom_in",
+    "id": "ch04_s016",
+    "start": 76.64,
+    "dur": 7.0,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "chipmaker",
+        0.29
+      ],
+      [
+        "has",
+        0.58
+      ],
+      [
+        "a",
+        0.84
+      ],
+      [
+        "near-monopoly",
+        1.14
+      ],
+      [
+        "on",
+        1.44
+      ],
+      [
+        "the",
+        1.78
+      ],
+      [
+        "best",
+        1.9
+      ],
+      [
+        "hardware.",
+        2.12
+      ],
+      [
+        "The",
+        3.56
+      ],
+      [
+        "labs",
+        4.0
+      ],
+      [
+        "own",
+        4.28
+      ],
+      [
+        "the",
+        4.46
+      ],
+      [
+        "best",
+        4.58
+      ],
+      [
+        "models,",
+        4.8
+      ],
+      [
+        "and",
+        5.34
+      ],
+      [
+        "there",
+        5.42
+      ],
+      [
+        "are",
+        5.52
+      ],
+      [
+        "only",
+        5.62
+      ],
+      [
+        "a",
+        5.88
+      ],
+      [
+        "few",
+        6.04
+      ],
+      [
+        "of",
+        6.22
+      ],
+      [
+        "them.",
+        6.38
+      ]
+    ]
+  },
+  {
+    "text": "The apps sit at the top with thousands of competitors, all renting the same few brains.",
+    "type": "stock",
+    "prompt": "app icons smartphone",
+    "motion": "pan_right",
+    "id": "ch04_s017",
+    "start": 83.64,
+    "dur": 4.68,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "apps",
+        0.15
+      ],
+      [
+        "sit",
+        0.3
+      ],
+      [
+        "at",
+        0.54
+      ],
+      [
+        "the",
+        0.66
+      ],
+      [
+        "top",
+        0.78
+      ],
+      [
+        "with",
+        0.98
+      ],
+      [
+        "thousands",
+        1.18
+      ],
+      [
+        "of",
+        1.5
+      ],
+      [
+        "competitors,",
+        1.76
+      ],
+      [
+        "all",
+        2.44
+      ],
+      [
+        "renting",
+        2.62
+      ],
+      [
+        "the",
+        2.88
+      ],
+      [
+        "same",
+        3.08
+      ],
+      [
+        "few",
+        3.34
+      ],
+      [
+        "brains.",
+        3.6
+      ]
+    ]
+  },
+  {
+    "text": "The venture investor Tom Tunguz summed up the risk at the top.",
+    "type": "text_card",
+    "prompt": "Tom Tunguz, venture investor",
+    "motion": "zoom_out",
+    "id": "ch04_s018",
+    "start": 88.32,
+    "dur": 3.34,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "venture",
+        0.1
+      ],
+      [
+        "investor",
+        0.36
+      ],
+      [
+        "Tom",
+        0.94
+      ],
+      [
+        "Tunguz",
+        1.29
+      ],
+      [
+        "summed",
+        1.64
+      ],
+      [
+        "up",
+        1.86
+      ],
+      [
+        "the",
+        2.06
+      ],
+      [
+        "risk",
+        2.16
+      ],
+      [
+        "at",
+        2.34
+      ],
+      [
+        "the",
+        2.46
+      ],
+      [
+        "top.",
+        2.58
+      ]
+    ]
+  },
+  {
+    "text": "If you're just reselling inference at the price you paid for it, he wrote,",
+    "type": "quote",
+    "quote": {
+      "text": "If you're just reselling inference at the price you paid for it, you're not really a software company. You're a payment rail.",
+      "who": "Tom Tunguz"
+    },
+    "motion": "pan_left",
+    "id": "ch04_s019",
+    "start": 91.66,
+    "dur": 3.12,
+    "words_t": [
+      [
+        "If",
+        0.0
+      ],
+      [
+        "you're",
+        0.1
+      ],
+      [
+        "just",
+        0.2
+      ],
+      [
+        "reselling",
+        0.38
+      ],
+      [
+        "inference",
+        0.86
+      ],
+      [
+        "at",
+        1.16
+      ],
+      [
+        "the",
+        1.32
+      ],
+      [
+        "price",
+        1.44
+      ],
+      [
+        "you",
+        1.62
+      ],
+      [
+        "paid",
+        1.84
+      ],
+      [
+        "for",
+        2.08
+      ],
+      [
+        "it,",
+        2.34
+      ],
+      [
+        "he",
+        2.64
+      ],
+      [
+        "wrote,",
+        2.74
+      ]
+    ]
+  },
+  {
+    "text": "you're not really a software company. You're a payment rail.",
+    "type": "stock",
+    "prompt": "highway toll booth",
+    "motion": "zoom_in",
+    "id": "ch04_s020",
+    "start": 94.78,
+    "dur": 3.3,
+    "words_t": [
+      [
+        "you're",
+        0.0
+      ],
+      [
+        "not",
+        0.06
+      ],
+      [
+        "really",
+        0.2
+      ],
+      [
+        "a",
+        0.44
+      ],
+      [
+        "software",
+        0.64
+      ],
+      [
+        "company.",
+        1.08
+      ],
+      [
+        "You're",
+        1.96
+      ],
+      [
+        "a",
+        2.12
+      ],
+      [
+        "payment",
+        2.18
+      ],
+      [
+        "rail.",
+        2.44
+      ]
+    ]
+  },
+  {
+    "text": "Let's make that concrete with a simple, made-up example. These are round numbers to show the mechanics, not any real company's figures.",
+    "type": "text_card",
+    "prompt": "Illustration only — not a real company",
+    "motion": "pan_right",
+    "id": "ch04_s021",
+    "start": 98.08,
+    "dur": 8.02,
+    "words_t": [
+      [
+        "Let's",
+        0.0
+      ],
+      [
+        "make",
+        0.1
+      ],
+      [
+        "that",
+        0.22
+      ],
+      [
+        "concrete",
+        0.48
+      ],
+      [
+        "with",
+        0.94
+      ],
+      [
+        "a",
+        1.16
+      ],
+      [
+        "simple,",
+        1.3
+      ],
+      [
+        "made-up",
+        1.72
+      ],
+      [
+        "example.",
+        2.14
+      ],
+      [
+        "These",
+        3.2
+      ],
+      [
+        "are",
+        3.38
+      ],
+      [
+        "round",
+        3.56
+      ],
+      [
+        "numbers",
+        3.86
+      ],
+      [
+        "to",
+        4.22
+      ],
+      [
+        "show",
+        4.46
+      ],
+      [
+        "the",
+        4.68
+      ],
+      [
+        "mechanics,",
+        4.8
+      ],
+      [
+        "not",
+        5.48
+      ],
+      [
+        "any",
+        5.58
+      ],
+      [
+        "real",
+        5.8
+      ],
+      [
+        "company's",
+        6.06
+      ],
+      [
+        "figures.",
+        6.6
+      ]
+    ]
+  },
+  {
+    "text": "Imagine an AI writing app that charges twenty dollars a month. It has three kinds of users.",
+    "type": "stat",
+    "stat": {
+      "value": "$20/mo",
+      "label": "price of a made-up AI writing app"
+    },
+    "source": "Illustrative example (not a real company)",
+    "motion": "zoom_out",
+    "id": "ch04_s022",
+    "start": 106.1,
+    "dur": 5.56,
+    "words_t": [
+      [
+        "Imagine",
+        0.0
+      ],
+      [
+        "an",
+        0.48
+      ],
+      [
+        "AI",
+        0.76
+      ],
+      [
+        "writing",
+        1.16
+      ],
+      [
+        "app",
+        1.5
+      ],
+      [
+        "that",
+        1.76
+      ],
+      [
+        "charges",
+        1.96
+      ],
+      [
+        "twenty",
+        2.24
+      ],
+      [
+        "dollars",
+        2.52
+      ],
+      [
+        "a",
+        2.8
+      ],
+      [
+        "month.",
+        3.1
+      ],
+      [
+        "It",
+        3.74
+      ],
+      [
+        "has",
+        3.82
+      ],
+      [
+        "three",
+        3.96
+      ],
+      [
+        "kinds",
+        4.22
+      ],
+      [
+        "of",
+        4.5
+      ],
+      [
+        "users.",
+        4.66
+      ]
+    ]
+  },
+  {
+    "text": "A light user asks a few questions a week and costs the app maybe a dollar a month in token bills.",
+    "type": "stat",
+    "stat": {
+      "value": "$1",
+      "label": "light user's monthly token bill"
+    },
+    "source": "Illustrative example (not a real company)",
+    "motion": "pan_left",
+    "id": "ch04_s023",
+    "start": 111.66,
+    "dur": 5.06,
+    "words_t": [
+      [
+        "A",
+        0.0
+      ],
+      [
+        "light",
+        0.08
+      ],
+      [
+        "user",
+        0.22
+      ],
+      [
+        "asks",
+        0.44
+      ],
+      [
+        "a",
+        0.78
+      ],
+      [
+        "few",
+        0.94
+      ],
+      [
+        "questions",
+        1.12
+      ],
+      [
+        "a",
+        1.5
+      ],
+      [
+        "week",
+        1.68
+      ],
+      [
+        "and",
+        1.86
+      ],
+      [
+        "costs",
+        2.02
+      ],
+      [
+        "the",
+        2.24
+      ],
+      [
+        "app",
+        2.46
+      ],
+      [
+        "maybe",
+        2.66
+      ],
+      [
+        "a",
+        2.867
+      ],
+      [
+        "dollar",
+        3.073
+      ],
+      [
+        "a",
+        3.28
+      ],
+      [
+        "month",
+        3.5
+      ],
+      [
+        "in",
+        3.64
+      ],
+      [
+        "token",
+        3.82
+      ],
+      [
+        "bills.",
+        4.06
+      ]
+    ]
+  },
+  {
+    "text": "A regular user costs maybe eight dollars. And a power user, someone who runs it all day on long documents, costs forty.",
+    "type": "chart",
+    "chart": {
+      "kind": "bar",
+      "title": "Monthly token cost per user vs. $20 price (illustrative)",
+      "x": [
+        "Light",
+        "Regular",
+        "Power"
+      ],
+      "y": [
+        1,
+        8,
+        40
+      ],
+      "unit": "$",
+      "highlight": 2,
+      "annotations": [
+        [
+          2,
+          "costs 2x the $20 price"
+        ]
+      ]
+    },
+    "source": "Illustrative example (not a real company)",
+    "motion": "zoom_in",
+    "id": "ch04_s024",
+    "start": 116.72,
+    "dur": 6.86,
+    "words_t": [
+      [
+        "A",
+        0.0
+      ],
+      [
+        "regular",
+        0.18
+      ],
+      [
+        "user",
+        0.46
+      ],
+      [
+        "costs",
+        0.84
+      ],
+      [
+        "maybe",
+        1.18
+      ],
+      [
+        "eight",
+        1.607
+      ],
+      [
+        "dollars.",
+        2.033
+      ],
+      [
+        "And",
+        2.46
+      ],
+      [
+        "a",
+        2.68
+      ],
+      [
+        "power",
+        2.78
+      ],
+      [
+        "user,",
+        3.04
+      ],
+      [
+        "someone",
+        3.48
+      ],
+      [
+        "who",
+        3.64
+      ],
+      [
+        "runs",
+        3.84
+      ],
+      [
+        "it",
+        4.0
+      ],
+      [
+        "all",
+        4.16
+      ],
+      [
+        "day",
+        4.32
+      ],
+      [
+        "on",
+        4.54
+      ],
+      [
+        "long",
+        4.76
+      ],
+      [
+        "documents,",
+        5.02
+      ],
+      [
+        "costs",
+        5.7
+      ],
+      [
+        "forty.",
+        6.28
+      ]
+    ]
+  },
+  {
+    "text": "If most users are light, the app makes good money. The light users pay for the power users.",
+    "type": "stock",
+    "prompt": "people using laptops",
+    "motion": "pan_right",
+    "id": "ch04_s025",
+    "start": 123.58,
+    "dur": 5.16,
+    "words_t": [
+      [
+        "If",
+        0.0
+      ],
+      [
+        "most",
+        0.18
+      ],
+      [
+        "users",
+        0.4
+      ],
+      [
+        "are",
+        0.76
+      ],
+      [
+        "light,",
+        0.98
+      ],
+      [
+        "the",
+        1.28
+      ],
+      [
+        "app",
+        1.38
+      ],
+      [
+        "makes",
+        1.56
+      ],
+      [
+        "good",
+        1.82
+      ],
+      [
+        "money.",
+        2.06
+      ],
+      [
+        "The",
+        2.9
+      ],
+      [
+        "light",
+        3.02
+      ],
+      [
+        "users",
+        3.2
+      ],
+      [
+        "pay",
+        3.52
+      ],
+      [
+        "for",
+        3.78
+      ],
+      [
+        "the",
+        3.96
+      ],
+      [
+        "power",
+        4.06
+      ],
+      [
+        "users.",
+        4.34
+      ]
+    ]
+  },
+  {
+    "text": "But two things tend to happen as AI products mature.",
+    "type": "text_card",
+    "prompt": "Two things happen as AI matures",
+    "motion": "zoom_out",
+    "id": "ch04_s026",
+    "start": 128.74,
+    "dur": 3.82,
+    "words_t": [
+      [
+        "But",
+        0.0
+      ],
+      [
+        "two",
+        0.12
+      ],
+      [
+        "things",
+        0.34
+      ],
+      [
+        "tend",
+        0.62
+      ],
+      [
+        "to",
+        0.84
+      ],
+      [
+        "happen",
+        1.0
+      ],
+      [
+        "as",
+        1.24
+      ],
+      [
+        "AI",
+        1.42
+      ],
+      [
+        "products",
+        1.86
+      ],
+      [
+        "mature.",
+        2.34
+      ]
+    ]
+  },
+  {
+    "text": "First, the people who stick around are disproportionately the heavy users, because they're the ones getting the most value.",
+    "type": "stock",
+    "prompt": "person working late laptop",
+    "motion": "pan_left",
+    "id": "ch04_s027",
+    "start": 132.56,
+    "dur": 6.24,
+    "words_t": [
+      [
+        "First,",
+        0.0
+      ],
+      [
+        "the",
+        0.76
+      ],
+      [
+        "people",
+        0.78
+      ],
+      [
+        "who",
+        1.0
+      ],
+      [
+        "stick",
+        1.16
+      ],
+      [
+        "around",
+        1.36
+      ],
+      [
+        "are",
+        1.64
+      ],
+      [
+        "disproportionately",
+        1.84
+      ],
+      [
+        "the",
+        2.52
+      ],
+      [
+        "heavy",
+        2.86
+      ],
+      [
+        "users,",
+        3.06
+      ],
+      [
+        "because",
+        3.76
+      ],
+      [
+        "they're",
+        3.94
+      ],
+      [
+        "the",
+        4.16
+      ],
+      [
+        "ones",
+        4.26
+      ],
+      [
+        "getting",
+        4.42
+      ],
+      [
+        "the",
+        4.7
+      ],
+      [
+        "most",
+        4.92
+      ],
+      [
+        "value.",
+        5.12
+      ]
+    ]
+  },
+  {
+    "text": "Second, the product adds features that use more compute: longer memory,",
+    "type": "text_card",
+    "prompt": "Second: features that use more compute",
+    "motion": "zoom_in",
+    "id": "ch04_s028",
+    "start": 138.8,
+    "dur": 3.8,
+    "words_t": [
+      [
+        "Second,",
+        0.0
+      ],
+      [
+        "the",
+        0.32
+      ],
+      [
+        "product",
+        0.34
+      ],
+      [
+        "adds",
+        0.6
+      ],
+      [
+        "features",
+        0.86
+      ],
+      [
+        "that",
+        1.2
+      ],
+      [
+        "use",
+        1.48
+      ],
+      [
+        "more",
+        1.68
+      ],
+      [
+        "compute:",
+        1.92
+      ],
+      [
+        "longer",
+        2.88
+      ],
+      [
+        "memory,",
+        3.16
+      ]
+    ]
+  },
+  {
+    "text": "agents that run for minutes instead of seconds, better models that think longer before answering.",
+    "type": "stock",
+    "prompt": "server room lights",
+    "motion": "pan_right",
+    "id": "ch04_s029",
+    "start": 142.6,
+    "dur": 4.7,
+    "words_t": [
+      [
+        "agents",
+        0.0
+      ],
+      [
+        "that",
+        0.18
+      ],
+      [
+        "run",
+        0.42
+      ],
+      [
+        "for",
+        0.64
+      ],
+      [
+        "minutes",
+        0.84
+      ],
+      [
+        "instead",
+        1.08
+      ],
+      [
+        "of",
+        1.4
+      ],
+      [
+        "seconds,",
+        1.56
+      ],
+      [
+        "better",
+        2.08
+      ],
+      [
+        "models",
+        2.26
+      ],
+      [
+        "that",
+        2.6
+      ],
+      [
+        "think",
+        2.88
+      ],
+      [
+        "longer",
+        3.04
+      ],
+      [
+        "before",
+        3.38
+      ],
+      [
+        "answering.",
+        3.68
+      ]
+    ]
+  },
+  {
+    "text": "So the average cost of a user creeps up toward the price, and sometimes past it.",
+    "type": "chart",
+    "chart": {
+      "kind": "bar",
+      "title": "Average cost per user creeps toward the price (illustrative)",
+      "x": [
+        "Avg cost (early mix)",
+        "Price"
+      ],
+      "y": [
+        6,
+        20
+      ],
+      "unit": "$",
+      "highlight": 0,
+      "annotations": [
+        [
+          0,
+          "climbing toward $20, sometimes past it"
+        ]
+      ]
+    },
+    "source": "Illustrative example (not a real company)",
+    "motion": "zoom_out",
+    "id": "ch04_s030",
+    "start": 147.3,
+    "dur": 4.12,
+    "words_t": [
+      [
+        "So",
+        0.0
+      ],
+      [
+        "the",
+        0.18
+      ],
+      [
+        "average",
+        0.3
+      ],
+      [
+        "cost",
+        0.62
+      ],
+      [
+        "of",
+        0.88
+      ],
+      [
+        "a",
+        1.04
+      ],
+      [
+        "user",
+        1.14
+      ],
+      [
+        "creeps",
+        1.36
+      ],
+      [
+        "up",
+        1.64
+      ],
+      [
+        "toward",
+        1.86
+      ],
+      [
+        "the",
+        2.04
+      ],
+      [
+        "price,",
+        2.22
+      ],
+      [
+        "and",
+        2.48
+      ],
+      [
+        "sometimes",
+        2.66
+      ],
+      [
+        "past",
+        3.07
+      ],
+      [
+        "it.",
+        3.48
+      ]
+    ]
+  },
+  {
+    "text": "The app has three options. Raise prices and risk losing customers to a cheaper rival.",
+    "type": "stock",
+    "prompt": "crossroads signpost",
+    "motion": "pan_left",
+    "id": "ch04_s031",
+    "start": 151.42,
+    "dur": 5.48,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "app",
+        0.14
+      ],
+      [
+        "has",
+        0.28
+      ],
+      [
+        "three",
+        0.48
+      ],
+      [
+        "options.",
+        0.74
+      ],
+      [
+        "Raise",
+        1.7
+      ],
+      [
+        "prices",
+        1.92
+      ],
+      [
+        "and",
+        2.34
+      ],
+      [
+        "risk",
+        2.68
+      ],
+      [
+        "losing",
+        2.9
+      ],
+      [
+        "customers",
+        3.24
+      ],
+      [
+        "to",
+        3.8
+      ],
+      [
+        "a",
+        4.0
+      ],
+      [
+        "cheaper",
+        4.12
+      ],
+      [
+        "rival.",
+        4.38
+      ]
+    ]
+  },
+  {
+    "text": "Cap usage and anger its best users. Or keep eating the loss and hope investors keep funding it.",
+    "type": "text_card",
+    "prompt": "Raise price. Cap usage. Eat the loss.",
+    "motion": "zoom_in",
+    "id": "ch04_s032",
+    "start": 156.9,
+    "dur": 6.5,
+    "words_t": [
+      [
+        "Cap",
+        0.0
+      ],
+      [
+        "usage",
+        0.0
+      ],
+      [
+        "and",
+        0.28
+      ],
+      [
+        "anger",
+        0.62
+      ],
+      [
+        "its",
+        0.94
+      ],
+      [
+        "best",
+        1.1
+      ],
+      [
+        "users.",
+        1.34
+      ],
+      [
+        "Or",
+        2.72
+      ],
+      [
+        "keep",
+        3.2
+      ],
+      [
+        "eating",
+        3.38
+      ],
+      [
+        "the",
+        3.68
+      ],
+      [
+        "loss",
+        3.86
+      ],
+      [
+        "and",
+        4.1
+      ],
+      [
+        "hope",
+        4.3
+      ],
+      [
+        "investors",
+        4.5
+      ],
+      [
+        "keep",
+        4.92
+      ],
+      [
+        "funding",
+        5.26
+      ],
+      [
+        "it.",
+        5.56
+      ]
+    ]
+  },
+  {
+    "text": "Every one of those options has been tried in the past two years.",
+    "type": "stock",
+    "prompt": "empty startup office",
+    "motion": "pan_right",
+    "id": "ch04_s033",
+    "start": 163.4,
+    "dur": 2.96,
+    "words_t": [
+      [
+        "Every",
+        0.0
+      ],
+      [
+        "one",
+        0.0
+      ],
+      [
+        "of",
+        0.14
+      ],
+      [
+        "those",
+        0.24
+      ],
+      [
+        "options",
+        0.38
+      ],
+      [
+        "has",
+        0.74
+      ],
+      [
+        "been",
+        0.92
+      ],
+      [
+        "tried",
+        1.1
+      ],
+      [
+        "in",
+        1.38
+      ],
+      [
+        "the",
+        1.54
+      ],
+      [
+        "past",
+        1.64
+      ],
+      [
+        "two",
+        1.88
+      ],
+      [
+        "years.",
+        2.1
+      ]
+    ]
+  },
+  {
+    "text": "Here's the trap in one sentence. An app gets popular. Revenue soars. Investors cheer.",
+    "type": "stock",
+    "prompt": "team celebrating success",
+    "motion": "zoom_out",
+    "id": "ch04_s034",
+    "start": 166.36,
+    "dur": 5.02,
+    "words_t": [
+      [
+        "Here's",
+        0.0
+      ],
+      [
+        "the",
+        0.1
+      ],
+      [
+        "trap",
+        0.24
+      ],
+      [
+        "in",
+        0.44
+      ],
+      [
+        "one",
+        0.58
+      ],
+      [
+        "sentence.",
+        0.78
+      ],
+      [
+        "An",
+        1.66
+      ],
+      [
+        "app",
+        1.7
+      ],
+      [
+        "gets",
+        1.88
+      ],
+      [
+        "popular.",
+        2.1
+      ],
+      [
+        "Revenue",
+        2.98
+      ],
+      [
+        "soars.",
+        3.18
+      ],
+      [
+        "Investors",
+        3.82
+      ],
+      [
+        "cheer.",
+        4.2
+      ]
+    ]
+  },
+  {
+    "text": "But much of that revenue is passed straight down the stack as token bills.",
+    "type": "text_card",
+    "prompt": "Revenue passed straight down as token bills",
+    "motion": "pan_left",
+    "id": "ch04_s035",
+    "start": 171.38,
+    "dur": 3.44,
+    "words_t": [
+      [
+        "But",
+        0.0
+      ],
+      [
+        "much",
+        0.12
+      ],
+      [
+        "of",
+        0.3
+      ],
+      [
+        "that",
+        0.42
+      ],
+      [
+        "revenue",
+        0.58
+      ],
+      [
+        "is",
+        0.92
+      ],
+      [
+        "passed",
+        1.14
+      ],
+      [
+        "straight",
+        1.38
+      ],
+      [
+        "down",
+        1.7
+      ],
+      [
+        "the",
+        1.9
+      ],
+      [
+        "stack",
+        2.02
+      ],
+      [
+        "as",
+        2.26
+      ],
+      [
+        "token",
+        2.44
+      ],
+      [
+        "bills.",
+        2.72
+      ]
+    ]
+  },
+  {
+    "text": "The more people use it, the more it pays.",
+    "type": "text_card",
+    "prompt": "More usage, bigger bill",
+    "motion": "zoom_in",
+    "id": "ch04_s036",
+    "start": 174.82,
+    "dur": 2.12,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "more",
+        0.12
+      ],
+      [
+        "people",
+        0.28
+      ],
+      [
+        "use",
+        0.52
+      ],
+      [
+        "it,",
+        0.8
+      ],
+      [
+        "the",
+        1.02
+      ],
+      [
+        "more",
+        1.1
+      ],
+      [
+        "it",
+        1.24
+      ],
+      [
+        "pays.",
+        1.38
+      ]
+    ]
+  },
+  {
+    "text": "If it charges a flat monthly fee, its heaviest users can cost more than they pay.",
+    "type": "stock",
+    "prompt": "weightlifter heavy barbell",
+    "motion": "pan_right",
+    "id": "ch04_s037",
+    "start": 176.94,
+    "dur": 4.32,
+    "words_t": [
+      [
+        "If",
+        0.0
+      ],
+      [
+        "it",
+        0.1
+      ],
+      [
+        "charges",
+        0.22
+      ],
+      [
+        "a",
+        0.44
+      ],
+      [
+        "flat",
+        0.66
+      ],
+      [
+        "monthly",
+        0.9
+      ],
+      [
+        "fee,",
+        1.24
+      ],
+      [
+        "its",
+        1.68
+      ],
+      [
+        "heaviest",
+        1.78
+      ],
+      [
+        "users",
+        2.08
+      ],
+      [
+        "can",
+        2.52
+      ],
+      [
+        "cost",
+        2.76
+      ],
+      [
+        "more",
+        3.06
+      ],
+      [
+        "than",
+        3.32
+      ],
+      [
+        "they",
+        3.46
+      ],
+      [
+        "pay.",
+        3.6
+      ]
+    ]
+  },
+  {
+    "text": "That's not a theory. One of the fastest-growing software companies in history ran straight into it.",
+    "type": "stock",
+    "prompt": "code on screen",
+    "motion": "zoom_out",
+    "id": "ch04_s038",
+    "start": 181.26,
+    "dur": 5.6,
+    "words_t": [
+      [
+        "That's",
+        0.0
+      ],
+      [
+        "not",
+        0.24
+      ],
+      [
+        "a",
+        0.38
+      ],
+      [
+        "theory.",
+        0.52
+      ],
+      [
+        "One",
+        1.38
+      ],
+      [
+        "of",
+        1.46
+      ],
+      [
+        "the",
+        1.54
+      ],
+      [
+        "fastest-growing",
+        1.94
+      ],
+      [
+        "software",
+        2.34
+      ],
+      [
+        "companies",
+        2.88
+      ],
+      [
+        "in",
+        3.32
+      ],
+      [
+        "history",
+        3.54
+      ],
+      [
+        "ran",
+        3.88
+      ],
+      [
+        "straight",
+        4.16
+      ],
+      [
+        "into",
+        4.52
+      ],
+      [
+        "it.",
+        4.76
+      ]
+    ]
+  },
+  {
+    "text": "It went from a startup to a company worth tens of billions in about two years,",
+    "type": "stat",
+    "stat": {
+      "value": "Tens of billions",
+      "label": "valuation reached in about two years"
+    },
+    "source": "Press reports",
+    "motion": "pan_left",
+    "id": "ch04_s039",
+    "start": 186.86,
+    "dur": 4.86,
+    "words_t": [
+      [
+        "It",
+        0.0
+      ],
+      [
+        "went",
+        0.52
+      ],
+      [
+        "from",
+        0.66
+      ],
+      [
+        "a",
+        0.82
+      ],
+      [
+        "startup",
+        0.96
+      ],
+      [
+        "to",
+        1.24
+      ],
+      [
+        "a",
+        1.48
+      ],
+      [
+        "company",
+        1.6
+      ],
+      [
+        "worth",
+        1.82
+      ],
+      [
+        "tens",
+        2.14
+      ],
+      [
+        "of",
+        2.46
+      ],
+      [
+        "billions",
+        2.74
+      ],
+      [
+        "in",
+        3.1
+      ],
+      [
+        "about",
+        3.38
+      ],
+      [
+        "two",
+        3.64
+      ],
+      [
+        "years,",
+        3.88
+      ]
+    ]
+  },
+  {
+    "text": "and for a long stretch it reportedly spent more serving its customers than they paid it.",
+    "type": "text_card",
+    "prompt": "Reportedly spent more than customers paid",
+    "motion": "zoom_in",
+    "id": "ch04_s040",
+    "start": 191.72,
+    "dur": 5.445,
+    "words_t": [
+      [
+        "and",
+        0.0
+      ],
+      [
+        "for",
+        0.08
+      ],
+      [
+        "a",
+        0.22
+      ],
+      [
+        "long",
+        0.38
+      ],
+      [
+        "stretch",
+        0.6
+      ],
+      [
+        "it",
+        1.42
+      ],
+      [
+        "reportedly",
+        1.48
+      ],
+      [
+        "spent",
+        1.96
+      ],
+      [
+        "more",
+        2.32
+      ],
+      [
+        "serving",
+        2.58
+      ],
+      [
+        "its",
+        2.98
+      ],
+      [
+        "customers",
+        3.2
+      ],
+      [
+        "than",
+        3.64
+      ],
+      [
+        "they",
+        3.92
+      ],
+      [
+        "paid",
+        4.08
+      ],
+      [
+        "it.",
+        4.3
+      ]
+    ]
+  }
+]

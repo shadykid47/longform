@@ -1,0 +1,17 @@
+# Network-wide scheduler settings, read by tools/ops.py. Per-channel tasks live in channels/<slug>/channel.yaml (ops.tasks).
+# Cron runs `tools/ops.py tick` every 5 min; tick starts whatever is due. Times are in `timezone`.
+timezone: Asia/Kolkata
+render_lock: /tmp/longform-daily.lock   # shared with tools/server/job.sh (Telegram jobs): one heavy job at a time
+
+defaults:                # applied to every task unless the task sets its own value
+  max_late_h: 12         # a fixed-time task missed by more than this is skipped (logged), not run late
+  lock_wait_h: 4         # heavy tasks wait this long for the render lock, then give up
+  statuses: [live, gated]
+
+# Tasks for the whole network (not one channel). Same keys as channel tasks.
+network:
+  digest:  {at: "08:30", cmd: "python tools/ops.py digest"}
+  cleanup: {at: "11:00", days: [sun], cmd: "python tools/ops.py cleanup"}
+  archive: {at: "04:00", cmd: "python tools/archive.py auto"}   # videos on YouTube > 3 days -> Google Drive, local media deleted after rclone check
+  dashboard: {every: 15m, cmd: "python tools/dashboard/build.py"}
+  filler: {every: 5m, cmd: "python tools/filler.py tick"}   # idle-time Shorts/Reels samples + style previews (docs/ops/README.md "Filler")   # https://dash.216-48-183-238.sslip.io (docs/server.md)

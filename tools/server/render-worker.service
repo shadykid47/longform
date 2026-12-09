@@ -1,0 +1,19 @@
+[Unit]
+Description=Render queue worker (tools/renderq_worker.py): runs queued heavy jobs one at a time for every channel
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/root/longform
+Environment=VENC=libx264 WORKERS=3
+ExecStart=/root/longform/.venv/bin/python -u tools/renderq_worker.py
+# Stopping the worker must not kill the render it started (own process group); a restart marks it failed and the
+# render's resumable output is kept.
+KillMode=process
+Restart=always
+RestartSec=10
+StandardOutput=append:/root/longform/logs/queue/worker.log
+StandardError=append:/root/longform/logs/queue/worker.log
+
+[Install]
+WantedBy=multi-user.target

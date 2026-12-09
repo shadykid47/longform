@@ -1,0 +1,2707 @@
+[
+  {
+    "text": "OpenAI is the most popular AI company in the world. ChatGPT is a verb.",
+    "type": "title",
+    "prompt": "The lab that burns the most",
+    "motion": "zoom_in",
+    "id": "ch08_s000",
+    "start": 0.0,
+    "dur": 5.54,
+    "words_t": [
+      [
+        "OpenAI",
+        0.0
+      ],
+      [
+        "is",
+        0.76
+      ],
+      [
+        "the",
+        1.06
+      ],
+      [
+        "most",
+        1.2
+      ],
+      [
+        "popular",
+        1.4
+      ],
+      [
+        "AI",
+        1.9
+      ],
+      [
+        "company",
+        2.3
+      ],
+      [
+        "in",
+        2.6
+      ],
+      [
+        "the",
+        2.86
+      ],
+      [
+        "world.",
+        2.94
+      ],
+      [
+        "ChatGPT",
+        3.96
+      ],
+      [
+        "is",
+        4.32
+      ],
+      [
+        "a",
+        4.62
+      ],
+      [
+        "verb.",
+        4.76
+      ]
+    ]
+  },
+  {
+    "text": "And by the numbers reported this month, it's also burning cash faster than almost any company in history.",
+    "type": "stock",
+    "prompt": "laptop chat screen",
+    "motion": "pan_right",
+    "id": "ch08_s001",
+    "start": 5.54,
+    "dur": 5.86,
+    "words_t": [
+      [
+        "And",
+        0.0
+      ],
+      [
+        "by",
+        0.1
+      ],
+      [
+        "the",
+        0.22
+      ],
+      [
+        "numbers",
+        0.36
+      ],
+      [
+        "reported",
+        0.6
+      ],
+      [
+        "this",
+        1.04
+      ],
+      [
+        "month,",
+        1.34
+      ],
+      [
+        "it's",
+        1.8
+      ],
+      [
+        "also",
+        1.96
+      ],
+      [
+        "burning",
+        2.22
+      ],
+      [
+        "cash",
+        2.5
+      ],
+      [
+        "faster",
+        2.92
+      ],
+      [
+        "than",
+        3.28
+      ],
+      [
+        "almost",
+        3.56
+      ],
+      [
+        "any",
+        3.86
+      ],
+      [
+        "company",
+        4.14
+      ],
+      [
+        "in",
+        4.42
+      ],
+      [
+        "history.",
+        4.64
+      ]
+    ]
+  },
+  {
+    "text": "According to The Information, OpenAI now expects to burn about forty-five billion dollars in cash in 2026.",
+    "type": "stat",
+    "stat": {
+      "value": "~$45B",
+      "label": "OpenAI expected cash burn, 2026"
+    },
+    "source": "The Information, Dec 1 2026",
+    "motion": "zoom_in",
+    "id": "ch08_s002",
+    "start": 11.4,
+    "dur": 7.04,
+    "words_t": [
+      [
+        "According",
+        0.0
+      ],
+      [
+        "to",
+        0.04
+      ],
+      [
+        "The",
+        0.28
+      ],
+      [
+        "Information,",
+        0.36
+      ],
+      [
+        "OpenAI",
+        1.32
+      ],
+      [
+        "now",
+        1.72
+      ],
+      [
+        "expects",
+        2.08
+      ],
+      [
+        "to",
+        2.46
+      ],
+      [
+        "burn",
+        2.72
+      ],
+      [
+        "about",
+        2.9
+      ],
+      [
+        "forty-five",
+        3.37
+      ],
+      [
+        "billion",
+        3.84
+      ],
+      [
+        "dollars",
+        4.01
+      ],
+      [
+        "in",
+        4.18
+      ],
+      [
+        "cash",
+        4.92
+      ],
+      [
+        "in",
+        5.24
+      ],
+      [
+        "2026.",
+        5.5
+      ]
+    ]
+  },
+  {
+    "text": "That's about eighty percent more than the roughly twenty-five billion it had planned for.",
+    "type": "chart",
+    "chart": {
+      "kind": "bar",
+      "title": "OpenAI 2026 cash burn",
+      "x": [
+        "Original plan",
+        "Now expected"
+      ],
+      "y": [
+        25,
+        45
+      ],
+      "unit": "$B",
+      "highlight": 1,
+      "annotations": [
+        [
+          1,
+          "+80%"
+        ]
+      ]
+    },
+    "source": "The Information, Dec 1 2026",
+    "motion": "zoom_in",
+    "id": "ch08_s003",
+    "start": 18.44,
+    "dur": 4.24,
+    "words_t": [
+      [
+        "That's",
+        0.0
+      ],
+      [
+        "about",
+        0.32
+      ],
+      [
+        "eighty",
+        0.62
+      ],
+      [
+        "percent",
+        0.92
+      ],
+      [
+        "more",
+        1.22
+      ],
+      [
+        "than",
+        1.5
+      ],
+      [
+        "the",
+        1.64
+      ],
+      [
+        "roughly",
+        1.74
+      ],
+      [
+        "twenty-five",
+        2.16
+      ],
+      [
+        "billion",
+        2.58
+      ],
+      [
+        "it",
+        2.98
+      ],
+      [
+        "had",
+        3.16
+      ],
+      [
+        "planned",
+        3.28
+      ],
+      [
+        "for.",
+        3.48
+      ]
+    ]
+  },
+  {
+    "text": "It expects revenue of about thirty-five billion. And it projects another forty billion of burn in 2027, even as revenue roughly triples.",
+    "type": "chart",
+    "chart": {
+      "kind": "bar",
+      "title": "OpenAI revenue vs cash burn",
+      "x": [
+        "2026 revenue",
+        "2026 burn",
+        "2027 burn"
+      ],
+      "y": [
+        35,
+        45,
+        40
+      ],
+      "unit": "$B",
+      "highlight": 1
+    },
+    "source": "The Information, Dec 1 2026",
+    "motion": "zoom_in",
+    "id": "ch08_s004",
+    "start": 22.68,
+    "dur": 9.66,
+    "words_t": [
+      [
+        "It",
+        0.0
+      ],
+      [
+        "expects",
+        0.12
+      ],
+      [
+        "revenue",
+        0.48
+      ],
+      [
+        "of",
+        0.86
+      ],
+      [
+        "about",
+        1.16
+      ],
+      [
+        "thirty-five",
+        1.6
+      ],
+      [
+        "billion.",
+        2.04
+      ],
+      [
+        "And",
+        3.56
+      ],
+      [
+        "it",
+        3.96
+      ],
+      [
+        "projects",
+        4.06
+      ],
+      [
+        "another",
+        4.34
+      ],
+      [
+        "forty",
+        4.72
+      ],
+      [
+        "billion",
+        5.1
+      ],
+      [
+        "of",
+        5.42
+      ],
+      [
+        "burn",
+        5.62
+      ],
+      [
+        "in",
+        5.8
+      ],
+      [
+        "2027,",
+        6.0
+      ],
+      [
+        "even",
+        6.8
+      ],
+      [
+        "as",
+        7.38
+      ],
+      [
+        "revenue",
+        7.62
+      ],
+      [
+        "roughly",
+        8.0
+      ],
+      [
+        "triples.",
+        8.38
+      ]
+    ]
+  },
+  {
+    "text": "Bloomberg's write-up of the same report put OpenAI's loss in the third quarter alone at about thirteen and a half billion dollars, including stock-based pay.",
+    "type": "stat",
+    "stat": {
+      "value": "~$13.5B",
+      "label": "Q3 2026 loss, incl. stock-based pay"
+    },
+    "source": "Bloomberg via AI Weekly",
+    "motion": "zoom_in",
+    "id": "ch08_s005",
+    "start": 32.34,
+    "dur": 8.32,
+    "words_t": [
+      [
+        "Bloomberg's",
+        0.0
+      ],
+      [
+        "write-up",
+        0.28
+      ],
+      [
+        "of",
+        0.56
+      ],
+      [
+        "the",
+        0.7
+      ],
+      [
+        "same",
+        0.8
+      ],
+      [
+        "report",
+        1.04
+      ],
+      [
+        "put",
+        1.42
+      ],
+      [
+        "OpenAI's",
+        1.66
+      ],
+      [
+        "loss",
+        2.34
+      ],
+      [
+        "in",
+        2.56
+      ],
+      [
+        "the",
+        2.74
+      ],
+      [
+        "third",
+        2.86
+      ],
+      [
+        "quarter",
+        3.08
+      ],
+      [
+        "alone",
+        3.4
+      ],
+      [
+        "at",
+        3.78
+      ],
+      [
+        "about",
+        3.96
+      ],
+      [
+        "thirteen",
+        4.172
+      ],
+      [
+        "and",
+        4.384
+      ],
+      [
+        "a",
+        4.596
+      ],
+      [
+        "half",
+        4.808
+      ],
+      [
+        "billion",
+        5.02
+      ],
+      [
+        "dollars,",
+        5.59
+      ],
+      [
+        "including",
+        6.16
+      ],
+      [
+        "stock-based",
+        6.73
+      ],
+      [
+        "pay.",
+        7.3
+      ]
+    ]
+  },
+  {
+    "text": "It also said OpenAI had more than a hundred billion dollars of cash at the end of that quarter.",
+    "type": "stat",
+    "stat": {
+      "value": "$100B+",
+      "label": "cash at end of Q3 2026"
+    },
+    "source": "Bloomberg via AI Weekly",
+    "motion": "zoom_in",
+    "id": "ch08_s006",
+    "start": 40.66,
+    "dur": 5.22,
+    "words_t": [
+      [
+        "It",
+        0.0
+      ],
+      [
+        "also",
+        0.08
+      ],
+      [
+        "said",
+        0.32
+      ],
+      [
+        "OpenAI",
+        0.6
+      ],
+      [
+        "had",
+        1.24
+      ],
+      [
+        "more",
+        1.5
+      ],
+      [
+        "than",
+        1.7
+      ],
+      [
+        "a",
+        1.88
+      ],
+      [
+        "hundred",
+        2.06
+      ],
+      [
+        "billion",
+        2.24
+      ],
+      [
+        "dollars",
+        2.47
+      ],
+      [
+        "of",
+        2.7
+      ],
+      [
+        "cash",
+        3.26
+      ],
+      [
+        "at",
+        3.54
+      ],
+      [
+        "the",
+        3.74
+      ],
+      [
+        "end",
+        3.84
+      ],
+      [
+        "of",
+        4.0
+      ],
+      [
+        "that",
+        4.14
+      ],
+      [
+        "quarter.",
+        4.34
+      ]
+    ]
+  },
+  {
+    "text": "So this isn't a company about to run out of money tomorrow. It's a company that has raised enormous sums to fund the losses.",
+    "type": "stock",
+    "prompt": "bank vault door",
+    "motion": "zoom_out",
+    "id": "ch08_s007",
+    "start": 45.88,
+    "dur": 7.46,
+    "words_t": [
+      [
+        "So",
+        0.0
+      ],
+      [
+        "this",
+        0.1
+      ],
+      [
+        "isn't",
+        0.26
+      ],
+      [
+        "a",
+        0.46
+      ],
+      [
+        "company",
+        0.62
+      ],
+      [
+        "about",
+        0.86
+      ],
+      [
+        "to",
+        1.18
+      ],
+      [
+        "run",
+        1.38
+      ],
+      [
+        "out",
+        1.54
+      ],
+      [
+        "of",
+        1.74
+      ],
+      [
+        "money",
+        1.88
+      ],
+      [
+        "tomorrow.",
+        2.08
+      ],
+      [
+        "It's",
+        3.18
+      ],
+      [
+        "a",
+        3.32
+      ],
+      [
+        "company",
+        3.4
+      ],
+      [
+        "that",
+        3.64
+      ],
+      [
+        "has",
+        3.92
+      ],
+      [
+        "raised",
+        4.06
+      ],
+      [
+        "enormous",
+        4.42
+      ],
+      [
+        "sums",
+        4.88
+      ],
+      [
+        "to",
+        5.22
+      ],
+      [
+        "fund",
+        5.5
+      ],
+      [
+        "the",
+        5.68
+      ],
+      [
+        "losses.",
+        5.84
+      ]
+    ]
+  },
+  {
+    "text": "To see how fast this has grown, look back a year.",
+    "type": "text_card",
+    "prompt": "Look back one year",
+    "motion": "pan_left",
+    "id": "ch08_s008",
+    "start": 53.34,
+    "dur": 2.6,
+    "words_t": [
+      [
+        "To",
+        0.0
+      ],
+      [
+        "see",
+        0.24
+      ],
+      [
+        "how",
+        0.38
+      ],
+      [
+        "fast",
+        0.6
+      ],
+      [
+        "this",
+        0.9
+      ],
+      [
+        "has",
+        1.14
+      ],
+      [
+        "grown,",
+        1.32
+      ],
+      [
+        "look",
+        1.92
+      ],
+      [
+        "back",
+        2.0
+      ],
+      [
+        "a",
+        2.24
+      ],
+      [
+        "year.",
+        2.42
+      ]
+    ]
+  },
+  {
+    "text": "In late 2025, Fortune reported that OpenAI expected to burn roughly nine billion dollars that year on about thirteen billion of sales.",
+    "type": "chart",
+    "chart": {
+      "kind": "bar",
+      "title": "OpenAI 2025 (expected)",
+      "x": [
+        "Revenue",
+        "Cash burn"
+      ],
+      "y": [
+        13,
+        9
+      ],
+      "unit": "$B",
+      "highlight": 1
+    },
+    "source": "Fortune, Nov 2025",
+    "motion": "zoom_in",
+    "id": "ch08_s009",
+    "start": 55.94,
+    "dur": 8.9,
+    "words_t": [
+      [
+        "In",
+        0.0
+      ],
+      [
+        "late",
+        0.72
+      ],
+      [
+        "2025,",
+        0.88
+      ],
+      [
+        "Fortune",
+        2.08
+      ],
+      [
+        "reported",
+        2.2
+      ],
+      [
+        "that",
+        2.68
+      ],
+      [
+        "OpenAI",
+        2.9
+      ],
+      [
+        "expected",
+        3.36
+      ],
+      [
+        "to",
+        3.86
+      ],
+      [
+        "burn",
+        4.14
+      ],
+      [
+        "roughly",
+        4.3
+      ],
+      [
+        "nine",
+        4.7
+      ],
+      [
+        "billion",
+        5.1
+      ],
+      [
+        "dollars",
+        5.26
+      ],
+      [
+        "that",
+        5.42
+      ],
+      [
+        "year",
+        6.1
+      ],
+      [
+        "on",
+        6.32
+      ],
+      [
+        "about",
+        6.5
+      ],
+      [
+        "thirteen",
+        6.89
+      ],
+      [
+        "billion",
+        7.28
+      ],
+      [
+        "of",
+        7.64
+      ],
+      [
+        "sales.",
+        7.86
+      ]
+    ]
+  },
+  {
+    "text": "That's a burn of about seventy cents for every dollar of revenue.",
+    "type": "stat",
+    "stat": {
+      "value": "70¢",
+      "label": "burned per $1 of revenue, 2025"
+    },
+    "source": "Fortune, Nov 2025",
+    "motion": "zoom_in",
+    "id": "ch08_s010",
+    "start": 64.84,
+    "dur": 3.22,
+    "words_t": [
+      [
+        "That's",
+        0.0
+      ],
+      [
+        "a",
+        0.22
+      ],
+      [
+        "burn",
+        0.34
+      ],
+      [
+        "of",
+        0.48
+      ],
+      [
+        "about",
+        0.64
+      ],
+      [
+        "seventy",
+        0.873
+      ],
+      [
+        "cents",
+        1.107
+      ],
+      [
+        "for",
+        1.34
+      ],
+      [
+        "every",
+        1.86
+      ],
+      [
+        "dollar",
+        2.14
+      ],
+      [
+        "of",
+        2.42
+      ],
+      [
+        "revenue.",
+        2.62
+      ]
+    ]
+  },
+  {
+    "text": "Twelve months later, revenue has nearly tripled, and the burn has grown even faster.",
+    "type": "chart",
+    "chart": {
+      "kind": "bar",
+      "title": "OpenAI: one year later",
+      "x": [
+        "2025 revenue",
+        "2025 burn",
+        "2026 revenue",
+        "2026 burn"
+      ],
+      "y": [
+        13,
+        9,
+        35,
+        45
+      ],
+      "unit": "$B",
+      "highlight": 3
+    },
+    "source": "Fortune (Nov 2025), The Information (Dec 2026)",
+    "motion": "zoom_in",
+    "id": "ch08_s011",
+    "start": 68.06,
+    "dur": 5.68,
+    "words_t": [
+      [
+        "Twelve",
+        0.0
+      ],
+      [
+        "months",
+        0.6
+      ],
+      [
+        "later,",
+        0.84
+      ],
+      [
+        "revenue",
+        1.62
+      ],
+      [
+        "has",
+        1.78
+      ],
+      [
+        "nearly",
+        2.06
+      ],
+      [
+        "tripled,",
+        2.4
+      ],
+      [
+        "and",
+        3.1
+      ],
+      [
+        "the",
+        3.28
+      ],
+      [
+        "burn",
+        3.4
+      ],
+      [
+        "has",
+        3.66
+      ],
+      [
+        "grown",
+        3.9
+      ],
+      [
+        "even",
+        4.16
+      ],
+      [
+        "faster.",
+        4.54
+      ]
+    ]
+  },
+  {
+    "text": "One part of that is the plain cost of answering questions.",
+    "type": "stock",
+    "prompt": "server racks blinking",
+    "motion": "zoom_in",
+    "id": "ch08_s012",
+    "start": 73.74,
+    "dur": 4.06,
+    "words_t": [
+      [
+        "One",
+        0.0
+      ],
+      [
+        "part",
+        0.18
+      ],
+      [
+        "of",
+        0.4
+      ],
+      [
+        "that",
+        0.54
+      ],
+      [
+        "is",
+        0.68
+      ],
+      [
+        "the",
+        0.82
+      ],
+      [
+        "plain",
+        0.98
+      ],
+      [
+        "cost",
+        1.24
+      ],
+      [
+        "of",
+        1.62
+      ],
+      [
+        "answering",
+        1.8
+      ],
+      [
+        "questions.",
+        2.18
+      ]
+    ]
+  },
+  {
+    "text": "Reporting based on OpenAI's financials put its inference costs, the cost of running the models for users, at about eight point four billion dollars in 2025,",
+    "type": "stat",
+    "stat": {
+      "value": "~$8.4B",
+      "label": "OpenAI inference cost, 2025"
+    },
+    "source": "WebProNews citing OpenAI financials",
+    "motion": "zoom_in",
+    "id": "ch08_s013",
+    "start": 77.8,
+    "dur": 8.12,
+    "words_t": [
+      [
+        "Reporting",
+        0.0
+      ],
+      [
+        "based",
+        0.38
+      ],
+      [
+        "on",
+        0.74
+      ],
+      [
+        "OpenAI's",
+        1.0
+      ],
+      [
+        "financials",
+        1.66
+      ],
+      [
+        "put",
+        2.32
+      ],
+      [
+        "its",
+        2.38
+      ],
+      [
+        "inference",
+        2.52
+      ],
+      [
+        "costs,",
+        2.78
+      ],
+      [
+        "the",
+        3.22
+      ],
+      [
+        "cost",
+        3.74
+      ],
+      [
+        "of",
+        3.98
+      ],
+      [
+        "running",
+        4.16
+      ],
+      [
+        "the",
+        4.32
+      ],
+      [
+        "models",
+        4.52
+      ],
+      [
+        "for",
+        4.78
+      ],
+      [
+        "users,",
+        5.04
+      ],
+      [
+        "at",
+        5.62
+      ],
+      [
+        "about",
+        5.7
+      ],
+      [
+        "eight",
+        5.945
+      ],
+      [
+        "point",
+        6.19
+      ],
+      [
+        "four",
+        6.435
+      ],
+      [
+        "billion",
+        6.68
+      ],
+      [
+        "dollars",
+        6.83
+      ],
+      [
+        "in",
+        6.98
+      ],
+      [
+        "2025,",
+        7.54
+      ]
+    ]
+  },
+  {
+    "text": "and projected about fourteen billion for 2026.",
+    "type": "chart",
+    "chart": {
+      "kind": "line",
+      "title": "OpenAI inference cost",
+      "x": [
+        "2025",
+        "2026 (proj.)"
+      ],
+      "y": [
+        8.4,
+        14.1
+      ],
+      "unit": "$B",
+      "highlight": 1
+    },
+    "source": "WebProNews citing OpenAI financials",
+    "motion": "zoom_in",
+    "id": "ch08_s014",
+    "start": 85.92,
+    "dur": 4.02,
+    "words_t": [
+      [
+        "and",
+        0.0
+      ],
+      [
+        "projected",
+        0.58
+      ],
+      [
+        "about",
+        0.92
+      ],
+      [
+        "fourteen",
+        1.35
+      ],
+      [
+        "billion",
+        1.78
+      ],
+      [
+        "for",
+        2.12
+      ],
+      [
+        "2026.",
+        2.42
+      ]
+    ]
+  },
+  {
+    "text": "Why does it lose so much? There are three big reasons, and they're different from Cursor's.",
+    "type": "text_card",
+    "prompt": "Three reasons, different from Cursor's",
+    "motion": "pan_right",
+    "id": "ch08_s015",
+    "start": 89.94,
+    "dur": 4.24,
+    "words_t": [
+      [
+        "Why",
+        0.0
+      ],
+      [
+        "does",
+        0.14
+      ],
+      [
+        "it",
+        0.26
+      ],
+      [
+        "lose",
+        0.36
+      ],
+      [
+        "so",
+        0.52
+      ],
+      [
+        "much?",
+        0.74
+      ],
+      [
+        "There",
+        1.4
+      ],
+      [
+        "are",
+        1.52
+      ],
+      [
+        "three",
+        1.62
+      ],
+      [
+        "big",
+        1.82
+      ],
+      [
+        "reasons,",
+        2.02
+      ],
+      [
+        "and",
+        2.4
+      ],
+      [
+        "they're",
+        2.66
+      ],
+      [
+        "different",
+        2.82
+      ],
+      [
+        "from",
+        3.08
+      ],
+      [
+        "Cursor's.",
+        3.32
+      ]
+    ]
+  },
+  {
+    "text": "First, training. Every new frontier model costs more to build than the last, and that spending happens before a single customer pays for the result.",
+    "type": "text_card",
+    "prompt": "1. Training: every model costs more",
+    "motion": "zoom_out",
+    "id": "ch08_s016",
+    "start": 94.18,
+    "dur": 8.52,
+    "words_t": [
+      [
+        "First,",
+        0.0
+      ],
+      [
+        "training.",
+        0.4
+      ],
+      [
+        "Every",
+        1.24
+      ],
+      [
+        "new",
+        1.44
+      ],
+      [
+        "frontier",
+        1.66
+      ],
+      [
+        "model",
+        2.06
+      ],
+      [
+        "costs",
+        2.44
+      ],
+      [
+        "more",
+        2.8
+      ],
+      [
+        "to",
+        3.08
+      ],
+      [
+        "build",
+        3.26
+      ],
+      [
+        "than",
+        3.46
+      ],
+      [
+        "the",
+        3.6
+      ],
+      [
+        "last,",
+        3.72
+      ],
+      [
+        "and",
+        4.22
+      ],
+      [
+        "that",
+        4.32
+      ],
+      [
+        "spending",
+        4.48
+      ],
+      [
+        "happens",
+        4.8
+      ],
+      [
+        "before",
+        5.2
+      ],
+      [
+        "a",
+        5.6
+      ],
+      [
+        "single",
+        5.78
+      ],
+      [
+        "customer",
+        6.06
+      ],
+      [
+        "pays",
+        6.48
+      ],
+      [
+        "for",
+        6.86
+      ],
+      [
+        "the",
+        7.12
+      ],
+      [
+        "result.",
+        7.22
+      ]
+    ]
+  },
+  {
+    "text": "Second, free users. Hundreds of millions of people use ChatGPT without paying.",
+    "type": "text_card",
+    "prompt": "2. Free users: hundreds of millions",
+    "motion": "pan_left",
+    "id": "ch08_s017",
+    "start": 102.7,
+    "dur": 5.84,
+    "words_t": [
+      [
+        "Second,",
+        0.0
+      ],
+      [
+        "free",
+        0.26
+      ],
+      [
+        "users.",
+        0.4
+      ],
+      [
+        "Hundreds",
+        2.26
+      ],
+      [
+        "of",
+        2.46
+      ],
+      [
+        "millions",
+        2.68
+      ],
+      [
+        "of",
+        2.92
+      ],
+      [
+        "people",
+        3.18
+      ],
+      [
+        "use",
+        3.44
+      ],
+      [
+        "ChatGPT",
+        3.99
+      ],
+      [
+        "without",
+        4.54
+      ],
+      [
+        "paying.",
+        4.88
+      ]
+    ]
+  },
+  {
+    "text": "Every one of their questions costs compute. Free users are the marketing budget, the data source and the cost problem all at once.",
+    "type": "stock",
+    "prompt": "huge crowd aerial",
+    "motion": "zoom_in",
+    "id": "ch08_s018",
+    "start": 108.54,
+    "dur": 8.06,
+    "words_t": [
+      [
+        "Every",
+        0.0
+      ],
+      [
+        "one",
+        0.24
+      ],
+      [
+        "of",
+        0.42
+      ],
+      [
+        "their",
+        0.5
+      ],
+      [
+        "questions",
+        0.64
+      ],
+      [
+        "costs",
+        1.02
+      ],
+      [
+        "compute.",
+        1.5
+      ],
+      [
+        "Free",
+        2.48
+      ],
+      [
+        "users",
+        2.76
+      ],
+      [
+        "are",
+        3.1
+      ],
+      [
+        "the",
+        3.34
+      ],
+      [
+        "marketing",
+        3.46
+      ],
+      [
+        "budget,",
+        3.82
+      ],
+      [
+        "the",
+        4.58
+      ],
+      [
+        "data",
+        4.66
+      ],
+      [
+        "source",
+        4.92
+      ],
+      [
+        "and",
+        5.38
+      ],
+      [
+        "the",
+        5.5
+      ],
+      [
+        "cost",
+        5.6
+      ],
+      [
+        "problem",
+        5.84
+      ],
+      [
+        "all",
+        6.28
+      ],
+      [
+        "at",
+        6.46
+      ],
+      [
+        "once.",
+        6.6
+      ]
+    ]
+  },
+  {
+    "text": "Third, commitments. To make sure it has enough computing power in the future, OpenAI has signed long-term deals for data centers and chips.",
+    "type": "stock",
+    "prompt": "data center construction",
+    "motion": "pan_right",
+    "id": "ch08_s019",
+    "start": 116.6,
+    "dur": 8.8,
+    "words_t": [
+      [
+        "Third,",
+        0.0
+      ],
+      [
+        "commitments.",
+        0.24
+      ],
+      [
+        "To",
+        1.14
+      ],
+      [
+        "make",
+        1.3
+      ],
+      [
+        "sure",
+        1.44
+      ],
+      [
+        "it",
+        1.6
+      ],
+      [
+        "has",
+        1.7
+      ],
+      [
+        "enough",
+        1.82
+      ],
+      [
+        "computing",
+        2.06
+      ],
+      [
+        "power",
+        2.44
+      ],
+      [
+        "in",
+        2.86
+      ],
+      [
+        "the",
+        3.06
+      ],
+      [
+        "future,",
+        3.18
+      ],
+      [
+        "OpenAI",
+        4.18
+      ],
+      [
+        "has",
+        4.42
+      ],
+      [
+        "signed",
+        4.76
+      ],
+      [
+        "long-term",
+        5.21
+      ],
+      [
+        "deals",
+        5.66
+      ],
+      [
+        "for",
+        6.04
+      ],
+      [
+        "data",
+        6.32
+      ],
+      [
+        "centers",
+        6.6
+      ],
+      [
+        "and",
+        6.9
+      ],
+      [
+        "chips.",
+        7.28
+      ]
+    ]
+  },
+  {
+    "text": "The Financial Times reported that OpenAI forecasts about two hundred and seventy-eight billion dollars of negative free cash flow between 2026 and 2030.",
+    "type": "stat",
+    "stat": {
+      "value": "−$278B",
+      "label": "projected free cash flow, 2026–2030"
+    },
+    "source": "Financial Times via DealStreetAsia",
+    "motion": "zoom_in",
+    "id": "ch08_s020",
+    "start": 125.4,
+    "dur": 9.46,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "Financial",
+        0.2
+      ],
+      [
+        "Times",
+        0.46
+      ],
+      [
+        "reported",
+        0.96
+      ],
+      [
+        "that",
+        1.42
+      ],
+      [
+        "OpenAI",
+        1.68
+      ],
+      [
+        "forecasts",
+        2.24
+      ],
+      [
+        "about",
+        2.78
+      ],
+      [
+        "two",
+        3.052
+      ],
+      [
+        "hundred",
+        3.324
+      ],
+      [
+        "and",
+        3.596
+      ],
+      [
+        "seventy-eight",
+        3.868
+      ],
+      [
+        "billion",
+        4.14
+      ],
+      [
+        "dollars",
+        4.44
+      ],
+      [
+        "of",
+        4.74
+      ],
+      [
+        "negative",
+        5.42
+      ],
+      [
+        "free",
+        5.76
+      ],
+      [
+        "cash",
+        6.1
+      ],
+      [
+        "flow",
+        6.46
+      ],
+      [
+        "between",
+        6.82
+      ],
+      [
+        "2026",
+        7.22
+      ],
+      [
+        "and",
+        8.08
+      ],
+      [
+        "2030.",
+        8.26
+      ]
+    ]
+  },
+  {
+    "text": "Put those together and you get the real bet behind OpenAI. It isn't that the business is profitable today.",
+    "type": "text_card",
+    "prompt": "The real bet: size later",
+    "motion": "zoom_out",
+    "id": "ch08_s021",
+    "start": 134.86,
+    "dur": 6.16,
+    "words_t": [
+      [
+        "Put",
+        0.0
+      ],
+      [
+        "those",
+        0.1
+      ],
+      [
+        "together",
+        0.3
+      ],
+      [
+        "and",
+        0.86
+      ],
+      [
+        "you",
+        1.22
+      ],
+      [
+        "get",
+        1.32
+      ],
+      [
+        "the",
+        1.44
+      ],
+      [
+        "real",
+        1.58
+      ],
+      [
+        "bet",
+        1.78
+      ],
+      [
+        "behind",
+        2.02
+      ],
+      [
+        "OpenAI.",
+        2.44
+      ],
+      [
+        "It",
+        3.74
+      ],
+      [
+        "isn't",
+        3.86
+      ],
+      [
+        "that",
+        4.04
+      ],
+      [
+        "the",
+        4.2
+      ],
+      [
+        "business",
+        4.32
+      ],
+      [
+        "is",
+        4.52
+      ],
+      [
+        "profitable",
+        4.84
+      ],
+      [
+        "today.",
+        5.2
+      ]
+    ]
+  },
+  {
+    "text": "It's that the business will be so large later that today's losses look small.",
+    "type": "stock",
+    "prompt": "balance scale",
+    "motion": "pan_left",
+    "id": "ch08_s022",
+    "start": 141.02,
+    "dur": 4.48,
+    "words_t": [
+      [
+        "It's",
+        0.0
+      ],
+      [
+        "that",
+        0.3
+      ],
+      [
+        "the",
+        0.42
+      ],
+      [
+        "business",
+        0.52
+      ],
+      [
+        "will",
+        0.82
+      ],
+      [
+        "be",
+        1.02
+      ],
+      [
+        "so",
+        1.18
+      ],
+      [
+        "large",
+        1.4
+      ],
+      [
+        "later",
+        1.76
+      ],
+      [
+        "that",
+        2.1
+      ],
+      [
+        "today's",
+        2.36
+      ],
+      [
+        "losses",
+        2.8
+      ],
+      [
+        "look",
+        3.18
+      ],
+      [
+        "small.",
+        3.42
+      ]
+    ]
+  },
+  {
+    "text": "Its internal plans reportedly show revenue climbing to hundreds of billions of dollars by the end of the decade.",
+    "type": "text_card",
+    "prompt": "Plan: revenue in the hundreds of billions",
+    "source": "OpenAI internal plans, as reported",
+    "motion": "zoom_in",
+    "id": "ch08_s023",
+    "start": 145.5,
+    "dur": 6.04,
+    "words_t": [
+      [
+        "Its",
+        0.0
+      ],
+      [
+        "internal",
+        0.16
+      ],
+      [
+        "plans",
+        0.54
+      ],
+      [
+        "reportedly",
+        1.02
+      ],
+      [
+        "show",
+        1.56
+      ],
+      [
+        "revenue",
+        1.94
+      ],
+      [
+        "climbing",
+        2.26
+      ],
+      [
+        "to",
+        2.62
+      ],
+      [
+        "hundreds",
+        2.88
+      ],
+      [
+        "of",
+        3.18
+      ],
+      [
+        "billions",
+        3.42
+      ],
+      [
+        "of",
+        3.72
+      ],
+      [
+        "dollars",
+        3.96
+      ],
+      [
+        "by",
+        4.34
+      ],
+      [
+        "the",
+        4.58
+      ],
+      [
+        "end",
+        4.72
+      ],
+      [
+        "of",
+        4.88
+      ],
+      [
+        "the",
+        4.98
+      ],
+      [
+        "decade.",
+        5.08
+      ]
+    ]
+  },
+  {
+    "text": "That might happen. It's also a bet with a lot of moving parts: winning the users, holding prices up against cheaper rivals,",
+    "type": "stock",
+    "prompt": "chess pieces board",
+    "motion": "pan_right",
+    "id": "ch08_s024",
+    "start": 151.54,
+    "dur": 7.42,
+    "words_t": [
+      [
+        "That",
+        0.0
+      ],
+      [
+        "might",
+        0.26
+      ],
+      [
+        "happen.",
+        0.46
+      ],
+      [
+        "It's",
+        1.98
+      ],
+      [
+        "also",
+        2.26
+      ],
+      [
+        "a",
+        2.52
+      ],
+      [
+        "bet",
+        2.66
+      ],
+      [
+        "with",
+        2.78
+      ],
+      [
+        "a",
+        2.96
+      ],
+      [
+        "lot",
+        3.06
+      ],
+      [
+        "of",
+        3.18
+      ],
+      [
+        "moving",
+        3.3
+      ],
+      [
+        "parts:",
+        3.52
+      ],
+      [
+        "winning",
+        4.34
+      ],
+      [
+        "the",
+        4.54
+      ],
+      [
+        "users,",
+        4.72
+      ],
+      [
+        "holding",
+        5.26
+      ],
+      [
+        "prices",
+        5.52
+      ],
+      [
+        "up",
+        5.9
+      ],
+      [
+        "against",
+        6.1
+      ],
+      [
+        "cheaper",
+        6.34
+      ],
+      [
+        "rivals,",
+        6.62
+      ]
+    ]
+  },
+  {
+    "text": "and getting compute cheaper faster than the models get hungrier.",
+    "type": "text_card",
+    "prompt": "Compute must get cheaper, faster",
+    "motion": "zoom_out",
+    "id": "ch08_s025",
+    "start": 158.96,
+    "dur": 3.34,
+    "words_t": [
+      [
+        "and",
+        0.0
+      ],
+      [
+        "getting",
+        0.14
+      ],
+      [
+        "compute",
+        0.36
+      ],
+      [
+        "cheaper",
+        0.7
+      ],
+      [
+        "faster",
+        1.12
+      ],
+      [
+        "than",
+        1.44
+      ],
+      [
+        "the",
+        1.72
+      ],
+      [
+        "models",
+        1.84
+      ],
+      [
+        "get",
+        2.12
+      ],
+      [
+        "hungrier.",
+        2.36
+      ]
+    ]
+  },
+  {
+    "text": "There's another way to see how unusual this is.",
+    "type": "stock",
+    "prompt": "two roads diverging",
+    "motion": "pan_left",
+    "id": "ch08_s026",
+    "start": 162.3,
+    "dur": 2.68,
+    "words_t": [
+      [
+        "There's",
+        0.0
+      ],
+      [
+        "another",
+        0.16
+      ],
+      [
+        "way",
+        0.36
+      ],
+      [
+        "to",
+        0.58
+      ],
+      [
+        "see",
+        0.72
+      ],
+      [
+        "how",
+        0.86
+      ],
+      [
+        "unusual",
+        1.04
+      ],
+      [
+        "this",
+        1.42
+      ],
+      [
+        "is.",
+        1.68
+      ]
+    ]
+  },
+  {
+    "text": "Fortune pointed out in late 2025 that OpenAI and its main rival were burning cash at similar rates relative to revenue.",
+    "type": "text_card",
+    "prompt": "OpenAI and its rival: similar burn rates",
+    "source": "Fortune, Nov 2025",
+    "motion": "zoom_in",
+    "id": "ch08_s027",
+    "start": 164.98,
+    "dur": 6.86,
+    "words_t": [
+      [
+        "Fortune",
+        0.0
+      ],
+      [
+        "pointed",
+        0.18
+      ],
+      [
+        "out",
+        0.46
+      ],
+      [
+        "in",
+        0.68
+      ],
+      [
+        "late",
+        0.82
+      ],
+      [
+        "2025",
+        0.98
+      ],
+      [
+        "that",
+        1.52
+      ],
+      [
+        "OpenAI",
+        1.96
+      ],
+      [
+        "and",
+        2.46
+      ],
+      [
+        "its",
+        2.8
+      ],
+      [
+        "main",
+        2.94
+      ],
+      [
+        "rival",
+        3.2
+      ],
+      [
+        "were",
+        3.56
+      ],
+      [
+        "burning",
+        3.74
+      ],
+      [
+        "cash",
+        4.02
+      ],
+      [
+        "at",
+        4.4
+      ],
+      [
+        "similar",
+        4.6
+      ],
+      [
+        "rates",
+        4.96
+      ],
+      [
+        "relative",
+        5.36
+      ],
+      [
+        "to",
+        5.68
+      ],
+      [
+        "revenue.",
+        6.02
+      ]
+    ]
+  },
+  {
+    "text": "But their plans diverged sharply. The rival forecast getting its burn down to about a third of revenue in 2026. OpenAI forecast staying above half.",
+    "type": "chart",
+    "chart": {
+      "kind": "hbar",
+      "title": "2026 forecast: cash burn as % of revenue",
+      "x": [
+        "Rival",
+        "OpenAI"
+      ],
+      "y": [
+        33,
+        50
+      ],
+      "unit": "%",
+      "highlight": 1,
+      "annotations": [
+        [
+          0,
+          "about a third"
+        ],
+        [
+          1,
+          "above half"
+        ]
+      ]
+    },
+    "source": "Fortune, Nov 2025",
+    "motion": "zoom_in",
+    "id": "ch08_s028",
+    "start": 171.84,
+    "dur": 11.1,
+    "words_t": [
+      [
+        "But",
+        0.0
+      ],
+      [
+        "their",
+        0.16
+      ],
+      [
+        "plans",
+        0.32
+      ],
+      [
+        "diverged",
+        0.82
+      ],
+      [
+        "sharply.",
+        1.36
+      ],
+      [
+        "The",
+        2.34
+      ],
+      [
+        "rival",
+        2.56
+      ],
+      [
+        "forecast",
+        2.82
+      ],
+      [
+        "getting",
+        3.4
+      ],
+      [
+        "its",
+        3.72
+      ],
+      [
+        "burn",
+        3.94
+      ],
+      [
+        "down",
+        4.18
+      ],
+      [
+        "to",
+        4.52
+      ],
+      [
+        "about",
+        4.76
+      ],
+      [
+        "a",
+        5.0
+      ],
+      [
+        "third",
+        5.16
+      ],
+      [
+        "of",
+        5.36
+      ],
+      [
+        "revenue",
+        5.52
+      ],
+      [
+        "in",
+        5.84
+      ],
+      [
+        "2026.",
+        6.06
+      ],
+      [
+        "OpenAI",
+        8.24
+      ],
+      [
+        "forecast",
+        8.72
+      ],
+      [
+        "staying",
+        9.28
+      ],
+      [
+        "above",
+        9.8
+      ],
+      [
+        "half.",
+        10.12
+      ]
+    ]
+  },
+  {
+    "text": "That rival was Anthropic, the maker of Claude. And over the past year, its numbers did something nobody else's did.",
+    "type": "stock",
+    "prompt": "Anthropic headquarters",
+    "motion": "pan_right",
+    "id": "ch08_s029",
+    "start": 182.94,
+    "dur": 7.3,
+    "words_t": [
+      [
+        "That",
+        0.0
+      ],
+      [
+        "rival",
+        0.2
+      ],
+      [
+        "was",
+        0.54
+      ],
+      [
+        "Anthropic,",
+        0.8
+      ],
+      [
+        "the",
+        1.84
+      ],
+      [
+        "maker",
+        1.9
+      ],
+      [
+        "of",
+        2.12
+      ],
+      [
+        "Claude.",
+        2.74
+      ],
+      [
+        "And",
+        3.36
+      ],
+      [
+        "over",
+        3.5
+      ],
+      [
+        "the",
+        3.66
+      ],
+      [
+        "past",
+        3.8
+      ],
+      [
+        "year,",
+        4.08
+      ],
+      [
+        "its",
+        4.38
+      ],
+      [
+        "numbers",
+        4.56
+      ],
+      [
+        "did",
+        4.86
+      ],
+      [
+        "something",
+        5.14
+      ],
+      [
+        "nobody",
+        5.48
+      ],
+      [
+        "else's",
+        5.92
+      ],
+      [
+        "did.",
+        6.48
+      ]
+    ]
+  },
+  {
+    "text": "In the space of six months, its compute bill went from bigger than its revenue to less than half of it.",
+    "type": "text_card",
+    "prompt": "Compute bill: above revenue → under half",
+    "motion": "zoom_out",
+    "id": "ch08_s030",
+    "start": 190.24,
+    "dur": 5.925,
+    "words_t": [
+      [
+        "In",
+        0.0
+      ],
+      [
+        "the",
+        0.14
+      ],
+      [
+        "space",
+        0.26
+      ],
+      [
+        "of",
+        0.48
+      ],
+      [
+        "six",
+        0.68
+      ],
+      [
+        "months,",
+        0.9
+      ],
+      [
+        "its",
+        1.44
+      ],
+      [
+        "compute",
+        1.62
+      ],
+      [
+        "bill",
+        1.96
+      ],
+      [
+        "went",
+        2.32
+      ],
+      [
+        "from",
+        2.56
+      ],
+      [
+        "bigger",
+        2.74
+      ],
+      [
+        "than",
+        3.02
+      ],
+      [
+        "its",
+        3.24
+      ],
+      [
+        "revenue",
+        3.4
+      ],
+      [
+        "to",
+        3.84
+      ],
+      [
+        "less",
+        4.08
+      ],
+      [
+        "than",
+        4.24
+      ],
+      [
+        "half",
+        4.48
+      ],
+      [
+        "of",
+        4.7
+      ],
+      [
+        "it.",
+        4.86
+      ]
+    ]
+  }
+]

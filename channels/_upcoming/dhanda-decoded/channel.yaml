@@ -1,0 +1,13 @@
+# Dhanda Decoded: behind the launch gate (docs/multi-channel-sop.md). Nothing runs while status is upcoming.
+# To launch: move this folder to channels/dhanda-decoded/, set status (gated, then live), add tasks. Checklist: docs/ops/README.md.
+channel:
+  name: "Dhanda Decoded"
+  handle: "@DhandaDecoded"
+  niche: "Hindi paisa and business stories (India)"
+
+ops:
+  code: dd
+  cb: d
+  emoji: "💰"
+  status: upcoming
+  tasks: {}

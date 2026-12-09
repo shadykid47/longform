@@ -1,0 +1,5 @@
+CRON_TZ=Asia/Kolkata
+7 21 * * * /root/longform/tools/server/daily.sh  # longform daily routine
+*/15 * * * * cd /root/longform && /usr/bin/python3 tools/social/publish.py run >> logs/social.log 2>&1  # M2M IG+FB queue
+7 1 * * * /root/longform/tools/server/daily-fallen-crowns.sh  # fallen-crowns daily routine
+*/15 * * * * cd /root/longform && /usr/bin/python3 tools/social/publish.py run --channel fallen-crowns >> logs/social-fallen-crowns.log 2>&1  # FC IG+FB queue

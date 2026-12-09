@@ -1,0 +1,15 @@
+[Unit]
+Description=Ops dashboard action API (tools/dashboard/server.py), behind Caddy basic auth at dash.216-48-183-238.sslip.io
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/root/longform
+ExecStart=/root/longform/.venv/bin/python -u tools/dashboard/server.py --host 172.18.0.1 --port 8095
+Restart=always
+RestartSec=10
+StandardOutput=append:/root/longform/logs/dashboard/api.log
+StandardError=append:/root/longform/logs/dashboard/api.log
+
+[Install]
+WantedBy=multi-user.target

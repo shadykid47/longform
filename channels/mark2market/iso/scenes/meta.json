@@ -1,0 +1,85 @@
+{
+ "video": "ai-startups",
+ "title": "Why AI Startups Lose Money on You (And the One That Stopped)",
+ "file": "CASE FILE: WHY AI STARTUPS LOSE MONEY",
+ "hero": "#E5A93B",
+ "chapters": {
+  "ch01": {
+   "no": 1,
+   "chapter": "HOOK",
+   "section": "",
+   "mood": "tense",
+   "dur": 49.285
+  },
+  "ch02": {
+   "no": 2,
+   "chapter": "THE TURN",
+   "section": "",
+   "mood": "curious",
+   "dur": 37.41
+  },
+  "ch03": {
+   "no": 3,
+   "chapter": "WHY SOFTWARE USED TO PRINT MONEY",
+   "section": "ACT 1",
+   "mood": "curious",
+   "dur": 149.63
+  },
+  "ch04": {
+   "no": 4,
+   "chapter": "FOLLOW THE DOLLAR",
+   "section": "ACT 2",
+   "mood": "tense",
+   "dur": 197.17
+  },
+  "ch05": {
+   "no": 5,
+   "chapter": "THE CODING TOOL THAT PAID TO GROW",
+   "section": "ACT 3",
+   "mood": "tense",
+   "dur": 198.815
+  },
+  "ch06": {
+   "no": 6,
+   "chapter": "THE CHATBOT THAT COULDN'T PAY ITS BILLS",
+   "section": "ACT 4",
+   "mood": "somber",
+   "dur": 159.705
+  },
+  "ch07": {
+   "no": 7,
+   "chapter": "WHY INVESTORS KEEP PAYING ANYWAY",
+   "section": "INTERLUDE",
+   "mood": "curious",
+   "dur": 100.02
+  },
+  "ch08": {
+   "no": 8,
+   "chapter": "THE LAB THAT BURNS THE MOST",
+   "section": "ACT 5",
+   "mood": "tense",
+   "dur": 196.165
+  },
+  "ch09": {
+   "no": 9,
+   "chapter": "THE ONE THAT STOPPED",
+   "section": "ACT 6",
+   "mood": "curious",
+   "dur": 295.17
+  },
+  "ch10": {
+   "no": 10,
+   "chapter": "WHO PAYS FOR ALL OF THIS?",
+   "section": "ACT 7",
+   "mood": "tense",
+   "dur": 200.39
+  },
+  "ch11": {
+   "no": 11,
+   "chapter": "PAYOFF & CLOSE",
+   "section": "",
+   "mood": "warm",
+   "dur": 73.84
+  }
+ }
+}

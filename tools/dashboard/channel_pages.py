@@ -1,0 +1,240 @@
+"""The dashboard's Channels page (`channel_pages` block): per live channel, every video in the pipeline with its gates,
+stage, recent log and preview files, every Short with its state, and the channel design (pipeline/design.py).
+Used by tools/dashboard/build.py. Read-only: actions go through tools/dashboard/server.py.
+
+Preview files are served by Caddy (/media/<path under channels/>, video and images) and server.py (/api/file, text).
+"""
+from __future__ import annotations
+
+import json
+import re
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+CHANNELS_DIR = ROOT / "channels"
+VIDEO_EXT, IMAGE_EXT, TEXT_EXT = (".mp4", ".webm", ".mov"), (".jpg", ".jpeg", ".png"), (".md", ".txt", ".json", ".srt")
+DOCS = ("STATUS.md", "review-notes.md", "topic-proposals.json", "outline.json", "narration.txt", "factcheck.md",
+        "package.json", "upload.md", "upload_kit.md", "visual-plan.md", "photo-credits.md", "captions.srt")
+CHAPTER = re.compile(r"^ch\d\d\.mp4$")
+
+
+def _f(p: Path, label: str | None = None) -> dict | None:
+    try:
+        rel = p.resolve().relative_to(CHANNELS_DIR)
+        st = p.stat()
+    except (ValueError, OSError):
+        return None
+    ext = p.suffix.lower()
+    kind = "video" if ext in VIDEO_EXT else "image" if ext in IMAGE_EXT else "text" if ext in TEXT_EXT else None
+    if not kind or p.name.startswith("."):
+        return None
+    return {"kind": kind, "label": label or p.name, "url": ("/api/file?path=" if kind == "text" else "/media/") + str(rel),
+            "mb": round(st.st_size / 1e6, 1), "at": datetime.fromtimestamp(st.st_mtime).strftime("%Y-%m-%d %H:%M"),
+            "t": int(st.st_mtime)}
+
+
+def _newest(items: list) -> list:
+    items = [x for x in items if x]
+    return sorted(items, key=lambda x: -x["t"])
+
+
+def video_files(d: Path) -> dict:
+    """Groups of preview files in one video folder (Shorts are listed separately)."""
+    cuts, previews, chapters, images, docs = [], [], [], [], []
+    for p in d.iterdir() if d.is_dir() else []:
+        if p.is_file():
+            ext = p.suffix.lower()
+            if ext in VIDEO_EXT:
+                (cuts if p.stem.startswith("final") else previews).append(_f(p))
+            elif ext in IMAGE_EXT:
+                images.append(_f(p))
+            elif p.name in DOCS:
+                docs.append(_f(p))
+    for sub in ("iso", "render", "review", "dossier", "preview", "previews"):
+        sd = d / sub
+        if not sd.is_dir():
+            continue
+        for p in sd.iterdir():
+            if not p.is_file() or p.name.startswith("."):
+                continue
+            ext = p.suffix.lower()
+            if ext in VIDEO_EXT:
+                if CHAPTER.match(p.name):
+                    chapters.append(_f(p, f"{sub}/{p.name}"))
+                elif "prelimit" not in p.name and not p.name.startswith(("raw_", "picture")):
+                    previews.append(_f(p, f"{sub}/{p.name}"))
+            elif ext in IMAGE_EXT:
+                images.append(_f(p, f"{sub}/{p.name}"))
+    for p in sorted((d / "carousel").glob("*.jpg"))[:12] if (d / "carousel").is_dir() else []:
+        images.append(_f(p, f"carousel/{p.name}"))
+    for p in sorted((d / "script").glob("ch??.md")) if (d / "script").is_dir() else []:
+        docs.append(_f(p, f"script/{p.name}"))
+    out = {"cuts": _newest(cuts), "previews": _newest(previews), "chapters": sorted([x for x in chapters if x], key=lambda x: x["label"]),
+           "images": _newest(images)[:40], "docs": [x for x in docs if x]}
+    return out
+
+
+def _log_tail(data: dict, d: Path, n: int = 6) -> list[str]:
+    log = data.get("log")
+    if isinstance(log, list) and log:
+        return [str(x)[:240] for x in log[-n:]]
+    st = d / "STATUS.md"
+    if st.exists():
+        lines = [ln for ln in st.read_text(errors="ignore").splitlines() if ln.strip()]
+        return [ln[:240] for ln in lines[-n:]]
+    return []
+
+
+def sync_of(vid: str) -> dict | None:
+    """Sync QA summary (tools/qa_sync/run.sh -> reports/sync-qa/<vid>/report.json): key terms on screen when spoken,
+    hand-designed and generic runtime."""
+    f = ROOT / "reports" / "sync-qa" / vid / "report.json"
+    if not f.exists():
+        return None
+    try:
+        r = json.loads(f.read_text())
+    except Exception:
+        return None
+    terms = [t for ch in r.values() for t in ch.get("terms", [])]
+    dur = sum(ch.get("dur", 0) for ch in r.values()) or 1
+    pct = lambda a, b: round(100 * a / b) if b else None
+    return {"terms": pct(sum(t["shown"] for t in terms), len(terms)),
+            "designed": pct(sum(ch.get("designed_s", 0) for ch in r.values()), dur),
+            "generic": pct(sum(ch.get("generic_s", 0) for ch in r.values()), dur),
+            "at": datetime.fromtimestamp(f.stat().st_mtime).strftime("%Y-%m-%d %H:%M"),
+            "chapters": {k: {"terms": pct(sum(t["shown"] for t in ch.get("terms", [])), len(ch.get("terms", []))),
+                             "generic": pct(ch.get("generic_s", 0), ch.get("dur") or 1)} for k, ch in r.items()}}
+
+
+def _short_state(s: dict, rendered: bool) -> str:
+    if s.get("status") == "withdrawn":
+        return "withdrawn"
+    if s.get("youtube_id"):
+        return "uploaded"
+    if s.get("approved"):
+        return "scheduled" if s.get("schedule_ist") else "approved"
+    if not rendered:
+        return "not_rendered"
+    if s.get("changes_requested"):
+        return "changes"
+    return "pending"
+
+
+def shorts_of(c) -> list[dict]:
+    from pipeline import shorts
+    out = []
+    if not c.videos_dir.is_dir():
+        return out
+    for vdir in sorted(p for p in c.videos_dir.iterdir() if p.is_dir()):
+        from pipeline import gates
+        if gates.is_test(vdir.name):
+            continue
+        try:
+            items = shorts.load(vdir).get("shorts", [])
+        except Exception:
+            continue
+        for i, s in enumerate(items):
+            f = vdir / "shorts" / s["file"]
+            media = [m for m in [_f(f, "YouTube cut")] if m and f.exists()]
+            rf = s.get("reel_file")
+            if rf and (vdir / "shorts" / rf).exists():
+                media.append(_f(vdir / "shorts" / rf, "Reel cut"))
+            state = _short_state(s, f.exists())
+            out.append({
+                "video": vdir.name, "index": i, "id": s.get("id"), "title": s.get("title") or s.get("id"),
+                "lane": s.get("lane"), "state": state, "schedule_ist": s.get("schedule_ist") or "",
+                "youtube_id": s.get("youtube_id") or "", "at": media[0]["at"] if media else None,
+                "t": media[0]["t"] if media else 0,
+                "text": f"{'Radar' if vdir.name == shorts.RADAR else vdir.name}: Short {s.get('title') or s.get('id')}",
+                "detail": {"hook": s.get("hook", ""), "description": s.get("description", ""), "ig_caption": s.get("ig_caption", ""),
+                           "schedule_ist": s.get("schedule_ist", ""), "platforms": s.get("platforms", []),
+                           "sources": s.get("sources", []), "approved_via": s.get("approved_via", "")},
+                "act": {"type": "short", "code": c.code, "video": vdir.name, "index": i}
+                if state in ("pending", "changes") else None,
+                # reject (deletes it): any Short not on YouTube
+                "manage": {"type": "short", "code": c.code, "video": vdir.name, "index": i}
+                if not s.get("youtube_id") and not s.get("deleted") else None,
+                "deleted": bool(s.get("deleted")),
+                "media": media})
+    out.sort(key=lambda x: (x["schedule_ist"] or "9999", -x["t"]), reverse=False)
+    return out
+
+
+def videos_of(c, waiting_by_key: dict) -> list[dict]:
+    from pipeline import gates
+    import render_data
+    labels = dict(render_data.COLUMNS)
+    out = []
+    if c.code not in gates.CHANNELS:
+        return out
+    for vid in gates.videos(c.code):
+        d = gates.vdir(c.code, vid)
+        try:
+            data = gates.load(c.code, vid)
+            col = render_data._column(c.code, vid, gates)
+        except Exception as e:
+            out.append({"video": vid, "title": vid, "error": str(e)[:200]})
+            continue
+        g = {name: (data["gates"].get(name) or {}) for name in gates.GATES}
+        out.append({
+            "video": vid, "title": data.get("topic") or data.get("topic_hint") or vid, "paused": bool(data.get("paused")),
+            "gates": {k: {"status": v.get("status", "none") or "none", "at": v.get("at"), "via": v.get("via")} for k, v in g.items()},
+            "next_gate": gates.next_gate(c.code, vid), "stage": col, "stage_label": labels.get(col, col),
+            "done": data.get("done") if isinstance(data.get("done"), list) else [],
+            "youtube_id": data.get("youtube_id") or "", "log": _log_tail(data, d),
+            "updated": datetime.fromtimestamp(max((p.stat().st_mtime for p in d.iterdir()), default=d.stat().st_mtime)).strftime("%Y-%m-%d %H:%M"),
+            "files": video_files(d),
+            "sync": sync_of(vid),
+            "waiting": waiting_by_key.get((c.slug, vid)),
+            "act": {"type": "video", "code": c.code, "video": vid},
+        })
+    # radar renders (radar-YYMMDD-*): no gates, the Shorts carry the approval
+    for d in sorted(c.videos_dir.glob("radar-*")) if c.videos_dir.is_dir() else []:
+        if d.is_dir():
+            out.append({"video": d.name, "title": d.name, "radar": True, "files": video_files(d), "log": [],
+                        "updated": datetime.fromtimestamp(d.stat().st_mtime).strftime("%Y-%m-%d %H:%M")})
+    out.sort(key=lambda v: v.get("updated") or "", reverse=True)
+    return out
+
+
+def design_of(c) -> dict:
+    from pipeline import design
+    e = design.effective(c.slug)
+    if not e:
+        return {}
+    e["brand"] = [x for x in (_f(CHANNELS_DIR / b) for b in e.get("brand", [])) if x]
+    # voice samples (tools/voice_samples.py): voice -> /media url, rendered at speed 1.0 with this channel's pause
+    vdir = CHANNELS_DIR / "_samples" / "voices" / c.slug
+    e["voice_samples"] = {f.stem: f"/api/voice?slug={c.slug}&voice={f.stem}&v={int(f.stat().st_mtime)}"
+                          for f in sorted(vdir.glob("*.mp3")) if not f.name.endswith(".part.mp3")} if vdir.is_dir() else {}
+    return e
+
+
+def collect(chs, waiting: list[dict], errors: list[str]) -> list[dict]:
+    wk = {}
+    for w in waiting:
+        a = w.get("act") or {}
+        if a.get("type") == "gate":
+            wk[(w["channel"], a.get("video"))] = w
+    out = []
+    for c in chs:
+        if not c.active:
+            continue
+        entry = {"slug": c.slug, "name": c.name, "code": c.code, "status": c.status, "videos": [], "shorts": [], "design": {}}
+        for key, fn in (("videos", lambda: videos_of(c, wk)), ("shorts", lambda: shorts_of(c)), ("design", lambda: design_of(c))):
+            try:
+                entry[key] = fn()
+            except Exception as e:
+                errors.append(f"channel page {c.slug} {key}: {type(e).__name__}: {e}"[:300])
+        out.append(entry)
+    return out
+
+
+if __name__ == "__main__":
+    import sys
+    sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(Path(__file__).parent))
+    from pipeline import channels
+    errs: list[str] = []
+    print(json.dumps(collect(channels.load_all(), [], errs), indent=1, ensure_ascii=False)[:6000])
+    print(errs)

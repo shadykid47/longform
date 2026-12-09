@@ -1,0 +1,16 @@
+[Unit]
+Description=Remote render worker on GCP Spot VM (tools/renderq_remote.py, gcloud configuration %i)
+After=network-online.target render-worker.service
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/root/longform
+Environment=GCP_WORKERS=12 GCP_IDLE_MIN=15
+ExecStart=/root/longform/.venv/bin/python -u tools/renderq_remote.py --config %i
+Restart=always
+RestartSec=30
+StandardOutput=append:/root/longform/logs/queue/worker-gcp-%i.log
+StandardError=append:/root/longform/logs/queue/worker-gcp-%i.log
+
+[Install]
+WantedBy=multi-user.target

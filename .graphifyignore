@@ -1,0 +1,26 @@
+# graphify scope: code + docs only (media is rendered output / licensed assets)
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.gif
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.m4a
+.claude/
+logs/
+samples/
+graphify-out/
+.venv/
+node_modules/
+.env
+# generated per-video data (word timings, scene JSON, chapter copies, mixes)
+channels/*/videos/
+channels/mark2market/dossier/scenes/
+channels/mark2market/dossier/events/
+channels/fallen-crowns/style/scenes/
+channels/fallen-crowns/style/data/
+handoff/
+channels/*/style/fonts/

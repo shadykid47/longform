@@ -1,0 +1,10 @@
+{
+  "state": "failed",
+  "job": null,
+  "queued": "2026-12-10 02:22:23",
+  "note": "needs the pre-made part sheets (src/sheet-*.png, see the demo DEMO.md); not queued again until they exist",
+  "started": "2026-12-09 20:48:28",
+  "ended": "2026-12-09 20:48:32",
+  "rc": 1,
+  "blocked": true
+}

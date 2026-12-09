@@ -1,0 +1,567 @@
+[
+  {
+    "text": "Here's how we'll do it. We'll follow a single dollar of your subscription down through every company that touches",
+    "type": "title",
+    "prompt": "Follow a single dollar",
+    "motion": "zoom_in",
+    "id": "ch02_s000",
+    "start": 0.0,
+    "dur": 5.32,
+    "words_t": [
+      [
+        "Here's",
+        0.0
+      ],
+      [
+        "how",
+        0.5
+      ],
+      [
+        "we'll",
+        0.66
+      ],
+      [
+        "do",
+        0.9
+      ],
+      [
+        "it.",
+        1.04
+      ],
+      [
+        "We'll",
+        1.68
+      ],
+      [
+        "follow",
+        1.72
+      ],
+      [
+        "a",
+        1.92
+      ],
+      [
+        "single",
+        2.14
+      ],
+      [
+        "dollar",
+        2.42
+      ],
+      [
+        "of",
+        2.74
+      ],
+      [
+        "your",
+        2.92
+      ],
+      [
+        "subscription",
+        3.02
+      ],
+      [
+        "down",
+        3.42
+      ],
+      [
+        "through",
+        3.9
+      ],
+      [
+        "every",
+        4.16
+      ],
+      [
+        "company",
+        4.46
+      ],
+      [
+        "that",
+        4.8
+      ],
+      [
+        "touches",
+        5.04
+      ]
+    ]
+  },
+  {
+    "text": "it, from the app on your phone to the chip in the data center, and see who keeps what.",
+    "type": "text_card",
+    "prompt": "App → Model lab → Cloud → Chips",
+    "motion": "pan_right",
+    "id": "ch02_s001",
+    "start": 5.32,
+    "dur": 4.62,
+    "words_t": [
+      [
+        "it,",
+        0.0
+      ],
+      [
+        "from",
+        0.44
+      ],
+      [
+        "the",
+        0.64
+      ],
+      [
+        "app",
+        0.8
+      ],
+      [
+        "on",
+        0.96
+      ],
+      [
+        "your",
+        1.1
+      ],
+      [
+        "phone",
+        1.24
+      ],
+      [
+        "to",
+        1.5
+      ],
+      [
+        "the",
+        1.7
+      ],
+      [
+        "chip",
+        1.82
+      ],
+      [
+        "in",
+        2.0
+      ],
+      [
+        "the",
+        2.14
+      ],
+      [
+        "data",
+        2.24
+      ],
+      [
+        "center,",
+        2.44
+      ],
+      [
+        "and",
+        3.02
+      ],
+      [
+        "see",
+        3.16
+      ],
+      [
+        "who",
+        3.32
+      ],
+      [
+        "keeps",
+        3.48
+      ],
+      [
+        "what.",
+        3.7
+      ]
+    ]
+  },
+  {
+    "text": "Along the way we'll open up three businesses that show the three ways AI loses money:",
+    "type": "stock",
+    "prompt": "city office towers",
+    "motion": "zoom_out",
+    "id": "ch02_s002",
+    "start": 9.94,
+    "dur": 4.34,
+    "words_t": [
+      [
+        "Along",
+        0.0
+      ],
+      [
+        "the",
+        0.26
+      ],
+      [
+        "way",
+        0.4
+      ],
+      [
+        "we'll",
+        0.56
+      ],
+      [
+        "open",
+        0.76
+      ],
+      [
+        "up",
+        0.96
+      ],
+      [
+        "three",
+        1.1
+      ],
+      [
+        "businesses",
+        1.34
+      ],
+      [
+        "that",
+        1.68
+      ],
+      [
+        "show",
+        2.04
+      ],
+      [
+        "the",
+        2.28
+      ],
+      [
+        "three",
+        2.44
+      ],
+      [
+        "ways",
+        2.66
+      ],
+      [
+        "AI",
+        2.94
+      ],
+      [
+        "loses",
+        3.28
+      ],
+      [
+        "money:",
+        3.6
+      ]
+    ]
+  },
+  {
+    "text": "a coding tool, a chatbot companion, and the most famous AI lab on Earth.",
+    "type": "text_card",
+    "prompt": "Coding tool. Chatbot companion. AI lab.",
+    "motion": "pan_left",
+    "id": "ch02_s003",
+    "start": 14.28,
+    "dur": 4.76,
+    "words_t": [
+      [
+        "a",
+        0.0
+      ],
+      [
+        "coding",
+        0.16
+      ],
+      [
+        "tool,",
+        0.42
+      ],
+      [
+        "a",
+        0.96
+      ],
+      [
+        "chatbot",
+        1.08
+      ],
+      [
+        "companion,",
+        1.5
+      ],
+      [
+        "and",
+        2.08
+      ],
+      [
+        "the",
+        2.2
+      ],
+      [
+        "most",
+        2.32
+      ],
+      [
+        "famous",
+        2.52
+      ],
+      [
+        "AI",
+        2.92
+      ],
+      [
+        "lab",
+        3.44
+      ],
+      [
+        "on",
+        3.74
+      ],
+      [
+        "Earth.",
+        4.0
+      ]
+    ]
+  },
+  {
+    "text": "Then we'll look at the one that stopped losing money, and what it still owes.",
+    "type": "stock",
+    "prompt": "ledger balance sheet",
+    "motion": "zoom_in",
+    "id": "ch02_s004",
+    "start": 19.04,
+    "dur": 3.6,
+    "words_t": [
+      [
+        "Then",
+        0.0
+      ],
+      [
+        "we'll",
+        0.16
+      ],
+      [
+        "look",
+        0.34
+      ],
+      [
+        "at",
+        0.46
+      ],
+      [
+        "the",
+        0.56
+      ],
+      [
+        "one",
+        0.66
+      ],
+      [
+        "that",
+        0.8
+      ],
+      [
+        "stopped",
+        0.94
+      ],
+      [
+        "losing",
+        1.24
+      ],
+      [
+        "money,",
+        1.58
+      ],
+      [
+        "and",
+        1.92
+      ],
+      [
+        "what",
+        2.1
+      ],
+      [
+        "it",
+        2.24
+      ],
+      [
+        "still",
+        2.32
+      ],
+      [
+        "owes.",
+        2.56
+      ]
+    ]
+  },
+  {
+    "text": "One note first. Many of these companies are private, so some figures come from leaks and investor documents reported by the press.",
+    "type": "stock",
+    "prompt": "confidential documents folder",
+    "motion": "pan_right",
+    "id": "ch02_s005",
+    "start": 22.64,
+    "dur": 9.02,
+    "words_t": [
+      [
+        "One",
+        0.0
+      ],
+      [
+        "note",
+        0.12
+      ],
+      [
+        "first.",
+        0.28
+      ],
+      [
+        "Many",
+        1.96
+      ],
+      [
+        "of",
+        2.12
+      ],
+      [
+        "these",
+        2.28
+      ],
+      [
+        "companies",
+        2.48
+      ],
+      [
+        "are",
+        2.88
+      ],
+      [
+        "private,",
+        3.18
+      ],
+      [
+        "so",
+        3.88
+      ],
+      [
+        "some",
+        4.16
+      ],
+      [
+        "figures",
+        4.42
+      ],
+      [
+        "come",
+        4.78
+      ],
+      [
+        "from",
+        5.1
+      ],
+      [
+        "leaks",
+        5.36
+      ],
+      [
+        "and",
+        5.64
+      ],
+      [
+        "investor",
+        5.92
+      ],
+      [
+        "documents",
+        6.42
+      ],
+      [
+        "reported",
+        7.0
+      ],
+      [
+        "by",
+        7.44
+      ],
+      [
+        "the",
+        7.76
+      ],
+      [
+        "press.",
+        7.92
+      ]
+    ]
+  },
+  {
+    "text": "I'll tell you where each number comes from, and which ones are company-reported and which are estimates.",
+    "type": "text_card",
+    "prompt": "Company-reported vs. estimate: always labeled",
+    "motion": "zoom_out",
+    "id": "ch02_s006",
+    "start": 31.66,
+    "dur": 5.75,
+    "words_t": [
+      [
+        "I'll",
+        0.0
+      ],
+      [
+        "tell",
+        0.16
+      ],
+      [
+        "you",
+        0.32
+      ],
+      [
+        "where",
+        0.52
+      ],
+      [
+        "each",
+        0.7
+      ],
+      [
+        "number",
+        0.96
+      ],
+      [
+        "comes",
+        1.22
+      ],
+      [
+        "from,",
+        1.56
+      ],
+      [
+        "and",
+        2.2
+      ],
+      [
+        "which",
+        2.38
+      ],
+      [
+        "ones",
+        2.54
+      ],
+      [
+        "are",
+        2.76
+      ],
+      [
+        "company-reported",
+        3.17
+      ],
+      [
+        "and",
+        3.58
+      ],
+      [
+        "which",
+        3.88
+      ],
+      [
+        "are",
+        4.06
+      ],
+      [
+        "estimates.",
+        4.22
+      ]
+    ]
+  }
+]

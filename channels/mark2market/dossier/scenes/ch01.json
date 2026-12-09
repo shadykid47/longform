@@ -1,0 +1,1266 @@
+[
+  {
+    "text": "On Friday, November 20th, 2026, at four in the afternoon, the closing bell rang on Wall Street.",
+    "type": "stock",
+    "prompt": "stock exchange trading floor",
+    "motion": "zoom_in",
+    "id": "ch01_s000",
+    "start": 0.0,
+    "dur": 6.6,
+    "words_t": [
+      [
+        "On",
+        0.0
+      ],
+      [
+        "Friday,",
+        0.44
+      ],
+      [
+        "November",
+        0.94
+      ],
+      [
+        "20th,",
+        1.4
+      ],
+      [
+        "2026,",
+        1.86
+      ],
+      [
+        "at",
+        2.94
+      ],
+      [
+        "four",
+        3.11
+      ],
+      [
+        "in",
+        3.28
+      ],
+      [
+        "the",
+        3.38
+      ],
+      [
+        "afternoon,",
+        3.48
+      ],
+      [
+        "the",
+        4.06
+      ],
+      [
+        "closing",
+        4.1
+      ],
+      [
+        "bell",
+        4.44
+      ],
+      [
+        "rang",
+        4.72
+      ],
+      [
+        "on",
+        4.98
+      ],
+      [
+        "Wall",
+        5.16
+      ],
+      [
+        "Street.",
+        5.34
+      ]
+    ]
+  },
+  {
+    "text": "Shares of NVIDIA, the company whose chips power almost every AI system on Earth, settled at one hundred and twenty-five dollars and fifty-three cents.",
+    "type": "stock",
+    "prompt": "stock ticker board",
+    "motion": "zoom_in",
+    "id": "ch01_s001",
+    "start": 6.6,
+    "dur": 7.44,
+    "words_t": [
+      [
+        "Shares",
+        0.0
+      ],
+      [
+        "of",
+        0.0
+      ],
+      [
+        "NVIDIA,",
+        0.2
+      ],
+      [
+        "the",
+        0.78
+      ],
+      [
+        "company",
+        0.9
+      ],
+      [
+        "whose",
+        1.16
+      ],
+      [
+        "chips",
+        1.4
+      ],
+      [
+        "power",
+        1.62
+      ],
+      [
+        "almost",
+        2.0
+      ],
+      [
+        "every",
+        2.28
+      ],
+      [
+        "AI",
+        2.68
+      ],
+      [
+        "system",
+        2.98
+      ],
+      [
+        "on",
+        3.36
+      ],
+      [
+        "Earth,",
+        3.58
+      ],
+      [
+        "settled",
+        4.42
+      ],
+      [
+        "at",
+        4.42
+      ],
+      [
+        "one",
+        4.756
+      ],
+      [
+        "hundred",
+        5.091
+      ],
+      [
+        "and",
+        5.427
+      ],
+      [
+        "twenty-five",
+        5.762
+      ],
+      [
+        "dollars",
+        6.098
+      ],
+      [
+        "and",
+        6.433
+      ],
+      [
+        "fifty-three",
+        6.769
+      ],
+      [
+        "cents.",
+        7.104
+      ]
+    ]
+  },
+  {
+    "text": "It was a fifty-two-week low. That day alone, the stock fell fourteen percent.",
+    "type": "stat",
+    "stat": {
+      "value": "$125.53",
+      "label": "NVDA close · 52-week low · −14% in one day"
+    },
+    "source": "market data",
+    "motion": "zoom_out",
+    "id": "ch01_s002",
+    "start": 14.04,
+    "dur": 4.78,
+    "words_t": [
+      [
+        "It",
+        0.0
+      ],
+      [
+        "was",
+        0.24
+      ],
+      [
+        "a",
+        0.34
+      ],
+      [
+        "fifty-two-week",
+        0.72
+      ],
+      [
+        "low.",
+        1.1
+      ],
+      [
+        "That",
+        2.14
+      ],
+      [
+        "day",
+        2.34
+      ],
+      [
+        "alone,",
+        2.52
+      ],
+      [
+        "the",
+        3.02
+      ],
+      [
+        "stock",
+        3.1
+      ],
+      [
+        "fell",
+        3.36
+      ],
+      [
+        "fourteen",
+        3.833
+      ],
+      [
+        "percent.",
+        4.307
+      ]
+    ]
+  },
+  {
+    "text": "Just six weeks earlier, NVIDIA had been worth more than five point eight trillion dollars, more than any company in history.",
+    "type": "chart",
+    "chart": {
+      "kind": "line",
+      "title": "NVDA share price, Oct–Nov 2026 (peak value >$5.8T)",
+      "x": [
+        "Oct 2026 high",
+        "Nov 20 close"
+      ],
+      "y": [
+        239,
+        125.53
+      ],
+      "unit": "$",
+      "highlight": 1
+    },
+    "source": "market data",
+    "motion": "zoom_in",
+    "id": "ch01_s003",
+    "start": 18.82,
+    "dur": 7.82,
+    "words_t": [
+      [
+        "Just",
+        0.0
+      ],
+      [
+        "six",
+        0.58
+      ],
+      [
+        "weeks",
+        0.86
+      ],
+      [
+        "earlier,",
+        1.12
+      ],
+      [
+        "NVIDIA",
+        1.86
+      ],
+      [
+        "had",
+        2.1
+      ],
+      [
+        "been",
+        2.4
+      ],
+      [
+        "worth",
+        2.52
+      ],
+      [
+        "more",
+        2.74
+      ],
+      [
+        "than",
+        2.94
+      ],
+      [
+        "five",
+        3.21
+      ],
+      [
+        "point",
+        3.48
+      ],
+      [
+        "eight",
+        3.75
+      ],
+      [
+        "trillion",
+        4.02
+      ],
+      [
+        "dollars,",
+        4.56
+      ],
+      [
+        "more",
+        5.1
+      ],
+      [
+        "than",
+        5.34
+      ],
+      [
+        "any",
+        5.5
+      ],
+      [
+        "company",
+        5.66
+      ],
+      [
+        "in",
+        5.96
+      ],
+      [
+        "history.",
+        6.22
+      ]
+    ]
+  },
+  {
+    "text": "Nothing was wrong with the product. Three days before, NVIDIA had reported the biggest quarter in its history:",
+    "type": "stock",
+    "prompt": "semiconductor wafer close up",
+    "motion": "pan_left",
+    "id": "ch01_s004",
+    "start": 26.64,
+    "dur": 5.297,
+    "words_t": [
+      [
+        "Nothing",
+        0.0
+      ],
+      [
+        "was",
+        0.28
+      ],
+      [
+        "wrong",
+        0.52
+      ],
+      [
+        "with",
+        0.78
+      ],
+      [
+        "the",
+        0.98
+      ],
+      [
+        "product.",
+        1.14
+      ],
+      [
+        "Three",
+        1.94
+      ],
+      [
+        "days",
+        2.2
+      ],
+      [
+        "before,",
+        2.44
+      ],
+      [
+        "NVIDIA",
+        2.9
+      ],
+      [
+        "had",
+        3.24
+      ],
+      [
+        "reported",
+        3.5
+      ],
+      [
+        "the",
+        3.82
+      ],
+      [
+        "biggest",
+        4.04
+      ],
+      [
+        "quarter",
+        4.3
+      ],
+      [
+        "in",
+        4.62
+      ],
+      [
+        "its",
+        4.84
+      ],
+      [
+        "history:",
+        4.94
+      ]
+    ]
+  },
+  {
+    "text": "one hundred and fifteen point eight billion dollars of revenue in three months. Demand for its chips was still outrunning supply.",
+    "type": "stat",
+    "stat": {
+      "value": "$115.8B",
+      "label": "revenue in three months — a company record"
+    },
+    "source": "NVIDIA release",
+    "motion": "zoom_out",
+    "id": "ch01_s005",
+    "start": 31.937,
+    "dur": 7.703,
+    "words_t": [
+      [
+        "one",
+        0.0
+      ],
+      [
+        "hundred",
+        0.357
+      ],
+      [
+        "and",
+        0.714
+      ],
+      [
+        "fifteen",
+        1.072
+      ],
+      [
+        "point",
+        1.429
+      ],
+      [
+        "eight",
+        1.786
+      ],
+      [
+        "billion",
+        2.143
+      ],
+      [
+        "dollars",
+        2.253
+      ],
+      [
+        "of",
+        2.363
+      ],
+      [
+        "revenue",
+        3.003
+      ],
+      [
+        "in",
+        3.283
+      ],
+      [
+        "three",
+        3.543
+      ],
+      [
+        "months.",
+        3.763
+      ],
+      [
+        "Demand",
+        5.063
+      ],
+      [
+        "for",
+        5.063
+      ],
+      [
+        "its",
+        5.323
+      ],
+      [
+        "chips",
+        5.463
+      ],
+      [
+        "was",
+        5.703
+      ],
+      [
+        "still",
+        5.903
+      ],
+      [
+        "outrunning",
+        6.103
+      ],
+      [
+        "supply.",
+        6.563
+      ]
+    ]
+  },
+  {
+    "text": "What was missing was one man. Nine days earlier, Jensen Huang, the co-founder who had run NVIDIA for thirty-three years,",
+    "type": "stock",
+    "prompt": "empty stage spotlight",
+    "motion": "zoom_in",
+    "id": "ch01_s006",
+    "start": 39.64,
+    "dur": 7.08,
+    "words_t": [
+      [
+        "What",
+        0.0
+      ],
+      [
+        "was",
+        0.08
+      ],
+      [
+        "missing",
+        0.2
+      ],
+      [
+        "was",
+        0.46
+      ],
+      [
+        "one",
+        0.62
+      ],
+      [
+        "man.",
+        0.86
+      ],
+      [
+        "Nine",
+        1.9
+      ],
+      [
+        "days",
+        2.08
+      ],
+      [
+        "earlier,",
+        2.32
+      ],
+      [
+        "Jensen",
+        3.18
+      ],
+      [
+        "Huang,",
+        3.38
+      ],
+      [
+        "the",
+        4.22
+      ],
+      [
+        "co-founder",
+        4.46
+      ],
+      [
+        "who",
+        4.7
+      ],
+      [
+        "had",
+        4.96
+      ],
+      [
+        "run",
+        5.06
+      ],
+      [
+        "NVIDIA",
+        5.24
+      ],
+      [
+        "for",
+        5.66
+      ],
+      [
+        "thirty-three",
+        5.95
+      ],
+      [
+        "years,",
+        6.24
+      ]
+    ]
+  },
+  {
+    "text": "had resigned as CEO, president and board member, effective immediately.",
+    "type": "text_card",
+    "prompt": "Resigned — effective immediately",
+    "motion": "zoom_in",
+    "id": "ch01_s007",
+    "start": 46.72,
+    "dur": 5.5,
+    "words_t": [
+      [
+        "had",
+        0.0
+      ],
+      [
+        "resigned",
+        0.12
+      ],
+      [
+        "as",
+        0.56
+      ],
+      [
+        "CEO,",
+        0.84
+      ],
+      [
+        "president",
+        2.1
+      ],
+      [
+        "and",
+        2.1
+      ],
+      [
+        "board",
+        2.48
+      ],
+      [
+        "member,",
+        2.74
+      ],
+      [
+        "effective",
+        3.3
+      ],
+      [
+        "immediately.",
+        3.62
+      ]
+    ]
+  },
+  {
+    "text": "And on the Monday after that low, the board reversed itself and brought him back.",
+    "type": "text_card",
+    "prompt": "Monday: the board brings him back",
+    "motion": "zoom_out",
+    "id": "ch01_s008",
+    "start": 52.22,
+    "dur": 3.74,
+    "words_t": [
+      [
+        "And",
+        0.0
+      ],
+      [
+        "on",
+        0.16
+      ],
+      [
+        "the",
+        0.26
+      ],
+      [
+        "Monday",
+        0.38
+      ],
+      [
+        "after",
+        0.64
+      ],
+      [
+        "that",
+        0.98
+      ],
+      [
+        "low,",
+        1.22
+      ],
+      [
+        "the",
+        1.76
+      ],
+      [
+        "board",
+        1.86
+      ],
+      [
+        "reversed",
+        2.08
+      ],
+      [
+        "itself",
+        2.5
+      ],
+      [
+        "and",
+        2.86
+      ],
+      [
+        "brought",
+        3.08
+      ],
+      [
+        "him",
+        3.26
+      ],
+      [
+        "back.",
+        3.44
+      ]
+    ]
+  },
+  {
+    "text": "In a single trading session, NVIDIA added roughly nine hundred and fifty billion dollars in value.",
+    "type": "stat",
+    "stat": {
+      "value": "≈ $952B",
+      "label": "+31.5% in one day"
+    },
+    "source": "market data",
+    "motion": "zoom_in",
+    "id": "ch01_s009",
+    "start": 55.96,
+    "dur": 6.54,
+    "words_t": [
+      [
+        "In",
+        0.0
+      ],
+      [
+        "a",
+        0.68
+      ],
+      [
+        "single",
+        0.78
+      ],
+      [
+        "trading",
+        1.1
+      ],
+      [
+        "session,",
+        1.4
+      ],
+      [
+        "NVIDIA",
+        2.32
+      ],
+      [
+        "added",
+        2.48
+      ],
+      [
+        "roughly",
+        2.96
+      ],
+      [
+        "nine",
+        3.184
+      ],
+      [
+        "hundred",
+        3.408
+      ],
+      [
+        "and",
+        3.632
+      ],
+      [
+        "fifty",
+        3.856
+      ],
+      [
+        "billion",
+        4.08
+      ],
+      [
+        "dollars",
+        4.5
+      ],
+      [
+        "in",
+        4.92
+      ],
+      [
+        "value.",
+        5.54
+      ]
+    ]
+  },
+  {
+    "text": "Think about what that means. Wall Street was saying, in hard dollars, that one human being was worth close to a trillion dollars to a single company.",
+    "type": "text_card",
+    "prompt": "One person. Close to a trillion dollars.",
+    "motion": "zoom_in",
+    "id": "ch01_s010",
+    "start": 62.5,
+    "dur": 8.62,
+    "words_t": [
+      [
+        "Think",
+        0.0
+      ],
+      [
+        "about",
+        0.08
+      ],
+      [
+        "what",
+        0.3
+      ],
+      [
+        "that",
+        0.5
+      ],
+      [
+        "means.",
+        0.7
+      ],
+      [
+        "Wall",
+        1.96
+      ],
+      [
+        "Street",
+        2.06
+      ],
+      [
+        "was",
+        2.36
+      ],
+      [
+        "saying,",
+        2.56
+      ],
+      [
+        "in",
+        2.88
+      ],
+      [
+        "hard",
+        3.16
+      ],
+      [
+        "dollars,",
+        3.42
+      ],
+      [
+        "that",
+        3.9
+      ],
+      [
+        "one",
+        4.16
+      ],
+      [
+        "human",
+        4.4
+      ],
+      [
+        "being",
+        4.76
+      ],
+      [
+        "was",
+        5.08
+      ],
+      [
+        "worth",
+        5.3
+      ],
+      [
+        "close",
+        5.52
+      ],
+      [
+        "to",
+        5.8
+      ],
+      [
+        "a",
+        6.02
+      ],
+      [
+        "trillion",
+        6.14
+      ],
+      [
+        "dollars",
+        6.42
+      ],
+      [
+        "to",
+        6.96
+      ],
+      [
+        "a",
+        7.2
+      ],
+      [
+        "single",
+        7.32
+      ],
+      [
+        "company.",
+        7.56
+      ]
+    ]
+  },
+  {
+    "text": "How does that happen? How does a boy who cleaned toilets at a Kentucky reform school, and later washed dishes at Denny's,",
+    "type": "stock",
+    "prompt": "rural kentucky hills",
+    "motion": "pan_right",
+    "id": "ch01_s011",
+    "start": 71.12,
+    "dur": 7.52,
+    "words_t": [
+      [
+        "How",
+        0.0
+      ],
+      [
+        "does",
+        0.18
+      ],
+      [
+        "that",
+        0.34
+      ],
+      [
+        "happen?",
+        0.54
+      ],
+      [
+        "How",
+        2.12
+      ],
+      [
+        "does",
+        2.34
+      ],
+      [
+        "a",
+        2.48
+      ],
+      [
+        "boy",
+        2.6
+      ],
+      [
+        "who",
+        2.76
+      ],
+      [
+        "cleaned",
+        3.0
+      ],
+      [
+        "toilets",
+        3.28
+      ],
+      [
+        "at",
+        3.76
+      ],
+      [
+        "a",
+        3.92
+      ],
+      [
+        "Kentucky",
+        4.04
+      ],
+      [
+        "reform",
+        4.38
+      ],
+      [
+        "school,",
+        4.8
+      ],
+      [
+        "and",
+        5.22
+      ],
+      [
+        "later",
+        5.64
+      ],
+      [
+        "washed",
+        5.92
+      ],
+      [
+        "dishes",
+        6.3
+      ],
+      [
+        "at",
+        6.74
+      ],
+      [
+        "Denny's,",
+        6.96
+      ]
+    ]
+  },
+  {
+    "text": "end up so tied to the world's most important company that his exit wipes out close to a trillion dollars?",
+    "type": "stock",
+    "prompt": "server room blue lights",
+    "motion": "pan_left",
+    "id": "ch01_s012",
+    "start": 78.64,
+    "dur": 6.5,
+    "words_t": [
+      [
+        "end",
+        0.0
+      ],
+      [
+        "up",
+        0.44
+      ],
+      [
+        "so",
+        0.64
+      ],
+      [
+        "tied",
+        0.9
+      ],
+      [
+        "to",
+        1.3
+      ],
+      [
+        "the",
+        1.52
+      ],
+      [
+        "world's",
+        1.62
+      ],
+      [
+        "most",
+        2.0
+      ],
+      [
+        "important",
+        2.22
+      ],
+      [
+        "company",
+        2.7
+      ],
+      [
+        "that",
+        3.18
+      ],
+      [
+        "his",
+        3.42
+      ],
+      [
+        "exit",
+        3.58
+      ],
+      [
+        "wipes",
+        3.96
+      ],
+      [
+        "out",
+        4.2
+      ],
+      [
+        "close",
+        4.44
+      ],
+      [
+        "to",
+        4.72
+      ],
+      [
+        "a",
+        4.94
+      ],
+      [
+        "trillion",
+        5.06
+      ],
+      [
+        "dollars?",
+        5.32
+      ]
+    ]
+  },
+  {
+    "text": "And the bigger question for anyone who owns a piece of the AI boom: is that a strength, or is it the biggest risk in the market?",
+    "type": "title",
+    "prompt": "Strength or risk?",
+    "motion": "zoom_in",
+    "id": "ch01_s013",
+    "start": 85.14,
+    "dur": 8.055,
+    "words_t": [
+      [
+        "And",
+        0.0
+      ],
+      [
+        "the",
+        0.22
+      ],
+      [
+        "bigger",
+        0.34
+      ],
+      [
+        "question",
+        0.56
+      ],
+      [
+        "for",
+        0.9
+      ],
+      [
+        "anyone",
+        1.24
+      ],
+      [
+        "who",
+        1.54
+      ],
+      [
+        "owns",
+        1.8
+      ],
+      [
+        "a",
+        1.98
+      ],
+      [
+        "piece",
+        2.18
+      ],
+      [
+        "of",
+        2.34
+      ],
+      [
+        "the",
+        2.54
+      ],
+      [
+        "AI",
+        2.64
+      ],
+      [
+        "boom:",
+        3.02
+      ],
+      [
+        "is",
+        3.78
+      ],
+      [
+        "that",
+        4.04
+      ],
+      [
+        "a",
+        4.22
+      ],
+      [
+        "strength,",
+        4.38
+      ],
+      [
+        "or",
+        5.22
+      ],
+      [
+        "is",
+        5.44
+      ],
+      [
+        "it",
+        5.6
+      ],
+      [
+        "the",
+        5.72
+      ],
+      [
+        "biggest",
+        5.86
+      ],
+      [
+        "risk",
+        6.12
+      ],
+      [
+        "in",
+        6.4
+      ],
+      [
+        "the",
+        6.6
+      ],
+      [
+        "market?",
+        6.7
+      ]
+    ]
+  }
+]

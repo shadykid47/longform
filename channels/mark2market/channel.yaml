@@ -1,0 +1,64 @@
+# Mark2Market (channel 0, LIVE). The run.py pipeline reads the root config.yaml, which is tuned for this channel;
+# only the `ops:` block at the end is read (scheduler, gates, social). It records the channel's identity next to its content, like channels/fallen-crowns/channel.yaml.
+channel:
+  name: "Mark2Market"
+  handle: "@mark2market-yt"         # set 9 Dec (old @MarkToMarketYT died with the deleted channel)
+  youtube_channel_id: "UCcdaPxu9lfFrutzI-yJW7eg"   # new channel since 9 Dec (brand account under dhabu.shubham@); publish.py refuses tokens for any other channel
+  instagram: "@marktomarketig"
+  instagram_user_id: "17841480337401136"   # @marktomarketig (not secret)
+  facebook_page_id: "1426808203856624"
+  niche: "AI/tech + business/finance documentaries"
+  status: live                  # first upload planned Thu 10 Dec 2026
+  format: "35-40 min"
+  production_standard: docs/mark2market-production-standard.md
+
+style:
+  renderer: channels/mark2market/dossier   # Halftone Dossier + Data Storytelling
+
+tts:
+  provider: kokoro
+  kokoro_voice: am_adam
+
+
+# Trend radar inputs (tools/research/radar.py). Public channel pages only.
+research:
+  competitors:
+    - https://www.youtube.com/@ColdFusion
+    - https://www.youtube.com/@HowMoneyWorks
+    - https://www.youtube.com/@LogicallyAnswered
+    - https://www.youtube.com/@ModernMBA
+    - https://www.youtube.com/@MagnatesMedia
+    - https://www.youtube.com/@EconomicsExplained
+  keywords: [nvidia, openai, ai, artificial intelligence, chatgpt, anthropic, google, microsoft, apple, meta, tesla, elon musk,
+             intel, amd, softbank, startup, bubble, stock, stocks, market, ipo, bankruptcy, layoffs, earnings, billion, trillion,
+             fed, interest rates, crypto, bitcoin, data center, semiconductor, tsmc, venture capital]
+  suggest: [nvidia, openai, ai bubble, ai startups, why is, how did, the fall of, the rise of, billion dollar, bankrupt, stock market crash]
+  wiki_seeds: [Nvidia, OpenAI, Jensen Huang, Sam Altman, Intel, SoftBank Group, AI bubble, Tesla, Inc.]
+  trends_geo: [US, IN]
+  hn: true
+  exclude: [aigiri, song, movie trailer, cricket]
+  min_outlier: 2.0
+
+# Scheduler + registry (pipeline/channels.py, tools/ops.py). One block per channel; see docs/ops/README.md.
+ops:
+  code: m2m                     # gates/Telegram id; never change once videos exist
+  cb: m                         # 1-char Telegram callback code, unique across channels
+  emoji: "🎬"
+  status: live                  # live | gated | upcoming | paused
+  video_marker: state.json      # file that marks a video folder (run.py pipeline)
+  social:                       # Instagram + Facebook Page, used by tools/social/publish.py
+    ig: "17841480337401136"
+    page: "1426808203856624"
+    token_env: META_SYSTEM_TOKEN
+    tag: "M2M social"
+  tasks:
+    daily:     {at: "21:07", prompt: docs/daily-run-prompt.md, heavy: true, lock_wait_h: 2, enabled: false}   # paused 10 Dec 2026 03:00 (Shubham: samples first); remove enabled: false to resume
+    social:    {every: 15m, cmd: "python3 tools/social/publish.py run --channel {slug}"}
+    shorts-upload: {every: 15m, cmd: "python tools/shorts_upload.py {slug}"}   # approved + slotted Shorts -> YouTube private with publishAt, 24 h ahead
+    comments:  {at: "18:00", prompt: docs/ops/comments-prompt.md, requires: published}
+    analytics: {at: "10:00", days: [sun], prompt: docs/ops/analytics-prompt.md, requires: published}
+    # growth sprint (docs/growth-playbook.md)
+    metrics:      {at: "07:00", cmd: "python tools/research/metrics.py --channel {slug}"}
+    radar:        {at: "07:30", cmd: "python tools/research/radar.py --channel {slug} --quick"}
+    radar-deep:   {at: "09:00", days: [sun], cmd: "python tools/research/radar.py --channel {slug}"}
+    shorts-batch: {at: "19:00", prompt: docs/ops/shorts-batch-prompt.md, heavy: true, lock_wait_h: 2, statuses: [live], enabled: false}   # paused 10 Dec 2026 03:00 (Shubham: samples first); remove enabled: false to resume

@@ -1,0 +1,2838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; media-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Channel ops</title>
+<style>
+/* Polished with unslop by Damir Sokolovsky (@heydamir), CC BY 4.0, https://heydamir.design/unslop */
+:root {
+  color-scheme: light;
+  --page: #f9f9f9;
+  --surface-1: #ffffff;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --border: rgba(11,11,11,0.10);
+  --series-1: #257de0;
+  --series-1-wash: rgba(37,125,224,0.10);
+  --track: #cce3fd;
+  --link: #1b64be;
+  --good: #0aac23;
+  --warning: #fbb315;
+  --serious: #f18a59;
+  --critical: #dc3c3d;
+  --muted: #c2c2c2;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b;
+    --surface-1: #191919;
+    --text-primary: #efefef;
+    --text-secondary: #9c9c9c;
+    --grid: #303030;
+    --axis: #474747;
+    --border: rgba(255,255,255,0.10);
+    --series-1: #338ced;
+    --series-1-wash: rgba(51,140,237,0.12);
+    --track: #1e3554;
+    --link: #6aabf1;
+    --muted: #474747;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--page); color: var(--text-primary);
+  font: 14px/20px system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover, a:focus-visible { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+.wrap { max-width: 1440px; margin: 0 auto; padding: 24px 24px 48px; }
+@media (max-width: 640px) { .wrap { padding: 16px 12px 40px; } }
+header.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0 4px 16px; }
+header.top h1 { font-size: 24px; line-height: 32px; margin: 0; font-weight: 500; }
+.secondary { color: var(--text-secondary); }
+.small { font-size: 12px; line-height: 16px; }
+.num { font-variant-numeric: tabular-nums; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 1000px) {
+  .grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .grid > .wide { grid-column: 1 / -1; }
+  /* the gates table is hidden while the stage board is live: let the next card take the full row */
+  #pipeline-gates[hidden] + section.card { grid-column: 1 / -1; }
+}
+section.card {
+  background: var(--surface-1); border-radius: 12px; padding: 20px;
+  box-shadow: 0 0 0 1px var(--border); min-width: 0;
+}
+@media (max-width: 640px) { section.card { padding: 16px; } }
+section.card > h2 {
+  font-size: 16px; line-height: 24px; margin: 0 0 16px; font-weight: 500;
+  display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+}
+.count { font: 400 13px/20px var(--mono); color: var(--text-secondary); }
+.src { margin-top: 16px; font-size: 11px; line-height: 16px; color: var(--text-secondary); word-break: break-all; }
+.empty { color: var(--text-secondary); padding: 8px 0; }
+.hint { color: var(--text-secondary); font-size: 12px; line-height: 16px; }
+
+/* one icon set: 16px line icons, 1.5 stroke, currentColor */
+svg.ic { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
+
+/* channel mark: flat monogram, the same size everywhere */
+.mark {
+  display: inline-grid; place-items: center; width: 32px; height: 20px; flex: none; border-radius: 4px;
+  box-shadow: inset 0 0 0 1px var(--border); color: var(--text-secondary);
+  font: 500 11px/1 var(--mono); letter-spacing: 0; vertical-align: middle; white-space: nowrap;
+}
+
+/* signature: on-air light, only on what is live right now */
+.onair { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--critical); flex: none; vertical-align: 1px; }
+
+/* status chip: colour + icon + text, never colour alone (used where attention is needed) */
+.chip {
+  --c: var(--muted);
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px 2px 2px;
+  border-radius: 12px; font-size: 12px; line-height: 16px; white-space: nowrap;
+  background: color-mix(in srgb, var(--c) 16%, var(--surface-1)); color: var(--text-primary);
+  vertical-align: middle;
+}
+.chip > i {
+  font-style: normal; width: 16px; height: 16px; border-radius: 50%; background: var(--c);
+  color: #fff; display: inline-grid; place-items: center; flex: none;
+}
+.chip > i svg.ic { width: 12px; height: 12px; vertical-align: 0; }
+.chip.good { --c: var(--good); }
+.chip.warning { --c: var(--warning); }
+.chip.warning > i { color: #0b0b0b; }
+.chip.serious { --c: var(--serious); }
+.chip.critical { --c: var(--critical); }
+.chip.info { --c: var(--series-1); }
+.chip.muted > i { color: var(--text-primary); }
+/* quiet status: icon in the status colour + secondary text, for states that need nothing from you */
+.qs { --c: var(--text-secondary); display: inline-flex; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; color: var(--text-secondary); vertical-align: middle; }
+.qs > svg.ic { color: var(--c); }
+.qs.good { --c: var(--good); }
+.qs.info { --c: var(--series-1); }
+.qs.serious { --c: var(--serious); }
+
+/* error strip */
+.errors {
+  background: color-mix(in srgb, var(--warning) 14%, var(--surface-1));
+  box-shadow: inset 4px 0 0 var(--warning), 0 0 0 1px var(--border);
+  border-radius: 12px; padding: 12px 16px; margin: 0 0 16px;
+}
+.errors ul { margin: 8px 0 0; padding-left: 20px; }
+.errors li { word-break: break-word; }
+
+/* sprint */
+.hero { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.hero .fig { font-size: 56px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; }
+.sprint-ch { margin-top: 20px; }
+.sprint-ch h3 { font-size: 14px; line-height: 20px; margin: 0 0 8px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+.meter { padding: 12px 0; border-top: 1px solid var(--grid); }
+.meter-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: baseline; }
+.meter-head .v { font-weight: 500; }
+.track { height: 8px; border-radius: 4px; background: var(--track); margin: 8px 0; overflow: hidden; }
+.track > span { display: block; height: 100%; border-radius: 4px; background: var(--series-1); min-width: 0; }
+.track.unknown { background: var(--grid); }
+.meter-foot { display: flex; gap: 4px 12px; flex-wrap: wrap; align-items: center; font-size: 12px; line-height: 16px; }
+.unknown-line { padding: 12px 0 0; border-top: 1px solid var(--grid); font-size: 12px; line-height: 16px; color: var(--text-secondary); }
+
+/* waiting */
+.group-h { font-size: 13px; line-height: 20px; font-weight: 500; color: var(--text-secondary); margin: 16px 0 4px; display: flex; gap: 8px; align-items: baseline; }
+.group-h:first-of-type { margin-top: 0; }
+.group-h .count { font-size: 12px; }
+.row { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--grid); align-items: start; }
+.row .ico { display: flex; align-items: center; height: 20px; color: var(--text-secondary); }
+.row .main { min-width: 0; word-break: break-word; }
+.row .meta { font-size: 12px; line-height: 16px; color: var(--text-secondary); display: flex; gap: 4px 12px; flex-wrap: wrap; align-items: center; margin-top: 4px; }
+.row.late { background: color-mix(in srgb, var(--critical) 7%, transparent); box-shadow: inset 3px 0 0 var(--critical); padding-left: 8px; border-radius: 4px; }
+
+/* channels */
+.ch-cards { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.ch-card { border-radius: 8px; box-shadow: 0 0 0 1px var(--border); padding: 16px; }
+.ch-head { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.ch-head .name { font-weight: 500; font-size: 16px; line-height: 24px; display: inline-flex; align-items: center; gap: 8px; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+@media (min-width: 640px) { .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.stat .lab { font-size: 12px; line-height: 16px; color: var(--text-secondary); }
+.stat .val { font-size: 20px; line-height: 28px; font-weight: 500; }
+.charts { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(232px, 1fr)); }
+.compact { margin-top: 20px; }
+.compact .row { grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; padding: 8px 0; }
+
+/* chart container */
+figure.chart { margin: 0; min-width: 0; }
+figure.chart figcaption { font-size: 13px; line-height: 20px; font-weight: 500; margin-bottom: 4px; }
+.plot { position: relative; width: 100%; }
+.plot svg { display: block; width: 100%; overflow: visible; touch-action: pan-y; }
+.plot svg text { font: 11px system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.plot svg text.end { fill: var(--text-primary); font-weight: 500; }
+.plot svg text.halo { paint-order: stroke; stroke: var(--surface-1); stroke-width: 4px; stroke-linejoin: round; }
+/* upload timeline: the main chart */
+.tl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.tl-scroll .plot { min-width: 960px; }
+.tl-scroll .plot svg { touch-action: pan-x pan-y; }
+.plot svg text.lane-ch { fill: var(--text-primary); font-weight: 500; font-size: 13px; }
+.plot svg text.mk-t { font: 500 11px var(--mono); fill: var(--text-secondary); }
+.plot svg text.day-d { font-size: 13px; fill: var(--text-primary); }
+.plot svg text.day-today { fill: var(--text-primary); font-weight: 500; }
+.plot svg .mk { cursor: pointer; }
+.plot svg .mk:focus { outline: none; }
+.plot svg .mk:focus-visible circle, .plot svg .mk:focus-visible rect { stroke: var(--text-primary); stroke-width: 2; }
+.tl-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 12px; font-size: 12px; line-height: 16px; color: var(--text-secondary); }
+.tl-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.tl-legend svg { width: 16px; height: 16px; overflow: visible; }
+.collecting { font-size: 12px; line-height: 16px; color: var(--text-secondary); padding: 24px 12px; text-align: center; border: 1px dashed var(--grid); border-radius: 8px; margin-top: 4px; }
+.tip {
+  position: absolute; pointer-events: none; z-index: 5; background: var(--surface-1); color: var(--text-primary);
+  box-shadow: 0 0 0 1px var(--border), 0 4px 16px rgba(0,0,0,0.14); border-radius: 8px; padding: 8px 12px;
+  font-size: 12px; line-height: 16px; white-space: nowrap; display: none;
+}
+.tip b { display: block; font-size: 14px; line-height: 20px; font-weight: 500; }
+.tip > div { margin-top: 4px; }
+.tip .k { display: inline-block; width: 12px; height: 2px; background: var(--series-1); vertical-align: middle; margin-right: 4px; border-radius: 1px; }
+details.tbl { margin-top: 8px; font-size: 12px; }
+details.tbl summary { cursor: pointer; color: var(--text-secondary); width: max-content; }
+.tbl-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 8px; border-top: 1px solid var(--grid); vertical-align: top; }
+th { font-weight: 500; color: var(--text-secondary); font-size: 12px; border-top: 0; white-space: nowrap; }
+td.r, th.r { text-align: right; }
+td.num, th.num { font-variant-numeric: tabular-nums; }
+td .task { display: inline-flex; align-items: center; gap: 8px; }
+details.tbl table { font-size: 12px; margin-top: 4px; }
+tr.fail td { background: color-mix(in srgb, var(--critical) 8%, transparent); }
+tr.fail td:first-child { box-shadow: inset 3px 0 0 var(--critical); }
+
+/* output */
+.axis-note { font-size: 12px; line-height: 16px; color: var(--text-secondary); display: flex; gap: 4px 16px; flex-wrap: wrap; align-items: center; margin-top: 4px; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 4px; }
+.sw.solid { background: var(--series-1); }
+.sw.outline { background: var(--series-1-wash); box-shadow: inset 0 0 0 1.5px var(--series-1); }
+.sw.dash { width: 14px; height: 0; border-top: 1.5px dashed var(--text-secondary); border-radius: 0; vertical-align: 3px; }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.tile { border-radius: 8px; box-shadow: 0 0 0 1px var(--border); padding: 12px 16px; min-width: 0; }
+.tile .lab { font-size: 12px; line-height: 16px; color: var(--text-secondary); }
+.tile .val { font-size: 24px; line-height: 32px; font-weight: 500; }
+.tile .sub { font-size: 12px; line-height: 16px; color: var(--text-secondary); }
+
+/* next 7 days: running order, one tight row per item */
+.day-h { font-weight: 500; font-size: 13px; line-height: 20px; margin: 16px 0 4px; display: flex; gap: 8px; align-items: baseline; }
+.day-h:first-child { margin-top: 0; }
+.day-h .count { font-size: 12px; margin-left: auto; }
+.up { display: grid; grid-template-columns: 64px 96px minmax(0, 1fr) auto; gap: 12px; padding: 8px 0; border-top: 1px solid var(--grid); align-items: start; }
+.up .t { font: 12px/20px var(--mono); color: var(--text-secondary); white-space: nowrap; }
+.up .ln { display: flex; align-items: center; gap: 8px; height: 20px; font-size: 12px; color: var(--text-secondary); white-space: nowrap; }
+.up .main { min-width: 0; word-break: break-word; }
+.up .st { display: flex; align-items: center; height: 20px; justify-content: flex-end; }
+@media (max-width: 640px) {
+  .up { grid-template-columns: 64px minmax(0, 1fr); gap: 4px 12px; }
+  .up .ln, .up .main, .up .st { grid-column: 2; }
+  .up .st { justify-content: flex-start; height: auto; }
+}
+details.more { margin-top: 12px; }
+details.more > summary { cursor: pointer; color: var(--text-secondary); width: max-content; max-width: 100%; }
+@media (max-width: 640px), (pointer: coarse) { details.more > summary { line-height: 44px; } }
+
+/* pipeline (gate table, shown when the stage board is off) */
+.pl-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 12px 0; border-top: 1px solid var(--grid); }
+.pl-gates { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.pl-gate .gl { font-size: 12px; line-height: 16px; color: var(--text-secondary); display: block; }
+.pl-name { min-width: 0; word-break: break-word; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 520px) { .pl-gates { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* render zone: rendering now (strip), queue, recent jobs, pipeline board */
+.rz { margin-bottom: 16px; }
+.grid.rz.full { grid-template-columns: minmax(0, 1fr); }
+.qpill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; font-size: 13px; line-height: 20px;
+  background: var(--surface-1); box-shadow: 0 0 0 1px var(--border); color: var(--text-primary); text-decoration: none; max-width: 100%; }
+.qpill:hover { text-decoration: none; box-shadow: 0 0 0 1px var(--text-secondary); }
+.qpill span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qpill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-secondary); flex: none; }
+.qpill.busy .dot { background: var(--good, #1a7f37); animation: qpulse 1.6s ease-in-out infinite; }
+.qpill.down { box-shadow: 0 0 0 1px var(--critical, #c62828); }
+.qpill.down .dot { background: var(--critical, #c62828); }
+@keyframes qpulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .qpill.busy .dot { animation: none; } }
+.pagenav .navq { margin-left: 6px; font: 500 12px/18px var(--mono); padding: 0 6px; border-radius: 9px; background: var(--link); color: var(--surface-1, #fff); }
+.qrow .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.vpick { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.btn.quiet { box-shadow: none; color: var(--text-secondary); padding: 0 8px; }
+.btn.quiet:hover { color: var(--text-primary); }
+.btn.danger-quiet { color: var(--critical); }
+.btn.danger-quiet:hover { box-shadow: 0 0 0 1px var(--critical); }
+.stile .acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; }
+details.vall { margin-top: 12px; }
+details.vall > summary { cursor: pointer; padding: 6px 0; }
+.vrow { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--grid); }
+.vrow .vname { display: flex; flex-direction: column; }
+@media (min-width: 900px) {
+  .rz.full .qrow .main { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: center; }
+  .rz.full .qrow .main > .line, .rz.full .qrow .main > .meta { grid-column: 1; }
+  .rz.full .qrow .main .acts { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; justify-content: flex-end; }
+  .rz.full .qrow .main .acts .btn { min-height: 32px; padding-top: 4px; padding-bottom: 4px; }
+}
+.qrow .meta .eta { color: var(--text-primary); font-weight: 500; }
+.qrow.held .pos { opacity: .7; }
+.held-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--grid);
+  font-size: 13px; line-height: 20px; color: var(--text-secondary); }
+.held-sum > svg.ic { flex: none; }
+details.grp > summary { cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 0; }
+details.grp > .qrow { margin-left: 16px; }
+pre.joblog { max-height: 60vh; overflow: auto; font: 12px/18px var(--mono); white-space: pre-wrap; word-break: break-word; margin: 0;
+  background: var(--surface-1); padding: 12px; border-radius: 8px; }
+.more-link { display: inline-block; margin-top: 8px; font-size: 13px; }
+@media (min-width: 1000px) { .grid.rz { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+.live-note { font-size: 12px; line-height: 16px; font-weight: 400; color: var(--text-secondary); margin-left: auto; display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.linkbtn { border: 0; background: none; padding: 0; font: inherit; color: var(--link); cursor: pointer; text-decoration: underline; }
+@media (max-width: 640px), (pointer: coarse) { .linkbtn { min-height: 44px; padding: 0 8px; } }
+.alert-line { display: flex; align-items: flex-start; gap: 8px; padding: 8px 12px; border-radius: 8px; margin: 0 0 12px; word-break: break-word; }
+.alert-line.warning { background: color-mix(in srgb, var(--warning) 12%, var(--surface-1)); box-shadow: inset 3px 0 0 var(--warning); }
+.alert-line.critical { background: color-mix(in srgb, var(--critical) 9%, var(--surface-1)); box-shadow: inset 3px 0 0 var(--critical); }
+.alert-line .chip { flex: none; }
+.strip { display: grid; }
+.srow {
+  display: grid; grid-template-columns: 48px minmax(0, 1fr) minmax(160px, 280px) 144px 152px;
+  gap: 4px 20px; align-items: center; padding: 12px 0; border-top: 1px solid var(--grid); min-width: 0;
+}
+.srow .who { display: flex; align-items: center; gap: 8px; }
+.srow .ttl { font-weight: 500; word-break: break-word; }
+.srow .sub { font-size: 12px; line-height: 16px; color: var(--text-secondary); display: flex; gap: 4px 12px; flex-wrap: wrap; align-items: center; margin-top: 4px; word-break: break-word; }
+.srow .prog .track { height: 4px; border-radius: 2px; margin: 0 0 4px; }
+.srow .prog .track > span { border-radius: 2px; }
+.srow .prog .pl { font-size: 12px; line-height: 16px; color: var(--text-secondary); }
+.srow .prog .pl .v { color: var(--text-primary); font-weight: 500; }
+.srow .time { font-size: 12px; line-height: 16px; color: var(--text-secondary); text-align: right; display: grid; }
+.srow .act { display: flex; justify-content: flex-end; }
+.srow details.log { grid-column: 2 / -1; margin-top: 0; }
+@media (max-width: 760px) {
+  .srow { grid-template-columns: 48px minmax(0, 1fr); gap: 8px 12px; align-items: start; }
+  .srow .who { height: 20px; }
+  .srow .prog, .srow .time, .srow .act, .srow details.log { grid-column: 2; }
+  .srow .time { text-align: left; display: flex; gap: 4px 12px; flex-wrap: wrap; }
+  .srow .act { justify-content: flex-start; }
+}
+details.log { font-size: 12px; line-height: 16px; }
+details.log summary { cursor: pointer; color: var(--text-secondary); width: max-content; max-width: 100%; }
+details.filler { margin-top: 10px; font-size: 13px; }
+.qscroll { max-height: 420px; overflow-y: auto; overscroll-behavior: contain; }
+details.filler .qscroll { margin-top: 8px; }
+details.filler summary { cursor: pointer; color: var(--text-secondary); max-width: 100%; }
+@media (max-width: 640px), (pointer: coarse) { details.log summary { line-height: 44px; } }
+details.log pre {
+  margin: 8px 0 0; padding: 12px; border-radius: 8px; background: color-mix(in srgb, var(--text-primary) 5%, var(--surface-1));
+  font: 12px/1.5 var(--mono); white-space: pre-wrap; word-break: break-word; max-height: 220px; overflow: auto;
+}
+.idle { display: flex; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; padding: 4px 0; }
+.idle .big { font-size: 16px; line-height: 24px; font-weight: 500; }
+.idle .secondary { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.qrow { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--grid); align-items: start; }
+.qrow .pos { font: 400 13px/20px var(--mono); color: var(--text-secondary); text-align: right; }
+.qrow .main { min-width: 0; word-break: break-word; }
+.qrow .line { display: flex; align-items: flex-start; gap: 8px; }
+.qrow .line > .mark, .qrow .line > .chip, .qrow .line > .qs { margin-top: 0; flex: none; }
+.qrow .meta { font-size: 12px; line-height: 16px; color: var(--text-secondary); display: flex; gap: 4px 12px; flex-wrap: wrap; align-items: center; margin-top: 4px; }
+.qrow .acts { margin-top: 8px; }
+.qrow.failed { background: color-mix(in srgb, var(--critical) 7%, transparent); box-shadow: inset 3px 0 0 var(--critical); border-radius: 4px; padding-left: 8px; padding-right: 8px; }
+.recent .qrow { grid-template-columns: minmax(0, 1fr); }
+.recent .meta { padding-left: 40px; }
+.recent .dur { font-size: 13px; line-height: 20px; color: var(--text-secondary); text-align: right; white-space: nowrap; }
+.btn.danger { background: var(--critical); color: #fff; box-shadow: none; }
+.btn.danger:hover { background: color-mix(in srgb, var(--critical) 85%, #000); }
+.board { display: flex; gap: 8px; align-items: flex-start; overflow-x: auto; padding-bottom: 8px; }
+.bcol { flex: 1 1 0; min-width: 168px; background: color-mix(in srgb, var(--text-primary) 3%, var(--surface-1)); border-radius: 12px; padding: 8px; }
+.bcol.empty-col { flex: 0 0 96px; min-width: 0; }
+.bcol h3 { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--text-secondary); margin: 4px 4px 8px; display: flex; justify-content: space-between; gap: 8px; }
+.bcol h3 .num { font-family: var(--mono); }
+.bcol .none { color: var(--text-secondary); padding: 0 4px 4px; }
+.bcard { background: var(--surface-1); border-radius: 4px; box-shadow: 0 0 0 1px var(--border); padding: 8px; margin-bottom: 8px; min-width: 0; word-break: break-word; }
+.bcard:last-child { margin-bottom: 0; }
+.bcard .bv { display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 16px; color: var(--text-secondary); }
+.bcard .bt { font-weight: 500; font-size: 13px; line-height: 20px; margin: 4px 0; }
+.bcard .bb { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.bcard .qs { white-space: normal; }
+@media (max-width: 640px) {
+  .board { flex-direction: column; align-items: stretch; overflow: visible; }
+  .bcol, .bcol.empty-col { flex: none; min-width: 0; }
+  .bcol.empty-col { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; }
+  .bcol.empty-col h3 { margin: 0; }
+  .bcol.empty-col .none { padding: 0; }
+}
+
+/* tables collapse to labelled rows on phones */
+@media (max-width: 600px) {
+  table.stack thead { display: none; }
+  table.stack tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 12px; padding: 8px 0; border-top: 1px solid var(--grid); }
+  table.stack td { border: 0; padding: 0; text-align: left; }
+  table.stack td:first-child { grid-column: 1 / -1; }
+  table.stack td[data-l]::before { content: attr(data-l); display: block; font-size: 11px; color: var(--text-secondary); }
+  table.stack tr.fail { background: color-mix(in srgb, var(--critical) 8%, transparent); box-shadow: inset 3px 0 0 var(--critical); padding-left: 8px; }
+  table.stack tr.fail td { background: none; box-shadow: none; }
+}
+
+/* radar */
+.radar { display: grid; gap: 16px 32px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1000px) { .radar.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.radar h3 { font-size: 14px; line-height: 20px; margin: 0 0 4px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+.radar h4 { font-size: 13px; line-height: 20px; margin: 16px 0 4px; color: var(--text-secondary); font-weight: 500; }
+.ri { padding: 8px 0; border-top: 1px solid var(--grid); word-break: break-word; }
+.ri .meta { font-size: 12px; line-height: 16px; color: var(--text-secondary); }
+
+/* actions on waiting items */
+.acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 36px; padding: 0 12px; border: 0; border-radius: 8px; cursor: pointer;
+  font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap;
+  background: var(--surface-1); color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--axis);
+  transition: background-color 140ms var(--ease);
+}
+.btn:hover { background: color-mix(in srgb, var(--text-primary) 6%, var(--surface-1)); }
+.btn.primary { background: var(--text-primary); color: var(--surface-1); box-shadow: none; }
+.btn.primary:hover { background: color-mix(in srgb, var(--text-primary) 85%, var(--surface-1)); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn > i { font-style: normal; display: inline-flex; }
+.btn .spin {
+  width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .btn .spin { animation-duration: 2.4s; } .btn { transition: none; } }
+@media (max-width: 600px), (pointer: coarse) {
+  .btn { min-height: 44px; padding: 0 16px; font-size: 14px; }
+  .sheet .x { width: 44px; height: 44px; }
+  .tabs button { min-height: 44px; }
+}
+@media (max-width: 600px) { .acts .btn { flex: 1 1 auto; } dialog.sheet .toasts { bottom: calc(80px + env(safe-area-inset-bottom)); } }
+.opts { display: grid; gap: 12px; margin-top: 8px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 700px) { .opts { grid-template-columns: repeat(auto-fit, minmax(212px, 1fr)); } }
+.opt { border-radius: 8px; box-shadow: 0 0 0 1px var(--border); padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.opt .n { font-size: 12px; line-height: 16px; color: var(--text-secondary); }
+.opt .tt { font-weight: 500; }
+.opt .ang, .opt .why { font-size: 13px; }
+.opt .why { color: var(--text-secondary); }
+.opt .srcs { font-size: 12px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.opt .btn { margin-top: auto; align-self: flex-start; }
+.opt .sp { flex: 1 1 auto; min-height: 4px; }
+
+/* preview / confirm sheet */
+dialog.sheet {
+  padding: 0; border: 0; border-radius: 16px; background: var(--surface-1); color: var(--text-primary);
+  width: min(780px, calc(100vw - 32px)); max-height: calc(100vh - 32px);
+  box-shadow: 0 0 0 1px var(--border), 0 12px 40px rgba(0,0,0,0.3);
+}
+dialog.sheet.narrow { width: min(520px, calc(100vw - 32px)); }
+dialog.sheet[open] { display: flex; flex-direction: column; }
+dialog.sheet::backdrop { background: rgba(0,0,0,0.5); }
+.sheet-head { display: flex; align-items: center; gap: 8px; padding: 12px 12px 12px 20px; border-bottom: 1px solid var(--grid); }
+.sheet-head h2 { font-size: 16px; line-height: 24px; margin: 0; font-weight: 500; flex: 1 1 auto; min-width: 0; word-break: break-word; }
+.sheet .x { width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent; color: var(--text-primary); cursor: pointer; flex: none; display: inline-grid; place-items: center; padding: 0; }
+.sheet .x:hover { background: color-mix(in srgb, var(--text-primary) 8%, transparent); }
+.sheet-body { padding: 16px 20px; overflow: auto; flex: 1 1 auto; min-height: 0; overscroll-behavior: contain; }
+.sheet-foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 12px 20px 16px; border-top: 1px solid var(--grid); }
+.sheet-foot:empty { display: none; }
+@media (max-width: 600px) {
+  dialog.sheet, dialog.sheet.narrow { width: 100vw; max-width: 100vw; height: 100vh; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; }
+  .sheet-head { padding-left: 16px; }
+  .sheet-body { padding: 16px; }
+  .sheet-foot { padding: 12px 16px max(16px, env(safe-area-inset-bottom)); }
+  .sheet-foot .btn { flex: 1 1 auto; }
+}
+.sheet .lead { font-size: 15px; line-height: 24px; margin: 0 0 8px; }
+.sheet .sub { color: var(--text-secondary); margin: 0 0 12px; word-break: break-word; }
+.sheet .sub .mark { margin-right: 4px; }
+dl.detail { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px 12px; margin: 0 0 16px; }
+dl.detail dt { color: var(--text-secondary); font-size: 12px; padding-top: 2px; }
+dl.detail dd { margin: 0; white-space: pre-wrap; word-break: break-word; }
+dl.detail dd a { display: block; word-break: break-all; }
+@media (max-width: 600px) { dl.detail { grid-template-columns: minmax(0, 1fr); gap: 4px; } dl.detail dd { margin-bottom: 8px; } }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 12px; border-bottom: 1px solid var(--grid); }
+.tabs button {
+  border: 0; background: transparent; color: var(--text-secondary); font: inherit; font-size: 13px; font-weight: 500;
+  padding: 4px 12px; min-height: 36px; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; max-width: 100%;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.tabs button[aria-selected="true"] { color: var(--text-primary); border-bottom-color: var(--text-primary); }
+.media-panel video, .media-panel img { display: block; width: 100%; max-height: 60vh; object-fit: contain; background: #000; border-radius: 8px; }
+.media-panel img { background: transparent; }
+.media-panel pre {
+  margin: 0; padding: 12px; border-radius: 8px; background: color-mix(in srgb, var(--text-primary) 5%, var(--surface-1));
+  font: 13px/1.5 var(--mono); white-space: pre-wrap; word-break: break-word;
+}
+.media-panel .open { display: inline-block; margin-top: 8px; font-size: 12px; }
+.media-note { font-size: 13px; color: var(--text-secondary); padding: 8px 0; }
+.sheet label.fl { display: block; font-weight: 500; margin-bottom: 8px; }
+.sheet label.fl.chk { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; margin-top: 12px; cursor: pointer; }
+.sheet label.fl.chk input { margin-top: 3px; }
+.sheet textarea {
+  width: 100%; min-height: 120px; resize: vertical; padding: 12px; border-radius: 8px; border: 0;
+  box-shadow: inset 0 0 0 1px var(--axis); background: var(--page); color: var(--text-primary); font: inherit; font-size: 15px;
+}
+.sheet textarea[aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--critical); }
+.field-err { margin-top: 8px; font-size: 13px; }
+
+/* toasts */
+.toasts { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 50; display: flex; flex-direction: column; gap: 8px; width: min(520px, calc(100vw - 24px)); pointer-events: none; }
+.toast {
+  pointer-events: auto; display: flex; align-items: flex-start; gap: 8px; padding: 8px 8px 8px 12px; border-radius: 12px;
+  background: var(--surface-1); color: var(--text-primary); box-shadow: 0 0 0 1px var(--border), 0 8px 24px rgba(0,0,0,0.22);
+  word-break: break-word;
+}
+.toast.good { box-shadow: inset 4px 0 0 var(--good), 0 0 0 1px var(--border), 0 8px 24px rgba(0,0,0,0.22); }
+.toast.critical { box-shadow: inset 4px 0 0 var(--critical), 0 0 0 1px var(--border), 0 8px 24px rgba(0,0,0,0.22); }
+.toast .tx { flex: 1 1 auto; padding-top: 2px; }
+.toast .x { border: 0; background: transparent; color: var(--text-secondary); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; flex: none; margin: -4px 0; display: inline-grid; place-items: center; padding: 0; }
+
+/* page nav + Channels page */
+.pagenav { display: inline-flex; gap: 4px; margin: 0 auto 0 16px; }
+.pagenav a { padding: 4px 12px; border-radius: 8px; color: var(--text-secondary); font-weight: 500; }
+.pagenav a[aria-current="page"] { background: var(--surface-1); color: var(--text-primary); box-shadow: 0 0 0 1px var(--border); text-decoration: none; }
+.ch-switch { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.ch-switch a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 10px; background: var(--surface-1); color: var(--text-primary); box-shadow: 0 0 0 1px var(--border); font-weight: 500; }
+.ch-switch a:hover { text-decoration: none; box-shadow: 0 0 0 1px var(--axis); }
+.ch-switch a[aria-selected="true"] { box-shadow: 0 0 0 1px var(--text-secondary); background: color-mix(in srgb, var(--text-primary) 4%, var(--surface-1)); text-decoration: none; }
+.ch-switch .badge { font: 500 12px/16px var(--mono); padding: 0 6px; border-radius: 8px; background: color-mix(in srgb, var(--warning) 22%, var(--surface-1)); color: var(--text-primary); }
+.ch-tabs { margin-bottom: 16px; }
+.ch-page .card { grid-column: 1 / -1; }
+.fgrid.styles { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.stile { display: flex; flex-direction: column; gap: 8px; }
+.stile > .chip, .stile > .qs { align-self: flex-start; }
+.stile p.hint { margin: 0; }
+.vp { padding: 16px 0; border-top: 1px solid var(--grid); }
+.vp:first-of-type { border-top: 0; padding-top: 0; }
+.vp-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between; }
+.vp-title .t { font-size: 16px; line-height: 24px; font-weight: 500; margin-right: 8px; }
+.vp-chips { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.gtrack { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.gt { display: flex; flex-direction: column; gap: 4px; padding: 8px 12px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--border); min-width: 0; }
+.gt.pending { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warning) 60%, var(--border)); }
+.gt.changes { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--serious) 60%, var(--border)); }
+.gt .gl { font-size: 12px; color: var(--text-secondary); }
+@media (max-width: 640px) { .gtrack { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.vp-meta { margin-top: 8px; font-size: 12px; color: var(--text-secondary); display: flex; flex-wrap: wrap; gap: 4px 16px; }
+pre.log { margin: 8px 0 0; padding: 8px 12px; border-radius: 8px; background: color-mix(in srgb, var(--text-primary) 5%, var(--surface-1)); font: 12px/1.5 var(--mono); white-space: pre-wrap; word-break: break-word; }
+.fgrid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); margin-bottom: 8px; }
+.fgrid.docs { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+.ftile { display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 0 0 8px; border: 0; border-radius: 10px; background: var(--surface-1); color: var(--text-primary); box-shadow: 0 0 0 1px var(--border); cursor: pointer; font: inherit; overflow: hidden; min-width: 0; }
+.ftile:hover { box-shadow: 0 0 0 1px var(--axis), 0 4px 12px rgba(0,0,0,.08); }
+.ftile .fthumb { position: relative; display: block; aspect-ratio: 16 / 9; background: #111; }
+.ftile.text .fthumb { aspect-ratio: auto; height: 40px; background: color-mix(in srgb, var(--text-primary) 5%, var(--surface-1)); display: flex; align-items: center; padding-left: 12px; color: var(--text-secondary); }
+.ftile .fthumb img, .ftile .fthumb video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.fgrid.brand .ftile .fthumb img { object-fit: contain; background: var(--page); }
+.ftile .fplay { position: absolute; left: 8px; bottom: 8px; width: 28px; height: 28px; border-radius: 50%; background: rgba(0,0,0,.6); color: #fff; display: grid; place-items: center; }
+.ftile .fname, .ftile .hint { padding: 0 10px; word-break: break-all; }
+.ftile .fname { font-size: 13px; font-weight: 500; }
+.brand-item { display: flex; flex-direction: column; gap: 8px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.fchip { border: 0; border-radius: 16px; padding: 4px 12px; min-height: 32px; font: inherit; font-size: 13px; background: var(--surface-1); color: var(--text-secondary); box-shadow: inset 0 0 0 1px var(--axis); cursor: pointer; }
+.fchip[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); box-shadow: none; }
+.sgrid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.scard { display: flex; flex-direction: column; border-radius: 12px; box-shadow: 0 0 0 1px var(--border); overflow: hidden; background: var(--surface-1); }
+.scard.s-pending { box-shadow: 0 0 0 2px var(--warning); }
+.scard.s-changes { box-shadow: 0 0 0 2px var(--serious); }
+.scard.s-withdrawn { opacity: .6; }
+.sclip { aspect-ratio: 9 / 16; max-height: 420px; background: #000; display: flex; }
+.sclip video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+.sclip .noclip { margin: auto; color: #aaa; font-size: 13px; }
+.sbody { padding: 12px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; min-width: 0; word-break: break-word; }
+.stitle { font-weight: 500; }
+.sbody .meta { font-size: 12px; color: var(--text-secondary); display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.dz-wrap { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1000px) { .dz-wrap { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } }
+.pal { display: flex; flex-direction: column; }
+.pal-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) 92px auto; gap: 12px; align-items: center; padding: 6px 0; border-top: 1px solid var(--grid); }
+.pal-row input[type=color] { width: 40px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: none; cursor: pointer; }
+.pal-row label { display: flex; flex-direction: column; min-width: 0; }
+.pal-row .pl { font-weight: 500; }
+input.hex, .frow select, .frow input[type=number] { font: 13px var(--mono); padding: 6px 8px; border-radius: 6px; border: 0; box-shadow: inset 0 0 0 1px var(--axis); background: var(--page); color: var(--text-primary); min-height: 32px; }
+.frow select { font-family: inherit; max-width: 100%; }
+.frow input[type=number] { max-width: 160px; }
+.frow select { max-width: 520px; }
+.mock-wrap { display: flex; flex-direction: column; gap: 8px; }
+.mock { aspect-ratio: 16 / 9; border-radius: 10px; padding: 6% 7%; position: relative; overflow: hidden; box-shadow: 0 0 0 1px var(--border); display: flex; flex-direction: column; gap: 4px; }
+.mk-k { font-size: 12px; letter-spacing: .12em; opacity: .7; }
+.mk-h { font-size: clamp(20px, 3.2vw, 38px); line-height: 1.05; font-weight: 700; }
+.mk-n { font-size: clamp(28px, 5vw, 60px); line-height: 1; font-weight: 800; }
+.mk-b { font-size: 14px; max-width: 60%; }
+.mk-bars { position: absolute; right: 7%; bottom: 10%; width: 30%; height: 45%; display: flex; align-items: flex-end; gap: 8%; }
+.mk-bars span { flex: 1; border-radius: 3px 3px 0 0; }
+.frow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 10px 0; border-top: 1px solid var(--grid); }
+.frow:first-of-type { border-top: 0; }
+.frow .fl { font-weight: 500; }
+.fsample { font-size: 20px; line-height: 28px; word-break: break-word; }
+textarea.notes { width: 100%; min-height: 110px; resize: vertical; padding: 12px; border-radius: 8px; border: 0; box-shadow: inset 0 0 0 1px var(--axis); background: var(--page); color: var(--text-primary); font: inherit; }
+.uprow { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 12px; }
+label.btn.busy { opacity: .5; pointer-events: none; }
+.savebar { grid-column: 1 / -1; position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; padding: 12px 16px; border-radius: 12px; background: var(--surface-1); box-shadow: 0 0 0 1px var(--border), 0 -4px 16px rgba(0,0,0,.08); }
+.savebar .hint { margin-right: auto; }
+footer { margin: 24px 4px 0; font-size: 11px; line-height: 16px; color: var(--text-secondary); }
+footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (forced-colors: active) {
+  .chip > i, .track > span, .onair { forced-color-adjust: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>const DATA = /*__DATA__*/null;</script>
+<script>
+(function () {
+  "use strict";
+  var app = document.getElementById("app");
+  var SVGNS = "http://www.w3.org/2000/svg";
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  var charts = [];
+
+  /* ---------- helpers ---------- */
+  function arr(x) { return Array.isArray(x) ? x : []; }
+  function obj(x) { return x && typeof x === "object" && !Array.isArray(x) ? x : {}; }
+  function isNum(x) { return typeof x === "number" && isFinite(x); }
+  function str(x) { return x === null || x === undefined ? "" : String(x); }
+
+  function h(tag, attrs) {
+    var el = document.createElement(tag);
+    if (attrs) for (var k in attrs) {
+      if (attrs[k] === null || attrs[k] === undefined || attrs[k] === false) continue;
+      if (k === "class") el.className = attrs[k];
+      else if (k === "text") el.textContent = attrs[k];
+      else el.setAttribute(k, attrs[k]);
+    }
+    for (var i = 2; i < arguments.length; i++) add(el, arguments[i]);
+    return el;
+  }
+  function add(el, c) {
+    if (c === null || c === undefined || c === false) return;
+    if (Array.isArray(c)) { c.forEach(function (x) { add(el, x); }); return; }
+    el.appendChild(typeof c === "object" ? c : document.createTextNode(String(c)));
+  }
+  function s(tag, attrs) {
+    var el = document.createElementNS(SVGNS, tag);
+    for (var k in attrs || {}) if (attrs[k] !== null && attrs[k] !== undefined) el.setAttribute(k, attrs[k]);
+    return el;
+  }
+
+  function fmtInt(n) { return isNum(n) ? Math.round(n).toLocaleString("en-US") : "—"; }
+  function fmtCompact(n) {
+    if (!isNum(n)) return "—";
+    var a = Math.abs(n);
+    function f(v, suf) { var d = v < 10 ? 1 : 0; return (+v.toFixed(d)).toString() + suf; }
+    if (a >= 1e9) return f(n / 1e9, "B");
+    if (a >= 1e6) return f(n / 1e6, "M");
+    if (a >= 1e4) return f(n / 1e3, "K");
+    if (a >= 1000) return fmtInt(n);
+    return a % 1 ? (+n.toFixed(1)).toString() : String(n);
+  }
+  function fmtRate(n) {
+    if (!isNum(n)) return "—";
+    if (Math.abs(n) >= 10000) return fmtCompact(n);
+    if (Math.abs(n) >= 100) return fmtInt(n);
+    return (+n.toFixed(1)).toString();
+  }
+  function fmtPct(v, t) {
+    if (!isNum(v) || !isNum(t) || t <= 0) return null;
+    var p = v / t * 100;
+    return p < 10 ? +p.toFixed(1) : Math.round(p);
+  }
+  function parseDate(d) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(str(d));
+    if (!m) return null;
+    return { y: +m[1], m: +m[2], d: +m[3], t: Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5 };
+  }
+  function fmtDay(d) {
+    var p = parseDate(d);
+    return p ? p.d + " " + MONTHS[p.m - 1] : (str(d) || "—");
+  }
+  function weekday(d) {
+    var p = parseDate(d);
+    return p ? WD[new Date(p.t * 864e5).getUTCDay()] : "";
+  }
+  function timePart(d) {
+    var m = /[ T](\d{1,2}:\d{2})/.exec(str(d));
+    return m ? m[1] : "";
+  }
+  function fmtWhen(d) {
+    if (!d) return "—";
+    var p = parseDate(d);
+    if (!p) return str(d);
+    var t = timePart(d);
+    return fmtDay(d) + (t ? " " + t : "");
+  }
+
+  function safeUrl(u) { u = str(u); return /^https?:\/\//i.test(u) ? u : null; }
+  function link(text, url) {
+    var u = safeUrl(url);
+    return u ? h("a", { href: u, target: "_blank", rel: "noopener noreferrer", text: text }) : h("span", { text: text });
+  }
+  /* same-origin path only ("/media/...", "/api/file?..."); never another host or scheme */
+  function localUrl(u) { u = str(u); return /^\/(?![\/\\])/.test(u) ? u : null; }
+
+  /* one icon set: 24-unit line paths drawn at 16px, 1.5 stroke, currentColor */
+  var ICONS = {
+    check: "M20 6 9 17l-5-5",
+    x: "M18 6 6 18M6 6l12 12",
+    alert: "M12 6v7M12 17.5v.01",
+    pencil: "M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z",
+    eye: "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z",
+    clock: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 7v5l3 2",
+    pause: "M9 6v12M15 6v12",
+    circle: "M12 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14Z",
+    ban: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM5.7 5.7l12.6 12.6",
+    out: "M7 17 17 7M8 7h9v9",
+    front: "M5 4h14M12 20V9M7 13l5-5 5 5",
+    play: "M7 4.5v15l12-7.5Z",
+    lock: "M6 11h12v9H6ZM8.5 11V8a3.5 3.5 0 0 1 7 0v3",
+    flag: "M5 21V4M5 4h12l-2 4 2 4H5",
+    down: "M12 5v14M18 13l-6 6-6-6",
+    minus: "M6 12h12",
+    plus: "M12 5v14M5 12h14",
+    send: "M21 3 10 14M21 3l-6.5 18-4.5-7-7-4.5Z"
+  };
+  function icon(name) {
+    var sv = s("svg", { class: "ic", viewBox: "0 0 24 24", "aria-hidden": "true", focusable: "false" });
+    sv.appendChild(s("path", { d: ICONS[name] || ICONS.minus, "vector-effect": "non-scaling-stroke" }));
+    return sv;
+  }
+  function chip(level, ic, text, title) {
+    return h("span", { class: "chip " + level, title: title || null },
+      h("i", { "aria-hidden": "true" }, icon(ic)), text);
+  }
+  /* quiet status: for states that need nothing from the owner (icon + label, no fill) */
+  function qs(level, ic, text, title) {
+    return h("span", { class: "qs " + level, title: title || null }, icon(ic), h("span", { text: text }));
+  }
+  /* channel mark: flat monogram from the channel name ("Fallen Crowns" -> FC, "Mark2Market" -> M2M).
+     Channel emoji in the data are ignored for display. */
+  function initials(name) {
+    var parts = str(name).replace(/^_+/, "").split(/[\s_\-\/]+/).filter(Boolean), out = "";
+    parts.forEach(function (w) { (w.match(/[A-Z][a-z]*|\d+|[a-z]+/g) || []).forEach(function (p) { out += p.charAt(0); }); });
+    return (out || "?").toUpperCase().slice(0, 3);
+  }
+  function chFind(key) {
+    key = str(key);
+    var cs = arr(D && D.channels).map(obj);
+    return cs.filter(function (c) { return c.slug === key; })[0] || cs.filter(function (c) { return c.name === key; })[0] ||
+      cs.filter(function (c) { return /^[A-Z0-9]{1,4}$/.test(key) && initials(c.name || c.slug) === key; })[0] || null;
+  }
+  function chMark(key, name) {
+    var c = chFind(key), k = str(key);
+    var txt = c ? initials(c.name || c.slug) : (/^[A-Z0-9]{1,4}$/.test(k) ? k : k === "_network" ? "NET" : initials(k));
+    var full = str(name) || (c ? str(c.name || c.slug) : k === "_network" ? "All channels" : k) || "unknown channel";
+    return h("span", { class: "mark", role: "img", "aria-label": full, title: full, text: txt });
+  }
+  /* display-only labels for internal ids */
+  function cap(t) { t = str(t); return t.charAt(0).toUpperCase() + t.slice(1); }
+  function humanize(slug) { return cap(str(slug).replace(/^_+/, "").replace(/[-_]+/g, " ").trim()); }
+  function vidLabel(v) { v = str(v); return v === "_radar" ? "Radar Shorts" : v; }
+  function postText(t) { // "IG/FB reel: nvidia-doc-reel-nv-sega-flight" -> "Reel · nv-sega-flight"
+    t = str(t);
+    var m = /^IG\/FB (reel|carousel|post): ([a-z0-9][a-z0-9-]*)$/i.exec(t);
+    if (!m) return t;
+    var k = m[1].toLowerCase(), x = new RegExp("^(?:.*?-)?" + k + "-(.+)$").exec(m[2]);
+    return cap(k) + " · " + (x ? x[1] : m[2]);
+  }
+  function card(title, opts) {
+    opts = opts || {};
+    var sec = h("section", { class: "card" + (opts.wide ? " wide" : ""), id: opts.id || null, "aria-label": title });
+    var hd = h("h2", null, title);
+    if (opts.extra) add(hd, opts.extra);
+    sec.appendChild(hd);
+    return sec;
+  }
+  function source(key) {
+    var p = obj(D.sources)[key];
+    return p ? h("div", { class: "src", text: "Source: " + p }) : null;
+  }
+  function empty(text) { return h("div", { class: "empty", text: str(text).replace(/\.$/, "") }); }
+
+  function niceTicks(max, count) {
+    if (!isNum(max) || max <= 0) return { max: 1, ticks: [0, 1] };
+    var raw = max / count;
+    var mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    var step = [1, 2, 2.5, 5, 10].map(function (m) { return m * mag; }).find(function (st) { return st >= raw; });
+    if (max < 4 && step < 1) step = 1;
+    var top = Math.ceil(max / step) * step, ticks = [];
+    for (var v = 0; v <= top + 1e-9; v += step) ticks.push(+v.toFixed(6));
+    return { max: top, ticks: ticks };
+  }
+  function tickLabel(v, maxV) {
+    if (maxV >= 10000) return fmtCompact(v);
+    return v % 1 ? (+v.toFixed(1)).toString() : fmtInt(v);
+  }
+  function textW(t) { return String(t).length * 6.4 + 2; }
+
+  function tableDetails(label, headers, rows) {
+    var tbl = h("table", null,
+      h("thead", null, h("tr", null, headers.map(function (x, i) { return h("th", { class: i ? "r num" : null, text: x }); }))),
+      h("tbody", null, rows.map(function (r) {
+        return h("tr", null, r.map(function (c, i) { return h("td", { class: i ? "r num" : null, text: c }); }));
+      })));
+    return h("details", { class: "tbl" }, h("summary", { text: label }), h("div", { class: "tbl-wrap" }, tbl));
+  }
+
+  function placeTip(tip, plot, x, y) {
+    tip.style.display = "block";
+    var pw = plot.clientWidth, tw = tip.offsetWidth, th = tip.offsetHeight;
+    var left = x + 12;
+    if (left + tw > pw) left = x - tw - 12;
+    if (left < 0) left = Math.max(0, Math.min(pw - tw, x - tw / 2));
+    var top = Math.max(-th - 4, y - th - 10);
+    tip.style.left = left + "px";
+    tip.style.top = top + "px";
+  }
+  function fillTip(tip, value, label) {
+    tip.textContent = "";
+    tip.appendChild(h("b", null, value));
+    tip.appendChild(h("span", { class: "secondary" }, h("span", { class: "k" }), label));
+  }
+
+  /* ---------- line chart (single series, crosshair) ---------- */
+  function lineChart(hist, key, title, since) {
+    var pts = arr(hist).map(function (r) { r = obj(r); var p = parseDate(r.date); return p && isNum(r[key]) ? { t: p.t, v: r[key], date: r.date } : null; })
+      .filter(Boolean).sort(function (a, b) { return a.t - b.t; });
+    var fig = h("figure", { class: "chart" }, h("figcaption", { text: title }));
+    if (pts.length < 2) {
+      var first = pts.length ? pts[0].date : since;
+      fig.appendChild(h("div", { class: "collecting", text: first ? "Collecting data since " + fmtDay(first) : "No data yet. Collecting starts with the first metrics pull." }));
+      return fig;
+    }
+    var plot = h("div", { class: "plot" });
+    var tip = h("div", { class: "tip", role: "status" });
+    fig.appendChild(plot);
+    fig.appendChild(tableDetails("Table view", ["Date", title], pts.map(function (p) { return [fmtDay(p.date), fmtInt(p.v)]; })));
+
+    function render() {
+      var W = Math.max(200, plot.clientWidth), H = 150;
+      var maxV = Math.max.apply(null, pts.map(function (p) { return p.v; }));
+      var nt = niceTicks(maxV * 1.05, 3);
+      var ml = Math.max.apply(null, nt.ticks.map(function (t) { return textW(tickLabel(t, nt.max)); })) + 8;
+      var mt = 20, mr = 6, mb = 22, pw = W - ml - mr, ph = H - mt - mb;
+      var t0 = pts[0].t, t1 = pts[pts.length - 1].t;
+      var X = function (t) { return ml + (t1 === t0 ? pw / 2 : (t - t0) / (t1 - t0) * pw); };
+      var Y = function (v) { return mt + ph - v / nt.max * ph; };
+      var svg = s("svg", { viewBox: "0 0 " + W + " " + H, height: H, tabindex: "0", role: "img",
+        "aria-label": title + ": " + fmtInt(pts[0].v) + " on " + fmtDay(pts[0].date) + " to " + fmtInt(pts[pts.length - 1].v) + " on " + fmtDay(pts[pts.length - 1].date) });
+      nt.ticks.forEach(function (t) {
+        svg.appendChild(s("line", { x1: ml, x2: W - mr, y1: Y(t), y2: Y(t), stroke: t === 0 ? "var(--axis)" : "var(--grid)", "stroke-width": 1, "shape-rendering": "crispEdges" }));
+        var tx = s("text", { x: ml - 6, y: Y(t) + 4, "text-anchor": "end" }); tx.textContent = tickLabel(t, nt.max); svg.appendChild(tx);
+      });
+      var d = pts.map(function (p, i) { return (i ? "L" : "M") + X(p.t).toFixed(1) + "," + Y(p.v).toFixed(1); }).join("");
+      svg.appendChild(s("path", { d: d + "L" + X(t1).toFixed(1) + "," + Y(0) + "L" + X(t0).toFixed(1) + "," + Y(0) + "Z", fill: "var(--series-1-wash)" }));
+      svg.appendChild(s("path", { d: d, fill: "none", stroke: "var(--series-1)", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+      var last = pts[pts.length - 1];
+      svg.appendChild(s("circle", { cx: X(last.t), cy: Y(last.v), r: 4, fill: "var(--series-1)", stroke: "var(--surface-1)", "stroke-width": 2 }));
+      var el = s("text", { x: X(last.t), y: Y(last.v) - 9, "text-anchor": "end", class: "end halo" }); el.textContent = fmtCompact(last.v); svg.appendChild(el);
+      var xa = s("text", { x: ml, y: H - 5, "text-anchor": "start" }); xa.textContent = fmtDay(pts[0].date); svg.appendChild(xa);
+      var xb = s("text", { x: W - mr, y: H - 5, "text-anchor": "end" }); xb.textContent = fmtDay(last.date); svg.appendChild(xb);
+      var cross = s("line", { y1: mt, y2: mt + ph, stroke: "var(--text-secondary)", "stroke-width": 1, visibility: "hidden", "shape-rendering": "crispEdges" });
+      var dot = s("circle", { r: 4, fill: "var(--series-1)", stroke: "var(--surface-1)", "stroke-width": 2, visibility: "hidden" });
+      svg.appendChild(cross); svg.appendChild(dot);
+      var hit = s("rect", { x: ml, y: 0, width: pw, height: H, fill: "transparent" });
+      svg.appendChild(hit);
+      var cur = -1;
+      function show(i) {
+        cur = i; var p = pts[i], x = X(p.t), y = Y(p.v);
+        cross.setAttribute("x1", x); cross.setAttribute("x2", x); cross.setAttribute("visibility", "visible");
+        dot.setAttribute("cx", x); dot.setAttribute("cy", y); dot.setAttribute("visibility", "visible");
+        fillTip(tip, fmtInt(p.v), title + " · " + weekday(p.date) + " " + fmtDay(p.date));
+        placeTip(tip, plot, x, y);
+      }
+      function hide() { cur = -1; cross.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); tip.style.display = "none"; }
+      function nearest(evt) {
+        var r = svg.getBoundingClientRect(), x = (evt.clientX - r.left) * W / r.width, best = 0, bd = Infinity;
+        pts.forEach(function (p, i) { var dd = Math.abs(X(p.t) - x); if (dd < bd) { bd = dd; best = i; } });
+        return best;
+      }
+      svg.addEventListener("pointermove", function (e) { show(nearest(e)); });
+      svg.addEventListener("pointerdown", function (e) { show(nearest(e)); });
+      svg.addEventListener("pointerleave", hide);
+      svg.addEventListener("focus", function () { show(pts.length - 1); });
+      svg.addEventListener("blur", hide);
+      svg.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") { show(Math.max(0, (cur < 0 ? pts.length : cur) - 1)); e.preventDefault(); }
+        if (e.key === "ArrowRight") { show(Math.min(pts.length - 1, cur + 1)); e.preventDefault(); }
+        if (e.key === "Escape") hide();
+      });
+      plot.textContent = "";
+      plot.appendChild(svg); plot.appendChild(tip);
+    }
+    charts.push(render);
+    return fig;
+  }
+
+  /* ---------- bar chart: Shorts per day ---------- */
+  function roundedTop(x, y, w, y0, r) {
+    var hgt = y0 - y; r = Math.min(r, hgt, w / 2);
+    if (hgt <= 0) return "";
+    return "M" + x + "," + y0 + "V" + (y + r) + "A" + r + "," + r + " 0 0 1 " + (x + r) + "," + y +
+      "H" + (x + w - r) + "A" + r + "," + r + " 0 0 1 " + (x + w) + "," + (y + r) + "V" + y0 + "Z";
+  }
+  function barChart(days, target, today) {
+    var fig = h("figure", { class: "chart" });
+    var plot = h("div", { class: "plot" });
+    var tip = h("div", { class: "tip", role: "status" });
+    fig.appendChild(plot);
+    var note = h("div", { class: "axis-note" },
+      h("span", null, h("span", { class: "sw solid" }), "published"),
+      h("span", null, h("span", { class: "sw outline" }), "scheduled (approved)"),
+      isNum(target) ? h("span", null, h("span", { class: "sw dash" }), " target " + fmtRate(target) + "/day") : null);
+    fig.appendChild(note);
+    fig.appendChild(tableDetails("Table view", ["Date", "Shorts", "Kind"], days.map(function (d) {
+      return [weekday(d.date) + " " + fmtDay(d.date) + (d.date === today ? " (today)" : ""), isNum(d.shorts) ? fmtInt(d.shorts) : "—", d.future ? "scheduled" : "published"];
+    })));
+    function render() {
+      var W = Math.max(260, plot.clientWidth), H = 190;
+      var maxV = Math.max(isNum(target) ? target : 0, Math.max.apply(null, days.map(function (d) { return isNum(d.shorts) ? d.shorts : 0; })));
+      var nt = niceTicks(Math.max(maxV, 1) * 1.15, 4);
+      var ml = Math.max.apply(null, nt.ticks.map(function (t) { return textW(tickLabel(t, nt.max)); })) + 8;
+      var mt = 10, mr = 4, mb = 36, pw = W - ml - mr, ph = H - mt - mb;
+      var band = pw / days.length, bw = Math.min(24, band * 0.62);
+      var Y = function (v) { return mt + ph - v / nt.max * ph; };
+      var wideLab = band >= 46;
+      var svg = s("svg", { viewBox: "0 0 " + W + " " + H, height: H, role: "group", "aria-label": "Shorts published per day, last " + days.length + " days" });
+      days.forEach(function (d, i) {
+        if (d.date === today) svg.appendChild(s("rect", { x: ml + i * band + 1, y: mt, width: band - 2, height: ph, fill: "var(--grid)", opacity: 0.55, rx: 4 }));
+      });
+      nt.ticks.forEach(function (t) {
+        svg.appendChild(s("line", { x1: ml, x2: W - mr, y1: Y(t), y2: Y(t), stroke: t === 0 ? "var(--axis)" : "var(--grid)", "stroke-width": 1, "shape-rendering": "crispEdges" }));
+        var tx = s("text", { x: ml - 6, y: Y(t) + 4, "text-anchor": "end" }); tx.textContent = tickLabel(t, nt.max); svg.appendChild(tx);
+      });
+      var bars = [];
+      days.forEach(function (d, i) {
+        var cx = ml + i * band + band / 2, x = cx - bw / 2, v = isNum(d.shorts) ? d.shorts : 0;
+        var path;
+        if (d.future) path = s("path", { d: roundedTop(x + 0.75, Y(v) + 0.75, bw - 1.5, Y(0), 3.5), fill: "var(--series-1-wash)", stroke: "var(--series-1)", "stroke-width": 1.5 });
+        else path = s("path", { d: roundedTop(x, Y(v), bw, Y(0), 4), fill: "var(--series-1)" });
+        svg.appendChild(path); bars.push(path);
+        var isToday = d.date === today, p = parseDate(d.date);
+        var lab = s("text", { x: cx, y: Y(0) + 15, "text-anchor": "middle", class: isToday ? "end" : null });
+        lab.textContent = p ? (wideLab ? fmtDay(d.date) : String(p.d)) : "";
+        svg.appendChild(lab);
+        if (isToday) { var tl = s("text", { x: cx, y: Y(0) + 29, "text-anchor": "middle", class: "end" }); tl.textContent = "today"; svg.appendChild(tl); }
+      });
+      if (isNum(target)) {
+        svg.appendChild(s("line", { x1: ml, x2: W - mr, y1: Y(target), y2: Y(target), stroke: "var(--text-secondary)", "stroke-width": 1.5, "stroke-dasharray": "5 4" }));
+        var tt = s("text", { x: W - mr, y: Y(target) - 6, "text-anchor": "end", class: "halo" }); tt.textContent = "target " + fmtRate(target) + "/day"; svg.appendChild(tt);
+      }
+      days.forEach(function (d, i) {
+        var hit = s("rect", { x: ml + i * band, y: mt, width: band, height: ph + 20, fill: "transparent", tabindex: "0",
+          "aria-label": fmtDay(d.date) + ": " + (isNum(d.shorts) ? d.shorts : "unknown") + " Shorts " + (d.future ? "scheduled" : "published") });
+        function on() {
+          bars[i].setAttribute("opacity", "0.75");
+          var v = isNum(d.shorts) ? d.shorts : null;
+          fillTip(tip, (v === null ? "—" : fmtInt(v)) + (v === 1 ? " Short" : " Shorts"),
+            weekday(d.date) + " " + fmtDay(d.date) + (d.date === today ? " (today)" : "") + " · " + (d.future ? "scheduled" : "published"));
+          placeTip(tip, plot, ml + i * band + band / 2, Y(v || 0));
+        }
+        function off() { bars[i].removeAttribute("opacity"); tip.style.display = "none"; }
+        hit.addEventListener("pointerenter", on); hit.addEventListener("pointerdown", on);
+        hit.addEventListener("pointerleave", off); hit.addEventListener("focus", on); hit.addEventListener("blur", off);
+        svg.appendChild(hit);
+      });
+      plot.textContent = ""; plot.appendChild(svg); plot.appendChild(tip);
+    }
+    charts.push(render);
+    return fig;
+  }
+
+  /* ---------- whole-page render (re-run after an action with fresh /api/data) ---------- */
+  var D = null;
+  function renderAll(data) {
+  charts = [];
+  app.textContent = "";
+  if (!data || typeof data !== "object") {
+    app.appendChild(h("header", { class: "top" }, h("h1", { text: "Channel ops" })));
+    app.appendChild(h("section", { class: "card" }, h("p", { class: "empty", text: "No data was injected into this page. Run tools/dashboard/build.py to generate it." })));
+    return;
+  }
+  D = data;
+  var today = str(D.built).slice(0, 10);
+  var grid = h("div", { class: "grid" });
+
+  /* 1. header */
+  var R0 = route();
+  QPILL = h("a", { class: "qpill", href: "#queue", "aria-live": "polite" });
+  app.appendChild(h("header", { class: "top" }, h("h1", { text: "Channel ops" }), navBar(R0), QPILL,
+    h("span", { class: "secondary small", text: D.built ? "Built " + D.built : "Build time unknown" })));
+  paintPill(lastRender || D.render);
+  var errs = arr(D.errors);
+  if (errs.length) {
+    app.appendChild(h("div", { class: "errors", role: "alert" },
+      chip("warning", "alert", errs.length + (errs.length === 1 ? " data problem" : " data problems")),
+      h("ul", null, errs.map(function (e) { return h("li", { text: e }); }))));
+  }
+  if (R0.page === "channels") { RZ = null; renderChannelsPage(R0); return; }
+  if (R0.page === "styles") { RZ = null; renderStylesPage(); return; }
+  if (R0.page === "queue") { document.title = "Queue · Channel ops"; app.appendChild(buildRenderZone(true)); paintRender(lastRender || D.render, true); return; }
+  app.appendChild(buildRenderZone());
+  app.appendChild(grid);
+
+  var channels = arr(D.channels).map(obj);
+  var targets = obj(D.targets);
+
+  /* 2. sprint */
+  (function () {
+    var sc = channels.filter(function (c) { return c.sprint && typeof c.sprint === "object"; });
+    var sec = card("Sprint to YouTube Partner Program");
+    var hero = h("div", { class: "hero" },
+      h("span", { class: "fig", text: isNum(D.days_left) ? String(D.days_left) : "—" }),
+      h("span", { class: "secondary", text: (D.days_left === 1 ? "day left" : "days left") + " · deadline " + (D.deadline ? fmtDay(D.deadline) + " " + str(D.deadline).slice(0, 4) : "unknown") }));
+    sec.appendChild(hero);
+    sec.appendChild(h("div", { class: "hint", text: "Need " + fmtInt(targets.subscribers) + " subscribers and either " + fmtInt(targets.watch_hours_365d) + " watch hours (365 days) or " + fmtCompact(targets.shorts_views_90d) + " Shorts views (90 days)" }));
+    if (!sc.length) sec.appendChild(empty("No channel is in the sprint yet"));
+    var defs = [["subscribers", "Subscribers"], ["watch_hours_365d", "Watch hours (365 days)"], ["shorts_views_90d", "Shorts views (90 days)"]];
+    sc.forEach(function (c) {
+      var box = h("div", { class: "sprint-ch" }, h("h3", null, chMark(c.slug, c.name), h("span", { text: str(c.name || c.slug) })));
+      var unknown = [];
+      defs.forEach(function (df) {
+        var m = obj(c.sprint[df[0]]), target = isNum(m.target) ? m.target : targets[df[0]];
+        var known = isNum(m.value), pct = fmtPct(m.value, target);
+        if (!known) { // listed once per channel below, instead of an empty meter
+          unknown.push((df[0] === "shorts_views_90d" ? df[1] : lowerFirst(df[1])) + (isNum(m.need_per_day) ? " (need " + fmtRate(m.need_per_day) + "/day)" : ""));
+          return;
+        }
+        var big = df[0] === "shorts_views_90d" ? fmtCompact : fmtInt;
+        var head = h("div", { class: "meter-head" }, h("span", { text: df[1] }),
+          h("span", null, h("span", { class: "v", text: big(m.value) }), h("span", { class: "secondary", text: " / " + big(target) + (pct !== null ? " · " + pct + "%" : "") })));
+        var tr = h("div", { class: "track", role: "meter", "aria-label": df[1],
+          "aria-valuemin": "0", "aria-valuemax": isNum(target) ? String(target) : null, "aria-valuenow": String(m.value) });
+        if (pct !== null) tr.appendChild(h("span", { style: "width:" + Math.min(100, Math.max(pct > 0 ? 1 : 0, pct)) + "%" }));
+        var foot = h("div", { class: "meter-foot" });
+        if (isNum(target) && m.value >= target) foot.appendChild(qs("good", "check", "target reached"));
+        else {
+          foot.appendChild(h("span", { class: "secondary", text: "need " + (isNum(m.need_per_day) ? fmtRate(m.need_per_day) + "/day" : "— (unknown)") }));
+          if (isNum(m.pace_7d) && isNum(m.need_per_day)) {
+            var ok = m.pace_7d >= m.need_per_day;
+            foot.appendChild((ok ? qs : chip)(ok ? "good" : "serious", ok ? "check" : "down", "7-day pace " + fmtRate(m.pace_7d) + "/day · " + (ok ? "on pace" : "behind")));
+          } else if (isNum(m.pace_7d)) {
+            foot.appendChild(h("span", { class: "secondary", text: "7-day pace " + fmtRate(m.pace_7d) + "/day" }));
+          } else {
+            foot.appendChild(h("span", { class: "secondary", text: "7-day pace — (needs 7 days of data)" }));
+          }
+        }
+        box.appendChild(h("div", { class: "meter" }, head, tr, foot));
+      });
+      if (unknown.length) box.appendChild(h("div", { class: "unknown-line", text: "Unknown until analytics sign-in: " + unknown.join(", ") }));
+      sec.appendChild(box);
+    });
+    add(sec, source("metrics"));
+    grid.appendChild(sec);
+  })();
+
+  /* 3. waiting on you */
+  (function () {
+    var w = arr(D.waiting).map(obj);
+    document.title = (w.length ? "(" + w.length + ") " : "") + "Channel ops";
+    var sec = card("Waiting on you", { id: "waiting", extra: h("span", { class: "count", text: String(w.length), "aria-label": w.length + " items" }) });
+    sec.querySelector("h2").setAttribute("tabindex", "-1");
+    if (!w.length) sec.appendChild(empty("Nothing is waiting on you"));
+    var kinds = [["gate", "Gates"], ["short", "Shorts"], ["post", "Posts"]];
+    var known = kinds.map(function (k) { return k[0]; });
+    var other = w.filter(function (x) { return known.indexOf(x.kind) < 0; });
+    if (other.length) kinds.push(["__other", "Other"]);
+    kinds.forEach(function (k) {
+      var rows = k[0] === "__other" ? other : w.filter(function (x) { return x.kind === k[0]; });
+      if (!rows.length) return;
+      rows.sort(function (a, b) { return (b.late ? 1 : 0) - (a.late ? 1 : 0); });
+      sec.appendChild(h("div", { class: "group-h" }, h("span", { text: k[1] }), h("span", { class: "count", text: String(rows.length), "aria-label": rows.length + (rows.length === 1 ? " item" : " items") })));
+      rows.forEach(function (r) {
+        var meta = h("div", { class: "meta" });
+        if (r.late) meta.appendChild(chip("critical", "alert", "late"));
+        if (r.since) meta.appendChild(h("span", { text: "since " + fmtWhen(r.since) }));
+        if (r.due) meta.appendChild(h("span", { text: "due " + fmtWhen(r.due) }));
+        sec.appendChild(h("div", { class: "row" + (r.late ? " late" : "") },
+          h("span", { class: "ico" }, chMark(r.channel)),
+          h("div", { class: "main" }, h("span", { text: postText(r.text) || "(no description)" }), meta,
+            actionBar(r))));
+      });
+    });
+    add(sec, source("gates"));
+    grid.appendChild(sec);
+  })();
+
+  /* 3b. upload timeline: when and where each upload goes out */
+  (function () {
+    var rp = obj(D.release_plan);
+    var lanes = arr(rp.lanes).map(obj), items = arr(rp.items).map(obj);
+    if (!lanes.length) return;
+    var sec = card("Upload timeline · next " + (rp.days || 14) + " days", { wide: true, id: "uploads" });
+    var ST = {
+      approved: { label: "approved", icon: "check" }, posted: { label: "posted", icon: "check" },
+      not_approved: { label: "needs your approval", icon: "alert" }, gate: { label: "gate still open", icon: "flag" },
+      held: { label: "held", icon: "pause" }, planned: { label: "planned slot, no video yet", icon: "circle" }
+    };
+    function glyph(g, st, x, y, r) {
+      // shape carries the status, so it never depends on colour alone
+      if (st === "posted") {
+        g.appendChild(s("circle", { cx: x, cy: y, r: r, fill: "var(--good)", stroke: "var(--surface-1)", "stroke-width": 2 }));
+        g.appendChild(s("path", { d: "M" + (x - r / 2) + "," + y + "l" + (r / 2.6) + "," + (r / 2.4) + "l" + (r / 1.4) + "," + (-r / 1.2), fill: "none", stroke: "#fff", "stroke-width": 1.6, "stroke-linecap": "round" }));
+      } else if (st === "approved") {
+        g.appendChild(s("circle", { cx: x, cy: y, r: r, fill: "var(--series-1)", stroke: "var(--surface-1)", "stroke-width": 2 }));
+      } else if (st === "held") {
+        g.appendChild(s("rect", { x: x - r, y: y - r, width: 2 * r, height: 2 * r, rx: 2, fill: "var(--muted)", stroke: "var(--surface-1)", "stroke-width": 2 }));
+      } else if (st === "planned") {
+        g.appendChild(s("circle", { cx: x, cy: y, r: r - 1, fill: "var(--surface-1)", stroke: "var(--text-secondary)", "stroke-width": 1.5, "stroke-dasharray": "2.5 2" }));
+      } else { // not_approved, gate
+        g.appendChild(s("circle", { cx: x, cy: y, r: r - 1, fill: "var(--surface-1)", stroke: "var(--warning)", "stroke-width": 2.5 }));
+        // the mark inside is drawn, not typed: "!" for approval, a small flag for an open gate
+        g.appendChild(s("path", { d: st === "gate"
+          ? "M" + (x - 1.8) + "," + (y + 3) + "V" + (y - 3) + "h3.6l-1,1.5 1,1.5h-3.6"
+          : "M" + x + "," + (y - 3) + "v3.4M" + x + "," + (y + 2.6) + "v.1",
+          fill: "none", stroke: "var(--text-primary)", "stroke-width": 1.5, "stroke-linecap": "round", "stroke-linejoin": "round" }));
+      }
+    }
+    var leg = h("div", { class: "tl-legend", "aria-hidden": "true" });
+    ["approved", "not_approved", "planned", "held", "posted"].forEach(function (k) {
+      var sv = s("svg", { viewBox: "-8 -8 16 16" }); glyph(sv, k, 0, 0, 6);
+      leg.appendChild(h("span", null, sv, ST[k].label));
+    });
+    leg.appendChild(h("span", { text: "dashed box = day set, time not set yet" }));
+    sec.appendChild(leg);
+    var plot = h("div", { class: "plot" }), tip = h("div", { class: "tip", role: "status" });
+    sec.appendChild(h("div", { class: "tl-scroll" }, plot));
+    var start = parseDate(rp.start), days = rp.days || 14;
+    var nowP = str(rp.now);
+    function tOf(at) { // minutes since start midnight (local IST strings)
+      var p = parseDate(str(at).slice(0, 10)); if (!p || !start) return null;
+      var hm = str(at).slice(11, 16).split(":");
+      return (p.t - start.t) * 1440 + (hm.length === 2 ? (+hm[0]) * 60 + (+hm[1]) : 0);
+    }
+    function render() {
+      var W = Math.max(960, plot.clientWidth), ml = 176, mr = 8, mt = 52, rowH = 32, gapH = 28;
+      var chans = []; lanes.forEach(function (l) { if (chans.indexOf(l.channel) < 0) chans.push(l.channel); });
+      var y = mt, rowY = {}, heads = [];
+      chans.forEach(function (c) {
+        var ls = lanes.filter(function (l) { return l.channel === c; });
+        heads.push({ y: y, lane: ls[0] }); y += gapH;
+        ls.forEach(function (l) { rowY[l.key] = y + rowH / 2; y += rowH; });
+        y += 8;
+      });
+      var H = y + 4, pw = W - ml - mr, span = days * 1440;
+      var X = function (m) { return ml + m / span * pw; };
+      var svg = s("svg", { viewBox: "0 0 " + W + " " + H, height: H, role: "group", "aria-label": "Upload timeline, " + items.length + " uploads over the next " + days + " days. Use Tab to move between uploads." });
+      // day grid + two-line day header (weekday over date), today in primary text on a quiet band
+      var dw = pw / days;
+      for (var d = 0; d <= days; d++) {
+        var x = X(d * 1440);
+        if (d < days && start) {
+          var iso = new Date((start.t + d) * 864e5).toISOString().slice(0, 10), isToday = iso === nowP.slice(0, 10);
+          if (isToday) svg.appendChild(s("rect", { x: x, y: 0, width: dw, height: H - 4, fill: "var(--text-primary)", opacity: 0.035 }));
+          var wd = s("text", { x: x + dw / 2, y: 12, "text-anchor": "middle", class: isToday ? "day-today" : null });
+          wd.textContent = isToday ? "Today" : weekday(iso); svg.appendChild(wd);
+          var dd = s("text", { x: x + dw / 2, y: 30, "text-anchor": "middle", class: "day-d" + (isToday ? " day-today" : "") });
+          dd.textContent = String(+iso.slice(8, 10)) + (d === 0 || iso.slice(8, 10) === "01" ? " " + MONTHS[+iso.slice(5, 7) - 1] : ""); svg.appendChild(dd);
+        }
+        svg.appendChild(s("line", { x1: x, x2: x, y1: d === 0 || d === days ? mt - 8 : 0, y2: H - 4, stroke: "var(--grid)", "stroke-width": 1, "shape-rendering": "crispEdges" }));
+      }
+      svg.appendChild(s("line", { x1: ml, x2: W - mr, y1: mt - 8, y2: mt - 8, stroke: "var(--axis)", "stroke-width": 1, "shape-rendering": "crispEdges" }));
+      // lanes: channel mark + name, then one row per platform
+      heads.forEach(function (hd) {
+        var mtxt = initials(hd.lane.name || hd.lane.channel), my = hd.y + 2;
+        svg.appendChild(s("rect", { x: 4.5, y: my + 0.5, width: 31, height: 19, rx: 4, fill: "none", stroke: "var(--border)", "stroke-width": 1 }));
+        var mk = s("text", { x: 20, y: my + 14, "text-anchor": "middle", class: "mk-t" }); mk.textContent = mtxt; svg.appendChild(mk);
+        var t = s("text", { x: 44, y: my + 15, class: "lane-ch" }); t.textContent = str(hd.lane.name || hd.lane.channel); svg.appendChild(t);
+      });
+      lanes.forEach(function (l) {
+        var yy = rowY[l.key];
+        svg.appendChild(s("line", { x1: ml, x2: W - mr, y1: yy, y2: yy, stroke: "var(--grid)", "stroke-width": 1, "stroke-dasharray": "1 3" }));
+        var t = s("text", { x: 44, y: yy + 4 }); t.textContent = str(l.label); svg.appendChild(t);
+      });
+      // now marker: the only on-air light in the chart
+      var nm = tOf(nowP);
+      if (nm !== null && nm >= 0 && nm <= span) {
+        var nx = X(nm);
+        svg.appendChild(s("line", { x1: nx, x2: nx, y1: mt - 8, y2: H - 4, stroke: "var(--text-primary)", "stroke-width": 1.5 }));
+        var ng = s("g", { role: "img", "aria-label": "Now, " + nowP.slice(11, 16) + " IST, live" });
+        ng.appendChild(s("circle", { cx: nx, cy: mt - 8, r: 4, fill: "var(--critical)" }));
+        var nt = s("text", { x: nx + 8, y: mt - 4, class: "end halo" }); nt.textContent = "now " + nowP.slice(11, 16); ng.appendChild(nt);
+        svg.appendChild(ng);
+      }
+      // uploads
+      var seen = {}, marks = [];
+      items.slice().sort(function (a, b) { return str(a.at) < str(b.at) ? -1 : 1; }).forEach(function (it) {
+        var yy = rowY[it.lane], m = tOf(it.at);
+        if (yy === undefined || m === null || m >= span) return;
+        var g = s("g", { class: "mk", tabindex: "0", role: "img" });
+        var st = ST[it.status] ? it.status : "not_approved";
+        var when = it.timed ? weekday(str(it.at).slice(0, 10)) + " " + fmtDay(str(it.at).slice(0, 10)) + " " + str(it.at).slice(11, 16) + " IST"
+                            : weekday(str(it.at).slice(0, 10)) + " " + fmtDay(str(it.at).slice(0, 10)) + " (time not set)";
+        var lane = lanes.filter(function (l) { return l.key === it.lane; })[0] || {};
+        var ttl = postText(it.title);
+        var desc = ttl + " · " + str(lane.label) + " · " + when + " · " + ST[st].label;
+        g.setAttribute("aria-label", desc);
+        var cx;
+        if (it.timed) { cx = X(m); }
+        else {
+          var x0 = X(m) + 2, w = pw / days - 4;
+          g.appendChild(s("rect", { x: x0, y: yy - 10, width: w, height: 20, rx: 4, fill: "none", stroke: "var(--axis)", "stroke-width": 1, "stroke-dasharray": "3 2" }));
+          cx = x0 + w / 2;
+        }
+        var k = it.lane + "|" + Math.round(cx / 6); var n = seen[k] = (seen[k] || 0) + 1;
+        cx += (n - 1) * 9;
+        glyph(g, st, cx, yy, 6);
+        g.appendChild(s("rect", { x: cx - 11, y: yy - 12, width: 22, height: 24, fill: "transparent" })); // bigger hit target
+        function show() {
+          tip.textContent = "";
+          tip.appendChild(h("b", { text: ttl }));
+          tip.appendChild(h("span", { class: "secondary", text: str(lane.label) + " · " + when }));
+          tip.appendChild(h("div", null, chip(st === "approved" ? "info" : st === "posted" ? "good" : st === "held" || st === "planned" ? "muted" : "warning", ST[st].icon, ST[st].label)));
+          var r = svg.getBoundingClientRect();
+          placeTip(tip, plot, cx * r.width / W, yy * r.height / H);
+        }
+        g.addEventListener("pointerenter", show); g.addEventListener("pointerdown", show); g.addEventListener("focus", show);
+        g.addEventListener("pointerleave", function () { tip.style.display = "none"; });
+        g.addEventListener("blur", function () { tip.style.display = "none"; });
+        marks.push(g);
+      });
+      marks.forEach(function (g) { svg.appendChild(g); });
+      plot.textContent = "";
+      plot.appendChild(svg); plot.appendChild(tip);
+    }
+    charts.push(render);
+    if (!items.length) sec.appendChild(empty("Nothing is scheduled in the next " + days + " days"));
+    arr(rp.unscheduled).map(obj).forEach(function (u) {
+      sec.appendChild(h("div", { class: "row" }, h("span", { class: "ico" }, chMark(u.channel)),
+        h("div", { class: "main" }, chip("warning", "alert", "no slot"), " ", h("span", { text: vidLabel(u.video) + ": " + str(u.text) }))));
+    });
+    var laneLabel = {}; lanes.forEach(function (l) { laneLabel[l.key] = str(l.name || l.channel) + " · " + str(l.label); });
+    sec.appendChild(tableDetails("Table view", ["When (IST)", "Where", "What", "Status"],
+      items.slice().sort(function (a, b) { return str(a.at) < str(b.at) ? -1 : 1; }).map(function (it) {
+        return [it.timed ? str(it.at) : str(it.at).slice(0, 10) + " (time not set)", laneLabel[it.lane] || str(it.lane), postText(it.title), (ST[it.status] || ST.not_approved).label];
+      })));
+    add(sec, source("release_plan"));
+    grid.appendChild(sec);
+  })();
+
+  /* 4. channels */
+  /* "fallen-crowns/shorts-batch" -> [FC] Shorts batch; other task names stay as they are */
+  function taskCell(task) {
+    var m = /^([^\/]+)\/(.+)$/.exec(str(task));
+    if (!m) return h("div", { text: str(task) || "?" });
+    return h("div", { class: "task", title: str(task) }, chMark(m[1]), h("span", { text: humanize(m[2]) }));
+  }
+  function statusChip(st) {
+    if (st === "live") return qs("good", "check", "live");
+    if (st === "gated") return qs("", "lock", "gated");
+    if (st === "paused") return qs("", "pause", "paused");
+    if (st === "upcoming") return qs("", "circle", "upcoming");
+    return qs("", "minus", st ? str(st) : "unknown");
+  }
+  (function () {
+    var sec = card("Channels", { wide: true });
+    var main = channels.filter(function (c) { return c.status === "live" || c.status === "gated"; });
+    var rest = channels.filter(function (c) { return main.indexOf(c) < 0; });
+    if (!channels.length) sec.appendChild(empty("No channels in the registry"));
+    var cards = h("div", { class: "ch-cards" });
+    main.forEach(function (c) {
+      var L = c.latest && typeof c.latest === "object" ? c.latest : null;
+      var hist = arr(c.history);
+      var since = hist.length ? obj(hist[0]).date : (L ? L.date : null);
+      function stat(lab, v, hint) {
+        return h("div", { class: "stat" }, h("div", { class: "lab", text: lab }), h("div", { class: "val", text: v }), hint ? h("div", { class: "hint", text: hint }) : null);
+      }
+      var nohint = L ? null : "no metrics yet";
+      cards.appendChild(h("div", { class: "ch-card" },
+        h("div", { class: "ch-head" }, h("span", { class: "name" }, chMark(c.slug, c.name), h("span", { text: str(c.name || c.slug) })), statusChip(c.status),
+          L && L.date ? h("span", { class: "hint", text: "as of " + fmtDay(L.date) + (L.yt_source ? " · YT via " + L.yt_source : "") }) : null),
+        h("div", { class: "stats" },
+          stat("Long videos published", fmtInt(c.published_long), isNum(c.published_long) ? null : "count unavailable"),
+          stat("YouTube subscribers", L ? fmtInt(L.subscribers) : "—", L && !isNum(L.subscribers) ? "needs analytics sign-in" : nohint),
+          stat("Instagram followers", L ? fmtInt(L.ig_followers) : "—", L && !isNum(L.ig_followers) ? "not connected" : nohint),
+          stat("Facebook followers", L ? fmtInt(L.fb_followers) : "—", L && !isNum(L.fb_followers) ? "not connected" : nohint)),
+        h("div", { class: "charts" },
+          lineChart(hist, "subscribers", "YouTube subscribers", since),
+          lineChart(hist, "shorts_views_90d", "Shorts views (90 days)", since),
+          lineChart(hist, "ig_followers", "Instagram followers", since))));
+    });
+    if (main.length) sec.appendChild(cards);
+    if (rest.length) {
+      var cl = h("div", { class: "compact" }, h("div", { class: "group-h" }, h("span", { text: "Upcoming and paused" }), h("span", { class: "count", text: String(rest.length) })));
+      rest.forEach(function (c) {
+        cl.appendChild(h("div", { class: "row" },
+          h("span", { class: "ico" }, chMark(c.slug, c.name)),
+          h("div", { class: "main" }, h("span", { text: str(c.name || c.slug) }),
+            isNum(c.published_long) && c.published_long > 0 ? h("span", { class: "hint", text: " · " + c.published_long + (c.published_long === 1 ? " long video" : " long videos") }) : null),
+          statusChip(c.status)));
+      });
+      sec.appendChild(cl);
+    }
+    add(sec, source("metrics"));
+    grid.appendChild(sec);
+  })();
+
+  /* 5. output */
+  (function () {
+    var o = obj(D.output), days = arr(o.days).map(obj);
+    var tgt = isNum(o.target_per_day) ? o.target_per_day : null;
+    var sec = card("Output");
+    sec.appendChild(h("div", { class: "hint", style: "margin:-12px 0 12px", text: "Shorts per day, " + (days.length ? fmtDay(days[0].date) + " – " + fmtDay(days[days.length - 1].date) : "last 14 days") }));
+    if (days.length) sec.appendChild(barChart(days, tgt, today));
+    else sec.appendChild(empty("No Shorts data yet"));
+    function tile(lab, v, sub) {
+      return h("div", { class: "tile" }, h("div", { class: "lab", text: lab }), h("div", { class: "val", text: v }), sub ? h("div", { class: "sub", text: sub }) : null);
+    }
+    var week = isNum(tgt) ? tgt * 7 : null;
+    sec.appendChild(h("div", { class: "tiles" },
+      tile("Shorts, last 7 days", fmtInt(o.shorts_last7), isNum(o.shorts_last7) ? (week ? "of " + week + " target" : null) : "no data"),
+      tile("Reels, last 7 days", fmtInt(o.reels_last7), isNum(o.reels_last7) ? null : "no data"),
+      tile("Long videos, last 7 days", fmtInt(o.long_last7), isNum(o.long_last7) ? null : "no data")));
+    add(sec, source("shorts"));
+    grid.appendChild(sec);
+  })();
+
+  /* 6. next 7 days: running order by day; the first 3 days open, the rest behind one disclosure */
+  (function () {
+    var items = arr(D.upcoming).map(obj).slice().sort(function (a, b) { return str(a.at) < str(b.at) ? -1 : str(a.at) > str(b.at) ? 1 : 0; });
+    var sec = card("Next 7 days", { extra: items.length ? h("span", { class: "count", text: String(items.length), "aria-label": items.length + " items" }) : null });
+    if (!items.length) sec.appendChild(empty("Nothing scheduled for the next 7 days"));
+    var tp = parseDate(today), groups = {}, order = [];
+    items.forEach(function (it) { var k = str(it.at).slice(0, 10); if (!groups[k]) { groups[k] = []; order.push(k); } groups[k].push(it); });
+    var OPEN_DAYS = 3, more = null;
+    order.forEach(function (k, di) {
+      var p = parseDate(k), lab = fmtDay(k);
+      if (p && tp) { var diff = p.t - tp.t; lab = (diff === 0 ? "Today" : diff === 1 ? "Tomorrow" : weekday(k)) + " · " + lab; }
+      var n = groups[k].length;
+      var block = [h("div", { class: "day-h" }, h("span", { text: lab }), h("span", { class: "count", text: String(n), "aria-label": n + (n === 1 ? " item" : " items") }))];
+      groups[k].forEach(function (it) {
+        // schedule.py statuses: "", "✅ approved", "⚠️ not approved", "✅ posted (instagram)", "next gate: final (pending)"
+        var raw = str(it.status).replace(/^[^A-Za-z]+/, "").trim();
+        var good = /^(approved|posted|all gates)/i.test(raw);
+        var stc = !raw ? null : good ? qs("good", "check", raw) : chip("warning", "alert", raw);
+        block.push(h("div", { class: "up" },
+          h("span", { class: "t", text: it.timed ? (timePart(it.at) || "—") : "any time" }),
+          h("span", { class: "ln" }, chMark(it.channel), h("span", { text: humanize(it.kind) || "Item" })),
+          h("div", { class: "main", text: postText(it.text) || "(no description)" }),
+          h("div", { class: "st" }, stc)));
+      });
+      if (di < OPEN_DAYS || order.length <= OPEN_DAYS + 1) { add(sec, block); return; }
+      if (!more) {
+        var rest = order.length - OPEN_DAYS;
+        more = h("details", { class: "more" }, h("summary", { text: "Show " + rest + " more " + (rest === 1 ? "day" : "days") }));
+        sec.appendChild(more);
+      }
+      add(more, block);
+    });
+    add(sec, source("queue"));
+    grid.appendChild(sec);
+  })();
+
+  /* 7. pipeline */
+  (function () {
+    var rows = arr(D.pipeline).map(obj);
+    var sec = card("Pipeline", { id: "pipeline-gates" });
+    if (!rows.length) sec.appendChild(empty("No long videos in production"));
+    var map = { approved: ["good", "check", "approved", qs], pending: ["warning", "clock", "pending", chip], changes: ["serious", "pencil", "changes", chip], none: ["", "minus", "not yet", qs] };
+    rows.forEach(function (r) {
+      var g = obj(r.gates);
+      sec.appendChild(h("div", { class: "pl-row" },
+        h("div", { class: "pl-name" }, chMark(r.channel), h("span", { text: vidLabel(r.video) || "(untitled)" }),
+          r.paused ? qs("", "pause", "paused") : null),
+        h("div", { class: "pl-gates" }, ["topic", "script", "draft", "final"].map(function (k) {
+          var m = map[g[k]] || map.none;
+          return h("div", { class: "pl-gate" }, h("span", { class: "gl", text: k.charAt(0).toUpperCase() + k.slice(1) }), m[3](m[0], m[1], m[2]));
+        }))));
+    });
+    add(sec, source("gates"));
+    grid.appendChild(sec);
+  })();
+
+  /* 8. scheduler health */
+  (function () {
+    var tasks = arr(D.tasks).map(obj);
+    var failed = tasks.filter(function (t) { return t.failed_24h; }).length;
+    var sec = card("Scheduler health", { extra: failed ? chip("critical", "x", failed + " failed in 24 h") : (tasks.length ? qs("good", "check", "all ok") : null) });
+    var disk = D.disk_free_gb;
+    var low = isNum(disk) && disk < 25;
+    sec.appendChild(h("div", { class: "tiles", style: "grid-template-columns:minmax(0,1fr);margin:0 0 12px" },
+      h("div", { class: "tile" }, h("div", { class: "lab", text: "Disk free on render server" }),
+        h("div", { class: "val" }, isNum(disk) ? (+disk.toFixed(1)) + " GB" : "—", " ", isNum(disk) ? (low ? chip("serious", "alert", "low, under 25 GB") : qs("good", "check", "ok")) : null),
+        isNum(disk) ? null : h("div", { class: "sub", text: "not reported" }))));
+    if (!tasks.length) sec.appendChild(empty("No scheduled tasks reported"));
+    else {
+      tasks.sort(function (a, b) { return (b.failed_24h ? 1 : 0) - (a.failed_24h ? 1 : 0); });
+      var tbl = h("table", { class: "stack" },
+        h("thead", null, h("tr", null, ["Task", "Schedule", "Last run", "rc", "Next"].map(function (x) { return h("th", { text: x, class: x === "rc" ? "r" : null }); }))),
+        h("tbody", null, tasks.map(function (t) {
+          return h("tr", { class: t.failed_24h ? "fail" : null },
+            h("td", null, taskCell(t.task), t.failed_24h ? h("div", null, chip("critical", "x", "failed in 24 h")) : null),
+            h("td", { class: "secondary num", "data-l": "Schedule", style: "grid-column:1/-1", text: str(t.schedule) || "—" }),
+            h("td", { class: "num", "data-l": "Last run", text: t.last ? fmtWhen(t.last) : "never" }),
+            h("td", { class: "r num", "data-l": "rc", text: isNum(t.rc) ? String(t.rc) : "—" }),
+            h("td", { class: "num", "data-l": "Next" }, t.off ? qs("", "pause", "off") : (t.next ? fmtWhen(t.next) : "—")));
+        })));
+      sec.appendChild(h("div", { class: "tbl-wrap" }, tbl));
+    }
+    add(sec, source("tasks"));
+    grid.appendChild(sec);
+  })();
+
+  /* 9. trend radar */
+  (function () {
+    var rad = arr(D.radar).map(obj);
+    var sec = card("Trend radar", { wide: true });
+    if (!rad.length) sec.appendChild(empty("No radar results yet"));
+    var wrap = h("div", { class: "radar" + (rad.length > 1 ? " two" : "") });
+    rad.forEach(function (r) {
+      var box = h("div", null, h("h3", null, chMark(r.channel, r.name), h("span", { text: str(r.name || r.channel) })), r.date ? h("div", { class: "hint", text: "Scanned " + fmtWhen(r.date) }) : null);
+      var tm = arr(r.timely).map(obj).slice(0, 5), ou = arr(r.outliers).map(obj).slice(0, 5);
+      box.appendChild(h("h4", { text: "Timely" }));
+      if (!tm.length) box.appendChild(empty("No timely topics"));
+      tm.forEach(function (t) {
+        box.appendChild(h("div", { class: "ri" }, link(str(t.title) || "(untitled)", t.url),
+          h("div", { class: "meta", text: [t.source, t.detail, isNum(t.score) ? "score " + fmtRate(t.score) : null].filter(Boolean).join(" · ") })));
+      });
+      box.appendChild(h("h4", { text: "Outliers" }));
+      if (!ou.length) box.appendChild(empty("No outliers"));
+      ou.forEach(function (t) {
+        var meta = [isNum(t.multiple) ? (+t.multiple.toFixed(1)) + "×" : null, isNum(t.views) ? fmtCompact(t.views) + " views" : null, t.channel].filter(Boolean).join(" · ");
+        box.appendChild(h("div", { class: "ri" }, h("div", { class: "meta", text: meta }), link(str(t.title) || "(untitled)", t.url)));
+      });
+      wrap.appendChild(box);
+    });
+    if (rad.length) sec.appendChild(wrap);
+    add(sec, source("radar"));
+    grid.appendChild(sec);
+  })();
+
+  /* 10. top videos */
+  (function () {
+    var tv = arr(D.top_videos).map(obj);
+    if (!tv.length) return;
+    var sec = card("Top videos", { wide: true });
+    var tbl = h("table", { class: "stack" },
+      h("thead", null, h("tr", null, [["Video", ""], ["Channel", ""], ["Views", "r"], ["Watch minutes", "r"], ["Avg. viewed", "r"], ["Subs gained", "r"]].map(function (x) { return h("th", { class: x[1] || null, text: x[0] }); }))),
+      h("tbody", null, tv.map(function (v) {
+        var avp = isNum(v.avp) ? (+v.avp.toFixed(1)) + "%" : (v.avp ? str(v.avp) : "—");
+        return h("tr", null, h("td", { text: str(v.video) || "?" }), h("td", { class: "secondary", "data-l": "Channel", text: str(v.channel) || "—" }),
+          h("td", { class: "r num", "data-l": "Views", text: fmtInt(v.views) }), h("td", { class: "r num", "data-l": "Watch minutes", text: fmtInt(v.minutes) }),
+          h("td", { class: "r num", "data-l": "Avg. viewed", text: avp }), h("td", { class: "r num", "data-l": "Subs gained", text: fmtInt(v.subs) }));
+      })));
+    sec.appendChild(h("div", { class: "tbl-wrap" }, tbl));
+    add(sec, source("metrics"));
+    grid.appendChild(sec);
+  })();
+
+  /* footer */
+  var src = obj(D.sources), keys = Object.keys(src).filter(function (k) { return src[k]; });
+  app.appendChild(h("footer", null, "Snapshot of the data at build time (the render sections update live); actions go to the live server. ",
+    keys.length ? ["Sources:", h("ul", null, keys.map(function (k) { return h("li", { text: k + ": " + src[k] }); }))] : "No sources reported."));
+
+  paintRender(D.render, true);
+  drawAll();
+  }
+
+  /* ---------- Channels page (#channels/<slug>/<tab>) ----------
+     Data: DATA.channel_pages (tools/dashboard/channel_pages.py). Tabs: pipeline, previews, shorts, design.
+     Actions: POST /api/action {act: {type: "video"|"design"|"gate"|"short", ...}} and POST /api/upload (brand images, fonts). */
+  var CH_TABS = [["pipeline", "Pipeline"], ["previews", "Previews"], ["shorts", "Shorts"], ["design", "Design"]];
+  var designDraft = {};   // slug -> unsaved design edits (survive re-renders)
+  var shortFilter = {};   // slug -> state filter
+  function route() {
+    if (/^#styles/.test(location.hash || "")) return { page: "styles" };
+    if (/^#queue/.test(location.hash || "")) return { page: "queue" };
+    var m = /^#channels(?:\/([a-z0-9-]+))?(?:\/([a-z]+))?/.exec(location.hash || "");
+    if (!m) return { page: "overview" };
+    return { page: "channels", slug: m[1] || "", tab: m[2] || "pipeline" };
+  }
+  function go(hash) { if (location.hash !== hash) location.hash = hash; else renderAll(D); }
+  window.addEventListener("hashchange", function () { if (!D) return; if (sheet.open && !busy) closeSheet(true); renderAll(D); window.scrollTo(0, 0); });
+
+  function navBar(r) {
+    var nav = h("nav", { class: "pagenav", "aria-label": "Pages" });
+    [["overview", "Overview", "#"], ["channels", "Channels", "#channels"], ["queue", "Queue", "#queue"], ["styles", "Styles", "#styles"]].forEach(function (x) {
+      var a = h("a", { href: x[2], "aria-current": r.page === x[0] ? "page" : null }, h("span", { text: x[1] }));
+      if (x[0] === "queue") { NAVQ = h("span", { class: "navq", hidden: "" }); a.appendChild(NAVQ); }
+      nav.appendChild(a);
+    });
+    return nav;
+  }
+
+  var GATE_MAP = { approved: ["good", "check", "approved", qs], pending: ["warning", "clock", "waiting for you", chip],
+    changes: ["serious", "pencil", "changes asked", chip], none: ["", "minus", "not yet", qs] };
+  var SHORT_ST = {
+    pending: ["warning", "clock", "waiting for you", chip], changes: ["serious", "pencil", "changes asked", chip],
+    scheduled: ["good", "check", "approved, scheduled", qs], approved: ["info", "check", "approved, no slot", qs],
+    uploaded: ["good", "check", "uploaded", qs], not_rendered: ["", "circle", "not rendered", qs], withdrawn: ["", "ban", "withdrawn", qs]
+  };
+  var SHORT_FILTERS = [["all", "All"], ["pending", "Waiting"], ["changes", "Changes asked"], ["scheduled", "Scheduled"],
+    ["approved", "No slot"], ["uploaded", "Uploaded"], ["not_rendered", "Not rendered"], ["withdrawn", "Withdrawn"]];
+  function stateChip(map, st) { var m = map[st] || ["", "minus", str(st) || "unknown", qs]; return m[3](m[0], m[1], m[2]); }
+
+  function renderChannelsPage(r) {
+    var pages = arr(D.channel_pages).map(obj);
+    document.title = "Channels · Channel ops";
+    if (!pages.length) { app.appendChild(h("section", { class: "card" }, empty("No live channels in the data. Rebuild with tools/dashboard/build.py"))); return; }
+    var cp = pages.filter(function (c) { return c.slug === r.slug; })[0];
+    if (!cp) { cp = pages[0]; history.replaceState(null, "", "#channels/" + cp.slug + "/" + r.tab); }
+    var tab = CH_TABS.some(function (t) { return t[0] === r.tab; }) ? r.tab : "pipeline";
+
+    var chs = h("div", { class: "ch-switch", role: "tablist", "aria-label": "Channel" });
+    pages.forEach(function (c) {
+      var waitN = arr(c.videos).filter(function (v) { return v.waiting; }).length +
+        arr(c.shorts).filter(function (s) { return s.state === "pending"; }).length;
+      var a = h("a", { href: "#channels/" + c.slug + "/" + tab, role: "tab", "aria-selected": c.slug === cp.slug ? "true" : "false" },
+        chMark(c.slug, c.name), h("span", { text: str(c.name || c.slug) }),
+        waitN ? h("span", { class: "badge", text: String(waitN), title: waitN + " waiting on you" }) : null);
+      chs.appendChild(a);
+    });
+    app.appendChild(chs);
+
+    var tabs = h("div", { class: "tabs ch-tabs", role: "tablist", "aria-label": "Section" });
+    CH_TABS.forEach(function (t) {
+      var n = t[0] === "shorts" ? arr(cp.shorts).length : t[0] === "pipeline" ? arr(cp.videos).filter(function (v) { return !v.radar; }).length : null;
+      var b = h("button", { type: "button", role: "tab", "aria-selected": t[0] === tab ? "true" : "false", text: t[1] + (isNum(n) ? " (" + n + ")" : "") });
+      b.addEventListener("click", function () { go("#channels/" + cp.slug + "/" + t[0]); });
+      tabs.appendChild(b);
+    });
+    app.appendChild(tabs);
+    var body = h("div", { class: "grid ch-page" });
+    app.appendChild(body);
+    if (tab === "pipeline") chPipeline(cp, body);
+    else if (tab === "previews") chPreviews(cp, body);
+    else if (tab === "shorts") chShorts(cp, body);
+    else chDesign(cp, body);
+  }
+
+  /* ---------- Styles page (#styles): style sample films, DATA.styles (tools/style_samples.py) ---------- */
+  var STYLE_ST = { ready: ["good", "check", "ready"], rendering: ["info", "play", "rendering"], queued: ["", "clock", "queued"],
+    failed: ["critical", "x", "failed"] };
+  function styleTile(r) {
+    var ms = arr(r.media).map(obj).filter(function (m) { return localUrl(m.url); });
+    var vid = ms.filter(function (m) { return m.kind === "video"; })[0], img = ms.filter(function (m) { return m.kind === "image"; })[0];
+    var st = STYLE_ST[r.state] || ["", "minus", str(r.state) || "not queued"];
+    var thumb = img ? h("img", { src: localUrl(img.url), alt: "", loading: "lazy" }) : vid ? thumbFor(vid) : h("span", { class: "doc-ic" }, icon("clock"));
+    var b = h("button", { type: "button", class: "ftile video", disabled: vid ? null : "", "aria-label": vid ? "Play " + str(r.name) : str(r.name) + ": not rendered yet" },
+      h("span", { class: "fthumb" }, thumb, vid ? h("span", { class: "fplay" }, icon("play")) : null),
+      h("span", { class: "fname", text: str(r.name) }),
+      h("span", { class: "hint", text: str(r.fit) }));
+    if (vid) b.addEventListener("click", function () { openPreview({ text: str(r.name) + " · " + str(r.fit), media: [vid] }, b); });
+    var a = validAct(r.act);
+    return h("div", { class: "stile" }, b,
+      r.state !== "ready" ? (st[0] ? chip(st[0], st[1], st[2]) : qs("", st[1], st[2])) : null,
+      r.why ? h("p", { class: "hint", text: str(r.why) }) : null,
+      a ? h("div", { class: "acts" }, rdButtons(a, "the " + str(r.name) + " sample")) : null);
+  }
+  function renderStylesPage() {
+    document.title = "Styles · Channel ops";
+    var S = obj(D.styles), body = h("div", { class: "grid ch-page" });
+    app.appendChild(body);
+    [["candidates", "Documentary style samples", "Library demo films (Lemo-Opuscar, CC BY 4.0, their topics, not ours): how each look moves. Internal preview only."],
+     ["tests", "Mark2Market style tests", "Built on the NVIDIA narration, 8 Dec 2026."],
+     ["in_use", "Styles in use", "Current production renderers."]].forEach(function (g) {
+      var rows = arr(S[g[0]]).map(obj);
+      var ready = rows.filter(function (r) { return r.state === "ready"; }).length;
+      var sec = card(g[1], { wide: true, extra: h("span", { class: "count", text: ready + "/" + rows.length + " ready" }) });
+      sec.appendChild(h("div", { class: "hint", style: "margin:-12px 0 8px", text: g[2] }));
+      if (!rows.length) sec.appendChild(empty("Nothing here yet"));
+      else sec.appendChild(h("div", { class: "fgrid styles" }, rows.map(styleTile)));
+      body.appendChild(sec);
+    });
+    var src = source("styles"); if (src) body.lastChild.appendChild(src);
+  }
+
+  /* ---- voice samples (Design tab) ---- */
+  var VAUDIO = null, VBTN = null;
+  function setPlayLabel(b, playing) {
+    if (!b) return;
+    var lab = b.querySelector("span:last-child") || b;
+    if (!b.dataset.lab) b.dataset.lab = lab.textContent;
+    lab.textContent = playing ? "Stop" : b.dataset.lab;
+    b.setAttribute("aria-pressed", playing ? "true" : "false");
+  }
+  function stopVoice() {
+    if (VAUDIO) { VAUDIO.pause(); VAUDIO = null; }
+    setPlayLabel(VBTN, false); VBTN = null;
+  }
+  function playVoice(voice, b) {
+    var cp = arr(D.channel_pages).map(obj).filter(function (c) { return c.slug === route().slug; })[0] || {};
+    var url = obj(obj(cp.design).voice_samples)[voice];
+    if (VBTN === b && VAUDIO) { stopVoice(); return; }
+    stopVoice();
+    if (!url) { toast("critical", "No sample for " + voice + " yet"); return; }
+    var sp = parseFloat((document.getElementById("v-speed") || {}).value);
+    VAUDIO = new Audio(localUrl(url) || url);
+    VAUDIO.preservesPitch = true;
+    VAUDIO.playbackRate = isFinite(sp) && sp >= 0.5 && sp <= 1.5 ? sp : 1;
+    VBTN = b; setPlayLabel(b, true);
+    VAUDIO.addEventListener("ended", stopVoice);
+    VAUDIO.play().catch(function () { stopVoice(); toast("critical", "Could not play the sample"); });
+  }
+  window.addEventListener("hashchange", stopVoice);
+
+  /* ---- pipeline tab ---- */
+  function liveBadges(c, vid) {
+    var b = arr(obj(obj(lastRender || D.render).board).items).map(obj).filter(function (i) { return i.channel === c.slug && i.video === vid && i.column !== "shorts"; })[0];
+    return arr(b && b.badges).map(obj).filter(function (x) { return x.kind === "rendering" || x.kind === "queued" || x.kind === "failed"; }).map(function (x) {
+      return x.kind === "failed" ? chip("critical", "x", x.text) : x.kind === "rendering" ? chip("info", "play", x.text) : qs("info", "clock", x.text);
+    });
+  }
+  function chPipeline(c, body) {
+    var vids = arr(c.videos).map(obj).filter(function (v) { return !v.radar; });
+    var sec = card("Long videos in production", { wide: true, id: "ch-pipeline", extra: h("span", { class: "count", text: String(vids.length) }) });
+    sec.querySelector("h2").setAttribute("tabindex", "-1");
+    sec.appendChild(h("div", { class: "acts" }, btn("New video", "plus", vids.length ? "" : "primary", function (b) { openNewVideo(c, b); },
+      { "aria-label": "Start a new long video for " + str(c.name || c.slug) })));
+    if (!vids.length) sec.appendChild(empty("No long videos for this channel yet. Start one with New video."));
+    vids.forEach(function (v) {
+      var a = { type: "video", code: c.code, video: v.video };
+      var g = obj(v.gates);
+      var head = h("div", { class: "vp-head" },
+        h("div", { class: "vp-title" }, h("span", { class: "t", text: str(v.title) }), v.title !== v.video ? h("span", { class: "hint", text: v.video }) : null),
+        h("div", { class: "vp-chips" }, v.paused ? qs("", "pause", "paused") : null,
+          qs("info", "flag", "stage: " + (str(v.stage_label) || "?")), liveBadges(c, v.video),
+          v.youtube_id ? link("on YouTube", "https://youtu.be/" + encodeURIComponent(v.youtube_id)) : null));
+      var track = h("ol", { class: "gtrack", "aria-label": "Gates" }, ["topic", "script", "draft", "final"].map(function (k) {
+        var x = obj(g[k]), st = x.status || "none";
+        return h("li", { class: "gt " + st }, h("span", { class: "gl", text: cap(k) }), stateChip(GATE_MAP, st),
+          x.at ? h("span", { class: "hint", text: fmtWhen(x.at) + (x.via ? " · " + str(x.via).split(" ")[0] : "") }) : null);
+      }));
+      var box = h("div", { class: "vp" }, head, track);
+      if (v.error) box.appendChild(chip("critical", "alert", "could not read: " + v.error));
+      if (v.waiting) {
+        box.appendChild(h("div", { class: "group-h" }, h("span", { text: "Waiting on you" })));
+        add(box, actionBar(obj(v.waiting)));
+      }
+      var acts = h("div", { class: "acts" });
+      if (!v.paused) acts.appendChild(btn("Move forward", "play", v.waiting ? "" : "primary", function (b) { openVideoAct(c, v, a, "go", b); },
+        { "aria-label": "Move " + v.video + " forward", title: "Queue the work for the next gate" }));
+      acts.appendChild(btn("Add note", "pencil", "", function (b) { openVideoAct(c, v, a, "note", b); }, { "aria-label": "Add a note to " + v.video }));
+      if (!v.paused) acts.appendChild(btn("Fix now", "pencil", "", function (b) { openVideoAct(c, v, a, "fix", b); },
+        { "aria-label": "Act on the review notes of " + v.video + " now", title: "Queue a Claude job that acts on review-notes.md" }));
+      var dOk = obj(g.draft).status === "approved", fOk = obj(g.final).status === "approved";
+      if (!v.paused && dOk && !fOk) acts.appendChild(btn("Full render", "play", "", function (b) { openVideoAct(c, v, a, "final", b); },
+        { "aria-label": "Start the full render of " + v.video }));
+      if (!v.paused && dOk) acts.appendChild(btn("Re-render", "play", "", function (b) { openVideoAct(c, v, a, "rerender", b); },
+        { "aria-label": "Re-render parts of " + v.video }));
+      acts.appendChild(v.paused ? btn("Resume", "play", "", function (b) { openVideoAct(c, v, a, "resume", b); }, { "aria-label": "Resume " + v.video })
+        : btn("Pause", "pause", "", function (b) { openVideoAct(c, v, a, "pause", b); }, { "aria-label": "Pause " + v.video }));
+      if (!v.youtube_id) add(acts, rdButtons(a, v.video));
+      var files = obj(v.files), all = [].concat(arr(files.cuts), arr(files.previews));
+      if (all.length || arr(files.docs).length) acts.appendChild(btn("Previews", "eye", "", function () { go("#channels/" + c.slug + "/previews"); }));
+      box.appendChild(acts);
+      var done = arr(v.done);
+      var meta = h("div", { class: "meta vp-meta" }, h("span", { text: "updated " + fmtWhen(v.updated) }),
+        done.length ? h("span", { text: "stages done: " + done.join(", ") }) : null);
+      box.appendChild(meta);
+      if (v.sync) {
+        var sy = obj(v.sync), worst = Object.keys(obj(sy.chapters)).map(function (k) { return [k, obj(sy.chapters[k])]; })
+          .sort(function (p, q) { return (p[1].terms ?? 100) - (q[1].terms ?? 100); }).slice(0, 3);
+        box.appendChild(h("div", { class: "meta vp-meta", title: "tools/qa_sync/run.sh: does the picture show what the narration says, when it says it? Targets: 90% shown, 0% generic." },
+          h("span", { text: "Sync check: " + (sy.terms ?? "?") + "% of key terms on screen when spoken" }),
+          h("span", { text: "generic shots " + (sy.generic ?? "?") + "% of runtime" }),
+          worst.length ? h("span", { text: "weakest: " + worst.map(function (w) { return w[0] + " " + (w[1].terms ?? "?") + "%"; }).join(", ") }) : null,
+          h("span", { class: "hint", text: "checked " + fmtWhen(sy.at) })));
+      }
+      if (arr(v.log).length) box.appendChild(h("details", { class: "more" }, h("summary", { text: "Recent log" }),
+        h("pre", { class: "log", tabindex: "0", text: arr(v.log).join("\n") })));
+      sec.appendChild(box);
+    });
+    body.appendChild(sec);
+  }
+  function openNewVideo(c, opener) {
+    openSheet("New video", opener, true);
+    sheetBody.appendChild(h("p", { class: "lead", text: "Start a new long video for " + str(c.name || c.slug) + "?" }));
+    sheetBody.appendChild(h("p", { class: "sub", text: "A Claude job proposes 3 topics; they show up here at the topic gate for you to pick." }));
+    var ta = h("textarea", { id: "nv-topic", maxlength: "1000", placeholder: "Optional: your topic idea (the options are built around it)" });
+    sheetBody.appendChild(h("label", { class: "fl", for: "nv-topic", text: "Topic idea (optional)" }));
+    sheetBody.appendChild(ta);
+    sheetFoot.appendChild(btn("Cancel", "", "", function () { closeSheet(); }));
+    sheetFoot.appendChild(btn("Create", "plus", "primary", function (b) {
+      send({ act: { type: "channel", code: c.code }, action: "new", note: ta.value.trim() }, b, "Creating…");
+    }));
+    ta.focus();
+  }
+  function openVideoAct(c, v, a, action, opener) {
+    var T = { go: ["Move " + v.video + " forward?", "A Claude job is queued to do the work for the next gate (" + (str(v.next_gate) || "release") + "), as the nightly run would. Nothing is approved or uploaded.", "Queue it", "Queuing…"],
+      pause: ["Pause " + v.video + "?", "Nightly runs and Move forward skip it until you resume it.", "Pause", "Pausing…"],
+      resume: ["Resume " + v.video + "?", "Nightly runs pick it up again.", "Resume", "Resuming…"],
+      note: ["Note for " + v.video, "Saved to review-notes.md; the next run acts on it. It does not change any gate.", "Save note", "Saving…"],
+      fix: ["Fix " + v.video + " now?", "A Claude job acts on the newest review-notes.md entries and re-renders only what changed, within approved gates.", "Queue it", "Queuing…"],
+      final: ["Start the full render of " + v.video + "?", "Runs on the GCP render worker when it is up (else this server). The final gate opens when it is done.", "Render", "Queuing…"],
+      rerender: ["Re-render " + v.video + "?", c.code === "m2m" ? "Name the chapters to re-render, e.g. ch05 ch07. Their current renders are deleted first." : "Re-renders the chunks that changed since the last render.", "Re-render", "Queuing…"] }[action];
+    openSheet(action === "note" ? "Add note" : cap({ go: "move forward", final: "full render", rerender: "re-render", fix: "fix now" }[action] || action), opener, true);
+    sheetBody.appendChild(h("p", { class: "lead", text: T[0] }));
+    sheetBody.appendChild(h("p", { class: "sub", text: T[1] }));
+    var ta = null;
+    if (action === "note" || action === "go") {
+      ta = h("textarea", { id: "vnote", maxlength: "4000", placeholder: action === "go" ? "Optional: anything the job should do or avoid" : "What should change?" });
+      sheetBody.appendChild(h("label", { class: "fl", for: "vnote", text: action === "go" ? "Note (optional)" : "Note" }));
+      sheetBody.appendChild(ta);
+    }
+    if (action === "rerender" && c.code === "m2m") {
+      ta = h("input", { id: "vnote", type: "text", maxlength: "200", placeholder: "ch05 ch07" });
+      sheetBody.appendChild(h("label", { class: "fl", for: "vnote", text: "Chapters" }));
+      sheetBody.appendChild(ta);
+    }
+    sheetFoot.appendChild(btn("Cancel", "", "", function () { closeSheet(); }));
+    var ok = btn(T[2], action === "pause" ? "pause" : action === "note" ? "send" : "play", "primary", function (b) {
+      var note = ta ? ta.value.trim() : "";
+      if (action === "note" && note.length < 3) { toast("critical", "Write at least 3 characters"); ta.focus(); return; }
+      if (action === "rerender" && c.code === "m2m" && !/ch\d+/i.test(note)) { toast("critical", "Name at least one chapter, e.g. ch05"); ta.focus(); return; }
+      send({ act: a, action: action, note: note }, b, T[3]);
+    });
+    sheetFoot.appendChild(ok);
+    (ta || ok).focus();
+  }
+
+  /* ---- previews tab ---- */
+  function thumbFor(m) {
+    var url = localUrl(m.url);
+    if (m.kind === "image") return h("img", { src: url, alt: "", loading: "lazy" });
+    if (m.kind === "video") return h("video", { src: url + "#t=1", preload: "metadata", muted: "", playsinline: "", "aria-hidden": "true", tabindex: "-1" });
+    return h("span", { class: "doc-ic" }, icon("pencil"));
+  }
+  function fileTile(m, list, title) {
+    var b = h("button", { type: "button", class: "ftile " + m.kind, "aria-label": "Open " + m.label },
+      h("span", { class: "fthumb" }, thumbFor(m), m.kind === "video" ? h("span", { class: "fplay" }, icon("play")) : null),
+      h("span", { class: "fname", text: m.label }),
+      h("span", { class: "hint", text: [m.at ? fmtWhen(m.at) : null, isNum(m.mb) && m.mb >= 0.1 ? m.mb + " MB" : null].filter(Boolean).join(" · ") }));
+    b.addEventListener("click", function () {
+      var others = list.filter(function (x) { return x !== m; });
+      openPreview({ text: title + " · " + m.label, media: [m].concat(others) }, b);
+    });
+    return b;
+  }
+  function chPreviews(c, body) {
+    var vids = arr(c.videos).map(obj);
+    if (!vids.length) { body.appendChild(h("section", { class: "card wide" }, empty("No videos yet"))); return; }
+    var groups = [["cuts", "Full cuts"], ["previews", "Previews"], ["chapters", "Chapter renders"], ["images", "Thumbnails, contact sheets, carousels"], ["docs", "Scripts and notes"]];
+    vids.forEach(function (v) {
+      var f = obj(v.files), total = 0;
+      groups.forEach(function (g) { total += arr(f[g[0]]).length; });
+      var sec = card(str(v.title) + (v.radar ? " (radar render)" : ""), { wide: true, extra: h("span", { class: "count", text: total + " files" }) });
+      sec.appendChild(h("div", { class: "hint", style: "margin:-12px 0 8px", text: v.video + " · updated " + fmtWhen(v.updated) }));
+      if (!total) sec.appendChild(empty("No previews made yet"));
+      groups.forEach(function (g) {
+        var list = arr(f[g[0]]).map(obj).filter(function (m) { return localUrl(m.url); });
+        if (!list.length) return;
+        var wrap = h("div", { class: "fgrid" + (g[0] === "docs" ? " docs" : "") }, list.map(function (m) { return fileTile(m, list, v.video); }));
+        var blk = [h("div", { class: "group-h" }, h("span", { text: g[1] }), h("span", { class: "count", text: String(list.length) })), wrap];
+        if (g[0] === "chapters" || (g[0] === "images" && list.length > 8)) sec.appendChild(h("details", { class: "more" }, h("summary", { text: g[1] + " (" + list.length + ")" }), wrap));
+        else add(sec, blk);
+      });
+      body.appendChild(sec);
+    });
+  }
+
+  /* ---- shorts tab ---- */
+  function chShorts(c, body) {
+    var all = arr(c.shorts).map(obj).filter(function (s) { return !s.deleted; });
+    var cur = shortFilter[c.slug] || (all.some(function (s) { return s.state === "pending"; }) ? "pending" : "all");
+    var sec = card("Shorts", { wide: true, id: "ch-shorts", extra: h("span", { class: "count", text: String(all.length) }) });
+    sec.querySelector("h2").setAttribute("tabindex", "-1");
+    var fl = h("div", { class: "filters", role: "group", "aria-label": "Filter by state" });
+    SHORT_FILTERS.forEach(function (f) {
+      var n = f[0] === "all" ? all.length : all.filter(function (s) { return s.state === f[0]; }).length;
+      if (!n && f[0] !== "all" && f[0] !== cur) return;
+      var b = h("button", { type: "button", class: "fchip", "aria-pressed": f[0] === cur ? "true" : "false", text: f[1] + " " + n });
+      b.addEventListener("click", function () { shortFilter[c.slug] = f[0]; renderAll(D); var x = document.querySelector("#ch-shorts .fchip[aria-pressed=true]"); if (x) x.focus(); });
+      fl.appendChild(b);
+    });
+    sec.appendChild(fl);
+    var list = all.filter(function (s) { return cur === "all" || s.state === cur; });
+    if (!list.length) sec.appendChild(empty("No Shorts in this state"));
+    var grid = h("div", { class: "sgrid" });
+    list.forEach(function (s) {
+      var media = arr(s.media).map(obj).filter(function (m) { return localUrl(m.url); });
+      var player = media.length ? h("video", { src: localUrl(media[0].url) + "#t=0.8", controls: "", preload: "metadata", playsinline: "", "aria-label": str(s.title) })
+        : h("div", { class: "noclip", text: s.state === "not_rendered" ? "Not rendered yet" : "No file" });
+      var d = obj(s.detail);
+      var meta = h("div", { class: "meta" },
+        h("span", { text: vidLabel(s.video) }),
+        s.schedule_ist ? h("span", { text: "slot " + fmtWhen(s.schedule_ist) }) : null,
+        s.youtube_id ? link("YouTube", "https://youtube.com/shorts/" + encodeURIComponent(s.youtube_id)) : null);
+      var acts = s.act ? actionBar({ text: s.text, act: s.act, media: media, detail: s.detail }) : null;
+      var mg = validAct(s.manage);
+      if (mg && !s.act) acts = h("div", { class: "acts" }, rdButtons(mg, "the Short “" + (str(s.title) || "untitled") + "”"));
+      var more = h("button", { type: "button", class: "linkbtn", text: "Details" });
+      more.addEventListener("click", function () { openPreview({ text: s.text, media: media, detail: d, act: s.act }, more); });
+      grid.appendChild(h("div", { class: "scard s-" + s.state },
+        h("div", { class: "sclip" }, player),
+        h("div", { class: "sbody" }, h("div", { class: "stitle", text: str(s.title) || "(untitled)" }), stateChip(SHORT_ST, s.state), meta,
+          d.hook ? h("div", { class: "hint", text: "Hook: " + d.hook }) : null, more, acts)));
+    });
+    sec.appendChild(grid);
+    sec.appendChild(h("div", { class: "src", text: "Source: videos/*/shorts/shorts.json" }));
+    body.appendChild(sec);
+  }
+
+  /* ---- design tab ---- */
+  var fontsLoaded = {};
+  function previewFont(slug, file) {
+    var fam = "dz-" + str(file).replace(/[^A-Za-z0-9]/g, "_");
+    if (!fontsLoaded[fam] && window.FontFace && /^https?:$/.test(location.protocol)) {
+      fontsLoaded[fam] = 1;
+      try {
+        var ff = new FontFace(fam, "url(/api/font?slug=" + encodeURIComponent(slug) + "&name=" + encodeURIComponent(file) + ")");
+        ff.load().then(function (f) { document.fonts.add(f); }, function () { /* preview only */ });
+      } catch (e) { /* ignore */ }
+    }
+    return '"' + fam + '", system-ui, sans-serif';
+  }
+  function chDesign(c, body) {
+    var ds = obj(c.design);
+    if (!arr(ds.palette).length) { body.appendChild(h("section", { class: "card wide" }, empty("This channel has no design settings yet (pipeline/design.py SPECS)"))); return; }
+    var dr = designDraft[c.slug] = designDraft[c.slug] || {
+      palette: {}, fonts: {}, voice: { voice: obj(ds.voice).voice, speed: obj(ds.voice).speed, pause: obj(ds.voice).pause }, notes: str(ds.notes) };
+    arr(ds.palette).forEach(function (p) { if (!(p.key in dr.palette)) dr.palette[p.key] = p.value; });
+    arr(ds.fonts).forEach(function (f) { if (!(f.role in dr.fonts)) dr.fonts[f.role] = f.value; });
+    function val(k) { return dr.palette[k]; }
+    var dirty = h("span", { class: "live-note" });
+    function markDirty() { dirty.textContent = ""; dirty.appendChild(chip("warning", "pencil", "unsaved changes")); paintMock(); }
+
+    /* live mock frame */
+    var mock = h("div", { class: "mock", "aria-label": "Preview of the palette and fonts", role: "img" });
+    function paintMock() {
+      var pal = dr.palette, f = dr.fonts, fc = c.slug === "fallen-crowns";
+      var bg = pal.paper, ink = fc ? pal.ink : pal.navy, acc = fc ? pal.ox : pal.yellow, acc2 = fc ? pal.gold : pal.green, acc3 = fc ? pal.sea : pal.red;
+      mock.style.background = bg; mock.style.color = ink;
+      mock.textContent = "";
+      var headF = previewFont(c.slug, f.head || f.title), bodyF = previewFont(c.slug, f.sans || f.body), numF = previewFont(c.slug, f.num || f.title);
+      mock.appendChild(h("div", { class: "mk-k", style: "font-family:" + previewFont(c.slug, f.mono || f.body_italic || f.body), text: fc ? "Chapter III" : "CHAPTER 3 · THE BILL" }));
+      mock.appendChild(h("div", { class: "mk-h", style: "font-family:" + headF, text: fc ? "The Fall of Otrar" : "WHO PAYS FOR AI?" }));
+      mock.appendChild(h("div", { class: "mk-n", style: "font-family:" + numF + ";color:" + acc, text: fc ? "1219" : "$1.0T" }));
+      mock.appendChild(h("div", { class: "mk-b", style: "font-family:" + bodyF, text: fc ? "The caravan never reached the Shah." : "Six companies, one year of spending." }));
+      var bars = h("div", { class: "mk-bars" });
+      [[acc, 0.9], [acc2, 0.6], [acc3, 0.35], [fc ? pal.land : pal.hue_compute, 0.75]].forEach(function (x) {
+        bars.appendChild(h("span", { style: "background:" + x[0] + ";height:" + Math.round(x[1] * 100) + "%;box-shadow:0 0 0 1px " + ink + "22" }));
+      });
+      mock.appendChild(bars);
+    }
+
+    var secP = card("Palette", { wide: true, id: "ch-design", extra: dirty });
+    secP.querySelector("h2").setAttribute("tabindex", "-1");
+    secP.appendChild(h("div", { class: "hint", style: "margin:-12px 0 12px", text: "Colours of the video renderer (" + str(ds.renderer) + "). Saved changes apply to renders made after saving." }));
+    var pw = h("div", { class: "dz-wrap" });
+    var rows = h("div", { class: "pal" });
+    arr(ds.palette).map(obj).forEach(function (p) {
+      var id = "pal-" + p.key;
+      var inp = h("input", { type: "color", id: id, value: val(p.key) });
+      var hex = h("input", { type: "text", class: "hex", value: val(p.key), maxlength: "7", spellcheck: "false", "aria-label": p.label + " hex" });
+      var rs = h("button", { type: "button", class: "linkbtn", text: "default", title: "Back to " + p.default, hidden: val(p.key).toLowerCase() === str(p.default).toLowerCase() ? "" : null });
+      function setV(v) { dr.palette[p.key] = v.toLowerCase(); inp.value = v; hex.value = v; rs.hidden = v.toLowerCase() === str(p.default).toLowerCase(); markDirty(); }
+      inp.addEventListener("input", function () { setV(inp.value); });
+      hex.addEventListener("change", function () { var v = hex.value.trim(); if (!/^#/.test(v)) v = "#" + v; if (/^#[0-9a-f]{6}$/i.test(v)) setV(v); else { hex.value = dr.palette[p.key]; toast("critical", "Use a 6-digit hex colour like #1a2b3c"); } });
+      rs.addEventListener("click", function () { setV(p.default); });
+      rows.appendChild(h("div", { class: "pal-row" }, inp, h("label", { for: id }, h("span", { class: "pl", text: p.label }), h("span", { class: "hint", text: p.use })), hex, rs));
+    });
+    pw.appendChild(rows); pw.appendChild(h("div", { class: "mock-wrap" }, mock, h("div", { class: "hint", text: "Rough preview: colours and fonts only, not a rendered frame" })));
+    secP.appendChild(pw);
+    body.appendChild(secP);
+
+    /* fonts */
+    var secF = card("Fonts");
+    var files = arr(ds.font_files);
+    arr(ds.fonts).map(obj).forEach(function (f) {
+      var id = "font-" + f.role;
+      var sel = h("select", { id: id }, files.map(function (x) { return h("option", { value: x, text: x + (x === f.default ? " (default)" : "") }); }));
+      sel.value = dr.fonts[f.role];
+      var sample = h("div", { class: "fsample", text: "The quick brown fox · 1,234,567 · $4.2B", style: "font-family:" + previewFont(c.slug, dr.fonts[f.role]) });
+      sel.addEventListener("change", function () { dr.fonts[f.role] = sel.value; sample.style.fontFamily = previewFont(c.slug, sel.value); markDirty(); });
+      secF.appendChild(h("div", { class: "frow" }, h("label", { class: "fl", for: id, text: f.label }), h("span", { class: "hint", text: "CSS family " + f.family }), sel, sample));
+    });
+    secF.appendChild(uploadRow(c, "font", "Add a font file", ".ttf,.otf,.woff,.woff2", "TTF, OTF or WOFF. It then shows up in the lists above."));
+    body.appendChild(secF);
+
+    /* voice */
+    var secV = card("Narration voice");
+    var vd = obj(obj(ds.voice).default);
+    var vs = h("select", { id: "v-voice" }, arr(ds.voices).concat(arr(ds.voices).indexOf(dr.voice.voice) < 0 ? [dr.voice.voice] : []).map(function (x) {
+      return h("option", { value: x, text: x + (x === vd.voice ? " (default)" : "") + (/^b/.test(x) ? " · British" : " · American") + (/^.f_/.test(x) ? ", female" : ", male") });
+    }));
+    vs.value = dr.voice.voice;
+    var VS = obj(ds.voice_samples);
+    var playBtn = btn("Play sample", "play", "", function () { playVoice(dr.voice.voice, playBtn); },
+      { "aria-label": "Play a sample of the selected voice at the chosen speed", "data-key": "vplay" });
+    playBtn.removeAttribute("data-act-btn");
+    function syncPlay() {
+      var has = !!VS[dr.voice.voice];
+      playBtn.disabled = !has;
+      playBtn.title = has ? "" : "No sample yet for " + dr.voice.voice + " (tools/voice_samples.py)";
+    }
+    vs.addEventListener("change", function () { dr.voice.voice = vs.value; markDirty(); stopVoice(); syncPlay(); });
+    syncPlay();
+    function num(id, k, lab, min, max, step, hint) {
+      var i = h("input", { type: "number", id: id, min: String(min), max: String(max), step: String(step), value: String(dr.voice[k]) });
+      i.addEventListener("change", function () { var x = parseFloat(i.value); if (isFinite(x) && x >= min && x <= max) { dr.voice[k] = x; markDirty(); } else { i.value = dr.voice[k]; toast("critical", lab + " must be between " + min + " and " + max); } });
+      return h("div", { class: "frow" }, h("label", { class: "fl", for: id, text: lab }), h("span", { class: "hint", text: hint + " (default " + vd[k] + ")" }), i);
+    }
+    secV.appendChild(h("div", { class: "frow" }, h("label", { class: "fl", for: "v-voice", text: "Kokoro voice" }), h("span", { class: "hint", text: "Used for new narration. Existing audio is not re-voiced." }),
+      h("div", { class: "vpick" }, vs, playBtn)));
+    secV.appendChild(num("v-speed", "speed", "Speed", 0.5, 1.5, 0.01, "1.0 is normal pace; samples play at this speed"));
+    secV.appendChild(num("v-pause", "pause", "Pause between sentences (s)", 0, 2, 0.01, "seconds of silence; samples use the channel default"));
+    // every voice, to compare and pick
+    var names = arr(ds.voices).filter(function (x) { return VS[x]; });
+    if (names.length) {
+      var det = h("details", { class: "vall" }, h("summary", { text: "Hear every voice (" + names.length + ")" }));
+      names.forEach(function (x) {
+        var pb = btn("Play", "play", "", function () { playVoice(x, pb); }, { "aria-label": "Play " + x, "data-key": "vplay-" + x });
+        var use = btn(x === dr.voice.voice ? "Selected" : "Use", "", "", function () {
+          dr.voice.voice = x; vs.value = x; markDirty(); syncPlay();
+          det.querySelectorAll(".vuse").forEach(function (u) { var on = u.dataset.v === x; u.disabled = on; u.lastChild.textContent = on ? "Selected" : "Use"; });
+        }, { "aria-label": "Use " + x + " for new narration", "data-key": "vuse-" + x });
+        use.classList.add("vuse"); use.dataset.v = x; use.disabled = x === dr.voice.voice;
+        use.removeAttribute("data-act-btn"); pb.removeAttribute("data-act-btn");  // local controls: not locked while an action is sent
+        det.appendChild(h("div", { class: "vrow" }, h("span", { class: "vname" }, h("b", { text: x }),
+          h("span", { class: "hint", text: (/^b/.test(x) ? "British" : "American") + (/^.f_/.test(x) ? ", female" : ", male") + (x === vd.voice ? " · default" : "") })), pb, use));
+      });
+      secV.appendChild(det);
+    } else secV.appendChild(h("div", { class: "hint", text: "No voice samples rendered yet: run .venv/bin/python tools/voice_samples.py" }));
+    body.appendChild(secV);
+
+    /* style notes */
+    var secN = card("Video style notes", { wide: true });
+    var ta = h("textarea", { id: "d-notes", class: "notes", maxlength: "4000", placeholder: "e.g. Fewer photo cards, more charts. Keep the hero colour for the company the video is about." });
+    ta.value = dr.notes;
+    ta.addEventListener("input", function () { dr.notes = ta.value; markDirty(); });
+    secN.appendChild(h("label", { class: "fl", for: "d-notes", text: "How the videos should look and feel" }));
+    secN.appendChild(h("div", { class: "hint", style: "margin-bottom:8px", text: "Saved in brand/design.json next to the colours. Scene writing and Shorts jobs read it before they plan a video." }));
+    secN.appendChild(ta);
+    body.appendChild(secN);
+
+    /* brand images */
+    var secB = card("Brand images", { wide: true });
+    var imgs = arr(ds.brand).map(obj).filter(function (m) { return localUrl(m.url); });
+    if (!imgs.length) secB.appendChild(empty("No brand images found"));
+    var bg = h("div", { class: "fgrid brand" });
+    imgs.forEach(function (m) {
+      var t = fileTile(m, imgs, c.name + " brand");
+      var rep = h("label", { class: "btn" }, h("i", { "aria-hidden": "true" }, icon("out")), h("span", { text: "Replace" }),
+        h("input", { type: "file", accept: ".png,.jpg,.jpeg", class: "sr", "aria-label": "Replace " + m.label }));
+      rep.querySelector("input").addEventListener("change", function (e) { var fl = e.target.files[0]; if (fl) doUpload(c, "brand", m.label.split("/").pop(), fl, rep); });
+      bg.appendChild(h("div", { class: "brand-item" }, t, rep));
+    });
+    secB.appendChild(bg);
+    secB.appendChild(uploadRow(c, "brand", "Add an image", ".png,.jpg,.jpeg", "PNG or JPG, up to 25 MB. Replacing keeps the old file as a hidden .bak copy."));
+    body.appendChild(secB);
+
+    /* save bar */
+    var bar = h("div", { class: "savebar" },
+      h("span", { class: "hint", text: ds.updated ? "Last saved " + fmtWhen(ds.updated) + (ds.via ? " (" + str(ds.via).split(" ")[0] + ")" : "") : "Using the renderer defaults" }),
+      btn("Discard edits", "x", "", function () { delete designDraft[c.slug]; renderAll(D); }),
+      ds.updated ? btn("Undo last save", "minus", "", function (b) { send({ act: { type: "design", slug: c.slug }, action: "undo" }, b, "Undoing…", function () { delete designDraft[c.slug]; return refresh(); }); }) : null,
+      btn("Save design", "check", "primary", function (b) {
+        send({ act: { type: "design", slug: c.slug }, action: "save", design: dr }, b, "Saving…", function () { delete designDraft[c.slug]; return refresh(); });
+      }));
+    body.appendChild(bar);
+    paintMock();
+  }
+  function uploadRow(c, kind, label, accept, hint) {
+    var nm = "up-" + kind;
+    var inp = h("input", { type: "file", id: nm, accept: accept, class: "sr" });
+    var lab = h("label", { class: "btn", for: nm }, h("i", { "aria-hidden": "true" }, icon("out")), h("span", { text: label }));
+    inp.addEventListener("change", function () { var f = inp.files[0]; if (f) doUpload(c, kind, f.name.replace(/[^A-Za-z0-9._-]+/g, "-").replace(/^[^A-Za-z0-9]+/, ""), f, lab); });
+    return h("div", { class: "uprow" }, inp, lab, h("span", { class: "hint", text: hint }));
+  }
+  function doUpload(c, kind, name, file, el) {
+    if (location.protocol === "file:") { toast("critical", NEED_LIVE); return; }
+    if (file.size > 25 * 1024 * 1024) { toast("critical", "File is over 25 MB"); return; }
+    if (busy) return;
+    busy = true; el.classList.add("busy");
+    fetch("/api/upload?slug=" + encodeURIComponent(c.slug) + "&kind=" + kind + "&name=" + encodeURIComponent(name), {
+      method: "POST", credentials: "same-origin", cache: "no-store", headers: { "X-Dash": "1", "Content-Type": "application/octet-stream" }, body: file
+    }).then(function (res) { return res.json().catch(function () { return { ok: false, error: "HTTP " + res.status }; }); })
+      .then(function (j) {
+        busy = false; el.classList.remove("busy");
+        if (j && j.ok) { toast("good", str(j.message)); return refresh(); }
+        toast("critical", str(j && j.error) || "Upload failed");
+      }, function () { busy = false; el.classList.remove("busy"); toast("critical", "Upload failed: network error"); });
+  }
+
+  /* draw charts at their real width; redraw on resize */
+  function drawAll() { charts.forEach(function (r) { try { r(); } catch (e) { if (window.console) console.error(e); } }); }
+  /* ---------- actions on "Waiting on you" items ----------
+     POST /api/action {act, action: approve|changes|pick, note?, option?}; then GET /api/data and re-render.
+     All item data goes into the DOM through textContent; media URLs must be same-origin paths. */
+  var NEED_LIVE = "Actions need the live dashboard";
+  var busy = false;
+  var lastOpener = null;
+
+  function validAct(a) {
+    a = obj(a);
+    if (a.type === "gate") return a.code && a.video && a.gate ? a : null;
+    if (a.type === "short") return a.code && a.video && isNum(a.index) ? a : null;
+    if (a.type === "post") return a.slug && a.post_id ? a : null;
+    if (a.type === "job") return typeof a.id === "string" && a.id ? a : null;
+    if (a.type === "style") return typeof a.slug === "string" && a.slug ? a : null;
+    if (a.type === "video") return a.code && a.video ? a : null;
+    return null;
+  }
+  function isTopic(a) { return a && a.type === "gate" && a.gate === "topic"; }
+  function mediaOf(r) {
+    return arr(r.media).map(obj).filter(function (m) { return localUrl(m.url) && /^(video|image|text)$/.test(m.kind); });
+  }
+  function hasDetail(r) { return Object.keys(obj(r.detail)).some(function (k) { var v = r.detail[k]; return Array.isArray(v) ? v.length : str(v) !== ""; }); }
+  function itemName(a) {
+    if (a.type === "gate") return a.video;
+    if (a.type === "short") return "Short " + (a.index + 1) + " of " + a.video;
+    return "post " + a.post_id;
+  }
+
+  function btn(label, ic, cls, onClick, extra) {
+    var b = h("button", Object.assign({ type: "button", class: "btn" + (cls ? " " + cls : ""), "data-act-btn": "1" }, extra || {}),
+      ic ? h("i", { "aria-hidden": "true" }, icon(ic)) : null, h("span", { class: "bl", text: label }));
+    b.disabled = busy;
+    b.addEventListener("click", function () { if (!busy) onClick(b); });
+    return b;
+  }
+  function setBusy(on, b, busyLabel) {
+    busy = on;
+    document.querySelectorAll("[data-act-btn]").forEach(function (el) { el.disabled = on; });
+    if (b) {
+      var lab = b.querySelector(".bl"), ic = b.querySelector("i");
+      if (on) {
+        b.dataset.label = lab.textContent; lab.textContent = busyLabel;
+        if (ic) ic.hidden = true;
+        b.insertBefore(h("span", { class: "spin", "aria-hidden": "true" }), b.firstChild);
+        b.setAttribute("aria-busy", "true");
+      } else if (b.dataset.label) {
+        lab.textContent = b.dataset.label;
+        if (ic) ic.hidden = false;
+        var sp = b.querySelector(".spin"); if (sp) sp.remove();
+        b.removeAttribute("aria-busy");
+      }
+    }
+  }
+
+  function actionBar(r) {
+    var a = validAct(r.act);
+    if (!a) return null; // read-only item, as before
+    var out = [];
+    var media = mediaOf(r);
+    var bar = h("div", { class: "acts" });
+    var label = str(r.text) || itemName(a);
+    if (isTopic(a)) {
+      var opts = arr(r.options).map(obj);
+      if (opts.length) {
+        out.push(h("div", { class: "opts", role: "list", "aria-label": "Topic options" }, opts.map(function (o, i) {
+          var n = isNum(o.n) ? o.n : i;
+          var srcs = arr(o.sources).map(safeUrl).filter(Boolean);
+          return h("div", { class: "opt", role: "listitem" },
+            h("span", { class: "n", text: "Option " + (n + 1) }),
+            h("span", { class: "tt", text: str(o.title) || "(untitled)" }),
+            o.angle ? h("span", { class: "ang", text: str(o.angle) }) : null,
+            o.why_now ? h("span", { class: "why", text: "Why now: " + str(o.why_now) }) : null,
+            srcs.length ? h("span", { class: "srcs" }, srcs.map(function (u) { return link(hostOf(u), u); })) : null,
+            h("span", { class: "sp" }),
+            btn("Pick this", "check", "primary", function (b) { openPick(r, a, o, n, b); }, { "aria-label": "Pick option " + (n + 1) + ": " + (str(o.title) || "untitled") }));
+        })));
+      } else {
+        out.push(h("div", { class: "hint", text: "No topic options in the data yet" }));
+      }
+      if (media.length || hasDetail(r)) bar.appendChild(btn("Preview", "eye", "", function (b) { openPreview(r, b); }, { "aria-label": "Preview " + label }));
+      bar.appendChild(btn("Request changes (new ideas)", "pencil", "", function (b) { openChanges(r, a, b); }, { "aria-label": "Request new topic ideas for " + a.video }));
+      add(bar, rdButtons(a, "the video " + a.video));
+    } else {
+      bar.appendChild(btn("Preview", "eye", "", function (b) { openPreview(r, b); }, { "aria-label": "Preview " + label }));
+      bar.appendChild(btn("Approve", "check", "primary", function (b) { openApprove(r, a, b); }, { "aria-label": "Approve " + label }));
+      bar.appendChild(btn("Request changes", "pencil", "", function (b) { openChanges(r, a, b); }, { "aria-label": "Request changes to " + label }));
+      add(bar, rdButtons(a, a.type === "gate" ? "the video " + a.video : label));
+    }
+    out.push(bar);
+    return out;
+  }
+  function hostOf(u) {
+    try { var x = new URL(u); var p = x.pathname.length > 24 ? x.pathname.slice(0, 22) + "…" : x.pathname; return x.hostname.replace(/^www\./, "") + (p === "/" ? "" : p); }
+    catch (e) { return u; }
+  }
+
+  /* ---- sheet (one <dialog>, reused for preview / confirm / changes) ---- */
+  var sheet = h("dialog", { class: "sheet", "aria-labelledby": "sheet-title" });
+  var sheetTitle = h("h2", { id: "sheet-title" });
+  var sheetClose = h("button", { type: "button", class: "x", "aria-label": "Close" }, icon("x"));
+  var sheetBody = h("div", { class: "sheet-body" });
+  var sheetFoot = h("div", { class: "sheet-foot" });
+  sheet.appendChild(h("div", { class: "sheet-head" }, sheetTitle, sheetClose));
+  sheet.appendChild(sheetBody); sheet.appendChild(sheetFoot);
+  document.body.appendChild(sheet);
+  var toasts = h("div", { class: "toasts", role: "status", "aria-live": "polite" });
+  document.body.appendChild(toasts);
+
+  sheetClose.addEventListener("click", function () { closeSheet(); });
+  sheet.addEventListener("cancel", function (e) { e.preventDefault(); closeSheet(); }); // Esc
+  sheet.addEventListener("click", function (e) { if (e.target === sheet && !busy) closeSheet(); }); // backdrop
+  sheet.addEventListener("keydown", function (e) { // keep Tab inside the sheet
+    if (e.key !== "Tab") return;
+    var f = Array.prototype.filter.call(sheet.querySelectorAll("button, a[href], textarea, video[controls], [tabindex]:not([tabindex='-1'])"),
+      function (el) { return !el.disabled && el.offsetParent !== null; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { last.focus(); e.preventDefault(); }
+    else if (!e.shiftKey && document.activeElement === last) { first.focus(); e.preventDefault(); }
+  });
+  sheet.addEventListener("close", function () { stopMedia(); });
+
+  function openSheet(title, opener, narrow) {
+    if (sheet.open) closeSheet(true);
+    lastOpener = opener || document.activeElement;
+    stopMedia();
+    sheetTitle.textContent = title;
+    sheetBody.textContent = ""; sheetFoot.textContent = "";
+    sheet.classList.toggle("narrow", !!narrow);
+    if (typeof sheet.showModal === "function") sheet.showModal(); else sheet.setAttribute("open", "");
+    sheet.appendChild(toasts); // the modal puts the page under a backdrop; keep toasts above it
+    sheetBody.scrollTop = 0;
+  }
+  function closeSheet(silent) {
+    if (busy && !silent) return; // never abandon a request in flight
+    stopMedia();
+    if (sheet.open) { if (typeof sheet.close === "function") sheet.close(); else sheet.removeAttribute("open"); }
+    document.body.appendChild(toasts);
+    if (silent) return;
+    var back = lastOpener && document.body.contains(lastOpener) ? lastOpener : null;
+    if (!back && lastOpener && lastOpener.dataset && lastOpener.dataset.key) back = document.querySelector('[data-key="' + cssEsc(lastOpener.dataset.key) + '"]');
+    if (!back && lastOpener && lastOpener.dataset && lastOpener.dataset.home) back = document.querySelector("#" + lastOpener.dataset.home + " h2");
+    if (!back) back = document.querySelector("#waiting h2");
+    lastOpener = null;
+    if (back) back.focus();
+  }
+  function stopMedia() {
+    sheet.querySelectorAll("video").forEach(function (v) { try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) { /* ignore */ } });
+  }
+
+  function toast(level, text) {
+    var t = h("div", { class: "toast " + level },
+      chip(level, level === "good" ? "check" : "x", level === "good" ? "Done" : "Failed"),
+      h("span", { class: "tx", text: text }));
+    var x = h("button", { type: "button", class: "x", "aria-label": "Dismiss" }, icon("x"));
+    x.addEventListener("click", function () { t.remove(); });
+    t.appendChild(x);
+    toasts.appendChild(t);
+    setTimeout(function () { t.remove(); }, level === "good" ? 6000 : 12000);
+  }
+
+  /* ---- preview ---- */
+  function detailList(r, a) {
+    var d = obj(r.detail);
+    var rows = a && a.type === "post"
+      ? [["kind", "Kind"], ["caption", "Caption"], ["targets", "Targets"]]
+      : [["hook", "Hook"], ["description", "Description"], ["ig_caption", "Instagram caption"], ["schedule_ist", "Schedule (IST)"], ["platforms", "Platforms"], ["sources", "Sources"]];
+    Object.keys(d).forEach(function (k) { if (!rows.some(function (x) { return x[0] === k; })) rows.push([k, k.replace(/_/g, " ")]); });
+    var dl = h("dl", { class: "detail" }), n = 0;
+    rows.forEach(function (x) {
+      var v = d[x[0]];
+      if (v === null || v === undefined || v === "" || (Array.isArray(v) && !v.length)) return;
+      var dd;
+      if (x[0] === "sources") dd = h("dd", null, arr(v).concat(Array.isArray(v) ? [] : [v]).map(function (u) { return link(str(u), u); }));
+      else if (Array.isArray(v)) dd = h("dd", { text: v.map(str).join(", ") });
+      else if (typeof v === "object") dd = h("dd", { text: JSON.stringify(v) });
+      else dd = h("dd", { text: str(v) });
+      dl.appendChild(h("dt", { text: x[1] })); dl.appendChild(dd); n++;
+    });
+    return n ? dl : null;
+  }
+  function mediaPanel(m) {
+    var p = h("div", { class: "media-panel" }), url = localUrl(m.url);
+    if (m.kind === "video") {
+      var v = h("video", { controls: "", playsinline: "", preload: "metadata", src: url, "aria-label": str(m.label) || "video" });
+      v.addEventListener("error", function () {
+        if (!v.getAttribute("src")) return; // we cleared it on close
+        p.insertBefore(h("div", { class: "media-note", text: location.protocol === "file:" ? "Video previews need the live dashboard." : "This video could not be played in the page. Try opening it in a new tab." }), v.nextSibling);
+      });
+      p.appendChild(v);
+      p.appendChild(h("a", { class: "open", href: url, target: "_blank", rel: "noopener", text: "Open " + (str(m.label) || "video") + " in a new tab" }));
+    } else if (m.kind === "image") {
+      var img = h("img", { src: url, alt: str(m.label) || "image", loading: "lazy" });
+      img.addEventListener("error", function () { p.textContent = ""; p.appendChild(h("div", { class: "media-note", text: "Could not load " + (str(m.label) || "image") + "." })); });
+      p.appendChild(img);
+    } else {
+      var pre = h("pre", { tabindex: "0", "aria-label": str(m.label) || "text" });
+      pre.textContent = "Loading " + (str(m.label) || "file") + "…";
+      p.appendChild(pre);
+      if (location.protocol === "file:") pre.textContent = "Text previews need the live dashboard.";
+      else fetch(url, { credentials: "same-origin", cache: "no-store" }).then(function (res) {
+        return res.text().then(function (txt) { if (!res.ok) throw new Error("HTTP " + res.status + (txt && txt.length < 200 ? ": " + txt : "")); return txt; });
+      }).then(function (txt) { pre.textContent = txt || "(empty file)"; },
+        function (err) { pre.textContent = "Could not load " + (str(m.label) || "file") + ": " + (err && err.message ? err.message : "network error"); });
+    }
+    return p;
+  }
+  function openPreview(r, opener) {
+    var a = validAct(r.act), media = mediaOf(r);
+    openSheet(postText(r.text) || (a ? itemName(a) : "Preview"), opener);
+    add(sheetBody, detailList(r, a));
+    if (!media.length) sheetBody.appendChild(h("div", { class: "media-note", text: "No preview files for this item" }));
+    else if (media.length === 1) sheetBody.appendChild(mediaPanel(media[0]));
+    else {
+      var tabs = h("div", { class: "tabs", role: "tablist", "aria-label": "Files" });
+      var holder = h("div", { role: "tabpanel" });
+      var btns = media.map(function (m, i) {
+        var b = h("button", { type: "button", role: "tab", id: "mt-" + i, "aria-selected": "false", tabindex: "-1", text: str(m.label) || m.kind });
+        b.addEventListener("click", function () { select(i); });
+        b.addEventListener("keydown", function (e) {
+          var j = e.key === "ArrowRight" ? (i + 1) % media.length : e.key === "ArrowLeft" ? (i - 1 + media.length) % media.length : -1;
+          if (j >= 0) { select(j); btns[j].focus(); e.preventDefault(); }
+        });
+        tabs.appendChild(b);
+        return b;
+      });
+      function select(i) {
+        stopMedia();
+        btns.forEach(function (b, j) { b.setAttribute("aria-selected", i === j ? "true" : "false"); b.tabIndex = i === j ? 0 : -1; });
+        holder.setAttribute("aria-labelledby", "mt-" + i);
+        holder.textContent = ""; holder.appendChild(mediaPanel(media[i]));
+      }
+      sheetBody.appendChild(tabs); sheetBody.appendChild(holder);
+      select(0);
+    }
+    if (a) { // act straight from the preview
+      if (!isTopic(a)) sheetFoot.appendChild(btn("Approve", "check", "primary", function (b) { openApprove(r, a, opener || b); }));
+      sheetFoot.appendChild(btn(isTopic(a) ? "Request changes (new ideas)" : "Request changes", "pencil", "", function (b) { openChanges(r, a, opener || b); }));
+      sheetFoot.appendChild(btn("Reject", "ban", "danger-quiet", function () { openRD(a, a.type === "gate" ? "the video " + a.video : str(r.text) || itemName(a), opener); }));
+    }
+    sheetClose.focus();
+  }
+
+  /* ---- reject (one sheet for every item type) ----
+     Reject removes the item and deletes its files for good (pipeline/rejects.py); the server refuses published items. */
+  var RJ_TEXT = {
+    gate: "The whole video is deleted: script, renders, audio and Shorts. This can't be undone.",
+    video: "The whole video is deleted: script, renders, audio and Shorts. This can't be undone.",
+    short: "The Short and its video files are deleted. This can't be undone.",
+    post: "The post is removed from the social queue and its media files are deleted. This can't be undone.",
+    style: "The sample and its files are deleted, any queued render is cancelled, and the style leaves the list."
+  };
+  function rdButtons(a, label) {
+    return [btn("Reject", "ban", "danger-quiet", function (b) { openRD(a, label, b); }, { "aria-label": "Reject and delete " + label })];
+  }
+  function openRD(a, label, opener) {
+    openSheet("Reject", opener, true);
+    sheetBody.appendChild(h("p", { class: "lead", text: "Reject " + label + "?" }));
+    sheetBody.appendChild(h("p", { class: "sub", text: RJ_TEXT[a.type] || "It is removed and its files are deleted. This can't be undone." }));
+    var ta = h("textarea", { id: "rd-note", maxlength: "4000", placeholder: "Optional: why (kept in rejected.jsonl so it isn't proposed again)" });
+    sheetBody.appendChild(h("label", { class: "fl", for: "rd-note", text: "Reason (optional)" }));
+    sheetBody.appendChild(ta);
+    var keep = btn("Keep it", "", "", function () { closeSheet(); });
+    var go = btn("Reject and delete", "ban", "danger", function (b) {
+      send({ act: a, action: "reject", note: ta.value.trim() }, b, "Deleting…", function () { return refresh().then(function () { return pollNow(true); }); });
+    });
+    sheetFoot.appendChild(keep); sheetFoot.appendChild(go);
+    keep.focus();
+  }
+
+  /* ---- approve / pick / changes ---- */
+  function confirmText(r, a) {
+    if (a.type === "gate" && a.gate === "final") return ["Approve the final of " + a.video + " for upload?", "Approving the final gate allows the video to be uploaded."];
+    if (a.type === "gate") return ["Approve the " + a.gate + " of " + a.video + "?", "The pipeline moves on to the next stage."];
+    if (a.type === "short") {
+      var s = obj(r.detail).schedule_ist;
+      return ["Approve " + itemName(a) + "?", s ? "Scheduled for " + str(s) + " IST." : "It joins the publishing queue."];
+    }
+    var tg = obj(r.detail).targets;
+    return ["Approve " + itemName(a) + "?", tg ? "Targets: " + (Array.isArray(tg) ? tg.map(str).join(", ") : str(tg)) + "." : "It joins the publishing queue."];
+  }
+  function openApprove(r, a, opener) {
+    var c = confirmText(r, a);
+    openSheet("Approve", opener, true);
+    sheetBody.appendChild(h("p", { class: "lead", text: c[0] }));
+    if (r.text) sheetBody.appendChild(h("p", { class: "sub", text: str(r.text) }));
+    sheetBody.appendChild(h("p", { class: "sub", text: c[1] }));
+    var nx = null;
+    if (a.type === "gate" && a.gate !== "final") {
+      nx = h("input", { type: "checkbox", id: "ap-next", checked: "" });
+      sheetBody.appendChild(h("label", { class: "fl chk", for: "ap-next" }, nx,
+        h("span", { text: " Start the next step now (" + ({ topic: "write the script", script: "build the draft", draft: "full render" }[a.gate] || "next stage") + ") instead of waiting for the nightly run" })));
+    }
+    var cancel = btn("Cancel", "", "", function () { closeSheet(); });
+    var go = btn(a.type === "gate" && a.gate === "final" ? "Approve for upload" : "Approve", "check", "primary", function (b) {
+      send({ act: nx ? Object.assign({}, a, { start_next: nx.checked }) : a, action: "approve" }, b, "Approving…");
+    });
+    sheetFoot.appendChild(cancel); sheetFoot.appendChild(go);
+    go.focus();
+  }
+  function openPick(r, a, o, n, opener) {
+    openSheet("Pick a topic", opener, true);
+    sheetBody.appendChild(h("p", { class: "lead", text: "Pick option " + (n + 1) + " for " + a.video + "?" }));
+    sheetBody.appendChild(h("p", { class: "sub", text: str(o.title) || "(untitled)" }));
+    if (o.angle) sheetBody.appendChild(h("p", { class: "sub", text: str(o.angle) }));
+    sheetFoot.appendChild(btn("Cancel", "", "", function () { closeSheet(); }));
+    var go = btn("Pick this topic", "check", "primary", function (b) { send({ act: a, action: "pick", option: n }, b, "Sending…"); });
+    sheetFoot.appendChild(go);
+    go.focus();
+  }
+  function openChanges(r, a, opener) {
+    var topic = isTopic(a);
+    openSheet(topic ? "Request new topic ideas" : "Request changes", opener, true);
+    if (r.text) sheetBody.appendChild(h("p", { class: "sub", text: str(r.text) }));
+    var ta = h("textarea", { id: "chg-note", required: "", minlength: "3", maxlength: "4000", "aria-describedby": "chg-err",
+      placeholder: topic ? "e.g. More recent events, less war history" : "What should change?" });
+    var err = h("div", { id: "chg-err", class: "field-err", hidden: "" });
+    sheetBody.appendChild(h("label", { class: "fl", for: "chg-note", text: topic ? "What kind of ideas do you want instead?" : "What should change?" }));
+    sheetBody.appendChild(ta); sheetBody.appendChild(err);
+    var fx = null;
+    if (a.type === "gate" && !topic) {
+      fx = h("input", { type: "checkbox", id: "chg-fix", checked: "" });
+      sheetBody.appendChild(h("label", { class: "fl chk", for: "chg-fix" }, fx, h("span", { text: " Start a fix job now instead of waiting for the nightly run" })));
+    }
+    if (topic) sheetBody.appendChild(h("p", { class: "sub", text: "A job writes 3 new topic options right away." }));
+    ta.addEventListener("input", function () { if (ta.value.trim().length >= 3) { ta.removeAttribute("aria-invalid"); err.hidden = true; } });
+    sheetFoot.appendChild(btn("Cancel", "", "", function () { closeSheet(); }));
+    sheetFoot.appendChild(btn("Send request", "send", "primary", function (b) {
+      var note = ta.value.trim();
+      if (note.length < 3) {
+        ta.setAttribute("aria-invalid", "true");
+        err.textContent = ""; err.appendChild(chip("critical", "alert", "Write at least 3 characters")); err.hidden = false;
+        ta.focus(); return;
+      }
+      send({ act: fx ? Object.assign({}, a, { fix_now: fx.checked }) : a, action: "changes", note: note }, b, "Sending…");
+    }));
+    ta.focus();
+  }
+
+  function postAction(payload) {
+    if (location.protocol === "file:" || !window.fetch) return Promise.reject(new Error(NEED_LIVE));
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 90000) : null;
+    return fetch("/api/action", {
+      method: "POST", credentials: "same-origin", cache: "no-store", signal: ctl ? ctl.signal : undefined,
+      headers: { "Content-Type": "application/json", "X-Dash": "1" }, body: JSON.stringify(payload)
+    }).then(function (res) {
+      clearTimeout(timer);
+      return res.text().then(function (txt) {
+        var j = null; try { j = JSON.parse(txt); } catch (e) { /* not JSON */ }
+        if (res.ok && j && j.ok === true) return j;
+        if (j && (j.error || j.message)) throw new Error(str(j.error || j.message));
+        if (res.status === 404 || res.status === 405 || res.status === 501) throw new Error(NEED_LIVE);
+        if (res.status === 401) throw new Error("Not signed in (HTTP 401). Reload the page and sign in.");
+        throw new Error("Server returned HTTP " + res.status);
+      });
+    }, function (e) {
+      clearTimeout(timer);
+      throw new Error(e && e.name === "AbortError" ? "No answer after 90 s. Check the item before trying again." : NEED_LIVE);
+    });
+  }
+  function send(payload, b, busyLabel, after) {
+    if (busy) return;
+    setBusy(true, b, busyLabel);
+    postAction(payload).then(function (j) {
+      setBusy(false, b);
+      closeSheet(true);
+      toast("good", str(j.message) || "Sent.");
+      return after ? after() : refresh();
+    }, function (e) {
+      setBusy(false, b);
+      toast("critical", e.message || "Something went wrong.");
+    });
+  }
+  function refresh() {
+    var y = window.scrollY;
+    return fetch("/api/data", { credentials: "same-origin", cache: "no-store" }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }).then(function (data) {
+      renderAll(data);
+      window.scrollTo(0, y);
+      var hd = document.querySelector("#waiting h2"); if (hd) hd.focus({ preventScroll: true });
+    }).catch(function () { location.reload(); });
+  }
+  /* ---------- render queue: "Rendering now", "Queue", "Recent jobs", "Pipeline" board ----------
+     Data: DATA.render (may be missing or null). Live: GET /api/render every 10 s while the tab is visible;
+     only these four sections are repainted, and only when their part of the data changed.
+     Actions: POST /api/action {act: {type: "job", id}, action: "cancel" | "front" | "hold" | "release" | "retry"};
+     full logs: GET /api/joblog?id=. The Queue page (#queue) shows everything; Overview shows a compact copy.
+     The header pill (every page) summarises the queue and links to #queue. */
+  var RZ = null;              // section bodies of the current page build
+  var openLogs = {};          // job key -> log <details> is open (survives repaints)
+  var lastRender = null;      // last render block painted
+  var POLL_MS = 10000;
+  var canPoll = /^https?:$/.test(location.protocol) && !!window.fetch;
+  var poll = { timer: null, fails: 0, paused: false, stopped: false, inFlight: false, last: null };
+
+  function cssEsc(x) { return window.CSS && CSS.escape ? CSS.escape(x) : String(x).replace(/["\\]/g, "\\$&"); }
+  function fmtDur(sec) {
+    if (!isNum(sec)) return "—";
+    sec = Math.max(0, sec);
+    if (sec < 60) return Math.floor(sec) + " s";
+    var m = Math.floor(sec / 60);
+    if (m < 60) return m + " min";
+    var hh = Math.floor(m / 60), mm = m % 60;
+    return hh + " h" + (mm ? " " + mm + " min" : "");
+  }
+  function fmtLeft(sec) { // rounded up, "about 48 min left"
+    if (!isNum(sec)) return null;
+    if (sec < 60) return "under a minute left";
+    var m = Math.round(sec / 60);
+    return "about " + (m < 60 ? m + " min" : fmtDur(m * 60)) + " left";
+  }
+  function lowerFirst(t) { t = str(t); return /^[A-Z][a-z]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t; }
+  function chName(slug) {
+    var c = arr(D && D.channels).map(obj).filter(function (x) { return x.slug === slug; })[0];
+    return c && c.name ? str(c.name) : str(slug) || "?";
+  }
+  function chTag(j) { return chMark(j.channel, chName(j.channel)); }
+  function jobTitle(j) {
+    var t = str(j.title);
+    // ops task titles "Fallen Crowns: shorts-batch" -> "Shorts batch" (the channel mark carries the channel)
+    var m = /^(.+?):\s*([a-z0-9][a-z0-9-]*)$/.exec(t);
+    if (m && m[1] === chName(j.channel)) return humanize(m[2]);
+    // "Fallen Crowns mongol-empire draft" -> "Mongol-empire draft": the channel tag already names the channel
+    var cn = chName(j.channel);
+    if (cn && t.length > cn.length + 1 && t.slice(0, cn.length + 1).toLowerCase() === cn.toLowerCase() + " ")
+      t = t.charAt(cn.length + 1).toUpperCase() + t.slice(cn.length + 2);
+    return t || [str(j.kind), vidLabel(j.video)].filter(Boolean).join(" of ") || "(untitled job)";
+  }
+  function levelChip(lv, label) {
+    var text = str(label) || (isNum(lv) ? "level " + lv : "");
+    if (!text) return null;
+    if (lv === 0) return chip("serious", "alert", text, "Priority 0: release-blocking");
+    return h("span", { title: isNum(lv) ? "Priority " + lv : null, text: text });
+  }
+  function tick(base, pre, suf) { // text that counts up each second between polls
+    if (!isNum(base)) return h("span", { text: pre + "—" + suf });
+    var el = h("span", { class: "tick num", "data-base": String(base), "data-t0": String(Date.now()), "data-pre": pre, "data-suf": suf });
+    el.textContent = pre + fmtDur(base) + suf;
+    return el;
+  }
+  setInterval(function () {
+    var now = Date.now();
+    document.querySelectorAll(".tick").forEach(function (el) {
+      var b = +el.dataset.base, t0 = +el.dataset.t0, pre = el.dataset.pre || "", suf = el.dataset.suf || "";
+      var txt = pre + fmtDur(b + (now - t0) / 1000) + suf;
+      if (el.textContent !== txt) el.textContent = txt;
+    });
+  }, 1000);
+  function alertLine(level, icon, label, text) {
+    return h("div", { class: "alert-line " + level, role: level === "critical" ? "alert" : null }, chip(level, icon, label), h("span", { text: text }));
+  }
+
+  function buildRenderZone(full) {
+    var note = h("span", { class: "live-note", "aria-live": "polite" });
+    var qCount = h("span", { class: "count", text: "0" }), hCount = h("span", { class: "count", text: "0" });
+    var secNow = card("Rendering now", { wide: true, id: "render-now", extra: note });
+    var secQ = card(full ? "Up next" : "Queue", { id: "render-queue", wide: !!full, extra: qCount });
+    var secH = card("Held", { id: "render-held", wide: !!full, extra: hCount });
+    var secR = card("Recent jobs", { id: "render-recent", wide: !!full });
+    var secB = card("Pipeline", { wide: true, id: "render-board" });
+    var secs = full ? [secNow, secQ, secH, secR] : [secNow, secQ, secR, secB];
+    secs.forEach(function (s0) { s0.querySelector("h2").setAttribute("tabindex", "-1"); });
+    RZ = { full: !!full, zone: h("div", { class: "grid rz" + (full ? " full" : ""), hidden: "" }, secs), note: note, qCount: qCount, hCount: hCount,
+      secB: secB, secH: secH, now: h("div"), queue: h("div"), held: h("div"), recent: h("div"), board: h("div"), keys: {} };
+    secNow.appendChild(RZ.now); secQ.appendChild(RZ.queue); secH.appendChild(RZ.held); secR.appendChild(RZ.recent); secB.appendChild(RZ.board);
+    if (full) {
+      secQ.appendChild(h("div", { class: "hint", style: "margin-top:8px", text: "Run order: moved-to-front jobs, then priority (release, gate work, Shorts, research), channels taking turns, then arrival. One job runs at a time. Start times are estimates from past runs of the same kind." }));
+      secH.appendChild(h("div", { class: "hint", style: "margin-top:8px", text: "Held jobs keep their settings but never start until you release them." }));
+    } else {
+      secB.appendChild(h("div", { class: "hint", style: "margin-top:8px", text: "Each long video and Shorts batch sits in the column of its current stage" }));
+      secR.appendChild(h("a", { href: "#queue", class: "more-link", text: "Open the full queue: held jobs, logs, retry" }));
+    }
+    updateNote();
+    return RZ.zone;
+  }
+
+  function repaint(name, key, build, force) {
+    var body = RZ[name];
+    if (!force && RZ.keys[name] === key) return false;
+    RZ.keys[name] = key;
+    var ae = document.activeElement, fk = ae && body.contains(ae) && ae.dataset ? ae.dataset.key || "" : null;
+    var y = window.scrollY;
+    body.textContent = "";
+    add(body, build());
+    if (fk !== null) { // keep keyboard focus where it was (or on the section heading if that control is gone)
+      var el = fk ? body.querySelector('[data-key="' + cssEsc(fk) + '"]') : null;
+      if (!el) el = body.parentNode.querySelector("h2");
+      if (el) el.focus({ preventScroll: true });
+      window.scrollTo(window.scrollX, y);
+    }
+    return true;
+  }
+
+  var QPILL = null, NAVQ = null;
+  function paintPill(R) {
+    R = R && typeof R === "object" && !Array.isArray(R) ? R : null;
+    var q = arr(R && R.queue).length, hd = arr(R && R.held).length, now = arr(R && R.now).map(obj), w = obj(R && R.worker);
+    if (NAVQ) { NAVQ.hidden = !(q + hd + now.length); NAVQ.textContent = String(now.length + q); NAVQ.title = now.length + " running, " + q + " queued, " + hd + " held"; }
+    if (!QPILL) return;
+    QPILL.textContent = "";
+    if (!R) { QPILL.hidden = true; return; }
+    QPILL.hidden = false;
+    var lvl = w.alive === false ? "down" : now.length ? "busy" : "idle";
+    QPILL.className = "qpill " + lvl;
+    // short facts first, the long job title last: the pill ellipsizes from the end
+    var bits = [], tail = null;
+    if (w.alive === false) bits.push("Render worker down");
+    else if (now.length) {
+      var j = now[0], jp = progOf(j);
+      bits.push("Rendering" + (jp ? " " + jp.pct + "%" : ""));
+      tail = chName(j.channel) + ", " + jobTitle(j);
+    } else bits.push("Idle");
+    bits.push(q ? q + " queued" : "queue empty");
+    if (hd) bits.push(hd + " held");
+    if (tail) bits.push(tail);
+    QPILL.appendChild(h("span", { class: "dot", "aria-hidden": "true" }));
+    QPILL.appendChild(h("span", { text: bits.join(" · ") }));
+    QPILL.setAttribute("aria-label", "Render queue: " + bits.join(", ") + ". Open the queue page.");
+  }
+  function paintRender(R, force) {
+    paintPill(R);
+    if (!RZ) { lastRender = R && typeof R === "object" && !Array.isArray(R) ? R : lastRender; return; }
+    R = R && typeof R === "object" && !Array.isArray(R) ? R : null;
+    lastRender = R;
+    var oldPipe = document.getElementById("pipeline-gates");
+    if (!R) { RZ.zone.hidden = true; if (oldPipe) oldPipe.hidden = false; return; }
+    RZ.zone.hidden = false;
+    var q = arr(R.queue).map(obj).slice().sort(function (a, b) { return (isNum(a.pos) ? a.pos : 1e9) - (isNum(b.pos) ? b.pos : 1e9); });
+    var board = obj(R.board), hasBoard = arr(board.columns).length > 0;
+    RZ.secB.hidden = !hasBoard;
+    if (oldPipe) oldPipe.hidden = hasBoard;
+    RZ.qCount.textContent = String(q.length);
+    RZ.qCount.setAttribute("aria-label", q.length + (q.length === 1 ? " job queued" : " jobs queued"));
+    repaint("now", JSON.stringify([R.now, R.worker, R.blocked_by, q[0] || null]), function () { return nowBody(R, q); }, force);
+    var hl = arr(R.held).map(obj);
+    RZ.hCount.textContent = String(hl.length);
+    RZ.secH.hidden = !RZ.full;
+    repaint("queue", JSON.stringify([q, RZ.full ? null : hl]), function () {
+      var qb = queueBody(q, arr(R.now).length > 0);
+      return RZ.full ? qb : [qb, heldLine(hl)];
+    }, force);
+    repaint("held", JSON.stringify(hl), function () { return heldBody(hl); }, force);
+    repaint("recent", JSON.stringify([R.recent, recentFilter, recentAll]), function () { return recentBody(arr(R.recent).map(obj)); }, force);
+    if (hasBoard) repaint("board", JSON.stringify(board), function () { return boardBody(board); }, force);
+  }
+
+  function nowBody(R, q) {
+    var out = [], w = obj(R.worker), now = arr(R.now).map(obj);
+    if (w.alive === false) out.push(alertLine("critical", "x", "Render worker is down",
+      (w.checked ? "Last checked " + fmtWhen(w.checked) + ". " : "") + "Queued jobs will not start until it is running again."));
+    var bl = R.blocked_by && typeof R.blocked_by === "object" ? R.blocked_by : null;
+    if (bl && R.orphan) out.push(alertLine("warning", "alert", "Waiting for a job from before a worker restart",
+      str(bl.cmd) + (isNum(bl.pid) ? " (pid " + bl.pid + ")" : "") + " still runs. Nothing else starts until it ends, so renders never overlap."));
+    else if (bl) out.push(alertLine("warning", "alert", "Render lock held",
+      "An outside process holds the render lock: " + (str(bl.cmd) || "unknown command") + (isNum(bl.pid) ? " (pid " + bl.pid + ")" : "") + ". Queued jobs wait until it ends."));
+    if (!now.length) {
+      var nx = q[0];
+      out.push(h("div", { class: "idle" }, h("span", { class: "big", text: "Idle, nothing rendering" }),
+        nx ? h("span", { class: "secondary" }, h("span", { text: "Next up" }), chTag(nx), h("span", { text: jobTitle(nx) })) : h("span", { class: "secondary", text: "The queue is empty" })));
+      return out;
+    }
+    out.push(h("div", { class: "strip", role: "list", "aria-label": "Running jobs" }, now.map(jobCard)));
+    return out;
+  }
+
+  // done = finished steps (chunks, chapters), frac = how far the current step is (frames, from renderq.watch)
+  function progOf(j) {
+    if (!isNum(j.done) || !isNum(j.total) || j.total <= 0) return null;
+    var f = isNum(j.frac) && j.done < j.total ? Math.min(1, Math.max(0, j.frac)) : 0;
+    var x = Math.min(1, Math.max(0, (j.done + f) / j.total));
+    return { x: x, pct: Math.floor(x * 100), frac: f };
+  }
+  function jobCard(j, i) {
+    var key = j.id ? str(j.id) : "ext-" + i + "-" + jobTitle(j);
+    var title = jobTitle(j);
+    var P = progOf(j), known = !!P;
+    var pct = known ? P.pct : null;
+    var unit = str(j.unit) || "steps";
+    var sub = known && str(j.sub) ? str(j.sub) : "";
+    var label = known ? j.done + " of " + j.total + " " + unit + " done" + (sub ? ", current " + unit.replace(/s$/, "") + " " + sub : "") : "";
+    var track = h("div", { class: "track" + (known ? "" : " unknown"), role: "progressbar", "aria-label": "Progress of " + title,
+      "aria-valuemin": "0", "aria-valuemax": known ? "100" : null, "aria-valuenow": known ? String(pct) : null,
+      "aria-valuetext": known ? label : "progress not reported" });
+    if (known) track.appendChild(h("span", { style: "width:" + (P.x > 0 ? Math.max(1, P.x * 100) : 0).toFixed(2) + "%" }));
+    var left = fmtLeft(j.eta_s);
+    var a = j.external ? null : validAct(j.act);
+    var log = arr(j.log_tail).map(str);
+    var det = null;
+    if (log.length) {
+      det = h("details", { class: "log" }, h("summary", { "data-key": "log-" + key, text: "Last " + log.length + (log.length === 1 ? " log line" : " log lines") }),
+        h("pre", { tabindex: "0", "aria-label": "Last log lines of " + title, text: log.join("\n") }));
+      if (openLogs[key]) det.open = true;
+      det.addEventListener("toggle", function () { if (det.open) openLogs[key] = true; else delete openLogs[key]; });
+    }
+    var stage = str(j.stage);
+    return h("article", { class: "srow", role: "listitem", "aria-label": title },
+      h("div", { class: "who" }, h("span", { class: "onair", role: "img", "aria-label": "rendering, live" }), chTag(j)),
+      h("div", { class: "what" },
+        h("div", { class: "ttl", text: title }),
+        h("div", { class: "sub" }, stage ? h("span", { text: "Now: " + stage }) : null,
+          j.external ? null : levelChip(j.level, j.level_label),
+          j.started ? h("span", { text: "started " + (timePart(j.started) || fmtWhen(j.started)) }) : null)),
+      h("div", { class: "prog" }, track,
+        h("div", { class: "pl" }, known ? [h("span", { class: "v", text: j.done + " of " + j.total + " " + unit }), " · " + pct + "%",
+          sub ? h("span", { class: "muted", text: " · " + sub }) : null] : "Progress not reported")),
+      h("div", { class: "time" }, tick(j.elapsed_s, "", " elapsed"), left ? h("span", { text: left }) : null),
+      h("div", { class: "act" }, j.external ? qs("", "out", "outside the queue")
+        : a ? [btn("Log", "eye", "", function (b) { openLog(j, b); }, { "aria-label": "Full log of " + title, "data-key": "flog-" + a.id, "data-home": "render-now" }),
+          btn("Cancel", "x", "", function (b) { openJobConfirm(j, a, "cancel", true, b); },
+          { "aria-label": "Cancel " + title, "data-key": "cancel-" + a.id, "data-home": "render-now" })] : null),
+      det);
+  }
+
+  // Filler jobs (level 4, tools/filler.py: idle-time samples) fold into one collapsed line, so real work stays visible;
+  // each list scrolls inside a fixed height (.qscroll) instead of stretching the page.
+  var fillerOpen = false;
+  function queueBody(q, running) {
+    if (!q.length) return empty("Queue empty");
+    var work = q.filter(function (j) { return j.level !== 4; }), filler = q.filter(function (j) { return j.level === 4; });
+    var out = [];
+    if (work.length) out.push(queueRows(work, running, "Queued jobs in run order"));
+    else out.push(h("div", { class: "secondary", text: "No real work queued; only idle-time filler." }));
+    if (filler.length) {
+      var det = h("details", { class: "filler" },
+        h("summary", { text: filler.length + " filler job" + (filler.length === 1 ? "" : "s") + " (sample Shorts and style previews, run only when nothing else is queued)" }),
+        queueRows(filler, running, "Filler jobs"));
+      if (fillerOpen) det.open = true;
+      det.addEventListener("toggle", function () { fillerOpen = det.open; });
+      out.push(det);
+    }
+    return out;
+  }
+  function queueRows(q, running, label) {
+    return h("div", { class: "qscroll", role: "list", "aria-label": label, tabindex: "0" }, q.map(function (j) {
+      var a = validAct(j.act), title = jobTitle(j);
+      var acts = null;
+      if (a) {
+        acts = h("div", { class: "acts" },
+          j.pos !== 1 ? btn("Move to front", "front", "", function (b) { openJobConfirm(j, a, "front", running, b); },
+            { "aria-label": "Move " + title + " to the front", "data-key": "front-" + a.id, "data-home": "render-queue" }) : null,
+          btn("Hold", "pause", "", function (b) { quickJob(j, a, "hold", b, "Holding…"); },
+            { "aria-label": "Hold " + title + " (it will not start until released)", "data-key": "hold-" + a.id, "data-home": "render-queue" }),
+          btn("Cancel", "x", "", function (b) { openJobConfirm(j, a, "cancel", false, b); },
+            { "aria-label": "Cancel " + title, "data-key": "qcancel-" + a.id, "data-home": "render-queue" }));
+      }
+      var when = isNum(j.starts_in_s) ? (j.starts_in_s < 60 && !running ? "starts now" : "starts in ~" + fmtDur(j.starts_in_s))
+        : j.pos > 1 ? "starts after #" + (j.pos - 1) : running ? "starts after the current job" : "starts next";
+      var takes = isNum(j.typical_s) ? "takes ~" + fmtDur(j.typical_s) : null;
+      return h("div", { class: "qrow", role: "listitem" },
+        h("span", { class: "pos", "aria-label": "Position " + (isNum(j.pos) ? j.pos : "?"), text: isNum(j.pos) ? String(j.pos) : "·" }),
+        h("div", { class: "main" },
+          h("div", { class: "line" }, chTag(j), h("span", { text: title })),
+          h("div", { class: "meta" }, levelChip(j.level, j.level_label), j.front ? qs("info", "front", "moved to front") : null,
+            h("span", { class: "eta", text: when }), takes ? h("span", { text: takes }) : null,
+            tick(j.waiting_s, "waiting ", ""), j.expires_at ? h("span", { text: "expires " + fmtWhen(j.expires_at) }) : null),
+          acts));
+    }));
+  }
+
+  function heldBody(hl) {
+    if (!hl.length) return empty("No held jobs");
+    return h("div", { role: "list", "aria-label": "Held jobs" }, hl.map(function (j) {
+      var a = validAct(j.act), title = jobTitle(j);
+      return h("div", { class: "qrow held", role: "listitem" },
+        h("span", { class: "pos", "aria-hidden": "true" }, icon("pause")),
+        h("div", { class: "main" },
+          h("div", { class: "line" }, chTag(j), h("span", { text: title })),
+          h("div", { class: "meta" }, levelChip(j.level, j.level_label), isNum(j.typical_s) ? h("span", { text: "takes ~" + fmtDur(j.typical_s) }) : null,
+            h("span", { text: j.held_at ? "held " + fmtWhen(j.held_at) : "queued " + fmtWhen(j.queued_at) })),
+          a ? h("div", { class: "acts" },
+            btn("Release", "play", "", function (b) { quickJob(j, a, "release", b, "Releasing…"); },
+              { "aria-label": "Release " + title + " into the queue", "data-key": "rel-" + a.id, "data-home": "render-held" }),
+            btn("Remove", "x", "quiet", function (b) { openJobConfirm(j, a, "cancel", false, b); },
+              { "aria-label": "Remove " + title, "data-key": "hcancel-" + a.id, "data-home": "render-held" })) : null));
+    }));
+  }
+
+  // overview: held jobs as one line under the queue; release and remove live on the queue page
+  function heldLine(hl) {
+    if (!hl.length) return null;
+    var names = hl.slice(0, 2).map(function (j) { return jobTitle(j); }).join(", ") + (hl.length > 2 ? " and " + (hl.length - 2) + " more" : "");
+    return h("div", { class: "held-sum" }, icon("pause"), h("span", { text: hl.length + " held: " + names }),
+      h("a", { href: "#queue", text: "Release or remove" }));
+  }
+
+  function quickJob(j, a, action, b, busyLabel) {
+    send({ act: { type: "job", id: a.id }, action: action }, b, busyLabel, function () { return pollNow(true); });
+  }
+
+  function openLog(j, opener) {
+    openSheet("Log · " + jobTitle(j), opener, false);
+    var pre = h("pre", { class: "joblog", tabindex: "0", text: "Loading…" });
+    sheetBody.appendChild(h("p", { class: "sub" }, chTag(j), " ", h("span", { text: str(j.id) })));
+    sheetBody.appendChild(pre);
+    var reload = btn("Reload", "down", "", function () { load(); });
+    sheetFoot.appendChild(reload);
+    sheetFoot.appendChild(btn("Close", "", "primary", function () { closeSheet(); }));
+    function load() {
+      fetch("/api/joblog?id=" + encodeURIComponent(j.id), { credentials: "same-origin", cache: "no-store" }).then(function (r) {
+        return r.ok ? r.text() : Promise.reject(new Error(r.status === 404 ? "No log yet" : "HTTP " + r.status));
+      }).then(function (t) { pre.textContent = t || "(empty log)"; pre.scrollTop = pre.scrollHeight; },
+        function (e) { pre.textContent = e.message || "Could not load the log"; });
+    }
+    load();
+  }
+
+  var RECENT = { ok: ["good", "check", "ok", qs], failed: ["critical", "x", "failed", chip], cancelled: ["", "ban", "cancelled", qs], expired: ["warning", "clock", "expired", chip] };
+  var recentFilter = "all", recentAll = false;
+  var RECENT_F = [["all", "All"], ["failed", "Failed"], ["ok", "OK"], ["cancelled", "Cancelled"]];
+  function recentBody(rs) {
+    var out = [];
+    if (!rs.length) return empty("No finished jobs yet");
+    if (RZ && RZ.full) {
+      var fl = h("div", { class: "filters", role: "group", "aria-label": "Filter by result" });
+      RECENT_F.forEach(function (f) {
+        var n = f[0] === "all" ? rs.length : rs.filter(function (j) { return j.status === f[0]; }).length;
+        var b = h("button", { type: "button", class: "fchip", "aria-pressed": f[0] === recentFilter ? "true" : "false", "data-key": "rf-" + f[0], text: f[1] + " " + n });
+        b.addEventListener("click", function () { recentFilter = f[0]; paintRender(lastRender, true); });
+        fl.appendChild(b);
+      });
+      out.push(fl);
+      rs = rs.filter(function (j) { return recentFilter === "all" || j.status === recentFilter; });
+    }
+    // runs of the same kind + result in a row collapse into one line ("11 style-sample jobs cancelled")
+    var groups = [];
+    rs.forEach(function (j) {
+      var g = groups[groups.length - 1];
+      if (g && g[0].kind === j.kind && g[0].status === j.status && g[0].channel === j.channel && j.status !== "failed") g.push(j); else groups.push([j]);
+    });
+    var limit = RZ && RZ.full ? (recentAll ? 1e9 : 15) : 6;
+    var shown = groups.slice(0, limit);
+    out.push(h("div", { class: "recent", role: "list" }, shown.map(function (g) {
+      if (g.length > 1) {
+        var m0 = RECENT[g[0].status] || ["", "minus", str(g[0].status), qs];
+        var det = h("details", { class: "grp" }, h("summary", { "data-key": "grp-" + g[0].id },
+          chTag(g[0]), h("span", { text: g.length + " × " + humanize(g[0].kind) + " " }), m0[3](m0[0], m0[1], m0[2]),
+          h("span", { class: "secondary small", text: " ended " + (fmtWhen(g[g.length - 1].ended) === fmtWhen(g[0].ended) ? fmtWhen(g[0].ended) : fmtWhen(g[g.length - 1].ended) + " – " + fmtWhen(g[0].ended)) })),
+          g.map(recentRow));
+        if (openLogs["grp-" + g[0].id]) det.open = true;
+        det.addEventListener("toggle", function () { if (det.open) openLogs["grp-" + g[0].id] = true; else delete openLogs["grp-" + g[0].id]; });
+        return h("div", { role: "listitem" }, det);
+      }
+      return recentRow(g[0]);
+    })));
+    if (groups.length > limit && RZ && RZ.full) {
+      var more = h("button", { type: "button", class: "linkbtn", "data-key": "recent-more", text: "Show " + (groups.length - limit) + " more" });
+      more.addEventListener("click", function () { recentAll = true; paintRender(lastRender, true); });
+      out.push(more);
+    }
+    return out;
+  }
+  function recentRow(j) {
+    var m = RECENT[j.status] || ["", "minus", str(j.status) || "unknown", qs];
+    var failed = j.status === "failed", a = validAct(j.act);
+    var acts = RZ && RZ.full && a ? h("div", { class: "acts" },
+      btn("Log", "eye", "quiet", function (b) { openLog(j, b); }, { "aria-label": "Log of " + jobTitle(j), "data-key": "log-" + a.id, "data-home": "render-recent" }),
+      j.can_retry ? btn("Retry", "send", failed ? "" : "quiet", function (b) { quickJob(j, a, "retry", b, "Queueing…"); },
+        { "aria-label": "Run " + jobTitle(j) + " again", "data-key": "retry-" + a.id, "data-home": "render-recent" }) : null) : null;
+    return h("div", { class: "qrow" + (failed ? " failed" : ""), role: "listitem" },
+      h("div", { class: "main" },
+        h("div", { class: "line" }, chTag(j), h("span", { text: jobTitle(j) })),
+        h("div", { class: "meta" }, m[3](m[0], m[1], m[2]), j.ended ? h("span", { text: "ended " + fmtWhen(j.ended) }) : (j.started ? h("span", { text: "started " + fmtWhen(j.started) }) : null),
+          isNum(j.duration_s) ? h("span", { text: "took " + fmtDur(j.duration_s) }) : null,
+          failed && isNum(j.rc) ? h("span", { text: "exit code " + j.rc }) : null, j.note ? h("span", { text: str(j.note) }) : null),
+        acts));
+  }
+
+  // badges that need the owner stay chips; the rest are quiet status text
+  var BADGE = { rendering: ["info", "play", qs], queued: ["", "clock", qs], failed: ["critical", "x", chip], waiting: ["warning", "alert", chip], changes: ["serious", "pencil", chip], done: ["good", "check", qs] };
+  function boardBody(board) {
+    var cols = arr(board.columns).map(obj).filter(function (c) { return c.key; });
+    var items = arr(board.items).map(obj);
+    var keys = cols.map(function (c) { return c.key; });
+    var stray = items.filter(function (it) { return keys.indexOf(it.column) < 0; });
+    if (stray.length) cols = cols.concat([{ key: "__other", label: "Other" }]);
+    return h("div", { class: "board", role: "list", "aria-label": "Videos by stage" }, cols.map(function (c) {
+      var its = c.key === "__other" ? stray : items.filter(function (it) { return it.column === c.key; });
+      var col = h("section", { class: "bcol" + (its.length ? "" : " empty-col"), role: "listitem", "aria-label": str(c.label || c.key) + ": " + its.length + (its.length === 1 ? " item" : " items") },
+        h("h3", null, h("span", { text: str(c.label || c.key) }), its.length ? h("span", { class: "num", text: String(its.length) }) : null));
+      if (!its.length) col.appendChild(h("div", { class: "none", "aria-label": "none", text: "—" }));
+      its.forEach(function (it) {
+        col.appendChild(h("div", { class: "bcard", title: chName(it.channel) },
+          h("div", { class: "bv" }, chMark(it.channel), h("span", { text: vidLabel(it.video) || chName(it.channel) })),
+          it.title ? h("div", { class: "bt", text: str(it.title) }) : null,
+          arr(it.badges).length ? h("div", { class: "bb" }, arr(it.badges).map(obj).map(function (b) {
+            var m = BADGE[b.kind] || ["", "minus", qs];
+            return m[2](m[0], m[1], str(b.text) || str(b.kind));
+          })) : null));
+      });
+      return col;
+    }));
+  }
+
+  function openJobConfirm(j, a, action, running, opener) {
+    var t = lowerFirst(jobTitle(j)), lead, sub, goLabel, keepLabel, busyLabel;
+    if (action === "cancel" && running) {
+      lead = "Stop the " + t + "? " + (j.unit ? "Finished " + str(j.unit) + " are kept." : "Work already finished is kept.");
+      sub = "The server moves on to the next job in the queue."; goLabel = "Stop"; keepLabel = "Keep running"; busyLabel = "Stopping…";
+    } else if (action === "cancel") {
+      lead = "Remove the " + t + " from the queue?"; sub = "It has not started yet, so nothing is lost.";
+      goLabel = "Remove from queue"; keepLabel = "Keep it"; busyLabel = "Removing…";
+    } else {
+      lead = "Move the " + t + " to the front of the queue?";
+      sub = (running ? "It runs next, after the current job finishes." : "It runs next.") + " Jobs moved to the front go before every priority level.";
+      goLabel = "Move to front"; keepLabel = "Not now"; busyLabel = "Moving…";
+    }
+    openSheet(action === "front" ? "Move to front" : running ? "Stop render" : "Cancel job", opener, true);
+    sheetBody.appendChild(h("p", { class: "lead", text: lead }));
+    sheetBody.appendChild(h("p", { class: "sub" }, chTag(j), " ", h("span", { text: jobTitle(j) })));
+    sheetBody.appendChild(h("p", { class: "sub", text: sub }));
+    sheetFoot.appendChild(btn(keepLabel, "", "", function () { closeSheet(); }));
+    var go = btn(goLabel, action === "front" ? "front" : "x", action === "front" ? "primary" : "danger", function (b) {
+      var home = opener && opener.dataset ? opener.dataset.home : null;
+      send({ act: { type: "job", id: a.id }, action: action }, b, busyLabel, function () {
+        return pollNow(true).then(function () {
+          var hd = document.querySelector("#" + (home || "render-queue") + " h2");
+          if (hd) hd.focus({ preventScroll: true });
+        });
+      });
+    });
+    sheetFoot.appendChild(go);
+    go.focus();
+  }
+
+  /* ---- live polling ---- */
+  function updateNote() {
+    if (!RZ) return;
+    var n = RZ.note; n.textContent = "";
+    if (!canPoll) { n.appendChild(h("span", { text: "snapshot, not live" })); return; }
+    if (poll.paused) {
+      var r = h("button", { type: "button", class: "linkbtn", text: "Retry" });
+      r.addEventListener("click", function () { poll.paused = false; poll.fails = 0; updateNote(); pollNow(false); });
+      n.appendChild(chip("warning", "pause", "live updates paused")); n.appendChild(r);
+      return;
+    }
+    n.appendChild(h("span", { text: poll.last ? "live · updated " + poll.last : "live" }));
+  }
+  function schedule() {
+    clearTimeout(poll.timer); poll.timer = null;
+    if (!canPoll || poll.paused || poll.stopped || document.visibilityState !== "visible") return;
+    poll.timer = setTimeout(function () { pollNow(false); }, POLL_MS);
+  }
+  function pollNow(force) {
+    if (!canPoll || poll.stopped) return Promise.resolve();
+    if (poll.inFlight && !force) return Promise.resolve();
+    clearTimeout(poll.timer);
+    poll.inFlight = true;
+    return fetch("/api/render", { credentials: "same-origin", cache: "no-store" }).then(function (res) {
+      if (res.status === 404) { poll.stopped = true; throw null; } // server without a render queue: stay quiet
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }).then(function (j) {
+      poll.inFlight = false; poll.fails = 0;
+      var d = new Date(); poll.last = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2) + ":" + ("0" + d.getSeconds()).slice(-2);
+      paintRender(j, !!force);
+      updateNote(); schedule();
+    }, function (e) {
+      poll.inFlight = false;
+      if (e === null) return;
+      poll.fails++;
+      if (poll.fails >= 3) poll.paused = true;
+      updateNote(); schedule();
+    });
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") { if (!poll.paused) pollNow(false); }
+    else { clearTimeout(poll.timer); poll.timer = null; }
+  });
+
+  renderAll(DATA);
+  schedule();
+  var rt, lastW = window.innerWidth;
+  window.addEventListener("resize", function () {
+    if (window.innerWidth === lastW) return;
+    lastW = window.innerWidth; clearTimeout(rt); rt = setTimeout(drawAll, 120);
+  });
+})();
+</script>
+</body>
+</html>

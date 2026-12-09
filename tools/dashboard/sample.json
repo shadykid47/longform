@@ -1,0 +1,1698 @@
+{
+ "built": "2026-12-09 18:30 IST",
+ "deadline": "2027-01-31",
+ "days_left": 53,
+ "targets": {
+  "subscribers": 1000,
+  "watch_hours_365d": 4000,
+  "shorts_views_90d": 10000000
+ },
+ "disk_free_gb": 21.4,
+ "errors": [
+  "YouTube Analytics: token expired for fallen-crowns (watch hours unavailable)"
+ ],
+ "sources": {
+  "metrics": "logs/metrics/2026-12-09.json",
+  "gates": "channels/*/videos/*/state.json",
+  "shorts": "logs/shorts/ledger.jsonl",
+  "queue": "logs/social/queue.json",
+  "tasks": "logs/ops/tasks.json",
+  "radar": "logs/radar/2026-12-09/",
+  "release_plan": "docs/week-plan.md, videos/*/shorts/shorts.json, social/queue.json"
+ },
+ "channels": [
+  {
+   "slug": "mark2market",
+   "name": "Mark2Market",
+   "emoji": "📈",
+   "status": "live",
+   "published_long": 7,
+   "latest": {
+    "date": "2026-12-09",
+    "subscribers": 140,
+    "watch_hours_365d": null,
+    "shorts_views_90d": 182400,
+    "ig_followers": 60,
+    "fb_followers": 12,
+    "yt_source": "Data API"
+   },
+   "history": [
+    {
+     "date": "2026-11-28",
+     "subscribers": 0,
+     "watch_hours_365d": null,
+     "shorts_views_90d": 0,
+     "ig_followers": 4,
+     "fb_followers": 0
+    },
+    {
+     "date": "2026-11-29",
+     "subscribers": 3,
+     "watch_hours_365d": null,
+     "shorts_views_90d": 1800,
+     "ig_followers": 6,
+     "fb_followers": 0
+    },
+    {
+     "date": "2026-11-30",
+     "subscribers": 9,
+     "watch_hours_365d": null,
+     "shorts_views_90d": 6400,
+     "ig_followers": 9,
+     "fb_followers": 1
+    },
+    {
+     "date": "2026-12-01",
+     "subscribers": 18,
+     "watch_hours_365d": null,
+     "shorts_views_90d": 14200,
+     "ig_followers": 13,
+     "fb_followers": 2
+    },
+    {
+     "date": "2026-12-02",
+     "subscribers": 27,
+     "watch_hours_365d": null,
+     "shorts_views_90d": 25900,
+     "ig_followers": 18,
+     "fb_followers": 2
+    },
+    {
+     "date": "2026-12-03",
+     "subscribers": 41,
+     "watch_hours_365d": null,
+     "shorts_views_90d": 39800,
+     "ig_followers": 24,
+     "fb_followers": 4
+    },
+    {
+     "date": "2026-12-04",
+     "subscribers": 55,
+     "watch_hours_365d": null,
+     "shorts_views_90d": 56100,
+     "ig_followers": 29,
+     "fb_followers": 5
+    },
+    {
+     "date": "2026-12-05",
+     "subscribers": 68,
+     "watch_hours_365d": null,
+     "shorts_views_90d": 74300,
+     "ig_followers": 35,
+     "fb_followers": 6
+    },
+    {
+     "date": "2026-12-06",
+     "subscribers": 84,
+     "watch_hours_365d": null,
+     "shorts_views_90d": 96200,
+     "ig_followers": 41,
+     "fb_followers": 8
+    },
+    {
+     "date": "2026-12-07",
+     "subscribers": 101,
+     "watch_hours_365d": null,
+     "shorts_views_90d": 121400,
+     "ig_followers": 47,
+     "fb_followers": 9
+    },
+    {
+     "date": "2026-12-08",
+     "subscribers": 119,
+     "watch_hours_365d": null,
+     "shorts_views_90d": 149800,
+     "ig_followers": 53,
+     "fb_followers": 11
+    },
+    {
+     "date": "2026-12-09",
+     "subscribers": 140,
+     "watch_hours_365d": null,
+     "shorts_views_90d": 182400,
+     "ig_followers": 60,
+     "fb_followers": 12
+    }
+   ],
+   "sprint": {
+    "subscribers": {
+     "value": 140,
+     "target": 1000,
+     "need_per_day": 16.2,
+     "pace_7d": 14.4
+    },
+    "watch_hours_365d": {
+     "value": null,
+     "target": 4000,
+     "need_per_day": null,
+     "pace_7d": null
+    },
+    "shorts_views_90d": {
+     "value": 182400,
+     "target": 10000000,
+     "need_per_day": 185238,
+     "pace_7d": 20871
+    }
+   }
+  },
+  {
+   "slug": "fallen-crowns",
+   "name": "Fallen Crowns",
+   "emoji": "👑",
+   "status": "gated",
+   "published_long": 0,
+   "latest": {
+    "date": "2026-12-09",
+    "subscribers": 3,
+    "watch_hours_365d": null,
+    "shorts_views_90d": 410,
+    "ig_followers": null,
+    "fb_followers": null,
+    "yt_source": "Data API"
+   },
+   "history": [
+    {
+     "date": "2026-12-09",
+     "subscribers": 3,
+     "watch_hours_365d": null,
+     "shorts_views_90d": 410,
+     "ig_followers": null,
+     "fb_followers": null
+    }
+   ],
+   "sprint": null
+  },
+  {
+   "slug": "orbit-files",
+   "name": "Orbit Files",
+   "emoji": "🛰",
+   "status": "upcoming",
+   "published_long": 0,
+   "latest": null,
+   "history": [],
+   "sprint": null
+  },
+  {
+   "slug": "deep-ledger",
+   "name": "Deep Ledger",
+   "emoji": "🧾",
+   "status": "upcoming",
+   "published_long": 0,
+   "latest": null,
+   "history": [],
+   "sprint": null
+  },
+  {
+   "slug": "wild-atlas",
+   "name": "Wild Atlas",
+   "emoji": "🗺",
+   "status": "upcoming",
+   "published_long": 0,
+   "latest": null,
+   "history": [],
+   "sprint": null
+  },
+  {
+   "slug": "quiet-machines",
+   "name": "Quiet Machines",
+   "emoji": "⚙",
+   "status": "paused",
+   "published_long": 1,
+   "latest": null,
+   "history": [],
+   "sprint": null
+  }
+ ],
+ "waiting": [
+  {
+   "channel": "mark2market",
+   "emoji": "📈",
+   "kind": "gate",
+   "text": "Final gate: How Nvidia Became the World's Most Valuable Company",
+   "since": "2026-12-09 14:10",
+   "due": "2026-12-10 18:00",
+   "late": false,
+   "act": {
+    "type": "gate",
+    "code": "m2m",
+    "video": "nvidia-doc",
+    "gate": "final"
+   },
+   "media": [
+    {
+     "kind": "video",
+     "label": "final_iso.mp4",
+     "url": "/media/mark2market/videos/nvidia-doc/final_iso.mp4"
+    },
+    {
+     "kind": "image",
+     "label": "thumbnail.jpg",
+     "url": "/media/mark2market/videos/nvidia-doc/thumbnail.jpg"
+    },
+    {
+     "kind": "text",
+     "label": "upload_kit.md",
+     "url": "/api/file?path=mark2market/videos/nvidia-doc/upload_kit.md"
+    }
+   ]
+  },
+  {
+   "channel": "mark2market",
+   "emoji": "📈",
+   "kind": "gate",
+   "text": "Script gate: Why AI Startups Are Losing Money",
+   "since": "2026-12-09 11:20",
+   "due": "2026-12-10 10:00",
+   "late": false,
+   "act": {
+    "type": "gate",
+    "code": "m2m",
+    "video": "ai-startups",
+    "gate": "script"
+   },
+   "media": [
+    {
+     "kind": "text",
+     "label": "ai-startups-losing-money.md",
+     "url": "/api/file?path=mark2market/scripts/ai-startups-losing-money.md"
+    }
+   ]
+  },
+  {
+   "channel": "fallen-crowns",
+   "emoji": "👑",
+   "kind": "gate",
+   "text": "Topic gate: pick the next Fallen Crowns documentary",
+   "since": "2026-12-08 19:05",
+   "due": null,
+   "late": false,
+   "act": {
+    "type": "gate",
+    "code": "fc",
+    "video": "next-topic",
+    "gate": "topic"
+   },
+   "options": [
+    {
+     "n": 0,
+     "title": "The Fall of the Byzantine Empire",
+     "angle": "1,000 years ended in 53 days: the siege of 1453 told hour by hour.",
+     "why_now": "Gladiator II streaming release revived Rome interest (+340% search).",
+     "sources": [
+      "https://trends.google.com/",
+      "https://www.youtube.com/results?search_query=byzantine"
+     ]
+    },
+    {
+     "n": 1,
+     "title": "How the Aztec Empire Fell in Two Years",
+     "angle": "Smallpox, alliances and a 400-man army against a city of 200,000.",
+     "why_now": "Outlier: 3.1x views on a similar video this month.",
+     "sources": [
+      "https://www.youtube.com/results?search_query=aztec+empire"
+     ]
+    },
+    {
+     "n": 2,
+     "title": "The Last Days of the Romanovs",
+     "angle": "From Tsar to a basement in Yekaterinburg in 16 months.",
+     "why_now": "Anniversary coverage in July; evergreen search demand.",
+     "sources": []
+    }
+   ]
+  },
+  {
+   "channel": "mark2market",
+   "emoji": "📈",
+   "kind": "short",
+   "text": "Short: NVIDIA keeps 56 cents of every dollar it sells",
+   "since": "2026-12-09 16:40",
+   "due": "2026-12-10 21:00",
+   "late": false,
+   "act": {
+    "type": "short",
+    "code": "m2m",
+    "video": "nvidia-doc",
+    "index": 1
+   },
+   "media": [
+    {
+     "kind": "video",
+     "label": "s2_56cents.mp4",
+     "url": "/media/mark2market/videos/nvidia-doc/shorts/s2_56cents.mp4"
+    }
+   ],
+   "detail": {
+    "hook": "NVIDIA keeps 56 cents of every dollar it sells.",
+    "description": "74.8% gross margin, 56% net. Here is where the money goes.\n\n#NVIDIA #Shorts",
+    "ig_caption": "56 cents of every dollar. Full documentary on YouTube: Mark2Market.\n\n#nvidia #business",
+    "schedule_ist": "2026-12-10 21:00",
+    "platforms": [
+     "youtube",
+     "instagram",
+     "facebook"
+    ],
+    "sources": [
+     "https://investor.nvidia.com/financial-info/quarterly-results/default.aspx"
+    ]
+   }
+  },
+  {
+   "channel": "fallen-crowns",
+   "emoji": "👑",
+   "kind": "short",
+   "text": "Short: The last Roman emperor's final stand",
+   "since": "2026-12-09 17:05",
+   "due": "2026-12-12 09:30",
+   "late": false,
+   "act": {
+    "type": "short",
+    "code": "fc",
+    "video": "_radar",
+    "index": 0
+   },
+   "detail": {
+    "hook": "On 29 May 1453 the last Roman emperor took off his purple and charged.",
+    "description": "Constantine XI's final hours.\n\n#history #Shorts",
+    "schedule_ist": "2026-12-12 09:30",
+    "platforms": [
+     "youtube"
+    ],
+    "sources": [
+     "https://en.wikipedia.org/wiki/Fall_of_Constantinople"
+    ]
+   }
+  },
+  {
+   "channel": "mark2market",
+   "emoji": "📈",
+   "kind": "post",
+   "text": "Instagram carousel: 5 charts that explain the AI capex boom",
+   "since": "2026-12-07 09:00",
+   "due": "2026-12-09 12:30",
+   "late": true,
+   "act": {
+    "type": "post",
+    "slug": "mark2market",
+    "post_id": "nvidia-s1-30days"
+   },
+   "media": [
+    {
+     "kind": "image",
+     "label": "slide 1",
+     "url": "/media/mark2market/videos/ai-startups/carousel/00.jpg"
+    },
+    {
+     "kind": "image",
+     "label": "slide 2",
+     "url": "/media/mark2market/videos/ai-startups/carousel/01.jpg"
+    }
+   ],
+   "detail": {
+    "kind": "carousel",
+    "caption": "5 charts that explain the AI capex boom.\n\n#ai #stocks",
+    "targets": [
+     "instagram",
+     "facebook"
+    ]
+   }
+  },
+  {
+   "channel": "mark2market",
+   "emoji": "📈",
+   "kind": "post",
+   "text": "Facebook page: link the Instagram account by hand (Meta settings)",
+   "since": "2026-12-08 10:00",
+   "due": null,
+   "late": false
+  }
+ ],
+ "output": {
+  "days": [
+   {
+    "date": "2026-11-30",
+    "shorts": 2,
+    "future": false
+   },
+   {
+    "date": "2026-12-01",
+    "shorts": 3,
+    "future": false
+   },
+   {
+    "date": "2026-12-02",
+    "shorts": 1,
+    "future": false
+   },
+   {
+    "date": "2026-12-03",
+    "shorts": 3,
+    "future": false
+   },
+   {
+    "date": "2026-12-04",
+    "shorts": 3,
+    "future": false
+   },
+   {
+    "date": "2026-12-05",
+    "shorts": 0,
+    "future": false
+   },
+   {
+    "date": "2026-12-06",
+    "shorts": 3,
+    "future": false
+   },
+   {
+    "date": "2026-12-07",
+    "shorts": 3,
+    "future": false
+   },
+   {
+    "date": "2026-12-08",
+    "shorts": 2,
+    "future": false
+   },
+   {
+    "date": "2026-12-09",
+    "shorts": 2,
+    "future": false
+   },
+   {
+    "date": "2026-12-10",
+    "shorts": 2,
+    "future": true
+   },
+   {
+    "date": "2026-12-11",
+    "shorts": 3,
+    "future": true
+   },
+   {
+    "date": "2026-12-12",
+    "shorts": 3,
+    "future": true
+   },
+   {
+    "date": "2026-12-13",
+    "shorts": 1,
+    "future": true
+   }
+  ],
+  "target_per_day": 3,
+  "shorts_last7": 16,
+  "reels_last7": 14,
+  "long_last7": 1
+ },
+ "upcoming": [
+  {
+   "at": "2026-12-09 21:00",
+   "timed": true,
+   "channel": "M2M",
+   "kind": "short",
+   "text": "Why TSMC can't be replaced",
+   "status": "approved"
+  },
+  {
+   "at": "2026-12-10 09:30",
+   "timed": true,
+   "channel": "M2M",
+   "kind": "short",
+   "text": "The $3 trillion company nobody understands",
+   "status": "approved"
+  },
+  {
+   "at": "2026-12-10 13:00",
+   "timed": true,
+   "channel": "M2M",
+   "kind": "post",
+   "text": "IG carousel: Nvidia margins vs Apple",
+   "status": "pending"
+  },
+  {
+   "at": "2026-12-10 18:30",
+   "timed": true,
+   "channel": "M2M",
+   "kind": "short",
+   "text": "Jensen's leather jacket strategy",
+   "status": "approved"
+  },
+  {
+   "at": "2026-12-11",
+   "timed": false,
+   "channel": "M2M",
+   "kind": "long",
+   "text": "How Nvidia Became the World's Most Valuable Company",
+   "status": "pending"
+  },
+  {
+   "at": "2026-12-11 09:30",
+   "timed": true,
+   "channel": "M2M",
+   "kind": "short",
+   "text": "CUDA: the moat nobody saw",
+   "status": "approved"
+  },
+  {
+   "at": "2026-12-12 09:30",
+   "timed": true,
+   "channel": "FC",
+   "kind": "short",
+   "text": "The last Roman emperor's final stand",
+   "status": "pending"
+  },
+  {
+   "at": "2026-12-13 18:30",
+   "timed": true,
+   "channel": "M2M",
+   "kind": "short",
+   "text": "Why chips are the new oil",
+   "status": "approved"
+  }
+ ],
+ "pipeline": [
+  {
+   "channel": "mark2market",
+   "emoji": "📈",
+   "video": "nvidia-most-valuable",
+   "paused": false,
+   "gates": {
+    "topic": "approved",
+    "script": "pending",
+    "draft": "none",
+    "final": "none"
+   }
+  },
+  {
+   "channel": "mark2market",
+   "emoji": "📈",
+   "video": "ai-startups",
+   "paused": false,
+   "gates": {
+    "topic": "approved",
+    "script": "approved",
+    "draft": "approved",
+    "final": "changes"
+   }
+  },
+  {
+   "channel": "fallen-crowns",
+   "emoji": "👑",
+   "video": "fall-of-byzantium",
+   "paused": false,
+   "gates": {
+    "topic": "pending",
+    "script": "none",
+    "draft": "none",
+    "final": "none"
+   }
+  },
+  {
+   "channel": "mark2market",
+   "emoji": "📈",
+   "video": "private-credit-bubble",
+   "paused": true,
+   "gates": {
+    "topic": "approved",
+    "script": "changes",
+    "draft": "none",
+    "final": "none"
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "task": "metrics-pull",
+   "schedule": "daily 06:00",
+   "last": "2026-12-09 06:00",
+   "rc": 0,
+   "next": "2026-12-10 06:00",
+   "off": false,
+   "failed_24h": false
+  },
+  {
+   "task": "shorts-publish",
+   "schedule": "09:30, 13:30, 18:30",
+   "last": "2026-12-09 13:30",
+   "rc": 0,
+   "next": "2026-12-09 18:30",
+   "off": false,
+   "failed_24h": false
+  },
+  {
+   "task": "social-publisher",
+   "schedule": "every 15 min",
+   "last": "2026-12-09 18:15",
+   "rc": 1,
+   "next": "2026-12-09 18:45",
+   "off": false,
+   "failed_24h": true
+  },
+  {
+   "task": "radar-scan",
+   "schedule": "daily 07:00",
+   "last": "2026-12-09 07:00",
+   "rc": 0,
+   "next": "2026-12-10 07:00",
+   "off": false,
+   "failed_24h": false
+  },
+  {
+   "task": "fc-render",
+   "schedule": "manual",
+   "last": null,
+   "rc": null,
+   "next": null,
+   "off": true,
+   "failed_24h": false
+  },
+  {
+   "task": "telegram-bot-health",
+   "schedule": "every 5 min",
+   "last": "2026-12-09 18:25",
+   "rc": 0,
+   "next": "2026-12-09 18:35",
+   "off": false,
+   "failed_24h": false
+  }
+ ],
+ "radar": [
+  {
+   "channel": "mark2market",
+   "name": "Mark2Market",
+   "date": "2026-12-09 07:00",
+   "timely": [
+    {
+     "title": "Nvidia passes $5T market cap",
+     "source": "Google News",
+     "detail": "412 articles in 24 h",
+     "score": 92,
+     "url": "https://news.google.com/search?q=nvidia"
+    },
+    {
+     "title": "Fed holds rates, signals two cuts in 2027",
+     "source": "Reuters",
+     "detail": "rising search interest",
+     "score": 81,
+     "url": "https://www.reuters.com/markets/"
+    },
+    {
+     "title": "OpenAI revenue doubles year on year",
+     "source": "Hacker News",
+     "detail": "640 points",
+     "score": 74,
+     "url": "https://news.ycombinator.com/"
+    }
+   ],
+   "outliers": [
+    {
+     "multiple": 3.2,
+     "views": 2700000,
+     "channel": "How Money Works",
+     "title": "The Real Reason Every Company Is Buying Bitcoin",
+     "url": "https://www.youtube.com/results?search_query=how+money+works"
+    },
+    {
+     "multiple": 2.4,
+     "views": 1100000,
+     "channel": "Logically Answered",
+     "title": "How Costco Makes Money",
+     "url": "https://www.youtube.com/results?search_query=costco"
+    },
+    {
+     "multiple": 1.9,
+     "views": 860000,
+     "channel": "ColdFusion",
+     "title": "The Collapse of a Chip Giant",
+     "url": "https://www.youtube.com/results?search_query=coldfusion"
+    }
+   ]
+  },
+  {
+   "channel": "fallen-crowns",
+   "name": "Fallen Crowns",
+   "date": "2026-12-09 07:00",
+   "timely": [
+    {
+     "title": "Gladiator II streaming release revives Rome interest",
+     "source": "Google Trends",
+     "detail": "+340% search",
+     "score": 66,
+     "url": "https://trends.google.com/"
+    }
+   ],
+   "outliers": [
+    {
+     "multiple": 4.1,
+     "views": 3900000,
+     "channel": "Kings and Generals",
+     "title": "Why the Byzantine Empire Lasted 1,000 Years",
+     "url": "https://www.youtube.com/results?search_query=byzantine"
+    }
+   ]
+  }
+ ],
+ "top_videos": [
+  {
+   "channel": "mark2market",
+   "video": "How AI Startups Burn Billions",
+   "views": 18420,
+   "minutes": 152300,
+   "avp": 34.8,
+   "subs": 61
+  },
+  {
+   "channel": "mark2market",
+   "video": "The Private Equity Playbook",
+   "views": 9310,
+   "minutes": 71900,
+   "avp": 29.1,
+   "subs": 27
+  },
+  {
+   "channel": "mark2market",
+   "video": "Why Boeing Lost Its Way",
+   "views": 4120,
+   "minutes": 30500,
+   "avp": 31.5,
+   "subs": 12
+  }
+ ],
+ "render": {
+  "worker": {
+   "alive": true,
+   "checked": "2026-12-09 18:30"
+  },
+  "blocked_by": null,
+  "now": [
+   {
+    "id": "q-1209-1752-ab12",
+    "external": false,
+    "channel": "mark2market",
+    "emoji": "📈",
+    "video": "ai-startups",
+    "kind": "render-full",
+    "title": "Full render of ai-startups",
+    "level": 1,
+    "level_label": "gate work",
+    "started": "2026-12-09 17:52",
+    "elapsed_s": 2280,
+    "stage": "chapter ch05",
+    "done": 4,
+    "total": 9,
+    "unit": "chapters",
+    "eta_s": 2900,
+    "log_tail": [
+     "[iso] ch03: 61 scenes, concat ok",
+     "done ch03 in 498 s",
+     "[iso] ch04: 58 scenes",
+     "done ch04 in 512 s",
+     "[iso] ch05: rendering scene 12/64"
+    ],
+    "act": {
+     "type": "job",
+     "id": "q-1209-1752-ab12"
+    }
+   },
+   {
+    "id": null,
+    "external": true,
+    "channel": "fallen-crowns",
+    "emoji": "👑",
+    "video": "fall-of-byzantium",
+    "kind": "render-test",
+    "title": "Style test render (started by hand)",
+    "level": null,
+    "level_label": null,
+    "started": "2026-12-09 18:21",
+    "elapsed_s": 540,
+    "stage": "ffmpeg encode",
+    "done": null,
+    "total": null,
+    "unit": null,
+    "eta_s": null,
+    "log_tail": [
+     "python channels/fallen-crowns/build.py fall-of-byzantium --test",
+     "frame= 4210 fps= 31 speed=1.2x"
+    ],
+    "act": null
+   }
+  ],
+  "queue": [
+   {
+    "id": "q-1209-1805-cd34",
+    "pos": 1,
+    "channel": "fallen-crowns",
+    "emoji": "👑",
+    "video": "mongol-empire",
+    "kind": "render-draft",
+    "title": "Draft render of mongol-empire",
+    "level": 0,
+    "level_label": "release-blocking",
+    "queued_at": "2026-12-09 18:05",
+    "waiting_s": 1500,
+    "front": true,
+    "act": {
+     "type": "job",
+     "id": "q-1209-1805-cd34"
+    }
+   },
+   {
+    "id": "q-1209-1810-ef56",
+    "pos": 2,
+    "channel": "mark2market",
+    "emoji": "📈",
+    "video": "radar-shorts",
+    "kind": "shorts",
+    "title": "Shorts batch from the trend radar (6)",
+    "level": 2,
+    "level_label": "Shorts",
+    "queued_at": "2026-12-09 18:10",
+    "waiting_s": 1200,
+    "front": false,
+    "act": {
+     "type": "job",
+     "id": "q-1209-1810-ef56"
+    }
+   },
+   {
+    "id": "q-1209-1815-gh78",
+    "pos": 3,
+    "channel": "fallen-crowns",
+    "emoji": "👑",
+    "video": "fall-of-byzantium",
+    "kind": "research",
+    "title": "Image research for fall-of-byzantium",
+    "level": 3,
+    "level_label": "research",
+    "queued_at": "2026-12-09 18:15",
+    "waiting_s": 900,
+    "front": false,
+    "act": {
+     "type": "job",
+     "id": "q-1209-1815-gh78"
+    }
+   }
+  ],
+  "recent": [
+   {
+    "id": "q-1209-1640-aa01",
+    "channel": "fallen-crowns",
+    "emoji": "👑",
+    "video": "mongol-empire",
+    "title": "Draft render of mongol-empire",
+    "status": "failed",
+    "rc": 1,
+    "started": "2026-12-09 16:40",
+    "ended": "2026-12-09 17:03",
+    "duration_s": 1380
+   },
+   {
+    "id": "q-1209-1610-aa02",
+    "channel": "mark2market",
+    "emoji": "📈",
+    "video": "nvidia-most-valuable",
+    "title": "Shorts batch for nvidia-most-valuable (4)",
+    "status": "ok",
+    "rc": 0,
+    "started": "2026-12-09 16:10",
+    "ended": "2026-12-09 16:38",
+    "duration_s": 1680
+   },
+   {
+    "id": "q-1209-1550-aa03",
+    "channel": "mark2market",
+    "emoji": "📈",
+    "video": "ai-startups",
+    "title": "Draft render of ai-startups",
+    "status": "ok",
+    "rc": 0,
+    "started": "2026-12-09 14:20",
+    "ended": "2026-12-09 15:48",
+    "duration_s": 5280
+   },
+   {
+    "id": "q-1209-1400-aa04",
+    "channel": "fallen-crowns",
+    "emoji": "👑",
+    "video": "fall-of-byzantium",
+    "title": "Voice-over for fall-of-byzantium",
+    "status": "cancelled",
+    "rc": null,
+    "started": "2026-12-09 13:55",
+    "ended": "2026-12-09 14:02",
+    "duration_s": 420
+   },
+   {
+    "id": "q-1209-0900-aa05",
+    "channel": "mark2market",
+    "emoji": "📈",
+    "video": "private-credit-bubble",
+    "title": "Research pass for private-credit-bubble",
+    "status": "expired",
+    "rc": null,
+    "started": null,
+    "ended": "2026-12-09 09:00",
+    "duration_s": null
+   }
+  ],
+  "board": {
+   "columns": [
+    {
+     "key": "topic",
+     "label": "Topic"
+    },
+    {
+     "key": "script",
+     "label": "Script"
+    },
+    {
+     "key": "draft_render",
+     "label": "Draft render"
+    },
+    {
+     "key": "draft_review",
+     "label": "Draft review"
+    },
+    {
+     "key": "full_render",
+     "label": "Full render"
+    },
+    {
+     "key": "final_review",
+     "label": "Final review"
+    },
+    {
+     "key": "release",
+     "label": "Scheduled / published"
+    },
+    {
+     "key": "shorts",
+     "label": "Shorts"
+    }
+   ],
+   "items": [
+    {
+     "channel": "fallen-crowns",
+     "emoji": "👑",
+     "video": "fall-of-byzantium",
+     "title": "The Fall of Byzantium",
+     "column": "topic",
+     "badges": [
+      {
+       "kind": "waiting",
+       "text": "waiting on you"
+      }
+     ]
+    },
+    {
+     "channel": "fallen-crowns",
+     "emoji": "👑",
+     "video": "mongol-empire",
+     "title": "How the Mongol Empire Fell Apart",
+     "column": "draft_render",
+     "badges": [
+      {
+       "kind": "failed",
+       "text": "failed 17:03"
+      },
+      {
+       "kind": "queued",
+       "text": "queued #1"
+      }
+     ]
+    },
+    {
+     "channel": "mark2market",
+     "emoji": "📈",
+     "video": "ai-startups",
+     "title": "Why 90% of AI Startups Die",
+     "column": "draft_review",
+     "badges": [
+      {
+       "kind": "changes",
+       "text": "final changes asked"
+      },
+      {
+       "kind": "rendering",
+       "text": "rendering 4/9"
+      }
+     ]
+    },
+    {
+     "channel": "mark2market",
+     "emoji": "📈",
+     "video": "nvidia-doc",
+     "title": "How Nvidia Became the Most Valuable Company",
+     "column": "release",
+     "badges": [
+      {
+       "kind": "done",
+       "text": "scheduled 12 Dec 18:00"
+      }
+     ]
+    },
+    {
+     "channel": "mark2market",
+     "emoji": "📈",
+     "video": "radar-shorts",
+     "title": "Trend radar Shorts (6)",
+     "column": "shorts",
+     "badges": [
+      {
+       "kind": "queued",
+       "text": "queued #2"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "release_plan": {
+  "start": "2026-12-09",
+  "days": 14,
+  "now": "2026-12-09 18:30",
+  "lanes": [
+   {
+    "key": "fallen-crowns|youtube",
+    "channel": "fallen-crowns",
+    "name": "Fallen Crowns",
+    "platform": "youtube",
+    "label": "YouTube"
+   },
+   {
+    "key": "fallen-crowns|youtube_shorts",
+    "channel": "fallen-crowns",
+    "name": "Fallen Crowns",
+    "platform": "youtube_shorts",
+    "label": "YT Shorts"
+   },
+   {
+    "key": "fallen-crowns|instagram",
+    "channel": "fallen-crowns",
+    "name": "Fallen Crowns",
+    "platform": "instagram",
+    "label": "Instagram"
+   },
+   {
+    "key": "fallen-crowns|facebook",
+    "channel": "fallen-crowns",
+    "name": "Fallen Crowns",
+    "platform": "facebook",
+    "label": "Facebook"
+   },
+   {
+    "key": "mark2market|youtube",
+    "channel": "mark2market",
+    "name": "Mark2Market",
+    "platform": "youtube",
+    "label": "YouTube"
+   },
+   {
+    "key": "mark2market|youtube_shorts",
+    "channel": "mark2market",
+    "name": "Mark2Market",
+    "platform": "youtube_shorts",
+    "label": "YT Shorts"
+   },
+   {
+    "key": "mark2market|instagram",
+    "channel": "mark2market",
+    "name": "Mark2Market",
+    "platform": "instagram",
+    "label": "Instagram"
+   },
+   {
+    "key": "mark2market|facebook",
+    "channel": "mark2market",
+    "name": "Mark2Market",
+    "platform": "facebook",
+    "label": "Facebook"
+   }
+  ],
+  "items": [
+   {
+    "at": "2026-12-10 00:00",
+    "timed": false,
+    "channel": "mark2market",
+    "kind": "long",
+    "title": "Jensen Huang: The 12 Days That Nearly Broke NVIDIA (nvidia-doc)",
+    "status": "approved",
+    "note": "✅ approved",
+    "lane": "mark2market|youtube"
+   },
+   {
+    "at": "2026-12-10 00:00",
+    "timed": false,
+    "channel": "mark2market",
+    "kind": "long",
+    "title": "Jensen Huang: The 12 Days That Nearly Broke NVIDIA (nvidia-doc)",
+    "status": "approved",
+    "note": "✅ approved · FB same day",
+    "lane": "mark2market|facebook"
+   },
+   {
+    "at": "2026-12-10 14:30",
+    "timed": true,
+    "channel": "fallen-crowns",
+    "kind": "short",
+    "title": "radar Short: The Afternoon Austria Lost Germany (Königgrätz, 1866)",
+    "status": "not_approved",
+    "note": "⚠️ not approved",
+    "lane": "fallen-crowns|youtube_shorts"
+   },
+   {
+    "at": "2026-12-10 14:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "short",
+    "title": "radar Short: Six companies are about to spend $1 trillion on AI",
+    "status": "not_approved",
+    "note": "⚠️ not approved",
+    "lane": "mark2market|youtube_shorts"
+   },
+   {
+    "at": "2026-12-10 15:30",
+    "timed": true,
+    "channel": "fallen-crowns",
+    "kind": "reel",
+    "title": "IG/FB reel: radar-261209-koniggratz-reel",
+    "status": "not_approved",
+    "note": "⚠️ not approved",
+    "lane": "fallen-crowns|instagram"
+   },
+   {
+    "at": "2026-12-10 15:30",
+    "timed": true,
+    "channel": "fallen-crowns",
+    "kind": "reel",
+    "title": "IG/FB reel: radar-261209-koniggratz-reel",
+    "status": "not_approved",
+    "note": "⚠️ not approved",
+    "lane": "fallen-crowns|facebook"
+   },
+   {
+    "at": "2026-12-10 15:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "reel",
+    "title": "IG/FB reel: reel-radar-261210-ai-trillion",
+    "status": "not_approved",
+    "note": "⚠️ not approved",
+    "lane": "mark2market|instagram"
+   },
+   {
+    "at": "2026-12-10 15:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "reel",
+    "title": "IG/FB reel: reel-radar-261210-ai-trillion",
+    "status": "not_approved",
+    "note": "⚠️ not approved",
+    "lane": "mark2market|facebook"
+   },
+   {
+    "at": "2026-12-11 06:00",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "reel",
+    "title": "IG/FB reel: nvidia-s1-30days",
+    "status": "held",
+    "note": "⏸ held",
+    "lane": "mark2market|instagram"
+   },
+   {
+    "at": "2026-12-11 06:00",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "reel",
+    "title": "IG/FB reel: nvidia-s1-30days",
+    "status": "held",
+    "note": "⏸ held",
+    "lane": "mark2market|facebook"
+   },
+   {
+    "at": "2026-12-11 08:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "short",
+    "title": "YT Short 5 (nvidia-doc): Jensen Huang flew to Japan to admit failure",
+    "status": "approved",
+    "note": "✅ approved",
+    "lane": "mark2market|youtube_shorts"
+   },
+   {
+    "at": "2026-12-11 09:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "reel",
+    "title": "IG/FB reel: nvidia-doc-reel-nv-sega-flight",
+    "status": "approved",
+    "note": "✅ approved",
+    "lane": "mark2market|instagram"
+   },
+   {
+    "at": "2026-12-11 09:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "reel",
+    "title": "IG/FB reel: nvidia-doc-reel-nv-sega-flight",
+    "status": "approved",
+    "note": "✅ approved",
+    "lane": "mark2market|facebook"
+   },
+   {
+    "at": "2026-12-11 20:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "short",
+    "title": "YT Short 11 (nvidia-doc): NVIDIA went from $1 trillion to $5.8 trillion",
+    "status": "approved",
+    "note": "✅ approved",
+    "lane": "mark2market|youtube_shorts"
+   },
+   {
+    "at": "2026-12-11 21:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "reel",
+    "title": "IG/FB reel: nvidia-doc-reel-nv-trillion-run",
+    "status": "approved",
+    "note": "✅ approved",
+    "lane": "mark2market|instagram"
+   },
+   {
+    "at": "2026-12-11 21:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "reel",
+    "title": "IG/FB reel: nvidia-doc-reel-nv-trillion-run",
+    "status": "approved",
+    "note": "✅ approved",
+    "lane": "mark2market|facebook"
+   },
+   {
+    "at": "2026-12-12 08:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "short",
+    "title": "YT Short 4 (nvidia-doc): NVIDIA was started in a Denny's booth",
+    "status": "approved",
+    "note": "✅ approved",
+    "lane": "mark2market|youtube_shorts"
+   },
+   {
+    "at": "2026-12-12 09:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "reel",
+    "title": "IG/FB reel: nvidia-doc-reel-nv-dennys",
+    "status": "approved",
+    "note": "✅ approved",
+    "lane": "mark2market|instagram"
+   },
+   {
+    "at": "2026-12-12 09:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "reel",
+    "title": "IG/FB reel: nvidia-doc-reel-nv-dennys",
+    "status": "approved",
+    "note": "✅ approved",
+    "lane": "mark2market|facebook"
+   },
+   {
+    "at": "2026-12-12 20:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "short",
+    "title": "YT Short 12 (nvidia-doc): NVIDIA's chips cost about $25 per $100 to make",
+    "status": "approved",
+    "note": "✅ approved",
+    "lane": "mark2market|youtube_shorts"
+   },
+   {
+    "at": "2026-12-12 21:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "reel",
+    "title": "IG/FB reel: nvidia-doc-reel-nv-margin",
+    "status": "approved",
+    "note": "✅ approved",
+    "lane": "mark2market|instagram"
+   },
+   {
+    "at": "2026-12-12 21:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "reel",
+    "title": "IG/FB reel: nvidia-doc-reel-nv-margin",
+    "status": "approved",
+    "note": "✅ approved",
+    "lane": "mark2market|facebook"
+   },
+   {
+    "at": "2026-12-13 06:00",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "reel",
+    "title": "IG/FB reel: nvidia-s2-56cents",
+    "status": "held",
+    "note": "⏸ held",
+    "lane": "mark2market|instagram"
+   },
+   {
+    "at": "2026-12-13 06:00",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "reel",
+    "title": "IG/FB reel: nvidia-s2-56cents",
+    "status": "held",
+    "note": "⏸ held",
+    "lane": "mark2market|facebook"
+   },
+   {
+    "at": "2026-12-13 08:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "short",
+    "title": "YT Short 13 (nvidia-doc): NVIDIA's circular financing question, explained",
+    "status": "approved",
+    "note": "✅ approved",
+    "lane": "mark2market|youtube_shorts"
+   },
+   {
+    "at": "2026-12-13 09:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "reel",
+    "title": "IG/FB reel: nvidia-doc-reel-nv-circular",
+    "status": "approved",
+    "note": "✅ approved",
+    "lane": "mark2market|instagram"
+   },
+   {
+    "at": "2026-12-13 09:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "reel",
+    "title": "IG/FB reel: nvidia-doc-reel-nv-circular",
+    "status": "approved",
+    "note": "✅ approved",
+    "lane": "mark2market|facebook"
+   },
+   {
+    "at": "2026-12-13 20:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "short",
+    "title": "YT Short 7 (nvidia-doc): The $12 billion 'hobby' Wall Street ignored",
+    "status": "approved",
+    "note": "✅ approved",
+    "lane": "mark2market|youtube_shorts"
+   },
+   {
+    "at": "2026-12-13 21:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "reel",
+    "title": "IG/FB reel: nvidia-doc-reel-nv-cuda-hobby",
+    "status": "approved",
+    "note": "✅ approved",
+    "lane": "mark2market|instagram"
+   },
+   {
+    "at": "2026-12-13 21:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "reel",
+    "title": "IG/FB reel: nvidia-doc-reel-nv-cuda-hobby",
+    "status": "approved",
+    "note": "✅ approved",
+    "lane": "mark2market|facebook"
+   },
+   {
+    "at": "2026-12-14 04:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "carousel",
+    "title": "IG/FB carousel: nvidia-carousel-material-weakness",
+    "status": "not_approved",
+    "note": "⚠️ not approved",
+    "lane": "mark2market|instagram"
+   },
+   {
+    "at": "2026-12-14 04:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "carousel",
+    "title": "IG/FB carousel: nvidia-carousel-material-weakness",
+    "status": "not_approved",
+    "note": "⚠️ not approved",
+    "lane": "mark2market|facebook"
+   },
+   {
+    "at": "2026-12-14 08:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "short",
+    "title": "YT Short 8 (nvidia-doc): Two gaming cards started the AI boom",
+    "status": "approved",
+    "note": "✅ approved",
+    "lane": "mark2market|youtube_shorts"
+   },
+   {
+    "at": "2026-12-14 09:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "reel",
+    "title": "IG/FB reel: nvidia-doc-reel-nv-alexnet",
+    "status": "approved",
+    "note": "✅ approved",
+    "lane": "mark2market|instagram"
+   },
+   {
+    "at": "2026-12-14 09:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "reel",
+    "title": "IG/FB reel: nvidia-doc-reel-nv-alexnet",
+    "status": "approved",
+    "note": "✅ approved",
+    "lane": "mark2market|facebook"
+   },
+   {
+    "at": "2026-12-14 20:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "short",
+    "title": "YT Short 6 (nvidia-doc): NVIDIA shipped a chip it never tested",
+    "status": "approved",
+    "note": "✅ approved",
+    "lane": "mark2market|youtube_shorts"
+   },
+   {
+    "at": "2026-12-14 21:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "reel",
+    "title": "IG/FB reel: nvidia-doc-reel-nv-riva-blind",
+    "status": "approved",
+    "note": "✅ approved",
+    "lane": "mark2market|instagram"
+   },
+   {
+    "at": "2026-12-14 21:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "reel",
+    "title": "IG/FB reel: nvidia-doc-reel-nv-riva-blind",
+    "status": "approved",
+    "note": "✅ approved",
+    "lane": "mark2market|facebook"
+   },
+   {
+    "at": "2026-12-15 06:00",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "reel",
+    "title": "IG/FB reel: nvidia-s3-record-low",
+    "status": "held",
+    "note": "⏸ held",
+    "lane": "mark2market|instagram"
+   },
+   {
+    "at": "2026-12-15 06:00",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "reel",
+    "title": "IG/FB reel: nvidia-s3-record-low",
+    "status": "held",
+    "note": "⏸ held",
+    "lane": "mark2market|facebook"
+   },
+   {
+    "at": "2026-12-15 08:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "short",
+    "title": "YT Short 9 (nvidia-doc): NVIDIA's real moat isn't the chip",
+    "status": "approved",
+    "note": "✅ approved",
+    "lane": "mark2market|youtube_shorts"
+   },
+   {
+    "at": "2026-12-15 09:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "reel",
+    "title": "IG/FB reel: nvidia-doc-reel-nv-moat",
+    "status": "approved",
+    "note": "✅ approved",
+    "lane": "mark2market|instagram"
+   },
+   {
+    "at": "2026-12-15 09:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "reel",
+    "title": "IG/FB reel: nvidia-doc-reel-nv-moat",
+    "status": "approved",
+    "note": "✅ approved",
+    "lane": "mark2market|facebook"
+   },
+   {
+    "at": "2026-12-15 20:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "short",
+    "title": "YT Short 10 (nvidia-doc): Jensen Huang was sent to a reform school by mistake",
+    "status": "approved",
+    "note": "✅ approved",
+    "lane": "mark2market|youtube_shorts"
+   },
+   {
+    "at": "2026-12-15 21:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "reel",
+    "title": "IG/FB reel: nvidia-doc-reel-nv-oneida",
+    "status": "approved",
+    "note": "✅ approved",
+    "lane": "mark2market|instagram"
+   },
+   {
+    "at": "2026-12-15 21:30",
+    "timed": true,
+    "channel": "mark2market",
+    "kind": "reel",
+    "title": "IG/FB reel: nvidia-doc-reel-nv-oneida",
+    "status": "approved",
+    "note": "✅ approved",
+    "lane": "mark2market|facebook"
+   },
+   {
+    "at": "2026-12-17 00:00",
+    "timed": false,
+    "channel": "mark2market",
+    "kind": "long",
+    "title": "Why AI Startups Lose Money on You (ai-startups)",
+    "status": "approved",
+    "note": "✅ approved",
+    "lane": "mark2market|youtube"
+   },
+   {
+    "at": "2026-12-17 00:00",
+    "timed": false,
+    "channel": "mark2market",
+    "kind": "long",
+    "title": "Why AI Startups Lose Money on You (ai-startups)",
+    "status": "approved",
+    "note": "✅ approved · FB same day",
+    "lane": "mark2market|facebook"
+   },
+   {
+    "at": "2026-12-18 00:00",
+    "timed": false,
+    "channel": "mark2market",
+    "kind": "short",
+    "title": "ai-startups Short #1",
+    "status": "planned",
+    "note": "",
+    "lane": "mark2market|youtube_shorts"
+   },
+   {
+    "at": "2026-12-19 00:00",
+    "timed": false,
+    "channel": "mark2market",
+    "kind": "short",
+    "title": "ai-startups Short #2",
+    "status": "planned",
+    "note": "",
+    "lane": "mark2market|youtube_shorts"
+   },
+   {
+    "at": "2026-12-20 00:00",
+    "timed": false,
+    "channel": "mark2market",
+    "kind": "short",
+    "title": "ai-startups Short #3",
+    "status": "planned",
+    "note": "",
+    "lane": "mark2market|youtube_shorts"
+   },
+   {
+    "at": "2026-12-21 00:00",
+    "timed": false,
+    "channel": "mark2market",
+    "kind": "long",
+    "title": "Anchor #3 (topic not picked yet)",
+    "status": "planned",
+    "note": "",
+    "lane": "mark2market|youtube"
+   },
+   {
+    "at": "2026-12-21 00:00",
+    "timed": false,
+    "channel": "mark2market",
+    "kind": "long",
+    "title": "Anchor #3 (topic not picked yet)",
+    "status": "planned",
+    "note": "FB same day",
+    "lane": "mark2market|facebook"
+   },
+   {
+    "at": "2026-12-21 00:00",
+    "timed": false,
+    "channel": "mark2market",
+    "kind": "short",
+    "title": "ai-startups Short #4",
+    "status": "planned",
+    "note": "",
+    "lane": "mark2market|youtube_shorts"
+   },
+   {
+    "at": "2026-12-22 00:00",
+    "timed": false,
+    "channel": "mark2market",
+    "kind": "short",
+    "title": "Anchor #3 Short #1",
+    "status": "planned",
+    "note": "",
+    "lane": "mark2market|youtube_shorts"
+   },
+   {
+    "at": "2026-12-23 00:00",
+    "timed": false,
+    "channel": "mark2market",
+    "kind": "short",
+    "title": "Anchor #3 Short #2",
+    "status": "planned",
+    "note": "",
+    "lane": "mark2market|youtube_shorts"
+   }
+  ],
+  "unscheduled": []
+ }
+}

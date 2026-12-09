@@ -1,0 +1,2080 @@
+[
+  {
+    "text": "Character.AI let people chat with AI characters: historical figures, fictional heroes, made-up friends.",
+    "type": "title",
+    "prompt": "The chatbot that couldn't pay its bills",
+    "motion": "zoom_in",
+    "id": "ch06_s000",
+    "start": 0.0,
+    "dur": 6.76,
+    "words_t": [
+      [
+        "Character.AI",
+        0.0
+      ],
+      [
+        "let",
+        1.06
+      ],
+      [
+        "people",
+        1.3
+      ],
+      [
+        "chat",
+        1.54
+      ],
+      [
+        "with",
+        1.84
+      ],
+      [
+        "AI",
+        2.0
+      ],
+      [
+        "characters:",
+        2.4
+      ],
+      [
+        "historical",
+        3.64
+      ],
+      [
+        "figures,",
+        3.8
+      ],
+      [
+        "fictional",
+        4.56
+      ],
+      [
+        "heroes,",
+        4.78
+      ],
+      [
+        "made-up",
+        5.26
+      ],
+      [
+        "friends.",
+        5.74
+      ]
+    ]
+  },
+  {
+    "text": "It was founded in late 2021 by two former Google researchers, Noam Shazeer and Daniel De Freitas.",
+    "type": "stock",
+    "prompt": "Noam Shazeer",
+    "motion": "pan_right",
+    "id": "ch06_s001",
+    "start": 6.76,
+    "dur": 6.04,
+    "words_t": [
+      [
+        "It",
+        0.0
+      ],
+      [
+        "was",
+        0.08
+      ],
+      [
+        "founded",
+        0.2
+      ],
+      [
+        "in",
+        0.44
+      ],
+      [
+        "late",
+        0.62
+      ],
+      [
+        "2021",
+        0.78
+      ],
+      [
+        "by",
+        1.4
+      ],
+      [
+        "two",
+        1.76
+      ],
+      [
+        "former",
+        2.0
+      ],
+      [
+        "Google",
+        2.42
+      ],
+      [
+        "researchers,",
+        2.7
+      ],
+      [
+        "Noam",
+        3.64
+      ],
+      [
+        "Shazeer",
+        3.96
+      ],
+      [
+        "and",
+        4.28
+      ],
+      [
+        "Daniel",
+        4.46
+      ],
+      [
+        "De",
+        4.84
+      ],
+      [
+        "Freitas.",
+        4.98
+      ]
+    ]
+  },
+  {
+    "text": "People loved it, especially young people. Reports described average daily use measured in hours.",
+    "type": "stock",
+    "prompt": "teen chatting smartphone",
+    "motion": "zoom_out",
+    "id": "ch06_s002",
+    "start": 12.8,
+    "dur": 5.8,
+    "words_t": [
+      [
+        "People",
+        0.0
+      ],
+      [
+        "loved",
+        0.2
+      ],
+      [
+        "it,",
+        0.46
+      ],
+      [
+        "especially",
+        0.76
+      ],
+      [
+        "young",
+        1.08
+      ],
+      [
+        "people.",
+        1.44
+      ],
+      [
+        "Reports",
+        2.6
+      ],
+      [
+        "described",
+        2.6
+      ],
+      [
+        "average",
+        3.1
+      ],
+      [
+        "daily",
+        3.5
+      ],
+      [
+        "use",
+        3.92
+      ],
+      [
+        "measured",
+        4.18
+      ],
+      [
+        "in",
+        4.52
+      ],
+      [
+        "hours.",
+        4.72
+      ]
+    ]
+  },
+  {
+    "text": "In March 2023, the venture firm Andreessen Horowitz led a hundred-and-fifty-million-dollar round that valued Character.AI at about a billion dollars.",
+    "type": "chart",
+    "chart": {
+      "kind": "bar",
+      "title": "Character.AI, March 2023 round",
+      "x": [
+        "Round size",
+        "Valuation"
+      ],
+      "y": [
+        150,
+        1000
+      ],
+      "unit": "$M",
+      "highlight": 1
+    },
+    "source": "Futurism, AI Weekly",
+    "motion": "zoom_in",
+    "id": "ch06_s003",
+    "start": 18.6,
+    "dur": 10.32,
+    "words_t": [
+      [
+        "In",
+        0.0
+      ],
+      [
+        "March",
+        0.1
+      ],
+      [
+        "2023,",
+        0.3
+      ],
+      [
+        "the",
+        1.4
+      ],
+      [
+        "venture",
+        1.48
+      ],
+      [
+        "firm",
+        1.7
+      ],
+      [
+        "Andreessen",
+        2.2
+      ],
+      [
+        "Horowitz",
+        2.7
+      ],
+      [
+        "led",
+        3.2
+      ],
+      [
+        "a",
+        3.42
+      ],
+      [
+        "hundred-and-fifty-million-dollar",
+        4.09
+      ],
+      [
+        "round",
+        4.76
+      ],
+      [
+        "that",
+        5.36
+      ],
+      [
+        "valued",
+        5.62
+      ],
+      [
+        "Character.AI",
+        6.5
+      ],
+      [
+        "at",
+        7.38
+      ],
+      [
+        "about",
+        7.7
+      ],
+      [
+        "a",
+        7.92
+      ],
+      [
+        "billion",
+        8.1
+      ],
+      [
+        "dollars.",
+        8.38
+      ]
+    ]
+  },
+  {
+    "text": "Futurism reported it had no revenue at the time.",
+    "type": "stat",
+    "stat": {
+      "value": "None",
+      "label": "revenue reported, March 2023"
+    },
+    "source": "Futurism",
+    "motion": "zoom_in",
+    "id": "ch06_s004",
+    "start": 28.92,
+    "dur": 2.9,
+    "words_t": [
+      [
+        "Futurism",
+        0.0
+      ],
+      [
+        "reported",
+        0.52
+      ],
+      [
+        "it",
+        0.92
+      ],
+      [
+        "had",
+        1.1
+      ],
+      [
+        "no",
+        1.22
+      ],
+      [
+        "revenue",
+        1.44
+      ],
+      [
+        "at",
+        1.78
+      ],
+      [
+        "the",
+        1.92
+      ],
+      [
+        "time.",
+        2.04
+      ]
+    ]
+  },
+  {
+    "text": "Here's the economic problem in one picture. A chatbot companion is the gym from earlier, with the heaviest lifters in the world.",
+    "type": "stock",
+    "prompt": "gym heavy weightlifting",
+    "motion": "pan_left",
+    "id": "ch06_s005",
+    "start": 31.82,
+    "dur": 6.5,
+    "words_t": [
+      [
+        "Here's",
+        0.0
+      ],
+      [
+        "the",
+        0.1
+      ],
+      [
+        "economic",
+        0.22
+      ],
+      [
+        "problem",
+        0.66
+      ],
+      [
+        "in",
+        1.06
+      ],
+      [
+        "one",
+        1.26
+      ],
+      [
+        "picture.",
+        1.46
+      ],
+      [
+        "A",
+        2.34
+      ],
+      [
+        "chatbot",
+        2.46
+      ],
+      [
+        "companion",
+        2.84
+      ],
+      [
+        "is",
+        3.24
+      ],
+      [
+        "the",
+        3.48
+      ],
+      [
+        "gym",
+        3.64
+      ],
+      [
+        "from",
+        3.84
+      ],
+      [
+        "earlier,",
+        4.04
+      ],
+      [
+        "with",
+        4.4
+      ],
+      [
+        "the",
+        4.64
+      ],
+      [
+        "heaviest",
+        4.76
+      ],
+      [
+        "lifters",
+        5.1
+      ],
+      [
+        "in",
+        5.52
+      ],
+      [
+        "the",
+        5.66
+      ],
+      [
+        "world.",
+        5.76
+      ]
+    ]
+  },
+  {
+    "text": "Its most devoted users chat for hours every day. Every message costs compute.",
+    "type": "stock",
+    "prompt": "chat bubbles phone",
+    "motion": "zoom_in",
+    "id": "ch06_s006",
+    "start": 38.32,
+    "dur": 4.96,
+    "words_t": [
+      [
+        "Its",
+        0.0
+      ],
+      [
+        "most",
+        0.16
+      ],
+      [
+        "devoted",
+        0.3
+      ],
+      [
+        "users",
+        0.7
+      ],
+      [
+        "chat",
+        1.1
+      ],
+      [
+        "for",
+        1.38
+      ],
+      [
+        "hours",
+        1.6
+      ],
+      [
+        "every",
+        1.96
+      ],
+      [
+        "day.",
+        2.28
+      ],
+      [
+        "Every",
+        3.08
+      ],
+      [
+        "message",
+        3.24
+      ],
+      [
+        "costs",
+        3.58
+      ],
+      [
+        "compute.",
+        3.98
+      ]
+    ]
+  },
+  {
+    "text": "And many of those users are young people who don't have credit cards and won't pay for a subscription.",
+    "type": "text_card",
+    "prompt": "The subscribe button nobody presses",
+    "motion": "pan_right",
+    "id": "ch06_s007",
+    "start": 43.28,
+    "dur": 4.8,
+    "words_t": [
+      [
+        "And",
+        0.0
+      ],
+      [
+        "many",
+        0.08
+      ],
+      [
+        "of",
+        0.24
+      ],
+      [
+        "those",
+        0.36
+      ],
+      [
+        "users",
+        0.52
+      ],
+      [
+        "are",
+        0.86
+      ],
+      [
+        "young",
+        1.04
+      ],
+      [
+        "people",
+        1.2
+      ],
+      [
+        "who",
+        1.52
+      ],
+      [
+        "don't",
+        1.7
+      ],
+      [
+        "have",
+        1.88
+      ],
+      [
+        "credit",
+        2.04
+      ],
+      [
+        "cards",
+        2.28
+      ],
+      [
+        "and",
+        2.68
+      ],
+      [
+        "won't",
+        2.88
+      ],
+      [
+        "pay",
+        3.14
+      ],
+      [
+        "for",
+        3.34
+      ],
+      [
+        "a",
+        3.56
+      ],
+      [
+        "subscription.",
+        3.66
+      ]
+    ]
+  },
+  {
+    "text": "In August 2024, Google stepped in. It paid about two point seven billion dollars for a license to Character.AI's technology,",
+    "type": "stat",
+    "stat": {
+      "value": "~$2.7B",
+      "label": "Google license deal, Aug 2024"
+    },
+    "source": "TechCrunch, em360tech",
+    "motion": "zoom_in",
+    "id": "ch06_s008",
+    "start": 48.08,
+    "dur": 8.52,
+    "words_t": [
+      [
+        "In",
+        0.0
+      ],
+      [
+        "August",
+        0.1
+      ],
+      [
+        "2024,",
+        0.36
+      ],
+      [
+        "Google",
+        1.44
+      ],
+      [
+        "stepped",
+        1.54
+      ],
+      [
+        "in.",
+        1.88
+      ],
+      [
+        "It",
+        2.68
+      ],
+      [
+        "paid",
+        2.8
+      ],
+      [
+        "about",
+        3.0
+      ],
+      [
+        "two",
+        3.305
+      ],
+      [
+        "point",
+        3.61
+      ],
+      [
+        "seven",
+        3.915
+      ],
+      [
+        "billion",
+        4.22
+      ],
+      [
+        "dollars",
+        4.38
+      ],
+      [
+        "for",
+        4.54
+      ],
+      [
+        "a",
+        5.18
+      ],
+      [
+        "license",
+        5.3
+      ],
+      [
+        "to",
+        5.6
+      ],
+      [
+        "Character.AI's",
+        6.81
+      ],
+      [
+        "technology,",
+        8.02
+      ]
+    ]
+  },
+  {
+    "text": "and hired back both founders and part of the research team.",
+    "type": "stock",
+    "prompt": "Google campus building",
+    "motion": "zoom_out",
+    "id": "ch06_s009",
+    "start": 56.6,
+    "dur": 3.46,
+    "words_t": [
+      [
+        "and",
+        0.0
+      ],
+      [
+        "hired",
+        0.28
+      ],
+      [
+        "back",
+        0.52
+      ],
+      [
+        "both",
+        0.78
+      ],
+      [
+        "founders",
+        1.04
+      ],
+      [
+        "and",
+        1.5
+      ],
+      [
+        "part",
+        1.72
+      ],
+      [
+        "of",
+        1.9
+      ],
+      [
+        "the",
+        2.02
+      ],
+      [
+        "research",
+        2.12
+      ],
+      [
+        "team.",
+        2.4
+      ]
+    ]
+  },
+  {
+    "text": "With that money, Character.AI bought out its investors. Then it stopped building its own models.",
+    "type": "text_card",
+    "prompt": "Investors bought out. Model building stopped.",
+    "motion": "pan_left",
+    "id": "ch06_s010",
+    "start": 60.06,
+    "dur": 5.22,
+    "words_t": [
+      [
+        "With",
+        0.0
+      ],
+      [
+        "that",
+        0.1
+      ],
+      [
+        "money,",
+        0.3
+      ],
+      [
+        "Character.AI",
+        0.98
+      ],
+      [
+        "bought",
+        1.66
+      ],
+      [
+        "out",
+        1.96
+      ],
+      [
+        "its",
+        2.16
+      ],
+      [
+        "investors.",
+        2.28
+      ],
+      [
+        "Then",
+        3.2
+      ],
+      [
+        "it",
+        3.32
+      ],
+      [
+        "stopped",
+        3.4
+      ],
+      [
+        "building",
+        3.64
+      ],
+      [
+        "its",
+        3.96
+      ],
+      [
+        "own",
+        4.18
+      ],
+      [
+        "models.",
+        4.4
+      ]
+    ]
+  },
+  {
+    "text": "So the company was left as an app, running on models it no longer developed itself, serving a huge and mostly non-paying audience.",
+    "type": "stock",
+    "prompt": "crowd using smartphones",
+    "motion": "zoom_in",
+    "id": "ch06_s011",
+    "start": 65.28,
+    "dur": 6.94,
+    "words_t": [
+      [
+        "So",
+        0.0
+      ],
+      [
+        "the",
+        0.16
+      ],
+      [
+        "company",
+        0.28
+      ],
+      [
+        "was",
+        0.52
+      ],
+      [
+        "left",
+        0.78
+      ],
+      [
+        "as",
+        0.98
+      ],
+      [
+        "an",
+        1.16
+      ],
+      [
+        "app,",
+        1.26
+      ],
+      [
+        "running",
+        1.6
+      ],
+      [
+        "on",
+        1.8
+      ],
+      [
+        "models",
+        2.02
+      ],
+      [
+        "it",
+        2.32
+      ],
+      [
+        "no",
+        2.48
+      ],
+      [
+        "longer",
+        2.64
+      ],
+      [
+        "developed",
+        2.94
+      ],
+      [
+        "itself,",
+        3.36
+      ],
+      [
+        "serving",
+        3.98
+      ],
+      [
+        "a",
+        4.22
+      ],
+      [
+        "huge",
+        4.46
+      ],
+      [
+        "and",
+        4.76
+      ],
+      [
+        "mostly",
+        4.98
+      ],
+      [
+        "non-paying",
+        5.4
+      ],
+      [
+        "audience.",
+        5.82
+      ]
+    ]
+  },
+  {
+    "text": "It also faced several lawsuits over harm to minors who used the platform, and made sweeping changes to its product in response.",
+    "type": "stock",
+    "prompt": "courthouse exterior",
+    "source": "Futurism",
+    "motion": "pan_right",
+    "id": "ch06_s012",
+    "start": 72.22,
+    "dur": 7.0,
+    "words_t": [
+      [
+        "It",
+        0.0
+      ],
+      [
+        "also",
+        0.12
+      ],
+      [
+        "faced",
+        0.36
+      ],
+      [
+        "several",
+        0.68
+      ],
+      [
+        "lawsuits",
+        1.12
+      ],
+      [
+        "over",
+        1.54
+      ],
+      [
+        "harm",
+        1.88
+      ],
+      [
+        "to",
+        2.08
+      ],
+      [
+        "minors",
+        2.32
+      ],
+      [
+        "who",
+        2.56
+      ],
+      [
+        "used",
+        2.8
+      ],
+      [
+        "the",
+        2.98
+      ],
+      [
+        "platform,",
+        3.14
+      ],
+      [
+        "and",
+        3.58
+      ],
+      [
+        "made",
+        3.84
+      ],
+      [
+        "sweeping",
+        4.02
+      ],
+      [
+        "changes",
+        4.36
+      ],
+      [
+        "to",
+        4.84
+      ],
+      [
+        "its",
+        5.1
+      ],
+      [
+        "product",
+        5.22
+      ],
+      [
+        "in",
+        5.62
+      ],
+      [
+        "response.",
+        5.82
+      ]
+    ]
+  },
+  {
+    "text": "In October 2026, Character.AI entered a voluntary Chapter 11 bankruptcy process to sell the company.",
+    "type": "text_card",
+    "prompt": "October 2026: Chapter 11, company for sale",
+    "motion": "zoom_out",
+    "id": "ch06_s013",
+    "start": 79.22,
+    "dur": 7.82,
+    "words_t": [
+      [
+        "In",
+        0.0
+      ],
+      [
+        "October",
+        0.1
+      ],
+      [
+        "2026,",
+        0.36
+      ],
+      [
+        "Character.AI",
+        1.85
+      ],
+      [
+        "entered",
+        3.34
+      ],
+      [
+        "a",
+        3.82
+      ],
+      [
+        "voluntary",
+        4.56
+      ],
+      [
+        "Chapter",
+        4.56
+      ],
+      [
+        "11",
+        4.78
+      ],
+      [
+        "bankruptcy",
+        5.24
+      ],
+      [
+        "process",
+        5.68
+      ],
+      [
+        "to",
+        6.26
+      ],
+      [
+        "sell",
+        6.46
+      ],
+      [
+        "the",
+        6.66
+      ],
+      [
+        "company.",
+        6.84
+      ]
+    ]
+  },
+  {
+    "text": "Its filing estimated liabilities between fifty and a hundred million dollars,",
+    "type": "stat",
+    "stat": {
+      "value": "$50–100M",
+      "label": "estimated liabilities in the filing"
+    },
+    "source": "AI Weekly, Kingy.ai",
+    "motion": "zoom_in",
+    "id": "ch06_s014",
+    "start": 87.04,
+    "dur": 4.52,
+    "words_t": [
+      [
+        "Its",
+        0.0
+      ],
+      [
+        "filing",
+        0.14
+      ],
+      [
+        "estimated",
+        0.54
+      ],
+      [
+        "liabilities",
+        1.16
+      ],
+      [
+        "between",
+        1.82
+      ],
+      [
+        "fifty",
+        2.28
+      ],
+      [
+        "and",
+        2.74
+      ],
+      [
+        "a",
+        2.953
+      ],
+      [
+        "hundred",
+        3.167
+      ],
+      [
+        "million",
+        3.38
+      ],
+      [
+        "dollars,",
+        3.95
+      ]
+    ]
+  },
+  {
+    "text": "and it reported about fifty-seven million dollars of unrestricted cash.",
+    "type": "stat",
+    "stat": {
+      "value": "~$57M",
+      "label": "unrestricted cash reported"
+    },
+    "source": "AI Weekly, Kingy.ai",
+    "motion": "zoom_in",
+    "id": "ch06_s015",
+    "start": 91.56,
+    "dur": 4.56,
+    "words_t": [
+      [
+        "and",
+        0.0
+      ],
+      [
+        "it",
+        0.24
+      ],
+      [
+        "reported",
+        0.32
+      ],
+      [
+        "about",
+        0.7
+      ],
+      [
+        "fifty-seven",
+        1.13
+      ],
+      [
+        "million",
+        1.56
+      ],
+      [
+        "dollars",
+        1.8
+      ],
+      [
+        "of",
+        2.04
+      ],
+      [
+        "unrestricted",
+        2.66
+      ],
+      [
+        "cash.",
+        3.22
+      ]
+    ]
+  },
+  {
+    "text": "The line from the CEO's affidavit to the bankruptcy court is about as plain as business writing gets.",
+    "type": "stock",
+    "prompt": "court documents papers",
+    "motion": "pan_left",
+    "id": "ch06_s016",
+    "start": 96.12,
+    "dur": 6.02,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "line",
+        0.16
+      ],
+      [
+        "from",
+        0.4
+      ],
+      [
+        "the",
+        0.62
+      ],
+      [
+        "CEO's",
+        0.78
+      ],
+      [
+        "affidavit",
+        1.36
+      ],
+      [
+        "to",
+        1.72
+      ],
+      [
+        "the",
+        2.02
+      ],
+      [
+        "bankruptcy",
+        2.14
+      ],
+      [
+        "court",
+        2.48
+      ],
+      [
+        "is",
+        2.92
+      ],
+      [
+        "about",
+        3.34
+      ],
+      [
+        "as",
+        3.58
+      ],
+      [
+        "plain",
+        3.78
+      ],
+      [
+        "as",
+        4.1
+      ],
+      [
+        "business",
+        4.38
+      ],
+      [
+        "writing",
+        4.7
+      ],
+      [
+        "gets.",
+        5.04
+      ]
+    ]
+  },
+  {
+    "text": "In his words, the company's \"impressive technology is expensive to operate.\"",
+    "type": "quote",
+    "quote": {
+      "text": "impressive technology is expensive to operate",
+      "who": "Character.AI CEO, bankruptcy affidavit"
+    },
+    "source": "404 Media",
+    "motion": "zoom_in",
+    "id": "ch06_s017",
+    "start": 102.14,
+    "dur": 5.32,
+    "words_t": [
+      [
+        "In",
+        0.0
+      ],
+      [
+        "his",
+        0.22
+      ],
+      [
+        "words,",
+        0.36
+      ],
+      [
+        "the",
+        1.2
+      ],
+      [
+        "company's",
+        1.26
+      ],
+      [
+        "\"impressive",
+        1.82
+      ],
+      [
+        "technology",
+        2.4
+      ],
+      [
+        "is",
+        3.06
+      ],
+      [
+        "expensive",
+        3.34
+      ],
+      [
+        "to",
+        3.78
+      ],
+      [
+        "operate.\"",
+        4.12
+      ]
+    ]
+  },
+  {
+    "text": "And the price? Disney, which had once sent Character.AI a cease-and-desist letter over bots impersonating its characters,",
+    "type": "stock",
+    "prompt": "legal letter desk",
+    "motion": "pan_right",
+    "id": "ch06_s018",
+    "start": 107.46,
+    "dur": 6.88,
+    "words_t": [
+      [
+        "And",
+        0.0
+      ],
+      [
+        "the",
+        0.6
+      ],
+      [
+        "price?",
+        0.72
+      ],
+      [
+        "Disney,",
+        1.52
+      ],
+      [
+        "which",
+        1.94
+      ],
+      [
+        "had",
+        2.06
+      ],
+      [
+        "once",
+        2.18
+      ],
+      [
+        "sent",
+        2.36
+      ],
+      [
+        "Character.AI",
+        2.94
+      ],
+      [
+        "a",
+        3.52
+      ],
+      [
+        "cease-and-desist",
+        4.1
+      ],
+      [
+        "letter",
+        4.68
+      ],
+      [
+        "over",
+        4.96
+      ],
+      [
+        "bots",
+        5.2
+      ],
+      [
+        "impersonating",
+        5.46
+      ],
+      [
+        "its",
+        6.26
+      ],
+      [
+        "characters,",
+        6.42
+      ]
+    ]
+  },
+  {
+    "text": "offered twenty million dollars for licenses to some of its intellectual property and legal claims.",
+    "type": "stat",
+    "stat": {
+      "value": "$20M",
+      "label": "Disney's offer for IP licenses and claims"
+    },
+    "source": "TechCrunch, e27",
+    "motion": "zoom_in",
+    "id": "ch06_s019",
+    "start": 114.34,
+    "dur": 5.42,
+    "words_t": [
+      [
+        "offered",
+        0.0
+      ],
+      [
+        "twenty",
+        0.45
+      ],
+      [
+        "million",
+        0.9
+      ],
+      [
+        "dollars",
+        1.03
+      ],
+      [
+        "for",
+        1.16
+      ],
+      [
+        "licenses",
+        1.82
+      ],
+      [
+        "to",
+        2.2
+      ],
+      [
+        "some",
+        2.52
+      ],
+      [
+        "of",
+        2.66
+      ],
+      [
+        "its",
+        2.76
+      ],
+      [
+        "intellectual",
+        2.86
+      ],
+      [
+        "property",
+        3.3
+      ],
+      [
+        "and",
+        3.92
+      ],
+      [
+        "legal",
+        4.12
+      ],
+      [
+        "claims.",
+        4.38
+      ]
+    ]
+  },
+  {
+    "text": "Two years after Google paid two point seven billion.",
+    "type": "chart",
+    "chart": {
+      "kind": "bar",
+      "title": "What Character.AI fetched",
+      "x": [
+        "Google, Aug 2024",
+        "Disney offer, Oct 2026"
+      ],
+      "y": [
+        2700,
+        20
+      ],
+      "unit": "$M",
+      "highlight": 1
+    },
+    "source": "TechCrunch, e27",
+    "motion": "zoom_in",
+    "id": "ch06_s020",
+    "start": 119.76,
+    "dur": 3.1,
+    "words_t": [
+      [
+        "Two",
+        0.0
+      ],
+      [
+        "years",
+        0.2
+      ],
+      [
+        "after",
+        0.36
+      ],
+      [
+        "Google",
+        0.64
+      ],
+      [
+        "paid",
+        0.84
+      ],
+      [
+        "two",
+        1.15
+      ],
+      [
+        "point",
+        1.46
+      ],
+      [
+        "seven",
+        1.77
+      ],
+      [
+        "billion.",
+        2.08
+      ]
+    ]
+  },
+  {
+    "text": "Character.AI isn't alone. The AI startup Yupp raised thirty-three million dollars and shut down less than a year after launch.",
+    "type": "stat",
+    "stat": {
+      "value": "$33M",
+      "label": "raised by Yupp, closed in under a year"
+    },
+    "source": "TechBuzz, TechCrunch",
+    "motion": "zoom_in",
+    "id": "ch06_s021",
+    "start": 122.86,
+    "dur": 7.94,
+    "words_t": [
+      [
+        "Character.AI",
+        0.0
+      ],
+      [
+        "isn't",
+        1.02
+      ],
+      [
+        "alone.",
+        1.32
+      ],
+      [
+        "The",
+        2.4
+      ],
+      [
+        "AI",
+        2.52
+      ],
+      [
+        "startup",
+        2.82
+      ],
+      [
+        "Yupp",
+        3.13
+      ],
+      [
+        "raised",
+        3.44
+      ],
+      [
+        "thirty-three",
+        3.9
+      ],
+      [
+        "million",
+        4.36
+      ],
+      [
+        "dollars",
+        4.57
+      ],
+      [
+        "and",
+        4.78
+      ],
+      [
+        "shut",
+        5.38
+      ],
+      [
+        "down",
+        5.6
+      ],
+      [
+        "less",
+        5.9
+      ],
+      [
+        "than",
+        6.12
+      ],
+      [
+        "a",
+        6.34
+      ],
+      [
+        "year",
+        6.42
+      ],
+      [
+        "after",
+        6.56
+      ],
+      [
+        "launch.",
+        6.88
+      ]
+    ]
+  },
+  {
+    "text": "TechCrunch keeps a running list it calls the AI graveyard, and it keeps getting longer.",
+    "type": "stock",
+    "prompt": "cemetery tombstones fog",
+    "motion": "zoom_out",
+    "id": "ch06_s022",
+    "start": 130.8,
+    "dur": 4.94,
+    "words_t": [
+      [
+        "TechCrunch",
+        0.0
+      ],
+      [
+        "keeps",
+        0.3
+      ],
+      [
+        "a",
+        0.6
+      ],
+      [
+        "running",
+        0.8
+      ],
+      [
+        "list",
+        0.98
+      ],
+      [
+        "it",
+        1.26
+      ],
+      [
+        "calls",
+        1.42
+      ],
+      [
+        "the",
+        1.64
+      ],
+      [
+        "AI",
+        1.84
+      ],
+      [
+        "graveyard,",
+        2.26
+      ],
+      [
+        "and",
+        3.04
+      ],
+      [
+        "it",
+        3.1
+      ],
+      [
+        "keeps",
+        3.2
+      ],
+      [
+        "getting",
+        3.4
+      ],
+      [
+        "longer.",
+        3.72
+      ]
+    ]
+  },
+  {
+    "text": "But here's a detail that cuts the other way. SimpleClosure, a firm that helps startups wind down,",
+    "type": "text_card",
+    "prompt": "A detail that cuts the other way",
+    "motion": "pan_left",
+    "id": "ch06_s023",
+    "start": 135.74,
+    "dur": 6.52,
+    "words_t": [
+      [
+        "But",
+        0.0
+      ],
+      [
+        "here's",
+        0.54
+      ],
+      [
+        "a",
+        0.78
+      ],
+      [
+        "detail",
+        0.88
+      ],
+      [
+        "that",
+        1.28
+      ],
+      [
+        "cuts",
+        1.56
+      ],
+      [
+        "the",
+        1.78
+      ],
+      [
+        "other",
+        2.02
+      ],
+      [
+        "way.",
+        2.22
+      ],
+      [
+        "SimpleClosure,",
+        3.22
+      ],
+      [
+        "a",
+        4.22
+      ],
+      [
+        "firm",
+        4.26
+      ],
+      [
+        "that",
+        4.48
+      ],
+      [
+        "helps",
+        4.7
+      ],
+      [
+        "startups",
+        4.96
+      ],
+      [
+        "wind",
+        5.36
+      ],
+      [
+        "down,",
+        5.7
+      ]
+    ]
+  },
+  {
+    "text": "found AI companies were only about fourteen percent of the shutdowns it handled in the first half of 2026. Most were older software companies.",
+    "type": "chart",
+    "chart": {
+      "kind": "donut",
+      "title": "Shutdowns handled by SimpleClosure, H1 2026",
+      "x": [
+        "AI",
+        "B2B SaaS",
+        "Other"
+      ],
+      "y": [
+        14.4,
+        27.3,
+        58.3
+      ],
+      "unit": "%",
+      "highlight": 0
+    },
+    "source": "SimpleClosure",
+    "motion": "zoom_in",
+    "id": "ch06_s024",
+    "start": 142.26,
+    "dur": 8.94,
+    "words_t": [
+      [
+        "found",
+        0.0
+      ],
+      [
+        "AI",
+        0.3
+      ],
+      [
+        "companies",
+        0.68
+      ],
+      [
+        "were",
+        1.1
+      ],
+      [
+        "only",
+        1.4
+      ],
+      [
+        "about",
+        1.68
+      ],
+      [
+        "fourteen",
+        2.053
+      ],
+      [
+        "percent",
+        2.427
+      ],
+      [
+        "of",
+        2.8
+      ],
+      [
+        "the",
+        3.0
+      ],
+      [
+        "shutdowns",
+        3.14
+      ],
+      [
+        "it",
+        3.7
+      ],
+      [
+        "handled",
+        3.8
+      ],
+      [
+        "in",
+        4.12
+      ],
+      [
+        "the",
+        4.32
+      ],
+      [
+        "first",
+        4.42
+      ],
+      [
+        "half",
+        4.62
+      ],
+      [
+        "of",
+        4.9
+      ],
+      [
+        "2026.",
+        5.08
+      ],
+      [
+        "Most",
+        6.72
+      ],
+      [
+        "were",
+        6.86
+      ],
+      [
+        "older",
+        7.04
+      ],
+      [
+        "software",
+        7.38
+      ],
+      [
+        "companies.",
+        7.84
+      ]
+    ]
+  },
+  {
+    "text": "The firm's point is that the AI wave is still inside its first round of funding.",
+    "type": "text_card",
+    "prompt": "AI is still in its first funding round",
+    "motion": "zoom_in",
+    "id": "ch06_s025",
+    "start": 151.2,
+    "dur": 4.98,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "firm's",
+        0.1
+      ],
+      [
+        "point",
+        0.46
+      ],
+      [
+        "is",
+        0.72
+      ],
+      [
+        "that",
+        0.94
+      ],
+      [
+        "the",
+        1.12
+      ],
+      [
+        "AI",
+        1.26
+      ],
+      [
+        "wave",
+        1.7
+      ],
+      [
+        "is",
+        2.04
+      ],
+      [
+        "still",
+        2.26
+      ],
+      [
+        "inside",
+        2.5
+      ],
+      [
+        "its",
+        3.0
+      ],
+      [
+        "first",
+        3.2
+      ],
+      [
+        "round",
+        3.46
+      ],
+      [
+        "of",
+        3.8
+      ],
+      [
+        "funding.",
+        3.96
+      ]
+    ]
+  },
+  {
+    "text": "Most of these companies haven't had to face the bill yet.",
+    "type": "stock",
+    "prompt": "unpaid bills envelope",
+    "motion": "pan_right",
+    "id": "ch06_s026",
+    "start": 156.18,
+    "dur": 3.525,
+    "words_t": [
+      [
+        "Most",
+        0.0
+      ],
+      [
+        "of",
+        0.16
+      ],
+      [
+        "these",
+        0.34
+      ],
+      [
+        "companies",
+        0.48
+      ],
+      [
+        "haven't",
+        0.96
+      ],
+      [
+        "had",
+        1.36
+      ],
+      [
+        "to",
+        1.54
+      ],
+      [
+        "face",
+        1.68
+      ],
+      [
+        "the",
+        1.86
+      ],
+      [
+        "bill",
+        2.06
+      ],
+      [
+        "yet.",
+        2.28
+      ]
+    ]
+  }
+]

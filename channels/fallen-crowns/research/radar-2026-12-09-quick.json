@@ -1,0 +1,192 @@
+{
+ "channel": "fallen-crowns",
+ "date": "2026-12-09",
+ "quick": true,
+ "wiki": [
+  {
+   "title": "Nancy Grace Roman",
+   "yesterday": 28869,
+   "base": 188,
+   "ratio": 153.6
+  },
+  {
+   "title": "Nancy Grace Roman Space Telescope",
+   "yesterday": 49950,
+   "base": 617,
+   "ratio": 81.0
+  },
+  {
+   "title": "Godzilla x Kong: The New Empire",
+   "yesterday": 15534,
+   "base": 2984,
+   "ratio": 5.2
+  },
+  {
+   "title": "King (2026 film)",
+   "yesterday": 14997,
+   "base": 11440,
+   "ratio": 1.3
+  },
+  {
+   "title": "Opinion polling for the next United Kingdom general election",
+   "yesterday": 16978,
+   "base": 15877,
+   "ratio": 1.1
+  },
+  {
+   "title": "Byzantine Empire",
+   "yesterday": 4283,
+   "base": 4259,
+   "ratio": 1.0
+  },
+  {
+   "title": "Fall of the Western Roman Empire",
+   "yesterday": 1752,
+   "base": 1728,
+   "ratio": 1.0
+  },
+  {
+   "title": "Mongol Empire",
+   "yesterday": 2964,
+   "base": 3018,
+   "ratio": 1.0
+  },
+  {
+   "title": "Roman Empire",
+   "yesterday": 5922,
+   "base": 5986,
+   "ratio": 1.0
+  },
+  {
+   "title": "United Kingdom",
+   "yesterday": 14851,
+   "base": 15232,
+   "ratio": 1.0
+  },
+  {
+   "title": "Mughal Empire",
+   "yesterday": 2753,
+   "base": 2987,
+   "ratio": 0.9
+  },
+  {
+   "title": "Ottoman Empire",
+   "yesterday": 6966,
+   "base": 7506,
+   "ratio": 0.9
+  }
+ ],
+ "headlines": [],
+ "autocomplete": {
+  "fall of the": [
+   "fall of the house of usher",
+   "fall of the world",
+   "fall of the roman empire",
+   "fall of the berlin wall",
+   "fall of the soviet union",
+   "fall of the british empire",
+   "fall of the crystal empire",
+   "fall of the ottoman empire",
+   "fall of the house of usher review",
+   "fall of the white huns"
+  ],
+  "rise of the": [
+   "rise of the legend",
+   "rise of the planet of the apes",
+   "rise of the sun god a father's vengeance",
+   "rise of the tomb raider gameplay",
+   "rise of the legend movie",
+   "rise of the tomb raider",
+   "rise of the planet of the apes full movie",
+   "rise of the war god",
+   "rise of the guardians",
+   "rise of the east"
+  ],
+  "empire": [
+   "empire of hidden king",
+   "empire",
+   "empire of hidden king full episode",
+   "empire song",
+   "empire state of mind",
+   "empire state building",
+   "empire phonk",
+   "empire of hidden king full episode 428",
+   "empire of the sun",
+   "empire empire"
+  ],
+  "dynasty": [
+   "dynasty",
+   "dynasty miia",
+   "dynasty song",
+   "dynasty lyrics",
+   "dynasty slowed",
+   "dynasty edit audio",
+   "dynasty edit",
+   "dynasty slowed reverb",
+   "dynasty warriors",
+   "dynasty karaoke"
+  ],
+  "why did rome": [
+   "why did rome fall",
+   "why did rome not conquer germania",
+   "why did rome fell",
+   "why did rome split",
+   "why did rome actually fall",
+   "why did rome destroy carthage",
+   "why did rome adopt christianity",
+   "why did rome move to constantinople",
+   "why did rome destroy jerusalem",
+   "why did rome convert to christianity"
+  ],
+  "history of the": [
+   "history of the world",
+   "history of the universe",
+   "history of the earth",
+   "history of the pencil",
+   "history of the marathas",
+   "history of the world part i",
+   "history of the india",
+   "history of the entire world",
+   "history of the entire world i guess reaction",
+   "history of the world in hindi"
+  ],
+  "ancient": [
+   "ancient history",
+   "ancient history for upsc",
+   "ancient history one shot",
+   "ancient indian history",
+   "ancient history by naveen sir",
+   "ancient history playlist",
+   "ancient",
+   "ancient history marathon class",
+   "ancient history for ssc cgl",
+   "ancient india"
+  ],
+  "medieval": [
+   "medieval history",
+   "medieval indian history",
+   "medieval history one shot",
+   "medieval history for upsc",
+   "medieval indian history playlist",
+   "medieval history of india",
+   "medieval dynasty gameplay",
+   "medieval indian history one shot",
+   "medieval history playlist",
+   "medieval history bookstawa"
+  ]
+ },
+ "timely": [
+  {
+   "source": "wikipedia",
+   "title": "Nancy Grace Roman",
+   "demand": 28869,
+   "detail": "28,869 views yesterday, 153.6× its 6-week median",
+   "fit": [
+    "roman"
+   ],
+   "ratio": 153.6,
+   "score": 10.96
+  }
+ ],
+ "errors": []
+}

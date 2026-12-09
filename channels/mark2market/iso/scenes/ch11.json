@@ -1,0 +1,1114 @@
+[
+  {
+    "text": "So, back to your twenty dollars. Here's the answer I promised at the start:",
+    "type": "title",
+    "prompt": "Back to your twenty dollars",
+    "motion": "zoom_in",
+    "id": "ch11_s000",
+    "start": 0.0,
+    "dur": 4.28,
+    "words_t": [
+      [
+        "So,",
+        0.0
+      ],
+      [
+        "back",
+        0.46
+      ],
+      [
+        "to",
+        0.68
+      ],
+      [
+        "your",
+        0.86
+      ],
+      [
+        "twenty",
+        1.233
+      ],
+      [
+        "dollars.",
+        1.607
+      ],
+      [
+        "Here's",
+        1.98
+      ],
+      [
+        "the",
+        2.38
+      ],
+      [
+        "answer",
+        2.48
+      ],
+      [
+        "I",
+        2.74
+      ],
+      [
+        "promised",
+        2.92
+      ],
+      [
+        "at",
+        3.24
+      ],
+      [
+        "the",
+        3.42
+      ],
+      [
+        "start:",
+        3.56
+      ]
+    ]
+  },
+  {
+    "text": "why the companies serving you can lose money before paying a single salary.",
+    "type": "stock",
+    "prompt": "twenty dollar bill",
+    "motion": "pan_right",
+    "id": "ch11_s001",
+    "start": 4.28,
+    "dur": 3.69,
+    "words_t": [
+      [
+        "why",
+        0.0
+      ],
+      [
+        "the",
+        0.06
+      ],
+      [
+        "companies",
+        0.34
+      ],
+      [
+        "serving",
+        0.62
+      ],
+      [
+        "you",
+        0.9
+      ],
+      [
+        "can",
+        1.08
+      ],
+      [
+        "lose",
+        1.22
+      ],
+      [
+        "money",
+        1.4
+      ],
+      [
+        "before",
+        1.7
+      ],
+      [
+        "paying",
+        2.04
+      ],
+      [
+        "a",
+        2.36
+      ],
+      [
+        "single",
+        2.56
+      ],
+      [
+        "salary.",
+        2.82
+      ]
+    ]
+  },
+  {
+    "text": "One. Unlike normal software, every question you ask costs real compute. Your heaviest use is their biggest cost.",
+    "type": "text_card",
+    "prompt": "1. Every question costs real compute",
+    "motion": "zoom_out",
+    "id": "ch11_s002",
+    "start": 7.97,
+    "dur": 6.43,
+    "words_t": [
+      [
+        "One.",
+        0.0
+      ],
+      [
+        "Unlike",
+        0.87
+      ],
+      [
+        "normal",
+        0.87
+      ],
+      [
+        "software,",
+        1.25
+      ],
+      [
+        "every",
+        1.93
+      ],
+      [
+        "question",
+        2.09
+      ],
+      [
+        "you",
+        2.41
+      ],
+      [
+        "ask",
+        2.63
+      ],
+      [
+        "costs",
+        2.85
+      ],
+      [
+        "real",
+        3.21
+      ],
+      [
+        "compute.",
+        3.49
+      ],
+      [
+        "Your",
+        4.43
+      ],
+      [
+        "heaviest",
+        4.51
+      ],
+      [
+        "use",
+        4.83
+      ],
+      [
+        "is",
+        5.11
+      ],
+      [
+        "their",
+        5.27
+      ],
+      [
+        "biggest",
+        5.43
+      ],
+      [
+        "cost.",
+        5.67
+      ]
+    ]
+  },
+  {
+    "text": "Two. Most AI apps rent their intelligence from a few labs, and those labs",
+    "type": "text_card",
+    "prompt": "2. Rented intelligence, rented hardware",
+    "motion": "pan_left",
+    "id": "ch11_s003",
+    "start": 14.4,
+    "dur": 4.16,
+    "words_t": [
+      [
+        "Two.",
+        0.0
+      ],
+      [
+        "Most",
+        0.76
+      ],
+      [
+        "AI",
+        0.94
+      ],
+      [
+        "apps",
+        1.28
+      ],
+      [
+        "rent",
+        1.64
+      ],
+      [
+        "their",
+        1.82
+      ],
+      [
+        "intelligence",
+        2.0
+      ],
+      [
+        "from",
+        2.5
+      ],
+      [
+        "a",
+        2.72
+      ],
+      [
+        "few",
+        2.84
+      ],
+      [
+        "labs,",
+        3.02
+      ],
+      [
+        "and",
+        3.34
+      ],
+      [
+        "those",
+        3.58
+      ],
+      [
+        "labs",
+        3.76
+      ]
+    ]
+  },
+  {
+    "text": "rent their hardware from a stack that keeps the fattest margins at the bottom.",
+    "type": "stock",
+    "prompt": "computer chip closeup",
+    "motion": "zoom_in",
+    "id": "ch11_s004",
+    "start": 18.56,
+    "dur": 3.68,
+    "words_t": [
+      [
+        "rent",
+        0.0
+      ],
+      [
+        "their",
+        0.24
+      ],
+      [
+        "hardware",
+        0.42
+      ],
+      [
+        "from",
+        0.74
+      ],
+      [
+        "a",
+        0.94
+      ],
+      [
+        "stack",
+        1.08
+      ],
+      [
+        "that",
+        1.3
+      ],
+      [
+        "keeps",
+        1.52
+      ],
+      [
+        "the",
+        1.7
+      ],
+      [
+        "fattest",
+        1.92
+      ],
+      [
+        "margins",
+        2.32
+      ],
+      [
+        "at",
+        2.64
+      ],
+      [
+        "the",
+        2.86
+      ],
+      [
+        "bottom.",
+        2.98
+      ]
+    ]
+  },
+  {
+    "text": "The further a company is from the chip, the less of your dollar it keeps.",
+    "type": "text_card",
+    "prompt": "Further from the chip, less you keep",
+    "motion": "pan_right",
+    "id": "ch11_s005",
+    "start": 22.24,
+    "dur": 4.04,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "further",
+        0.14
+      ],
+      [
+        "a",
+        0.4
+      ],
+      [
+        "company",
+        0.62
+      ],
+      [
+        "is",
+        0.84
+      ],
+      [
+        "from",
+        1.12
+      ],
+      [
+        "the",
+        1.26
+      ],
+      [
+        "chip,",
+        1.4
+      ],
+      [
+        "the",
+        1.84
+      ],
+      [
+        "less",
+        1.9
+      ],
+      [
+        "of",
+        2.08
+      ],
+      [
+        "your",
+        2.22
+      ],
+      [
+        "dollar",
+        2.32
+      ],
+      [
+        "it",
+        2.58
+      ],
+      [
+        "keeps.",
+        2.78
+      ]
+    ]
+  },
+  {
+    "text": "Three. To win, many companies charge less than it costs to serve you, on purpose,",
+    "type": "text_card",
+    "prompt": "3. Charging less than cost, on purpose",
+    "motion": "zoom_out",
+    "id": "ch11_s006",
+    "start": 26.28,
+    "dur": 4.68,
+    "words_t": [
+      [
+        "Three.",
+        0.0
+      ],
+      [
+        "To",
+        1.26
+      ],
+      [
+        "win,",
+        1.26
+      ],
+      [
+        "many",
+        1.74
+      ],
+      [
+        "companies",
+        1.74
+      ],
+      [
+        "charge",
+        2.16
+      ],
+      [
+        "less",
+        2.52
+      ],
+      [
+        "than",
+        2.82
+      ],
+      [
+        "it",
+        3.02
+      ],
+      [
+        "costs",
+        3.14
+      ],
+      [
+        "to",
+        3.36
+      ],
+      [
+        "serve",
+        3.64
+      ],
+      [
+        "you,",
+        3.9
+      ],
+      [
+        "on",
+        4.12
+      ],
+      [
+        "purpose,",
+        4.3
+      ]
+    ]
+  },
+  {
+    "text": "and hope to fix the economics before the money runs out.",
+    "type": "stock",
+    "prompt": "hourglass sand timer",
+    "motion": "pan_left",
+    "id": "ch11_s007",
+    "start": 30.96,
+    "dur": 3.7,
+    "words_t": [
+      [
+        "and",
+        0.0
+      ],
+      [
+        "hope",
+        0.48
+      ],
+      [
+        "to",
+        0.66
+      ],
+      [
+        "fix",
+        0.84
+      ],
+      [
+        "the",
+        1.02
+      ],
+      [
+        "economics",
+        1.16
+      ],
+      [
+        "before",
+        1.58
+      ],
+      [
+        "the",
+        1.96
+      ],
+      [
+        "money",
+        2.12
+      ],
+      [
+        "runs",
+        2.32
+      ],
+      [
+        "out.",
+        2.6
+      ]
+    ]
+  },
+  {
+    "text": "Cursor found a buyer. Character.AI didn't. OpenAI raised more than almost anyone in history to buy time.",
+    "type": "text_card",
+    "prompt": "Cursor sold. Character.AI didn't. OpenAI bought time.",
+    "motion": "zoom_in",
+    "id": "ch11_s008",
+    "start": 34.66,
+    "dur": 7.78,
+    "words_t": [
+      [
+        "Cursor",
+        0.0
+      ],
+      [
+        "found",
+        0.14
+      ],
+      [
+        "a",
+        0.44
+      ],
+      [
+        "buyer.",
+        0.6
+      ],
+      [
+        "Character.AI",
+        1.56
+      ],
+      [
+        "didn't.",
+        2.52
+      ],
+      [
+        "OpenAI",
+        3.6
+      ],
+      [
+        "raised",
+        4.08
+      ],
+      [
+        "more",
+        4.58
+      ],
+      [
+        "than",
+        4.8
+      ],
+      [
+        "almost",
+        4.96
+      ],
+      [
+        "anyone",
+        5.26
+      ],
+      [
+        "in",
+        5.66
+      ],
+      [
+        "history",
+        5.92
+      ],
+      [
+        "to",
+        6.24
+      ],
+      [
+        "buy",
+        6.46
+      ],
+      [
+        "time.",
+        6.66
+      ]
+    ]
+  },
+  {
+    "text": "Anthropic got its compute bill under control, then signed up for half a trillion dollars of future compute.",
+    "type": "stat",
+    "stat": {
+      "value": "½ trillion",
+      "label": "dollars of future compute Anthropic signed up for"
+    },
+    "source": "Reuters via TNW",
+    "motion": "pan_right",
+    "id": "ch11_s009",
+    "start": 42.44,
+    "dur": 6.36,
+    "words_t": [
+      [
+        "Anthropic",
+        0.0
+      ],
+      [
+        "got",
+        0.44
+      ],
+      [
+        "its",
+        0.62
+      ],
+      [
+        "compute",
+        0.8
+      ],
+      [
+        "bill",
+        1.1
+      ],
+      [
+        "under",
+        1.38
+      ],
+      [
+        "control,",
+        1.58
+      ],
+      [
+        "then",
+        2.24
+      ],
+      [
+        "signed",
+        2.44
+      ],
+      [
+        "up",
+        2.76
+      ],
+      [
+        "for",
+        2.94
+      ],
+      [
+        "half",
+        3.12
+      ],
+      [
+        "a",
+        3.28
+      ],
+      [
+        "trillion",
+        3.46
+      ],
+      [
+        "dollars",
+        3.7
+      ],
+      [
+        "of",
+        4.14
+      ],
+      [
+        "future",
+        4.4
+      ],
+      [
+        "compute.",
+        4.66
+      ]
+    ]
+  },
+  {
+    "text": "If you want to watch how this plays out, track three numbers whenever an AI company reports:",
+    "type": "stock",
+    "prompt": "stock ticker screen",
+    "motion": "zoom_out",
+    "id": "ch11_s010",
+    "start": 48.8,
+    "dur": 5.08,
+    "words_t": [
+      [
+        "If",
+        0.0
+      ],
+      [
+        "you",
+        0.24
+      ],
+      [
+        "want",
+        0.36
+      ],
+      [
+        "to",
+        0.48
+      ],
+      [
+        "watch",
+        0.6
+      ],
+      [
+        "how",
+        0.82
+      ],
+      [
+        "this",
+        1.0
+      ],
+      [
+        "plays",
+        1.2
+      ],
+      [
+        "out,",
+        1.42
+      ],
+      [
+        "track",
+        2.16
+      ],
+      [
+        "three",
+        2.24
+      ],
+      [
+        "numbers",
+        2.54
+      ],
+      [
+        "whenever",
+        2.86
+      ],
+      [
+        "an",
+        3.22
+      ],
+      [
+        "AI",
+        3.48
+      ],
+      [
+        "company",
+        3.8
+      ],
+      [
+        "reports:",
+        4.14
+      ]
+    ]
+  },
+  {
+    "text": "gross margin, compute as a share of revenue, and how much of its model it actually owns.",
+    "type": "text_card",
+    "prompt": "Watch: gross margin · compute share · model ownership",
+    "motion": "pan_left",
+    "id": "ch11_s011",
+    "start": 53.88,
+    "dur": 5.36,
+    "words_t": [
+      [
+        "gross",
+        0.0
+      ],
+      [
+        "margin,",
+        0.46
+      ],
+      [
+        "compute",
+        1.46
+      ],
+      [
+        "as",
+        1.5
+      ],
+      [
+        "a",
+        1.68
+      ],
+      [
+        "share",
+        1.82
+      ],
+      [
+        "of",
+        1.98
+      ],
+      [
+        "revenue,",
+        2.16
+      ],
+      [
+        "and",
+        2.48
+      ],
+      [
+        "how",
+        2.76
+      ],
+      [
+        "much",
+        2.94
+      ],
+      [
+        "of",
+        3.1
+      ],
+      [
+        "its",
+        3.26
+      ],
+      [
+        "model",
+        3.38
+      ],
+      [
+        "it",
+        3.66
+      ],
+      [
+        "actually",
+        3.84
+      ],
+      [
+        "owns.",
+        4.18
+      ]
+    ]
+  },
+  {
+    "text": "And if you want to see the company at the very bottom of that stack,",
+    "type": "stock",
+    "prompt": "graphics card closeup",
+    "motion": "zoom_in",
+    "id": "ch11_s012",
+    "start": 59.24,
+    "dur": 3.04,
+    "words_t": [
+      [
+        "And",
+        0.0
+      ],
+      [
+        "if",
+        0.08
+      ],
+      [
+        "you",
+        0.16
+      ],
+      [
+        "want",
+        0.28
+      ],
+      [
+        "to",
+        0.4
+      ],
+      [
+        "see",
+        0.54
+      ],
+      [
+        "the",
+        0.66
+      ],
+      [
+        "company",
+        0.8
+      ],
+      [
+        "at",
+        1.1
+      ],
+      [
+        "the",
+        1.32
+      ],
+      [
+        "very",
+        1.42
+      ],
+      [
+        "bottom",
+        1.64
+      ],
+      [
+        "of",
+        1.94
+      ],
+      [
+        "that",
+        2.12
+      ],
+      [
+        "stack,",
+        2.32
+      ]
+    ]
+  },
+  {
+    "text": "the one that keeps about three-quarters of every dollar it sells,",
+    "type": "stat",
+    "stat": {
+      "value": "~¾",
+      "label": "of every dollar NVIDIA sells, kept as gross margin"
+    },
+    "source": "NVIDIA filings",
+    "motion": "pan_right",
+    "id": "ch11_s013",
+    "start": 62.28,
+    "dur": 3.36,
+    "words_t": [
+      [
+        "the",
+        0.0
+      ],
+      [
+        "one",
+        0.1
+      ],
+      [
+        "that",
+        0.22
+      ],
+      [
+        "keeps",
+        0.36
+      ],
+      [
+        "about",
+        0.54
+      ],
+      [
+        "three-quarters",
+        1.0
+      ],
+      [
+        "of",
+        1.46
+      ],
+      [
+        "every",
+        1.7
+      ],
+      [
+        "dollar",
+        1.98
+      ],
+      [
+        "it",
+        2.26
+      ],
+      [
+        "sells,",
+        2.48
+      ]
+    ]
+  },
+  {
+    "text": "and what happened when it almost lost its founder, watch our NVIDIA documentary next.",
+    "type": "text_card",
+    "prompt": "Next: the NVIDIA documentary",
+    "motion": "zoom_out",
+    "id": "ch11_s014",
+    "start": 65.64,
+    "dur": 4.94,
+    "words_t": [
+      [
+        "and",
+        0.0
+      ],
+      [
+        "what",
+        0.08
+      ],
+      [
+        "happened",
+        0.2
+      ],
+      [
+        "when",
+        0.46
+      ],
+      [
+        "it",
+        0.68
+      ],
+      [
+        "almost",
+        0.78
+      ],
+      [
+        "lost",
+        1.1
+      ],
+      [
+        "its",
+        1.42
+      ],
+      [
+        "founder,",
+        1.66
+      ],
+      [
+        "watch",
+        2.44
+      ],
+      [
+        "our",
+        2.56
+      ],
+      [
+        "NVIDIA",
+        2.74
+      ],
+      [
+        "documentary",
+        3.06
+      ],
+      [
+        "next.",
+        3.7
+      ]
+    ]
+  },
+  {
+    "text": "Every source for this video is in the description.",
+    "type": "title",
+    "prompt": "Every source is in the description",
+    "motion": "pan_left",
+    "id": "ch11_s015",
+    "start": 70.58,
+    "dur": 3.26,
+    "words_t": [
+      [
+        "Every",
+        0.0
+      ],
+      [
+        "source",
+        0.22
+      ],
+      [
+        "for",
+        0.52
+      ],
+      [
+        "this",
+        0.78
+      ],
+      [
+        "video",
+        0.96
+      ],
+      [
+        "is",
+        1.28
+      ],
+      [
+        "in",
+        1.52
+      ],
+      [
+        "the",
+        1.62
+      ],
+      [
+        "description.",
+        1.72
+      ]
+    ]
+  }
+]

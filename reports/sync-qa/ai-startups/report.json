@@ -1,0 +1,2082 @@
+{
+ "ch01": {
+  "dur": 49.285,
+  "terms": [
+   {
+    "t": -0.1,
+    "term": "20",
+    "kind": "number",
+    "shown": true,
+    "line": "You pay twenty dollars a month for AI."
+   },
+   {
+    "t": 6.8,
+    "term": "2024",
+    "kind": "number",
+    "shown": true,
+    "line": "In 2024, Google paid two point seven billion dollars"
+   },
+   {
+    "t": 6.8,
+    "term": "2.7e+09",
+    "kind": "number",
+    "shown": true,
+    "line": "In 2024, Google paid two point seven billion dollars"
+   },
+   {
+    "t": 6.8,
+    "term": "Google",
+    "kind": "name",
+    "shown": true,
+    "line": "In 2024, Google paid two point seven billion dollars"
+   },
+   {
+    "t": 14.8,
+    "term": "2026",
+    "kind": "number",
+    "shown": true,
+    "line": "In October 2026, that startup filed for bankruptcy."
+   },
+   {
+    "t": 19.0,
+    "term": "2e+07",
+    "kind": "number",
+    "shown": true,
+    "line": "The best offer on the table was twenty million"
+   },
+   {
+    "t": 24.7,
+    "term": "3.5e+10",
+    "kind": "number",
+    "shown": true,
+    "line": "OpenAI, is expected to bring in about thirty-five"
+   },
+   {
+    "t": 24.7,
+    "term": "45",
+    "kind": "number",
+    "shown": false,
+    "line": "OpenAI, is expected to bring in about thirty-five"
+   },
+   {
+    "t": 24.7,
+    "term": "OpenAI",
+    "kind": "name",
+    "shown": true,
+    "line": "OpenAI, is expected to bring in about thirty-five"
+   },
+   {
+    "t": 31.5,
+    "term": "The Information",
+    "kind": "name",
+    "shown": true,
+    "line": "That's according to The Information."
+   },
+   {
+    "t": 42.9,
+    "term": "20",
+    "kind": "number",
+    "shown": true,
+    "line": "your twenty dollars goes,"
+   }
+  ],
+  "hits": 10,
+  "stray": [
+   {
+    "t": 20,
+    "text": "AUG 2024 GOOGLE DEAL",
+    "value": 2024.0
+   },
+   {
+    "t": 21,
+    "text": "$2.7B",
+    "value": 2700000000.0
+   },
+   {
+    "t": 21,
+    "text": "$2.7B",
+    "value": 2700.0
+   },
+   {
+    "t": 21,
+    "text": "$2.7B",
+    "value": 2700000.0
+   },
+   {
+    "t": 27.5,
+    "text": "revenue, expected 2026",
+    "value": 2026.0
+   },
+   {
+    "t": 30,
+    "text": "cash burn, expected 2026",
+    "value": 2026.0
+   },
+   {
+    "t": 32.5,
+    "text": "OPENAI 2026 (EXPECTED)",
+    "value": 2026.0
+   }
+  ],
+  "generic_s": 0,
+  "designed_s": 49.285,
+  "holds": [],
+  "dead": [],
+  "acts": 5
+ },
+ "ch02": {
+  "dur": 37.41,
+  "terms": [
+   {
+    "t": 16.3,
+    "term": "Earth",
+    "kind": "name",
+    "shown": false,
+    "line": "and the most famous AI lab on Earth."
+   }
+  ],
+  "hits": 0,
+  "stray": [],
+  "generic_s": 27.47,
+  "designed_s": 4.620000000000001,
+  "holds": [],
+  "dead": [],
+  "acts": 7
+ },
+ "ch03": {
+  "dur": 149.63,
+  "terms": [
+   {
+    "t": 31.6,
+    "term": "150",
+    "kind": "number",
+    "shown": false,
+    "line": "Traditional software companies often keep seventy,"
+   },
+   {
+    "t": 31.6,
+    "term": "90",
+    "kind": "number",
+    "shown": true,
+    "line": "Traditional software companies often keep seventy,"
+   },
+   {
+    "t": 39.4,
+    "term": "80",
+    "kind": "number",
+    "shown": true,
+    "line": "of that eighty cents."
+   },
+   {
+    "t": 40.7,
+    "term": "80",
+    "kind": "number",
+    "shown": true,
+    "line": "But eighty cents is a lot to work with."
+   },
+   {
+    "t": 49.1,
+    "term": "Microsoft",
+    "kind": "name",
+    "shown": true,
+    "line": "That's the magic that built Microsoft,"
+   },
+   {
+    "t": 51.2,
+    "term": "Salesforce",
+    "kind": "name",
+    "shown": true,
+    "line": "Salesforce and Adobe."
+   },
+   {
+    "t": 51.2,
+    "term": "Adobe",
+    "kind": "name",
+    "shown": true,
+    "line": "Salesforce and Adobe."
+   },
+   {
+    "t": 92.3,
+    "term": "ICONIQ",
+    "kind": "name",
+    "shown": true,
+    "line": "The investment firm ICONIQ surveys AI companies every"
+   },
+   {
+    "t": 98.0,
+    "term": "2026",
+    "kind": "number",
+    "shown": true,
+    "line": "In its July 2026 report, AI products averaged about a"
+   },
+   {
+    "t": 98.0,
+    "term": "2025",
+    "kind": "number",
+    "shown": true,
+    "line": "In its July 2026 report, AI products averaged about a"
+   },
+   {
+    "t": 98.0,
+    "term": "45",
+    "kind": "number",
+    "shown": true,
+    "line": "In its July 2026 report, AI products averaged about a"
+   },
+   {
+    "t": 104.9,
+    "term": "53",
+    "kind": "number",
+    "shown": true,
+    "line": "with a projection of around fifty-three percent for"
+   },
+   {
+    "t": 107.2,
+    "term": "2026",
+    "kind": "number",
+    "shown": true,
+    "line": "2026."
+   },
+   {
+    "t": 110.5,
+    "term": "2020",
+    "kind": "number",
+    "shown": true,
+    "line": "Back in 2020, before ChatGPT existed,"
+   },
+   {
+    "t": 110.5,
+    "term": "ChatGPT",
+    "kind": "name",
+    "shown": false,
+    "line": "Back in 2020, before ChatGPT existed,"
+   },
+   {
+    "t": 113.8,
+    "term": "Andreessen Horowitz",
+    "kind": "name",
+    "shown": true,
+    "line": "the venture firm Andreessen Horowitz warned that AI"
+   },
+   {
+    "t": 132.4,
+    "term": "ICONIQ",
+    "kind": "name",
+    "shown": false,
+    "line": "The ICONIQ number is improving,"
+   }
+  ],
+  "hits": 14,
+  "stray": [],
+  "generic_s": 106.69000000000001,
+  "designed_s": 15.920000000000002,
+  "holds": [],
+  "dead": [],
+  "acts": 26
+ },
+ "ch04": {
+  "dur": 197.17,
+  "terms": [
+   {
+    "t": 17.4,
+    "term": "OpenAI",
+    "kind": "name",
+    "shown": true,
+    "line": "OpenAI, Anthropic or Google,"
+   },
+   {
+    "t": 17.4,
+    "term": "Anthropic",
+    "kind": "name",
+    "shown": true,
+    "line": "OpenAI, Anthropic or Google,"
+   },
+   {
+    "t": 17.4,
+    "term": "Google",
+    "kind": "name",
+    "shown": true,
+    "line": "OpenAI, Anthropic or Google,"
+   },
+   {
+    "t": 32.5,
+    "term": "Amazon",
+    "kind": "name",
+    "shown": true,
+    "line": "Amazon, Microsoft or Google,"
+   },
+   {
+    "t": 32.5,
+    "term": "Microsoft",
+    "kind": "name",
+    "shown": true,
+    "line": "Amazon, Microsoft or Google,"
+   },
+   {
+    "t": 32.5,
+    "term": "Google",
+    "kind": "name",
+    "shown": true,
+    "line": "Amazon, Microsoft or Google,"
+   },
+   {
+    "t": 42.5,
+    "term": "NVIDIA",
+    "kind": "name",
+    "shown": true,
+    "line": "If you watched our NVIDIA documentary,"
+   },
+   {
+    "t": 49.4,
+    "term": "75",
+    "kind": "number",
+    "shown": true,
+    "line": "NVIDIA's gross margin was about seventy-five percent."
+   },
+   {
+    "t": 49.4,
+    "term": "NVIDIA",
+    "kind": "name",
+    "shown": true,
+    "line": "NVIDIA's gross margin was about seventy-five percent."
+   },
+   {
+    "t": 58.2,
+    "term": "75",
+    "kind": "number",
+    "shown": true,
+    "line": "chipmakers at roughly seventy-five percent gross"
+   },
+   {
+    "t": 60.6,
+    "term": "50",
+    "kind": "number",
+    "shown": true,
+    "line": "margins, model labs around fifty,"
+   },
+   {
+    "t": 88.3,
+    "term": "Tom Tunguz",
+    "kind": "name",
+    "shown": true,
+    "line": "The venture investor Tom Tunguz summed up the risk at"
+   },
+   {
+    "t": 106.0,
+    "term": "20",
+    "kind": "number",
+    "shown": true,
+    "line": "Imagine an AI writing app that charges twenty dollars"
+   },
+   {
+    "t": 121.7,
+    "term": "40",
+    "kind": "number",
+    "shown": false,
+    "line": "documents, costs forty."
+   }
+  ],
+  "hits": 13,
+  "stray": [
+   {
+    "t": 52,
+    "text": "GROSS MARGIN · Q3 FY2027",
+    "value": 2027.0
+   },
+   {
+    "t": 120.5,
+    "text": "$20/mo",
+    "value": 20.0
+   }
+  ],
+  "generic_s": 92.05,
+  "designed_s": 93.02,
+  "holds": [],
+  "dead": [],
+  "acts": 25
+ },
+ "ch05": {
+  "dur": 198.815,
+  "terms": [
+   {
+    "t": -0.1,
+    "term": "Anysphere",
+    "kind": "name",
+    "shown": true,
+    "line": "The company is Anysphere,"
+   },
+   {
+    "t": 1.7,
+    "term": "Cursor",
+    "kind": "name",
+    "shown": true,
+    "line": "maker of the AI code editor Cursor."
+   },
+   {
+    "t": 10.7,
+    "term": "TechCrunch",
+    "kind": "name",
+    "shown": true,
+    "line": "According to TechCrunch, it was valued at two and a"
+   },
+   {
+    "t": 13.0,
+    "term": "2025",
+    "kind": "number",
+    "shown": true,
+    "line": "half billion dollars in January 2025,"
+   },
+   {
+    "t": 15.5,
+    "term": "9e+09",
+    "kind": "number",
+    "shown": true,
+    "line": "nine billion a few months later,"
+   },
+   {
+    "t": 17.7,
+    "term": "2.93e+10",
+    "kind": "number",
+    "shown": true,
+    "line": "and twenty-nine point three billion after a funding"
+   },
+   {
+    "t": 20.1,
+    "term": "2025",
+    "kind": "number",
+    "shown": true,
+    "line": "round in November 2025."
+   },
+   {
+    "t": 24.4,
+    "term": "Information",
+    "kind": "name",
+    "shown": false,
+    "line": "The Information reported Cursor's annualized revenue"
+   },
+   {
+    "t": 24.4,
+    "term": "Cursor",
+    "kind": "name",
+    "shown": true,
+    "line": "The Information reported Cursor's annualized revenue"
+   },
+   {
+    "t": 27.6,
+    "term": "2025",
+    "kind": "number",
+    "shown": true,
+    "line": "grew from one billion dollars in November 2025 to two"
+   },
+   {
+    "t": 27.6,
+    "term": "1e+09",
+    "kind": "number",
+    "shown": true,
+    "line": "grew from one billion dollars in November 2025 to two"
+   },
+   {
+    "t": 27.6,
+    "term": "2.7e+09",
+    "kind": "number",
+    "shown": true,
+    "line": "grew from one billion dollars in November 2025 to two"
+   },
+   {
+    "t": 34.0,
+    "term": "3e+09",
+    "kind": "number",
+    "shown": true,
+    "line": "Bloomberg later reported it had passed three billion."
+   },
+   {
+    "t": 38.3,
+    "term": "Cursor",
+    "kind": "name",
+    "shown": false,
+    "line": "Under the hood, much of Cursor's product ran on other"
+   },
+   {
+    "t": 40.8,
+    "term": "Anthropic Claude",
+    "kind": "name",
+    "shown": false,
+    "line": "companies' models, especially Anthropic's Claude."
+   },
+   {
+    "t": 44.5,
+    "term": "Cursor",
+    "kind": "name",
+    "shown": true,
+    "line": "Every time a developer asked Cursor to write or fix"
+   },
+   {
+    "t": 47.2,
+    "term": "Cursor",
+    "kind": "name",
+    "shown": true,
+    "line": "code, Cursor paid for those tokens."
+   },
+   {
+    "t": 55.6,
+    "term": "Michael Truell",
+    "kind": "name",
+    "shown": true,
+    "line": "Cursor's CEO, Michael Truell,"
+   },
+   {
+    "t": 58.5,
+    "term": "Cursor",
+    "kind": "name",
+    "shown": true,
+    "line": "Developers used to turn to Cursor for a quick"
+   },
+   {
+    "t": 62.7,
+    "term": "2025",
+    "kind": "number",
+    "shown": true,
+    "line": "them. In mid-2025, Cursor changed its twenty-dollar"
+   },
+   {
+    "t": 62.7,
+    "term": "20",
+    "kind": "number",
+    "shown": true,
+    "line": "them. In mid-2025, Cursor changed its twenty-dollar"
+   },
+   {
+    "t": 62.7,
+    "term": "Cursor",
+    "kind": "name",
+    "shown": true,
+    "line": "them. In mid-2025, Cursor changed its twenty-dollar"
+   },
+   {
+    "t": 65.6,
+    "term": "Pro",
+    "kind": "name",
+    "shown": true,
+    "line": "Pro plan to pass more of those costs on to heavy"
+   },
+   {
+    "t": 77.2,
+    "term": "Contrary Research",
+    "kind": "name",
+    "shown": true,
+    "line": "According to Contrary Research,"
+   },
+   {
+    "t": 79.7,
+    "term": "2026",
+    "kind": "number",
+    "shown": false,
+    "line": "Cursor's gross margin was negative twenty-three"
+   },
+   {
+    "t": 79.7,
+    "term": "23",
+    "kind": "number",
+    "shown": true,
+    "line": "Cursor's gross margin was negative twenty-three"
+   },
+   {
+    "t": 79.7,
+    "term": "Cursor",
+    "kind": "name",
+    "shown": true,
+    "line": "Cursor's gross margin was negative twenty-three"
+   },
+   {
+    "t": 88.7,
+    "term": "100",
+    "kind": "number",
+    "shown": true,
+    "line": "For every hundred dollars customers paid,"
+   },
+   {
+    "t": 91.2,
+    "term": "123",
+    "kind": "number",
+    "shown": true,
+    "line": "it was spending roughly a hundred and twenty-three on"
+   },
+   {
+    "t": 94.9,
+    "term": "9e+08",
+    "kind": "number",
+    "shown": true,
+    "line": "And Contrary reported that Cursor lost nearly nine"
+   },
+   {
+    "t": 94.9,
+    "term": "Contrary",
+    "kind": "name",
+    "shown": true,
+    "line": "And Contrary reported that Cursor lost nearly nine"
+   },
+   {
+    "t": 94.9,
+    "term": "Cursor",
+    "kind": "name",
+    "shown": true,
+    "line": "And Contrary reported that Cursor lost nearly nine"
+   },
+   {
+    "t": 100.6,
+    "term": "Cursor",
+    "kind": "name",
+    "shown": true,
+    "line": "Let me be fair to Cursor here."
+   },
+   {
+    "t": 128.1,
+    "term": "Composer",
+    "kind": "name",
+    "shown": true,
+    "line": "called Composer."
+   },
+   {
+    "t": 130.0,
+    "term": "Composer",
+    "kind": "name",
+    "shown": true,
+    "line": "One analysis says Composer is built on open models"
+   },
+   {
+    "t": 133.0,
+    "term": "Chinese",
+    "kind": "name",
+    "shown": true,
+    "line": "from the Chinese lab Moonshot,"
+   },
+   {
+    "t": 133.0,
+    "term": "Moonshot",
+    "kind": "name",
+    "shown": true,
+    "line": "from the Chinese lab Moonshot,"
+   },
+   {
+    "t": 135.0,
+    "term": "Cursor",
+    "kind": "name",
+    "shown": true,
+    "line": "and Cursor says its latest version is mostly its own"
+   },
+   {
+    "t": 147.2,
+    "term": "2026",
+    "kind": "number",
+    "shown": false,
+    "line": "In April 2026,"
+   },
+   {
+    "t": 149.1,
+    "term": "SpaceX",
+    "kind": "name",
+    "shown": true,
+    "line": "SpaceX, which by then owned Elon Musk's AI company"
+   },
+   {
+    "t": 149.1,
+    "term": "Elon Musk AI",
+    "kind": "name",
+    "shown": false,
+    "line": "SpaceX, which by then owned Elon Musk's AI company"
+   },
+   {
+    "t": 152.5,
+    "term": "Cursor",
+    "kind": "name",
+    "shown": true,
+    "line": "xAI, announced a deal with Cursor."
+   },
+   {
+    "t": 156.0,
+    "term": "1e+10",
+    "kind": "number",
+    "shown": true,
+    "line": "SpaceX would either pay ten billion dollars for joint"
+   },
+   {
+    "t": 158.9,
+    "term": "6e+10",
+    "kind": "number",
+    "shown": true,
+    "line": "work, or buy the whole company for sixty billion."
+   },
+   {
+    "t": 166.4,
+    "term": "6e+10",
+    "kind": "number",
+    "shown": true,
+    "line": "sixty billion dollars to a buyer."
+   },
+   {
+    "t": 168.8,
+    "term": "Cursor",
+    "kind": "name",
+    "shown": true,
+    "line": "That buyer wasn't paying for Cursor's profits."
+   }
+  ],
+  "hits": 40,
+  "stray": [
+   {
+    "t": 14,
+    "text": "$2.5B",
+    "value": 2500000000.0
+   },
+   {
+    "t": 14,
+    "text": "$2.5B",
+    "value": 2500.0
+   },
+   {
+    "t": 14,
+    "text": "$2.5B",
+    "value": 2500000.0
+   },
+   {
+    "t": 93.5,
+    "text": "−23%",
+    "value": 23.0
+   },
+   {
+    "t": 147,
+    "text": "SPACEX FALCON 9 LAUNCH · 2017",
+    "value": 2017.0
+   }
+  ],
+  "generic_s": 97.75500000000001,
+  "designed_s": 53.74000000000003,
+  "holds": [],
+  "dead": [],
+  "acts": 32
+ },
+ "ch06": {
+  "dur": 159.705,
+  "terms": [
+   {
+    "t": 6.7,
+    "term": "2021",
+    "kind": "number",
+    "shown": false,
+    "line": "It was founded in late 2021 by two former Google"
+   },
+   {
+    "t": 6.7,
+    "term": "Google",
+    "kind": "name",
+    "shown": true,
+    "line": "It was founded in late 2021 by two former Google"
+   },
+   {
+    "t": 9.4,
+    "term": "Noam Shazeer",
+    "kind": "name",
+    "shown": false,
+    "line": "researchers, Noam Shazeer and Daniel De Freitas."
+   },
+   {
+    "t": 9.4,
+    "term": "Daniel De Freitas",
+    "kind": "name",
+    "shown": true,
+    "line": "researchers, Noam Shazeer and Daniel De Freitas."
+   },
+   {
+    "t": 18.6,
+    "term": "2023",
+    "kind": "number",
+    "shown": true,
+    "line": "In March 2023, the venture firm Andreessen Horowitz"
+   },
+   {
+    "t": 18.6,
+    "term": "Andreessen Horowitz",
+    "kind": "name",
+    "shown": false,
+    "line": "In March 2023, the venture firm Andreessen Horowitz"
+   },
+   {
+    "t": 21.8,
+    "term": "1.5e+08",
+    "kind": "number",
+    "shown": true,
+    "line": "led a hundred-and-fifty-million-dollar round that"
+   },
+   {
+    "t": 24.2,
+    "term": "Character.AI",
+    "kind": "name",
+    "shown": true,
+    "line": "valued Character.AI at about a billion dollars."
+   },
+   {
+    "t": 48.0,
+    "term": "2024",
+    "kind": "number",
+    "shown": false,
+    "line": "In August 2024, Google stepped in."
+   },
+   {
+    "t": 48.0,
+    "term": "Google",
+    "kind": "name",
+    "shown": true,
+    "line": "In August 2024, Google stepped in."
+   },
+   {
+    "t": 50.7,
+    "term": "2.7e+09",
+    "kind": "number",
+    "shown": true,
+    "line": "It paid about two point seven billion dollars for a"
+   },
+   {
+    "t": 53.3,
+    "term": "Character.AI",
+    "kind": "name",
+    "shown": true,
+    "line": "license to Character.AI's technology,"
+   },
+   {
+    "t": 59.0,
+    "term": "Character.AI",
+    "kind": "name",
+    "shown": true,
+    "line": "team. With that money, Character.AI bought out its"
+   },
+   {
+    "t": 79.2,
+    "term": "2026",
+    "kind": "number",
+    "shown": true,
+    "line": "In October 2026,"
+   },
+   {
+    "t": 81.0,
+    "term": "Character.AI",
+    "kind": "name",
+    "shown": false,
+    "line": "Character.AI"
+   },
+   {
+    "t": 82.5,
+    "term": "11",
+    "kind": "number",
+    "shown": true,
+    "line": "entered a voluntary Chapter 11 bankruptcy process to"
+   },
+   {
+    "t": 87.0,
+    "term": "50",
+    "kind": "number",
+    "shown": true,
+    "line": "Its filing estimated liabilities between fifty and a"
+   },
+   {
+    "t": 87.0,
+    "term": "1e+08",
+    "kind": "number",
+    "shown": true,
+    "line": "Its filing estimated liabilities between fifty and a"
+   },
+   {
+    "t": 92.6,
+    "term": "5.7e+07",
+    "kind": "number",
+    "shown": true,
+    "line": "fifty-seven million dollars of unrestricted cash."
+   },
+   {
+    "t": 108.9,
+    "term": "Character.AI",
+    "kind": "name",
+    "shown": true,
+    "line": "Disney, which had once sent Character.AI a"
+   },
+   {
+    "t": 113.8,
+    "term": "2e+07",
+    "kind": "number",
+    "shown": true,
+    "line": "characters, offered twenty million dollars for"
+   },
+   {
+    "t": 119.7,
+    "term": "2.7e+09",
+    "kind": "number",
+    "shown": true,
+    "line": "Two years after Google paid two point seven billion."
+   },
+   {
+    "t": 119.7,
+    "term": "Google",
+    "kind": "name",
+    "shown": true,
+    "line": "Two years after Google paid two point seven billion."
+   },
+   {
+    "t": 125.2,
+    "term": "3.3e+07",
+    "kind": "number",
+    "shown": true,
+    "line": "The AI startup Yupp raised thirty-three million"
+   },
+   {
+    "t": 125.2,
+    "term": "Yupp",
+    "kind": "name",
+    "shown": true,
+    "line": "The AI startup Yupp raised thirty-three million"
+   },
+   {
+    "t": 142.2,
+    "term": "14",
+    "kind": "number",
+    "shown": false,
+    "line": "found AI companies were only about fourteen percent of"
+   },
+   {
+    "t": 145.2,
+    "term": "2026",
+    "kind": "number",
+    "shown": true,
+    "line": "the shutdowns it handled in the first half of 2026."
+   }
+  ],
+  "hits": 21,
+  "stray": [
+   {
+    "t": 116,
+    "text": "DISNEY OFFER, OCT 2026",
+    "value": 2026.0
+   },
+   {
+    "t": 120.5,
+    "text": "GOOGLE, AUG 2024",
+    "value": 2024.0
+   }
+  ],
+  "generic_s": 73.67999999999998,
+  "designed_s": 43.845,
+  "holds": [],
+  "dead": [],
+  "acts": 24
+ },
+ "ch07": {
+  "dur": 100.02,
+  "terms": [
+   {
+    "t": 47.5,
+    "term": "Andreessen Horowitz",
+    "kind": "name",
+    "shown": false,
+    "line": "stronger. When Andreessen Horowitz led Character.AI's"
+   },
+   {
+    "t": 47.5,
+    "term": "Character.AI",
+    "kind": "name",
+    "shown": false,
+    "line": "stronger. When Andreessen Horowitz led Character.AI's"
+   },
+   {
+    "t": 52.2,
+    "term": "2023",
+    "kind": "number",
+    "shown": true,
+    "line": "round in 2023, one of its partners called it the"
+   },
+   {
+    "t": 58.8,
+    "term": "Google",
+    "kind": "name",
+    "shown": true,
+    "line": "money. It's missing the next Google."
+   }
+  ],
+  "hits": 2,
+  "stray": [],
+  "generic_s": 71.68,
+  "designed_s": 12.799999999999997,
+  "holds": [],
+  "dead": [],
+  "acts": 20
+ },
+ "ch08": {
+  "dur": 196.16500000000002,
+  "terms": [
+   {
+    "t": 11.3,
+    "term": "The Information",
+    "kind": "name",
+    "shown": false,
+    "line": "According to The Information,"
+   },
+   {
+    "t": 12.7,
+    "term": "2026",
+    "kind": "number",
+    "shown": true,
+    "line": "OpenAI now expects to burn about forty-five billion"
+   },
+   {
+    "t": 12.7,
+    "term": "4.5e+10",
+    "kind": "number",
+    "shown": true,
+    "line": "OpenAI now expects to burn about forty-five billion"
+   },
+   {
+    "t": 12.7,
+    "term": "OpenAI",
+    "kind": "name",
+    "shown": true,
+    "line": "OpenAI now expects to burn about forty-five billion"
+   },
+   {
+    "t": 18.4,
+    "term": "80",
+    "kind": "number",
+    "shown": true,
+    "line": "That's about eighty percent more than the roughly"
+   },
+   {
+    "t": 20.6,
+    "term": "2.5e+10",
+    "kind": "number",
+    "shown": true,
+    "line": "twenty-five billion it had planned for."
+   },
+   {
+    "t": 22.6,
+    "term": "2027",
+    "kind": "number",
+    "shown": true,
+    "line": "It expects revenue of about thirty-five billion."
+   },
+   {
+    "t": 22.6,
+    "term": "3.5e+10",
+    "kind": "number",
+    "shown": true,
+    "line": "It expects revenue of about thirty-five billion."
+   },
+   {
+    "t": 22.6,
+    "term": "4e+10",
+    "kind": "number",
+    "shown": false,
+    "line": "It expects revenue of about thirty-five billion."
+   },
+   {
+    "t": 32.3,
+    "term": "OpenAI",
+    "kind": "name",
+    "shown": true,
+    "line": "Bloomberg's write-up of the same report put OpenAI's"
+   },
+   {
+    "t": 34.6,
+    "term": "13",
+    "kind": "number",
+    "shown": false,
+    "line": "loss in the third quarter alone at about thirteen and"
+   },
+   {
+    "t": 40.6,
+    "term": "1e+11",
+    "kind": "number",
+    "shown": true,
+    "line": "It also said OpenAI had more than a hundred billion"
+   },
+   {
+    "t": 40.6,
+    "term": "OpenAI",
+    "kind": "name",
+    "shown": false,
+    "line": "It also said OpenAI had more than a hundred billion"
+   },
+   {
+    "t": 55.9,
+    "term": "2025",
+    "kind": "number",
+    "shown": true,
+    "line": "In late 2025, Fortune reported that OpenAI expected to"
+   },
+   {
+    "t": 55.9,
+    "term": "Fortune",
+    "kind": "name",
+    "shown": false,
+    "line": "In late 2025, Fortune reported that OpenAI expected to"
+   },
+   {
+    "t": 55.9,
+    "term": "OpenAI",
+    "kind": "name",
+    "shown": true,
+    "line": "In late 2025, Fortune reported that OpenAI expected to"
+   },
+   {
+    "t": 60.0,
+    "term": "9e+09",
+    "kind": "number",
+    "shown": true,
+    "line": "burn roughly nine billion dollars that year on about"
+   },
+   {
+    "t": 62.8,
+    "term": "1.3e+10",
+    "kind": "number",
+    "shown": true,
+    "line": "thirteen billion of sales."
+   },
+   {
+    "t": 64.8,
+    "term": "70",
+    "kind": "number",
+    "shown": true,
+    "line": "That's a burn of about seventy cents for every dollar"
+   },
+   {
+    "t": 68.0,
+    "term": "12",
+    "kind": "number",
+    "shown": false,
+    "line": "Twelve months later, revenue has nearly tripled,"
+   },
+   {
+    "t": 77.8,
+    "term": "OpenAI",
+    "kind": "name",
+    "shown": true,
+    "line": "Reporting based on OpenAI's financials put its"
+   },
+   {
+    "t": 82.8,
+    "term": "8.4e+09",
+    "kind": "number",
+    "shown": true,
+    "line": "users, at about eight point four billion dollars in"
+   },
+   {
+    "t": 85.3,
+    "term": "2025",
+    "kind": "number",
+    "shown": true,
+    "line": "2025, and projected about fourteen billion for 2026."
+   },
+   {
+    "t": 85.3,
+    "term": "2026",
+    "kind": "number",
+    "shown": true,
+    "line": "2025, and projected about fourteen billion for 2026."
+   },
+   {
+    "t": 85.3,
+    "term": "1.4e+10",
+    "kind": "number",
+    "shown": false,
+    "line": "2025, and projected about fourteen billion for 2026."
+   },
+   {
+    "t": 92.3,
+    "term": "Cursor",
+    "kind": "name",
+    "shown": true,
+    "line": "and they're different from Cursor's."
+   },
+   {
+    "t": 104.9,
+    "term": "ChatGPT",
+    "kind": "name",
+    "shown": true,
+    "line": "Hundreds of millions of people use ChatGPT without"
+   },
+   {
+    "t": 119.7,
+    "term": "OpenAI",
+    "kind": "name",
+    "shown": true,
+    "line": "future, OpenAI has signed long-term deals for data"
+   },
+   {
+    "t": 125.4,
+    "term": "Financial Times",
+    "kind": "name",
+    "shown": true,
+    "line": "The Financial Times reported that OpenAI forecasts"
+   },
+   {
+    "t": 125.4,
+    "term": "OpenAI",
+    "kind": "name",
+    "shown": true,
+    "line": "The Financial Times reported that OpenAI forecasts"
+   },
+   {
+    "t": 128.1,
+    "term": "2.78e+11",
+    "kind": "number",
+    "shown": true,
+    "line": "about two hundred and seventy-eight billion dollars of"
+   },
+   {
+    "t": 130.8,
+    "term": "2026",
+    "kind": "number",
+    "shown": false,
+    "line": "negative free cash flow between 2026 and 2030."
+   },
+   {
+    "t": 130.8,
+    "term": "2030",
+    "kind": "number",
+    "shown": false,
+    "line": "negative free cash flow between 2026 and 2030."
+   },
+   {
+    "t": 137.2,
+    "term": "OpenAI",
+    "kind": "name",
+    "shown": false,
+    "line": "OpenAI. It isn't that the business is profitable"
+   },
+   {
+    "t": 164.9,
+    "term": "2025",
+    "kind": "number",
+    "shown": false,
+    "line": "Fortune pointed out in late 2025 that OpenAI and its"
+   },
+   {
+    "t": 164.9,
+    "term": "OpenAI",
+    "kind": "name",
+    "shown": true,
+    "line": "Fortune pointed out in late 2025 that OpenAI and its"
+   },
+   {
+    "t": 176.9,
+    "term": "2026",
+    "kind": "number",
+    "shown": true,
+    "line": "third of revenue in 2026."
+   },
+   {
+    "t": 182.9,
+    "term": "Anthropic",
+    "kind": "name",
+    "shown": true,
+    "line": "That rival was Anthropic,"
+   },
+   {
+    "t": 184.7,
+    "term": "Claude",
+    "kind": "name",
+    "shown": true,
+    "line": "the maker of Claude."
+   }
+  ],
+  "hits": 28,
+  "stray": [
+   {
+    "t": 24,
+    "text": "1 cube = $1B",
+    "value": 1000000000.0
+   },
+   {
+    "t": 24,
+    "text": "1 cube = $1B",
+    "value": 1000000.0
+   },
+   {
+    "t": 24,
+    "text": "1 cube = $1B",
+    "value": 1000.0
+   },
+   {
+    "t": 27,
+    "text": "~$45B",
+    "value": 45000000000.0
+   },
+   {
+    "t": 27,
+    "text": "~$45B",
+    "value": 45000000.0
+   },
+   {
+    "t": 27,
+    "text": "~$45B",
+    "value": 45.0
+   },
+   {
+    "t": 27,
+    "text": "~$45B",
+    "value": 45000.0
+   },
+   {
+    "t": 29,
+    "text": "2026 REVENUE",
+    "value": 2026.0
+   },
+   {
+    "t": 29,
+    "text": "2026 BURN",
+    "value": 2026.0
+   }
+  ],
+  "generic_s": 99.78500000000001,
+  "designed_s": 24.98000000000001,
+  "holds": [],
+  "dead": [],
+  "acts": 31
+ },
+ "ch09": {
+  "dur": 295.17,
+  "terms": [
+   {
+    "t": -0.1,
+    "term": "2026",
+    "kind": "number",
+    "shown": false,
+    "line": "Anthropic filed to go public in October 2026,"
+   },
+   {
+    "t": 9.9,
+    "term": "4.7e+09",
+    "kind": "number",
+    "shown": false,
+    "line": "According to its filing, Anthropic made about four"
+   },
+   {
+    "t": 9.9,
+    "term": "Anthropic",
+    "kind": "name",
+    "shown": false,
+    "line": "According to its filing, Anthropic made about four"
+   },
+   {
+    "t": 14.4,
+    "term": "2026",
+    "kind": "number",
+    "shown": true,
+    "line": "2026, about eleven point six billion in the second,"
+   },
+   {
+    "t": 14.4,
+    "term": "1.16e+10",
+    "kind": "number",
+    "shown": false,
+    "line": "2026, about eleven point six billion in the second,"
+   },
+   {
+    "t": 18.1,
+    "term": "1.7e+10",
+    "kind": "number",
+    "shown": false,
+    "line": "and nearly seventeen billion in the third."
+   },
+   {
+    "t": 23.8,
+    "term": "2025",
+    "kind": "number",
+    "shown": false,
+    "line": "compute. In the last quarter of 2025,"
+   },
+   {
+    "t": 27.4,
+    "term": "Anthropic",
+    "kind": "name",
+    "shown": true,
+    "line": "Anthropic's compute and infrastructure costs were"
+   },
+   {
+    "t": 29.6,
+    "term": "144",
+    "kind": "number",
+    "shown": true,
+    "line": "about a hundred and forty-four percent of its revenue."
+   },
+   {
+    "t": 32.4,
+    "term": "44",
+    "kind": "number",
+    "shown": false,
+    "line": "It was spending a dollar forty-four on compute for"
+   },
+   {
+    "t": 36.1,
+    "term": "2026",
+    "kind": "number",
+    "shown": false,
+    "line": "By the second quarter of 2026,"
+   },
+   {
+    "t": 38.2,
+    "term": "48",
+    "kind": "number",
+    "shown": false,
+    "line": "that had fallen to forty-eight cents."
+   },
+   {
+    "t": 50.9,
+    "term": "Anthropic",
+    "kind": "name",
+    "shown": false,
+    "line": "In the second quarter, Anthropic reported an operating"
+   },
+   {
+    "t": 54.0,
+    "term": "9.74e+08",
+    "kind": "number",
+    "shown": true,
+    "line": "profit of nine hundred and seventy-four million"
+   },
+   {
+    "t": 56.6,
+    "term": "OpenAI",
+    "kind": "name",
+    "shown": false,
+    "line": "dollars. How did it get there when OpenAI didn't?"
+   },
+   {
+    "t": 64.7,
+    "term": "Anthropic",
+    "kind": "name",
+    "shown": true,
+    "line": "The bulk of Anthropic's money comes from businesses,"
+   },
+   {
+    "t": 68.8,
+    "term": "2025",
+    "kind": "number",
+    "shown": true,
+    "line": "As of late 2025, Sacra estimated it had more than"
+   },
+   {
+    "t": 68.8,
+    "term": "Sacra",
+    "kind": "name",
+    "shown": false,
+    "line": "As of late 2025, Sacra estimated it had more than"
+   },
+   {
+    "t": 72.2,
+    "term": "300000",
+    "kind": "number",
+    "shown": true,
+    "line": "three hundred thousand business customers making up"
+   },
+   {
+    "t": 74.6,
+    "term": "80",
+    "kind": "number",
+    "shown": true,
+    "line": "about eighty percent of revenue."
+   },
+   {
+    "t": 83.8,
+    "term": "Cursor",
+    "kind": "name",
+    "shown": true,
+    "line": "Remember Cursor's huge token bills?"
+   },
+   {
+    "t": 85.8,
+    "term": "Anthropic",
+    "kind": "name",
+    "shown": true,
+    "line": "Many of them were paid to Anthropic."
+   },
+   {
+    "t": 89.7,
+    "term": "Anthropic",
+    "kind": "name",
+    "shown": true,
+    "line": "things AI could do, and Anthropic's models became a"
+   },
+   {
+    "t": 96.0,
+    "term": "Claude Code",
+    "kind": "name",
+    "shown": true,
+    "line": "Claude Code."
+   },
+   {
+    "t": 116.5,
+    "term": "Anthropic",
+    "kind": "name",
+    "shown": true,
+    "line": "Early on, a big chunk of Anthropic's revenue came from"
+   },
+   {
+    "t": 121.0,
+    "term": "2025",
+    "kind": "number",
+    "shown": true,
+    "line": "Reuters reported that nearly a quarter of its 2025"
+   },
+   {
+    "t": 133.6,
+    "term": "2026",
+    "kind": "number",
+    "shown": true,
+    "line": "In the first quarter of 2026,"
+   },
+   {
+    "t": 135.5,
+    "term": "64",
+    "kind": "number",
+    "shown": true,
+    "line": "customers outside the top five made up sixty-four"
+   },
+   {
+    "t": 139.3,
+    "term": "79",
+    "kind": "number",
+    "shown": true,
+    "line": "By the third quarter, it was seventy-nine percent."
+   },
+   {
+    "t": 141.6,
+    "term": "September",
+    "kind": "name",
+    "shown": true,
+    "line": "For the nine months to September,"
+   },
+   {
+    "t": 143.5,
+    "term": "10",
+    "kind": "number",
+    "shown": true,
+    "line": "no single customer passed ten percent."
+   },
+   {
+    "t": 145.6,
+    "term": "NVIDIA",
+    "kind": "name",
+    "shown": true,
+    "line": "If you watched our NVIDIA video,"
+   },
+   {
+    "t": 149.8,
+    "term": "Al Jazeera",
+    "kind": "name",
+    "shown": false,
+    "line": "According to Al Jazeera, NVIDIA has invested a"
+   },
+   {
+    "t": 149.8,
+    "term": "NVIDIA",
+    "kind": "name",
+    "shown": true,
+    "line": "According to Al Jazeera, NVIDIA has invested a"
+   },
+   {
+    "t": 152.3,
+    "term": "2e+10",
+    "kind": "number",
+    "shown": true,
+    "line": "combined twenty billion dollars in Anthropic,"
+   },
+   {
+    "t": 152.3,
+    "term": "Anthropic",
+    "kind": "name",
+    "shown": true,
+    "line": "combined twenty billion dollars in Anthropic,"
+   },
+   {
+    "t": 155.0,
+    "term": "1e+10",
+    "kind": "number",
+    "shown": true,
+    "line": "including ten billion tied to its IPO."
+   },
+   {
+    "t": 155.0,
+    "term": "IPO",
+    "kind": "name",
+    "shown": true,
+    "line": "including ten billion tied to its IPO."
+   },
+   {
+    "t": 175.4,
+    "term": "Anthropic",
+    "kind": "name",
+    "shown": false,
+    "line": "In the third quarter, Anthropic's adjusted operating"
+   },
+   {
+    "t": 178.0,
+    "term": "15",
+    "kind": "number",
+    "shown": true,
+    "line": "margin was fifteen percent,"
+   },
+   {
+    "t": 179.7,
+    "term": "19",
+    "kind": "number",
+    "shown": true,
+    "line": "down from nineteen percent the quarter before."
+   },
+   {
+    "t": 185.3,
+    "term": "5.67e+08",
+    "kind": "number",
+    "shown": true,
+    "line": "it recorded a"
+   },
+   {
+    "t": 197.3,
+    "term": "2025",
+    "kind": "number",
+    "shown": true,
+    "line": "Reuters reported Anthropic's 2025 net loss at about"
+   },
+   {
+    "t": 200.7,
+    "term": "4.2e+10",
+    "kind": "number",
+    "shown": true,
+    "line": "forty-two billion dollars."
+   },
+   {
+    "t": 203.2,
+    "term": "3.4e+10",
+    "kind": "number",
+    "shown": true,
+    "line": "But about thirty-four billion of that was a non-cash"
+   },
+   {
+    "t": 212.3,
+    "term": "8e+09",
+    "kind": "number",
+    "shown": true,
+    "line": "was about eight billion dollars."
+   },
+   {
+    "t": 217.5,
+    "term": "Anthropic",
+    "kind": "name",
+    "shown": false,
+    "line": "Sacra notes that Anthropic counts revenue from cloud"
+   },
+   {
+    "t": 220.2,
+    "term": "Amazon",
+    "kind": "name",
+    "shown": false,
+    "line": "resellers like Amazon and Google on a gross basis."
+   },
+   {
+    "t": 220.2,
+    "term": "Google",
+    "kind": "name",
+    "shown": false,
+    "line": "resellers like Amazon and Google on a gross basis."
+   },
+   {
+    "t": 235.4,
+    "term": "Reuters",
+    "kind": "name",
+    "shown": true,
+    "line": "According to Reuters, Anthropic has agreed to spend at"
+   },
+   {
+    "t": 235.4,
+    "term": "Anthropic",
+    "kind": "name",
+    "shown": false,
+    "line": "According to Reuters, Anthropic has agreed to spend at"
+   },
+   {
+    "t": 238.4,
+    "term": "5.18e+11",
+    "kind": "number",
+    "shown": true,
+    "line": "least five hundred and eighteen billion dollars on"
+   },
+   {
+    "t": 242.9,
+    "term": "80",
+    "kind": "number",
+    "shown": true,
+    "line": "partners. Around eighty percent of that can't be"
+   },
+   {
+    "t": 268.2,
+    "term": "83",
+    "kind": "number",
+    "shown": true,
+    "line": "Anthropic priced its IPO at eighty-three dollars a"
+   },
+   {
+    "t": 268.2,
+    "term": "IPO",
+    "kind": "name",
+    "shown": true,
+    "line": "Anthropic priced its IPO at eighty-three dollars a"
+   },
+   {
+    "t": 270.8,
+    "term": "18",
+    "kind": "number",
+    "shown": true,
+    "line": "share on November 18th."
+   },
+   {
+    "t": 272.7,
+    "term": "161",
+    "kind": "number",
+    "shown": false,
+    "line": "The next day it opened at a hundred and eleven fifty"
+   },
+   {
+    "t": 272.7,
+    "term": "114",
+    "kind": "number",
+    "shown": false,
+    "line": "The next day it opened at a hundred and eleven fifty"
+   },
+   {
+    "t": 279.8,
+    "term": "IPO",
+    "kind": "name",
+    "shown": true,
+    "line": "in what was reported as the largest IPO on record."
+   }
+  ],
+  "hits": 39,
+  "stray": [
+   {
+    "t": 38.5,
+    "text": "Q4 2025",
+    "value": 2025.0
+   }
+  ],
+  "generic_s": 121.54,
+  "designed_s": 46.04,
+  "holds": [],
+  "dead": [
+   {
+    "from": 30.9,
+    "to": 39.0,
+    "secs": 8.1
+   }
+  ],
+  "acts": 51
+ },
+ "ch10": {
+  "dur": 200.39,
+  "terms": [
+   {
+    "t": 5.0,
+    "term": "86",
+    "kind": "number",
+    "shown": true,
+    "line": "SimpleClosure estimates AI took eighty-six cents of"
+   },
+   {
+    "t": 8.1,
+    "term": "2026",
+    "kind": "number",
+    "shown": true,
+    "line": "every US venture dollar in the first half of 2026."
+   },
+   {
+    "t": 8.1,
+    "term": "US",
+    "kind": "name",
+    "shown": true,
+    "line": "every US venture dollar in the first half of 2026."
+   },
+   {
+    "t": 11.8,
+    "term": "Cursor",
+    "kind": "name",
+    "shown": true,
+    "line": "That's the money keeping companies like Cursor and"
+   },
+   {
+    "t": 14.5,
+    "term": "Character.AI",
+    "kind": "name",
+    "shown": true,
+    "line": "Character.AI alive while they lose money."
+   },
+   {
+    "t": 22.7,
+    "term": "Big Tech",
+    "kind": "name",
+    "shown": true,
+    "line": "The second is Big Tech."
+   },
+   {
+    "t": 25.1,
+    "term": "Alphabet",
+    "kind": "name",
+    "shown": true,
+    "line": "Microsoft, Alphabet, Amazon and Meta together planned"
+   },
+   {
+    "t": 25.1,
+    "term": "Amazon",
+    "kind": "name",
+    "shown": true,
+    "line": "Microsoft, Alphabet, Amazon and Meta together planned"
+   },
+   {
+    "t": 25.1,
+    "term": "Meta",
+    "kind": "name",
+    "shown": true,
+    "line": "Microsoft, Alphabet, Amazon and Meta together planned"
+   },
+   {
+    "t": 28.1,
+    "term": "7.25e+11",
+    "kind": "number",
+    "shown": true,
+    "line": "roughly seven hundred and twenty-five billion dollars"
+   },
+   {
+    "t": 30.1,
+    "term": "2026",
+    "kind": "number",
+    "shown": true,
+    "line": "of capital spending for 2026,"
+   },
+   {
+    "t": 32.8,
+    "term": "2025",
+    "kind": "number",
+    "shown": true,
+    "line": "up about seventy-seven percent from 2025's record."
+   },
+   {
+    "t": 32.8,
+    "term": "77",
+    "kind": "number",
+    "shown": true,
+    "line": "up about seventy-seven percent from 2025's record."
+   },
+   {
+    "t": 36.3,
+    "term": "Financial",
+    "kind": "name",
+    "shown": false,
+    "line": "That's according to figures compiled by the Financial"
+   },
+   {
+    "t": 38.6,
+    "term": "Times",
+    "kind": "name",
+    "shown": false,
+    "line": "Times. Most of it goes into data centers and chips."
+   },
+   {
+    "t": 51.6,
+    "term": "2026",
+    "kind": "number",
+    "shown": true,
+    "line": "In the third quarter of 2026 alone,"
+   },
+   {
+    "t": 54.4,
+    "term": "2.087e+11",
+    "kind": "number",
+    "shown": true,
+    "line": "those four companies spent a combined two hundred and"
+   },
+   {
+    "t": 60.3,
+    "term": "Sachs",
+    "kind": "name",
+    "shown": true,
+    "line": "Goldman Sachs expects the same four to spend around"
+   },
+   {
+    "t": 62.6,
+    "term": "2025",
+    "kind": "number",
+    "shown": true,
+    "line": "five point three trillion dollars between 2025 and"
+   },
+   {
+    "t": 62.6,
+    "term": "5.3e+12",
+    "kind": "number",
+    "shown": true,
+    "line": "five point three trillion dollars between 2025 and"
+   },
+   {
+    "t": 65.6,
+    "term": "2030",
+    "kind": "number",
+    "shown": true,
+    "line": "2030. Here's why that matters for this story."
+   },
+   {
+    "t": 99.6,
+    "term": "2025",
+    "kind": "number",
+    "shown": false,
+    "line": "In 2025, a widely cited MIT report found that about"
+   },
+   {
+    "t": 99.6,
+    "term": "MIT",
+    "kind": "name",
+    "shown": false,
+    "line": "In 2025, a widely cited MIT report found that about"
+   },
+   {
+    "t": 103.9,
+    "term": "95",
+    "kind": "number",
+    "shown": true,
+    "line": "ninety-five percent of the corporate generative-AI"
+   },
+   {
+    "t": 146.5,
+    "term": "2025",
+    "kind": "number",
+    "shown": false,
+    "line": "flip. In January 2025,"
+   },
+   {
+    "t": 150.0,
+    "term": "Chinese",
+    "kind": "name",
+    "shown": true,
+    "line": "when the Chinese startup DeepSeek claimed it had"
+   },
+   {
+    "t": 150.0,
+    "term": "DeepSeek",
+    "kind": "name",
+    "shown": true,
+    "line": "when the Chinese startup DeepSeek claimed it had"
+   },
+   {
+    "t": 153.9,
+    "term": "5.89e+11",
+    "kind": "number",
+    "shown": true,
+    "line": "usual cost, NVIDIA lost about five hundred and"
+   },
+   {
+    "t": 153.9,
+    "term": "NVIDIA",
+    "kind": "name",
+    "shown": true,
+    "line": "usual cost, NVIDIA lost about five hundred and"
+   }
+  ],
+  "hits": 24,
+  "stray": [
+   {
+    "t": 35.5,
+    "text": "$410B",
+    "value": 410000000000.0
+   },
+   {
+    "t": 35.5,
+    "text": "$410B",
+    "value": 410000.0
+   },
+   {
+    "t": 35.5,
+    "text": "$410B",
+    "value": 410000000.0
+   },
+   {
+    "t": 35.5,
+    "text": "$410B",
+    "value": 410.0
+   },
+   {
+    "t": 83.5,
+    "text": "$20",
+    "value": 20.0
+   },
+   {
+    "t": 86,
+    "text": "$725B",
+    "value": 725000000000.0
+   },
+   {
+    "t": 86,
+    "text": "$725B",
+    "value": 725000.0
+   },
+   {
+    "t": 86,
+    "text": "$725B",
+    "value": 725000000.0
+   },
+   {
+    "t": 86,
+    "text": "$725B",
+    "value": 725.0
+   },
+   {
+    "t": 112.5,
+    "text": "MIT REPORT, 2025",
+    "value": 2025.0
+   }
+  ],
+  "generic_s": 0,
+  "designed_s": 161.27,
+  "holds": [],
+  "dead": [
+   {
+    "from": 100.7,
+    "to": 109.0,
+    "secs": 8.2
+   }
+  ],
+  "acts": 20
+ },
+ "ch11": {
+  "dur": 73.84,
+  "terms": [
+   {
+    "t": -0.1,
+    "term": "20",
+    "kind": "number",
+    "shown": true,
+    "line": "So, back to your twenty dollars."
+   },
+   {
+    "t": 68.0,
+    "term": "NVIDIA",
+    "kind": "name",
+    "shown": true,
+    "line": "watch our NVIDIA documentary next."
+   }
+  ],
+  "hits": 2,
+  "stray": [
+   {
+    "t": 1,
+    "text": "CHAPTER 11",
+    "value": 11.0
+   }
+  ],
+  "generic_s": 49.839999999999996,
+  "designed_s": 13.100000000000001,
+  "holds": [],
+  "dead": [],
+  "acts": 16
+ }
+}

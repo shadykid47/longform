@@ -1,0 +1,709 @@
+[
+  {
+    "text": "You pay twenty dollars a month for AI.",
+    "type": "stat",
+    "stat": {
+      "value": "$20",
+      "label": "a month for AI"
+    },
+    "source": "Typical consumer AI plan price",
+    "motion": "zoom_in",
+    "id": "ch01_s000",
+    "start": 0.0,
+    "dur": 2.8,
+    "words_t": [
+      [
+        "You",
+        0.0
+      ],
+      [
+        "pay",
+        0.4
+      ],
+      [
+        "twenty",
+        0.587
+      ],
+      [
+        "dollars",
+        0.773
+      ],
+      [
+        "a",
+        0.96
+      ],
+      [
+        "month",
+        1.42
+      ],
+      [
+        "for",
+        1.56
+      ],
+      [
+        "AI.",
+        1.82
+      ]
+    ]
+  },
+  {
+    "text": "So why do the companies serving you lose money before paying a single salary?",
+    "type": "stock",
+    "prompt": "burning dollar bill",
+    "motion": "pan_right",
+    "id": "ch01_s001",
+    "start": 2.8,
+    "dur": 4.08,
+    "words_t": [
+      [
+        "So",
+        0.0
+      ],
+      [
+        "why",
+        0.08
+      ],
+      [
+        "do",
+        0.24
+      ],
+      [
+        "the",
+        0.38
+      ],
+      [
+        "companies",
+        0.5
+      ],
+      [
+        "serving",
+        0.78
+      ],
+      [
+        "you",
+        1.22
+      ],
+      [
+        "lose",
+        1.44
+      ],
+      [
+        "money",
+        1.62
+      ],
+      [
+        "before",
+        1.92
+      ],
+      [
+        "paying",
+        2.24
+      ],
+      [
+        "a",
+        2.58
+      ],
+      [
+        "single",
+        2.78
+      ],
+      [
+        "salary?",
+        3.06
+      ]
+    ]
+  },
+  {
+    "text": "In 2024, Google paid two point seven billion dollars to license one AI startup's technology and hire back its founders.",
+    "type": "stat",
+    "stat": {
+      "value": "$2.7B",
+      "label": "Google's 2024 license-and-hire deal"
+    },
+    "source": "TechCrunch",
+    "motion": "zoom_out",
+    "id": "ch01_s002",
+    "start": 6.88,
+    "dur": 8.02,
+    "words_t": [
+      [
+        "In",
+        0.0
+      ],
+      [
+        "2024,",
+        0.08
+      ],
+      [
+        "Google",
+        1.28
+      ],
+      [
+        "paid",
+        1.38
+      ],
+      [
+        "two",
+        1.705
+      ],
+      [
+        "point",
+        2.03
+      ],
+      [
+        "seven",
+        2.355
+      ],
+      [
+        "billion",
+        2.68
+      ],
+      [
+        "dollars",
+        2.84
+      ],
+      [
+        "to",
+        3.0
+      ],
+      [
+        "license",
+        3.66
+      ],
+      [
+        "one",
+        3.98
+      ],
+      [
+        "AI",
+        4.32
+      ],
+      [
+        "startup's",
+        4.8
+      ],
+      [
+        "technology",
+        5.38
+      ],
+      [
+        "and",
+        5.88
+      ],
+      [
+        "hire",
+        6.18
+      ],
+      [
+        "back",
+        6.42
+      ],
+      [
+        "its",
+        6.7
+      ],
+      [
+        "founders.",
+        6.9
+      ]
+    ]
+  },
+  {
+    "text": "In October 2026, that startup filed for bankruptcy. The best offer on the table was twenty million dollars.",
+    "type": "chart",
+    "chart": {
+      "kind": "bar",
+      "title": "One AI startup: deal value vs. best bankruptcy offer",
+      "x": [
+        "Aug 2024 Google deal",
+        "Oct 2026 best offer"
+      ],
+      "y": [
+        2700,
+        20
+      ],
+      "unit": "$M",
+      "highlight": 1
+    },
+    "source": "TechCrunch, e27",
+    "motion": "pan_left",
+    "id": "ch01_s003",
+    "start": 14.9,
+    "dur": 7.88,
+    "words_t": [
+      [
+        "In",
+        0.0
+      ],
+      [
+        "October",
+        0.1
+      ],
+      [
+        "2026,",
+        0.42
+      ],
+      [
+        "that",
+        1.74
+      ],
+      [
+        "startup",
+        1.9
+      ],
+      [
+        "filed",
+        2.3
+      ],
+      [
+        "for",
+        2.68
+      ],
+      [
+        "bankruptcy.",
+        2.92
+      ],
+      [
+        "The",
+        4.12
+      ],
+      [
+        "best",
+        4.3
+      ],
+      [
+        "offer",
+        4.54
+      ],
+      [
+        "on",
+        4.84
+      ],
+      [
+        "the",
+        5.02
+      ],
+      [
+        "table",
+        5.12
+      ],
+      [
+        "was",
+        5.42
+      ],
+      [
+        "twenty",
+        5.7
+      ],
+      [
+        "million",
+        5.98
+      ],
+      [
+        "dollars.",
+        6.93
+      ]
+    ]
+  },
+  {
+    "text": "The biggest AI company in the world, OpenAI, is expected to bring in about thirty-five billion dollars this year",
+    "type": "stat",
+    "stat": {
+      "value": "~$35B",
+      "label": "OpenAI expected revenue, 2026"
+    },
+    "source": "The Information, Dec 1 2026",
+    "motion": "zoom_in",
+    "id": "ch01_s004",
+    "start": 22.78,
+    "dur": 5.98,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "biggest",
+        0.32
+      ],
+      [
+        "AI",
+        0.56
+      ],
+      [
+        "company",
+        0.9
+      ],
+      [
+        "in",
+        1.26
+      ],
+      [
+        "the",
+        1.44
+      ],
+      [
+        "world,",
+        1.54
+      ],
+      [
+        "OpenAI,",
+        2.0
+      ],
+      [
+        "is",
+        2.82
+      ],
+      [
+        "expected",
+        3.06
+      ],
+      [
+        "to",
+        3.38
+      ],
+      [
+        "bring",
+        3.62
+      ],
+      [
+        "in",
+        3.8
+      ],
+      [
+        "about",
+        3.94
+      ],
+      [
+        "thirty-five",
+        4.32
+      ],
+      [
+        "billion",
+        4.7
+      ],
+      [
+        "dollars",
+        5.06
+      ],
+      [
+        "this",
+        5.42
+      ],
+      [
+        "year",
+        5.68
+      ]
+    ]
+  },
+  {
+    "text": "and burn about forty-five billion in cash. That's according to The Information.",
+    "type": "chart",
+    "chart": {
+      "kind": "bar",
+      "title": "OpenAI 2026 (expected)",
+      "x": [
+        "Revenue",
+        "Cash burn"
+      ],
+      "y": [
+        35,
+        45
+      ],
+      "unit": "$B",
+      "highlight": 1
+    },
+    "source": "The Information, Dec 1 2026",
+    "motion": "pan_right",
+    "id": "ch01_s005",
+    "start": 28.76,
+    "dur": 4.92,
+    "words_t": [
+      [
+        "and",
+        0.0
+      ],
+      [
+        "burn",
+        0.2
+      ],
+      [
+        "about",
+        0.38
+      ],
+      [
+        "forty-five",
+        0.81
+      ],
+      [
+        "billion",
+        1.24
+      ],
+      [
+        "in",
+        1.62
+      ],
+      [
+        "cash.",
+        1.9
+      ],
+      [
+        "That's",
+        2.82
+      ],
+      [
+        "according",
+        3.16
+      ],
+      [
+        "to",
+        3.42
+      ],
+      [
+        "The",
+        3.64
+      ],
+      [
+        "Information.",
+        3.74
+      ]
+    ]
+  },
+  {
+    "text": "And yet one AI lab did something almost nobody thought it could do this fast. It started making money on what it sells.",
+    "type": "text_card",
+    "prompt": "One lab started making money",
+    "motion": "zoom_out",
+    "id": "ch01_s006",
+    "start": 33.68,
+    "dur": 7.08,
+    "words_t": [
+      [
+        "And",
+        0.0
+      ],
+      [
+        "yet",
+        0.1
+      ],
+      [
+        "one",
+        0.22
+      ],
+      [
+        "AI",
+        0.48
+      ],
+      [
+        "lab",
+        0.9
+      ],
+      [
+        "did",
+        1.24
+      ],
+      [
+        "something",
+        1.48
+      ],
+      [
+        "almost",
+        1.74
+      ],
+      [
+        "nobody",
+        2.08
+      ],
+      [
+        "thought",
+        2.42
+      ],
+      [
+        "it",
+        2.74
+      ],
+      [
+        "could",
+        2.92
+      ],
+      [
+        "do",
+        3.04
+      ],
+      [
+        "this",
+        3.2
+      ],
+      [
+        "fast.",
+        3.4
+      ],
+      [
+        "It",
+        4.36
+      ],
+      [
+        "started",
+        4.54
+      ],
+      [
+        "making",
+        4.8
+      ],
+      [
+        "money",
+        5.1
+      ],
+      [
+        "on",
+        5.46
+      ],
+      [
+        "what",
+        5.66
+      ],
+      [
+        "it",
+        5.8
+      ],
+      [
+        "sells.",
+        5.94
+      ]
+    ]
+  },
+  {
+    "text": "By the end of this video you'll know exactly where your twenty dollars goes,",
+    "type": "stock",
+    "prompt": "smartphone chat app",
+    "motion": "pan_left",
+    "id": "ch01_s007",
+    "start": 40.76,
+    "dur": 3.68,
+    "words_t": [
+      [
+        "By",
+        0.0
+      ],
+      [
+        "the",
+        0.16
+      ],
+      [
+        "end",
+        0.28
+      ],
+      [
+        "of",
+        0.46
+      ],
+      [
+        "this",
+        0.58
+      ],
+      [
+        "video",
+        0.72
+      ],
+      [
+        "you'll",
+        1.04
+      ],
+      [
+        "know",
+        1.28
+      ],
+      [
+        "exactly",
+        1.42
+      ],
+      [
+        "where",
+        1.82
+      ],
+      [
+        "your",
+        2.14
+      ],
+      [
+        "twenty",
+        2.3
+      ],
+      [
+        "dollars",
+        2.46
+      ],
+      [
+        "goes,",
+        2.62
+      ]
+    ]
+  },
+  {
+    "text": "why most of it never becomes profit, and what that one company did differently.",
+    "type": "title",
+    "prompt": "Why AI Startups Lose Money on You",
+    "motion": "zoom_in",
+    "id": "ch01_s008",
+    "start": 44.44,
+    "dur": 4.845,
+    "words_t": [
+      [
+        "why",
+        0.0
+      ],
+      [
+        "most",
+        0.3
+      ],
+      [
+        "of",
+        0.5
+      ],
+      [
+        "it",
+        0.64
+      ],
+      [
+        "never",
+        0.72
+      ],
+      [
+        "becomes",
+        0.88
+      ],
+      [
+        "profit,",
+        1.32
+      ],
+      [
+        "and",
+        2.0
+      ],
+      [
+        "what",
+        2.18
+      ],
+      [
+        "that",
+        2.32
+      ],
+      [
+        "one",
+        2.48
+      ],
+      [
+        "company",
+        2.74
+      ],
+      [
+        "did",
+        3.0
+      ],
+      [
+        "differently.",
+        3.36
+      ]
+    ]
+  }
+]

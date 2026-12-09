@@ -1,0 +1,13 @@
+# Slow Cosmos: behind the launch gate (docs/multi-channel-sop.md). Nothing runs while status is upcoming.
+# To launch: move this folder to channels/slow-cosmos/, set status (gated, then live), add tasks. Checklist: docs/ops/README.md.
+channel:
+  name: "Slow Cosmos"
+  handle: "@SlowCosmosYT"
+  niche: "cosmos and deep science, plus long sleep cuts"
+
+ops:
+  code: sc
+  cb: s
+  emoji: "🌌"
+  status: upcoming
+  tasks: {}

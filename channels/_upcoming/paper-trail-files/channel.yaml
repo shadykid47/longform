@@ -1,0 +1,13 @@
+# Paper Trail Files: behind the launch gate (docs/multi-channel-sop.md). Nothing runs while status is upcoming.
+# To launch: move this folder to channels/paper-trail-files/, set status (gated, then live), add tasks. Checklist: docs/ops/README.md.
+channel:
+  name: "Paper Trail Files"
+  handle: "@PaperTrailFiles"
+  niche: "scams, frauds and heists (white-collar crime)"
+
+ops:
+  code: ptf
+  cb: p
+  emoji: "🗂"
+  status: upcoming
+  tasks: {}

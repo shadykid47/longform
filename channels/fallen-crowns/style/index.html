@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Fallen Crowns: map renderer</title>
+<style>
+@font-face { font-family: "Cinzel"; src: url(fonts/Cinzel.ttf); font-weight: 400 900; font-display: block; }
+@font-face { font-family: "IM Fell English"; src: url(fonts/IMFell-Regular.ttf); font-display: block; }
+@font-face { font-family: "IM Fell English"; src: url(fonts/IMFell-Italic.ttf); font-style: italic; font-display: block; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #E8D9B5; }
+canvas { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+</style>
+<link rel="stylesheet" href="design.gen.css"><!-- dashboard font overrides (pipeline/design.py) -->
+</head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+import * as fc from './fc.js';
+const q = new URLSearchParams(location.search), FPS = 24;
+const g = document.getElementById('c').getContext('2d');
+await Promise.all(['700 40px "Cinzel"', '400 40px "IM Fell English"', 'italic 400 40px "IM Fell English"'].map(f => document.fonts.load(f, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÜabcdefghijklmnopqrstuvwxyz0123456789·–,.')));
+const S = await (await fetch(`scenes/${q.get('f') || 'sample'}.json`)).json();
+const T0 = parseFloat(q.get('t0') || '0'), T1 = parseFloat(q.get('t1') || String(S.dur));   // a chunk of the film: [t0, t1)
+let film;
+if (S.scenes) {            // a scenes document (build.py): the generic scene engine
+  const m = await import('./film.js'); await fc.loadPlates(m.platesOf(S, T0, T1), { optional: q.get('draft') === '1' }); film = m.makeFilm(S);
+} else {                   // the original hand-directed style test
+  const m = await import('./sample.js'); await fc.loadPlates(m.PLATES); film = m.makeFilm(S.cues, S.dur, S.caps || []);
+}
+window.DUR = T1 - T0; window.EV = film.EV.map(([t, kind]) => ({ t, kind }));
+fc.buildPaper();
+function render(t0) {
+  const t = t0 + T0;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  film.draw(g, t); film.hud(g, t); film.title(g, t); if (q.get('caps') !== '0') film.captions(g, t);
+  fc.finish(g, Math.round(t * FPS));
+}
+window.render = render;
+render(parseFloat(q.get('t') || '0'));
+window.READY = true;
+</script></body></html>

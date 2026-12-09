@@ -1,0 +1,30 @@
+{
+  "note": "Fallen Crowns Instagram + Facebook queue. tools/social/publish.py --channel fallen-crowns publishes a post only when approved is true and publish_at has passed. Credentials: FC_META_TOKEN, FC_IG_ID, FC_PAGE_ID in .env (not set yet). Set approved only on Shubham's word.",
+  "posts": [
+    {
+      "id": "radar-261209-koniggratz-reel",
+      "video": "_radar",
+      "kind": "reel",
+      "files": [
+        "videos/_radar/shorts/radar-261209-koniggratz_reel.mp4"
+      ],
+      "targets": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "One afternoon in July 1866 ended four centuries of Habsburg leadership in Germany. At Königgrätz, Prussia's needle gun let its infantry reload lying down; Austria lost about 43,000 men to Prussia's 9,000. Five years later, Germany was united under Prussia's king.\n\n#history #habsburg #prussia #austria #germanhistory\n\nNarration and some visuals are AI-generated.",
+      "publish_at": "2026-12-10T15:30:00+05:30",
+      "approved": false,
+      "after_short": {
+        "video": "_radar",
+        "id": "radar-261209-koniggratz"
+      },
+      "held": true,
+      "rejected": {
+        "at": "2026-12-09 22:39",
+        "via": "dashboard",
+        "note": "animation is bad and does not match the intended style"
+      }
+    }
+  ]
+}

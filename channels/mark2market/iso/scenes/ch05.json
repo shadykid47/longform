@@ -1,0 +1,2730 @@
+[
+  {
+    "text": "The company is Anysphere, maker of the AI code editor Cursor.",
+    "type": "title",
+    "prompt": "The coding tool that paid to grow",
+    "motion": "zoom_in",
+    "id": "ch05_s000",
+    "start": 0.0,
+    "dur": 4.32,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "company",
+        0.38
+      ],
+      [
+        "is",
+        0.6
+      ],
+      [
+        "Anysphere,",
+        1.18
+      ],
+      [
+        "maker",
+        1.76
+      ],
+      [
+        "of",
+        1.84
+      ],
+      [
+        "the",
+        2.04
+      ],
+      [
+        "AI",
+        2.14
+      ],
+      [
+        "code",
+        2.54
+      ],
+      [
+        "editor",
+        2.9
+      ],
+      [
+        "Cursor.",
+        3.32
+      ]
+    ]
+  },
+  {
+    "text": "If you write software, there's a good chance you've used it or heard someone rave about it.",
+    "type": "stock",
+    "prompt": "AI code editor",
+    "motion": "pan_right",
+    "id": "ch05_s001",
+    "start": 4.32,
+    "dur": 4.3,
+    "words_t": [
+      [
+        "If",
+        0.0
+      ],
+      [
+        "you",
+        0.08
+      ],
+      [
+        "write",
+        0.2
+      ],
+      [
+        "software,",
+        0.36
+      ],
+      [
+        "there's",
+        1.04
+      ],
+      [
+        "a",
+        1.16
+      ],
+      [
+        "good",
+        1.28
+      ],
+      [
+        "chance",
+        1.4
+      ],
+      [
+        "you've",
+        1.74
+      ],
+      [
+        "used",
+        2.04
+      ],
+      [
+        "it",
+        2.24
+      ],
+      [
+        "or",
+        2.4
+      ],
+      [
+        "heard",
+        2.52
+      ],
+      [
+        "someone",
+        2.72
+      ],
+      [
+        "rave",
+        3.06
+      ],
+      [
+        "about",
+        3.26
+      ],
+      [
+        "it.",
+        3.54
+      ]
+    ]
+  },
+  {
+    "text": "Cursor's growth was astonishing. According to TechCrunch, it was valued at two and a half billion dollars in January 2025,",
+    "type": "stat",
+    "stat": {
+      "value": "$2.5B",
+      "label": "Cursor valuation, January 2025"
+    },
+    "source": "TechCrunch",
+    "motion": "zoom_in",
+    "id": "ch05_s002",
+    "start": 8.62,
+    "dur": 6.89,
+    "words_t": [
+      [
+        "Cursor's",
+        0.0
+      ],
+      [
+        "growth",
+        0.28
+      ],
+      [
+        "was",
+        0.5
+      ],
+      [
+        "astonishing.",
+        0.72
+      ],
+      [
+        "According",
+        2.14
+      ],
+      [
+        "to",
+        2.18
+      ],
+      [
+        "TechCrunch,",
+        2.44
+      ],
+      [
+        "it",
+        3.36
+      ],
+      [
+        "was",
+        3.4
+      ],
+      [
+        "valued",
+        3.52
+      ],
+      [
+        "at",
+        3.88
+      ],
+      [
+        "two",
+        4.024
+      ],
+      [
+        "and",
+        4.168
+      ],
+      [
+        "a",
+        4.312
+      ],
+      [
+        "half",
+        4.456
+      ],
+      [
+        "billion",
+        4.6
+      ],
+      [
+        "dollars",
+        4.74
+      ],
+      [
+        "in",
+        4.88
+      ],
+      [
+        "January",
+        5.6
+      ],
+      [
+        "2025,",
+        6.04
+      ]
+    ]
+  },
+  {
+    "text": "nine billion a few months later, and twenty-nine point three billion after a funding round in November 2025.",
+    "type": "chart",
+    "chart": {
+      "kind": "step",
+      "title": "Cursor valuation",
+      "x": [
+        "Jan 2025",
+        "mid-2025",
+        "Nov 2025"
+      ],
+      "y": [
+        2.5,
+        9,
+        29.3
+      ],
+      "unit": "$B",
+      "highlight": 2
+    },
+    "source": "TechCrunch",
+    "motion": "zoom_in",
+    "id": "ch05_s003",
+    "start": 15.51,
+    "dur": 7.41,
+    "words_t": [
+      [
+        "nine",
+        0.0
+      ],
+      [
+        "billion",
+        0.85
+      ],
+      [
+        "a",
+        1.13
+      ],
+      [
+        "few",
+        1.33
+      ],
+      [
+        "months",
+        1.47
+      ],
+      [
+        "later,",
+        1.71
+      ],
+      [
+        "and",
+        2.23
+      ],
+      [
+        "twenty-nine",
+        2.57
+      ],
+      [
+        "point",
+        2.91
+      ],
+      [
+        "three",
+        3.25
+      ],
+      [
+        "billion",
+        3.59
+      ],
+      [
+        "after",
+        3.93
+      ],
+      [
+        "a",
+        4.27
+      ],
+      [
+        "funding",
+        4.41
+      ],
+      [
+        "round",
+        4.65
+      ],
+      [
+        "in",
+        5.01
+      ],
+      [
+        "November",
+        5.23
+      ],
+      [
+        "2025.",
+        5.55
+      ]
+    ]
+  },
+  {
+    "text": "Revenue followed. The Information reported Cursor's annualized revenue grew from one billion dollars in November 2025 to two point seven billion a few months later.",
+    "type": "chart",
+    "chart": {
+      "kind": "bar",
+      "title": "Cursor annualized revenue",
+      "x": [
+        "Nov 2025",
+        "early 2026"
+      ],
+      "y": [
+        1,
+        2.7
+      ],
+      "unit": "$B",
+      "highlight": 1
+    },
+    "source": "The Information",
+    "motion": "zoom_in",
+    "id": "ch05_s004",
+    "start": 22.92,
+    "dur": 11.16,
+    "words_t": [
+      [
+        "Revenue",
+        0.0
+      ],
+      [
+        "followed.",
+        0.2
+      ],
+      [
+        "The",
+        1.58
+      ],
+      [
+        "Information",
+        2.18
+      ],
+      [
+        "reported",
+        2.58
+      ],
+      [
+        "Cursor's",
+        3.2
+      ],
+      [
+        "annualized",
+        3.7
+      ],
+      [
+        "revenue",
+        4.32
+      ],
+      [
+        "grew",
+        4.72
+      ],
+      [
+        "from",
+        4.94
+      ],
+      [
+        "one",
+        5.21
+      ],
+      [
+        "billion",
+        5.48
+      ],
+      [
+        "dollars",
+        5.64
+      ],
+      [
+        "in",
+        5.8
+      ],
+      [
+        "November",
+        6.34
+      ],
+      [
+        "2025",
+        6.62
+      ],
+      [
+        "to",
+        7.48
+      ],
+      [
+        "two",
+        7.835
+      ],
+      [
+        "point",
+        8.19
+      ],
+      [
+        "seven",
+        8.545
+      ],
+      [
+        "billion",
+        8.9
+      ],
+      [
+        "a",
+        9.22
+      ],
+      [
+        "few",
+        9.42
+      ],
+      [
+        "months",
+        9.62
+      ],
+      [
+        "later.",
+        9.86
+      ]
+    ]
+  },
+  {
+    "text": "Bloomberg later reported it had passed three billion.",
+    "type": "stat",
+    "stat": {
+      "value": "$3B+",
+      "label": "annualized revenue, April 2026"
+    },
+    "source": "Bloomberg",
+    "motion": "zoom_in",
+    "id": "ch05_s005",
+    "start": 34.08,
+    "dur": 2.8,
+    "words_t": [
+      [
+        "Bloomberg",
+        0.0
+      ],
+      [
+        "later",
+        0.12
+      ],
+      [
+        "reported",
+        0.48
+      ],
+      [
+        "it",
+        1.02
+      ],
+      [
+        "had",
+        1.16
+      ],
+      [
+        "passed",
+        1.26
+      ],
+      [
+        "three",
+        1.58
+      ],
+      [
+        "billion.",
+        1.9
+      ]
+    ]
+  },
+  {
+    "text": "So where's the problem? Under the hood, much of Cursor's product ran on other companies' models, especially Anthropic's Claude.",
+    "type": "stock",
+    "prompt": "server room lights",
+    "motion": "zoom_out",
+    "id": "ch05_s006",
+    "start": 36.88,
+    "dur": 7.64,
+    "words_t": [
+      [
+        "So",
+        0.0
+      ],
+      [
+        "where's",
+        0.14
+      ],
+      [
+        "the",
+        0.42
+      ],
+      [
+        "problem?",
+        0.54
+      ],
+      [
+        "Under",
+        1.46
+      ],
+      [
+        "the",
+        1.64
+      ],
+      [
+        "hood,",
+        1.78
+      ],
+      [
+        "much",
+        2.2
+      ],
+      [
+        "of",
+        2.34
+      ],
+      [
+        "Cursor's",
+        2.56
+      ],
+      [
+        "product",
+        2.92
+      ],
+      [
+        "ran",
+        3.28
+      ],
+      [
+        "on",
+        3.6
+      ],
+      [
+        "other",
+        3.78
+      ],
+      [
+        "companies'",
+        3.98
+      ],
+      [
+        "models,",
+        4.52
+      ],
+      [
+        "especially",
+        5.26
+      ],
+      [
+        "Anthropic's",
+        5.74
+      ],
+      [
+        "Claude.",
+        6.68
+      ]
+    ]
+  },
+  {
+    "text": "Every time a developer asked Cursor to write or fix code, Cursor paid for those tokens.",
+    "type": "text_card",
+    "prompt": "Cursor → model providers: per-token bills",
+    "motion": "pan_left",
+    "id": "ch05_s007",
+    "start": 44.52,
+    "dur": 5.94,
+    "words_t": [
+      [
+        "Every",
+        0.0
+      ],
+      [
+        "time",
+        0.22
+      ],
+      [
+        "a",
+        0.5
+      ],
+      [
+        "developer",
+        0.68
+      ],
+      [
+        "asked",
+        0.9
+      ],
+      [
+        "Cursor",
+        1.4
+      ],
+      [
+        "to",
+        1.76
+      ],
+      [
+        "write",
+        2.02
+      ],
+      [
+        "or",
+        2.24
+      ],
+      [
+        "fix",
+        2.46
+      ],
+      [
+        "code,",
+        2.72
+      ],
+      [
+        "Cursor",
+        3.58
+      ],
+      [
+        "paid",
+        3.7
+      ],
+      [
+        "for",
+        4.06
+      ],
+      [
+        "those",
+        4.3
+      ],
+      [
+        "tokens.",
+        4.52
+      ]
+    ]
+  },
+  {
+    "text": "And AI coding got more expensive, not less, because the tools got more ambitious.",
+    "type": "stock",
+    "prompt": "developer coding night",
+    "motion": "zoom_in",
+    "id": "ch05_s008",
+    "start": 50.46,
+    "dur": 5.22,
+    "words_t": [
+      [
+        "And",
+        0.0
+      ],
+      [
+        "AI",
+        0.48
+      ],
+      [
+        "coding",
+        0.82
+      ],
+      [
+        "got",
+        1.16
+      ],
+      [
+        "more",
+        1.38
+      ],
+      [
+        "expensive,",
+        1.6
+      ],
+      [
+        "not",
+        2.26
+      ],
+      [
+        "less,",
+        2.36
+      ],
+      [
+        "because",
+        2.6
+      ],
+      [
+        "the",
+        2.86
+      ],
+      [
+        "tools",
+        3.06
+      ],
+      [
+        "got",
+        3.32
+      ],
+      [
+        "more",
+        3.6
+      ],
+      [
+        "ambitious.",
+        3.84
+      ]
+    ]
+  },
+  {
+    "text": "Cursor's CEO, Michael Truell, put it simply.",
+    "type": "stock",
+    "prompt": "Michael Truell Cursor",
+    "motion": "pan_right",
+    "id": "ch05_s009",
+    "start": 55.68,
+    "dur": 2.82,
+    "words_t": [
+      [
+        "Cursor's",
+        0.0
+      ],
+      [
+        "CEO,",
+        0.14
+      ],
+      [
+        "Michael",
+        0.78
+      ],
+      [
+        "Truell,",
+        1.07
+      ],
+      [
+        "put",
+        1.36
+      ],
+      [
+        "it",
+        1.48
+      ],
+      [
+        "simply.",
+        1.64
+      ]
+    ]
+  },
+  {
+    "text": "Developers used to turn to Cursor for a quick question. Now they turn to it to do hours of work for them.",
+    "type": "quote",
+    "quote": {
+      "text": "From quick questions to hours of work",
+      "who": "Michael Truell, Cursor CEO (paraphrased)"
+    },
+    "source": "TechCrunch, Dec 2025",
+    "motion": "zoom_out",
+    "id": "ch05_s010",
+    "start": 58.5,
+    "dur": 4.84,
+    "words_t": [
+      [
+        "Developers",
+        0.0
+      ],
+      [
+        "used",
+        0.0
+      ],
+      [
+        "to",
+        0.2
+      ],
+      [
+        "turn",
+        0.36
+      ],
+      [
+        "to",
+        0.5
+      ],
+      [
+        "Cursor",
+        0.66
+      ],
+      [
+        "for",
+        0.88
+      ],
+      [
+        "a",
+        1.12
+      ],
+      [
+        "quick",
+        1.24
+      ],
+      [
+        "question.",
+        1.38
+      ],
+      [
+        "Now",
+        2.38
+      ],
+      [
+        "they",
+        2.5
+      ],
+      [
+        "turn",
+        2.67
+      ],
+      [
+        "to",
+        2.84
+      ],
+      [
+        "it",
+        3.02
+      ],
+      [
+        "to",
+        3.1
+      ],
+      [
+        "do",
+        3.22
+      ],
+      [
+        "hours",
+        3.38
+      ],
+      [
+        "of",
+        3.66
+      ],
+      [
+        "work",
+        3.84
+      ],
+      [
+        "for",
+        4.02
+      ],
+      [
+        "them.",
+        4.2
+      ]
+    ]
+  },
+  {
+    "text": "In mid-2025, Cursor changed its twenty-dollar Pro plan to pass more of those costs on to heavy users.",
+    "type": "stat",
+    "stat": {
+      "value": "$20",
+      "label": "Pro plan, repriced mid-2025"
+    },
+    "source": "TechCrunch",
+    "motion": "zoom_in",
+    "id": "ch05_s011",
+    "start": 63.34,
+    "dur": 5.68,
+    "words_t": [
+      [
+        "In",
+        0.0
+      ],
+      [
+        "mid-2025,",
+        0.6
+      ],
+      [
+        "Cursor",
+        1.2
+      ],
+      [
+        "changed",
+        1.28
+      ],
+      [
+        "its",
+        1.72
+      ],
+      [
+        "twenty-dollar",
+        2.03
+      ],
+      [
+        "Pro",
+        2.34
+      ],
+      [
+        "plan",
+        2.66
+      ],
+      [
+        "to",
+        2.98
+      ],
+      [
+        "pass",
+        3.16
+      ],
+      [
+        "more",
+        3.38
+      ],
+      [
+        "of",
+        3.62
+      ],
+      [
+        "those",
+        3.74
+      ],
+      [
+        "costs",
+        3.9
+      ],
+      [
+        "on",
+        4.107
+      ],
+      [
+        "to",
+        4.313
+      ],
+      [
+        "heavy",
+        4.52
+      ],
+      [
+        "users.",
+        4.8
+      ]
+    ]
+  },
+  {
+    "text": "Some customers were hit with charges they didn't expect. The CEO publicly apologized and offered refunds.",
+    "type": "text_card",
+    "prompt": "July 2025: price change → apology → refunds",
+    "source": "TechCrunch",
+    "motion": "pan_left",
+    "id": "ch05_s012",
+    "start": 69.02,
+    "dur": 6.42,
+    "words_t": [
+      [
+        "Some",
+        0.0
+      ],
+      [
+        "customers",
+        0.12
+      ],
+      [
+        "were",
+        0.58
+      ],
+      [
+        "hit",
+        0.82
+      ],
+      [
+        "with",
+        0.96
+      ],
+      [
+        "charges",
+        1.18
+      ],
+      [
+        "they",
+        1.48
+      ],
+      [
+        "didn't",
+        1.8
+      ],
+      [
+        "expect.",
+        2.02
+      ],
+      [
+        "The",
+        2.92
+      ],
+      [
+        "CEO",
+        3.08
+      ],
+      [
+        "publicly",
+        3.46
+      ],
+      [
+        "apologized",
+        4.1
+      ],
+      [
+        "and",
+        4.68
+      ],
+      [
+        "offered",
+        5.06
+      ],
+      [
+        "refunds.",
+        5.38
+      ]
+    ]
+  },
+  {
+    "text": "How deep was the hole? According to Contrary Research, Cursor's gross margin was negative twenty-three percent as of January 2026.",
+    "type": "stat",
+    "stat": {
+      "value": "−23%",
+      "label": "Cursor gross margin, January 2026"
+    },
+    "source": "Contrary Research",
+    "motion": "zoom_in",
+    "id": "ch05_s013",
+    "start": 75.44,
+    "dur": 9.16,
+    "words_t": [
+      [
+        "How",
+        0.0
+      ],
+      [
+        "deep",
+        0.16
+      ],
+      [
+        "was",
+        0.36
+      ],
+      [
+        "the",
+        0.58
+      ],
+      [
+        "hole?",
+        0.74
+      ],
+      [
+        "According",
+        1.82
+      ],
+      [
+        "to",
+        2.5
+      ],
+      [
+        "Contrary",
+        2.8
+      ],
+      [
+        "Research,",
+        3.18
+      ],
+      [
+        "Cursor's",
+        4.26
+      ],
+      [
+        "gross",
+        4.56
+      ],
+      [
+        "margin",
+        4.74
+      ],
+      [
+        "was",
+        5.14
+      ],
+      [
+        "negative",
+        5.36
+      ],
+      [
+        "twenty-three",
+        5.78
+      ],
+      [
+        "percent",
+        6.2
+      ],
+      [
+        "as",
+        6.62
+      ],
+      [
+        "of",
+        6.98
+      ],
+      [
+        "January",
+        7.14
+      ],
+      [
+        "2026.",
+        7.48
+      ]
+    ]
+  },
+  {
+    "text": "That's the \"before paying a single salary\" problem from the start of this video.",
+    "type": "text_card",
+    "prompt": "Losing money before paying a single salary",
+    "motion": "zoom_in",
+    "id": "ch05_s014",
+    "start": 84.6,
+    "dur": 4.18,
+    "words_t": [
+      [
+        "That's",
+        0.0
+      ],
+      [
+        "the",
+        0.22
+      ],
+      [
+        "\"before",
+        0.36
+      ],
+      [
+        "paying",
+        0.62
+      ],
+      [
+        "a",
+        0.9
+      ],
+      [
+        "single",
+        1.14
+      ],
+      [
+        "salary\"",
+        1.44
+      ],
+      [
+        "problem",
+        1.94
+      ],
+      [
+        "from",
+        2.36
+      ],
+      [
+        "the",
+        2.7
+      ],
+      [
+        "start",
+        2.84
+      ],
+      [
+        "of",
+        3.04
+      ],
+      [
+        "this",
+        3.16
+      ],
+      [
+        "video.",
+        3.3
+      ]
+    ]
+  },
+  {
+    "text": "For every hundred dollars customers paid, it was spending roughly a hundred and twenty-three on delivering the product.",
+    "type": "chart",
+    "chart": {
+      "kind": "bar",
+      "title": "Per $100 of customer revenue",
+      "x": [
+        "Customers paid",
+        "Cost to deliver"
+      ],
+      "y": [
+        100,
+        123
+      ],
+      "unit": "$",
+      "highlight": 1
+    },
+    "source": "Contrary Research",
+    "motion": "zoom_in",
+    "id": "ch05_s015",
+    "start": 88.78,
+    "dur": 6.12,
+    "words_t": [
+      [
+        "For",
+        0.0
+      ],
+      [
+        "every",
+        0.1
+      ],
+      [
+        "hundred",
+        0.32
+      ],
+      [
+        "dollars",
+        0.54
+      ],
+      [
+        "customers",
+        0.76
+      ],
+      [
+        "paid,",
+        1.46
+      ],
+      [
+        "it",
+        2.46
+      ],
+      [
+        "was",
+        2.52
+      ],
+      [
+        "spending",
+        2.64
+      ],
+      [
+        "roughly",
+        2.86
+      ],
+      [
+        "a",
+        3.1
+      ],
+      [
+        "hundred",
+        3.34
+      ],
+      [
+        "and",
+        3.58
+      ],
+      [
+        "twenty-three",
+        3.82
+      ],
+      [
+        "on",
+        4.06
+      ],
+      [
+        "delivering",
+        4.6
+      ],
+      [
+        "the",
+        4.92
+      ],
+      [
+        "product.",
+        5.18
+      ]
+    ]
+  },
+  {
+    "text": "And Contrary reported that Cursor lost nearly nine hundred million dollars in its last fiscal year.",
+    "type": "stat",
+    "stat": {
+      "value": "~$900M",
+      "label": "net loss, last fiscal year"
+    },
+    "source": "Contrary Research",
+    "motion": "zoom_in",
+    "id": "ch05_s016",
+    "start": 94.9,
+    "dur": 5.74,
+    "words_t": [
+      [
+        "And",
+        0.0
+      ],
+      [
+        "Contrary",
+        0.14
+      ],
+      [
+        "reported",
+        0.52
+      ],
+      [
+        "that",
+        0.98
+      ],
+      [
+        "Cursor",
+        1.3
+      ],
+      [
+        "lost",
+        1.6
+      ],
+      [
+        "nearly",
+        1.92
+      ],
+      [
+        "nine",
+        2.253
+      ],
+      [
+        "hundred",
+        2.587
+      ],
+      [
+        "million",
+        2.92
+      ],
+      [
+        "dollars",
+        3.09
+      ],
+      [
+        "in",
+        3.26
+      ],
+      [
+        "its",
+        3.98
+      ],
+      [
+        "last",
+        4.12
+      ],
+      [
+        "fiscal",
+        4.52
+      ],
+      [
+        "year.",
+        4.8
+      ]
+    ]
+  },
+  {
+    "text": "Let me be fair to Cursor here. Negative gross margins are a choice many fast-growing companies make on purpose.",
+    "type": "stock",
+    "prompt": "startup office team",
+    "motion": "pan_right",
+    "id": "ch05_s017",
+    "start": 100.64,
+    "dur": 7.26,
+    "words_t": [
+      [
+        "Let",
+        0.0
+      ],
+      [
+        "me",
+        0.08
+      ],
+      [
+        "be",
+        0.18
+      ],
+      [
+        "fair",
+        0.34
+      ],
+      [
+        "to",
+        0.56
+      ],
+      [
+        "Cursor",
+        0.76
+      ],
+      [
+        "here.",
+        1.1
+      ],
+      [
+        "Negative",
+        2.38
+      ],
+      [
+        "gross",
+        2.94
+      ],
+      [
+        "margins",
+        3.34
+      ],
+      [
+        "are",
+        3.72
+      ],
+      [
+        "a",
+        3.9
+      ],
+      [
+        "choice",
+        4.06
+      ],
+      [
+        "many",
+        4.24
+      ],
+      [
+        "fast-growing",
+        4.7
+      ],
+      [
+        "companies",
+        5.16
+      ],
+      [
+        "make",
+        5.66
+      ],
+      [
+        "on",
+        5.96
+      ],
+      [
+        "purpose.",
+        6.14
+      ]
+    ]
+  },
+  {
+    "text": "You subsidize users now to win the market, then fix the economics later.",
+    "type": "text_card",
+    "prompt": "Subsidize now, fix the economics later",
+    "motion": "zoom_out",
+    "id": "ch05_s018",
+    "start": 107.9,
+    "dur": 4.02,
+    "words_t": [
+      [
+        "You",
+        0.0
+      ],
+      [
+        "subsidize",
+        0.02
+      ],
+      [
+        "users",
+        0.6
+      ],
+      [
+        "now",
+        0.9
+      ],
+      [
+        "to",
+        1.14
+      ],
+      [
+        "win",
+        1.3
+      ],
+      [
+        "the",
+        1.44
+      ],
+      [
+        "market,",
+        1.58
+      ],
+      [
+        "then",
+        2.1
+      ],
+      [
+        "fix",
+        2.22
+      ],
+      [
+        "the",
+        2.48
+      ],
+      [
+        "economics",
+        2.68
+      ],
+      [
+        "later.",
+        3.1
+      ]
+    ]
+  },
+  {
+    "text": "The question is whether \"later\" arrives before the money runs out.",
+    "type": "stock",
+    "prompt": "hourglass sand running",
+    "motion": "pan_left",
+    "id": "ch05_s019",
+    "start": 111.92,
+    "dur": 3.54,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "question",
+        0.08
+      ],
+      [
+        "is",
+        0.3
+      ],
+      [
+        "whether",
+        0.56
+      ],
+      [
+        "\"later\"",
+        0.76
+      ],
+      [
+        "arrives",
+        1.12
+      ],
+      [
+        "before",
+        1.7
+      ],
+      [
+        "the",
+        2.04
+      ],
+      [
+        "money",
+        2.18
+      ],
+      [
+        "runs",
+        2.34
+      ],
+      [
+        "out.",
+        2.62
+      ]
+    ]
+  },
+  {
+    "text": "Cursor's fix had two parts. The first was pricing: moving toward usage-based plans, where heavier users pay more.",
+    "type": "text_card",
+    "prompt": "1. Charge heavy users more",
+    "motion": "zoom_in",
+    "id": "ch05_s020",
+    "start": 115.46,
+    "dur": 6.24,
+    "words_t": [
+      [
+        "Cursor's",
+        0.0
+      ],
+      [
+        "fix",
+        0.26
+      ],
+      [
+        "had",
+        0.4
+      ],
+      [
+        "two",
+        0.64
+      ],
+      [
+        "parts.",
+        0.84
+      ],
+      [
+        "The",
+        1.58
+      ],
+      [
+        "first",
+        1.68
+      ],
+      [
+        "was",
+        1.9
+      ],
+      [
+        "pricing:",
+        2.06
+      ],
+      [
+        "moving",
+        2.76
+      ],
+      [
+        "toward",
+        2.94
+      ],
+      [
+        "usage-based",
+        3.43
+      ],
+      [
+        "plans,",
+        3.92
+      ],
+      [
+        "where",
+        4.38
+      ],
+      [
+        "heavier",
+        4.62
+      ],
+      [
+        "users",
+        4.9
+      ],
+      [
+        "pay",
+        5.26
+      ],
+      [
+        "more.",
+        5.54
+      ]
+    ]
+  },
+  {
+    "text": "The second was bigger. Build your own model, so you stop paying someone else's margin.",
+    "type": "text_card",
+    "prompt": "2. Own the model",
+    "motion": "pan_right",
+    "id": "ch05_s021",
+    "start": 121.7,
+    "dur": 4.84,
+    "words_t": [
+      [
+        "The",
+        0.0
+      ],
+      [
+        "second",
+        0.1
+      ],
+      [
+        "was",
+        0.34
+      ],
+      [
+        "bigger.",
+        0.58
+      ],
+      [
+        "Build",
+        1.36
+      ],
+      [
+        "your",
+        1.5
+      ],
+      [
+        "own",
+        1.66
+      ],
+      [
+        "model,",
+        1.88
+      ],
+      [
+        "so",
+        2.16
+      ],
+      [
+        "you",
+        2.38
+      ],
+      [
+        "stop",
+        2.54
+      ],
+      [
+        "paying",
+        2.8
+      ],
+      [
+        "someone",
+        3.12
+      ],
+      [
+        "else's",
+        3.48
+      ],
+      [
+        "margin.",
+        3.84
+      ]
+    ]
+  },
+  {
+    "text": "Cursor built its own coding models, called Composer.",
+    "type": "text_card",
+    "prompt": "Composer — Cursor's in-house coding model",
+    "motion": "zoom_out",
+    "id": "ch05_s022",
+    "start": 126.54,
+    "dur": 3.5,
+    "words_t": [
+      [
+        "Cursor",
+        0.0
+      ],
+      [
+        "built",
+        0.1
+      ],
+      [
+        "its",
+        0.38
+      ],
+      [
+        "own",
+        0.58
+      ],
+      [
+        "coding",
+        0.82
+      ],
+      [
+        "models,",
+        1.2
+      ],
+      [
+        "called",
+        1.64
+      ],
+      [
+        "Composer.",
+        1.98
+      ]
+    ]
+  },
+  {
+    "text": "One analysis says Composer is built on open models from the Chinese lab Moonshot, and Cursor says its latest version is mostly its own work.",
+    "type": "stock",
+    "prompt": "neural network abstract",
+    "motion": "pan_left",
+    "id": "ch05_s023",
+    "start": 130.04,
+    "dur": 8.68,
+    "words_t": [
+      [
+        "One",
+        0.0
+      ],
+      [
+        "analysis",
+        0.54
+      ],
+      [
+        "says",
+        0.94
+      ],
+      [
+        "Composer",
+        1.28
+      ],
+      [
+        "is",
+        1.84
+      ],
+      [
+        "built",
+        1.98
+      ],
+      [
+        "on",
+        2.18
+      ],
+      [
+        "open",
+        2.38
+      ],
+      [
+        "models",
+        2.72
+      ],
+      [
+        "from",
+        3.04
+      ],
+      [
+        "the",
+        3.26
+      ],
+      [
+        "Chinese",
+        3.4
+      ],
+      [
+        "lab",
+        3.78
+      ],
+      [
+        "Moonshot,",
+        4.08
+      ],
+      [
+        "and",
+        5.04
+      ],
+      [
+        "Cursor",
+        5.2
+      ],
+      [
+        "says",
+        5.42
+      ],
+      [
+        "its",
+        5.7
+      ],
+      [
+        "latest",
+        5.92
+      ],
+      [
+        "version",
+        6.22
+      ],
+      [
+        "is",
+        6.6
+      ],
+      [
+        "mostly",
+        6.84
+      ],
+      [
+        "its",
+        7.18
+      ],
+      [
+        "own",
+        7.44
+      ],
+      [
+        "work.",
+        7.66
+      ]
+    ]
+  },
+  {
+    "text": "Each request handled by its own model is one less token bill sent to a lab.",
+    "type": "stock",
+    "prompt": "data center servers",
+    "motion": "zoom_in",
+    "id": "ch05_s024",
+    "start": 138.72,
+    "dur": 4.44,
+    "words_t": [
+      [
+        "Each",
+        0.0
+      ],
+      [
+        "request",
+        0.14
+      ],
+      [
+        "handled",
+        0.52
+      ],
+      [
+        "by",
+        0.86
+      ],
+      [
+        "its",
+        1.1
+      ],
+      [
+        "own",
+        1.24
+      ],
+      [
+        "model",
+        1.42
+      ],
+      [
+        "is",
+        1.74
+      ],
+      [
+        "one",
+        1.92
+      ],
+      [
+        "less",
+        2.14
+      ],
+      [
+        "token",
+        2.36
+      ],
+      [
+        "bill",
+        2.72
+      ],
+      [
+        "sent",
+        2.98
+      ],
+      [
+        "to",
+        3.26
+      ],
+      [
+        "a",
+        3.44
+      ],
+      [
+        "lab.",
+        3.56
+      ]
+    ]
+  },
+  {
+    "text": "And then something happened that tells you how much this market values distribution.",
+    "type": "text_card",
+    "prompt": "This market pays for distribution",
+    "motion": "pan_right",
+    "id": "ch05_s025",
+    "start": 143.16,
+    "dur": 4.06,
+    "words_t": [
+      [
+        "And",
+        0.0
+      ],
+      [
+        "then",
+        0.08
+      ],
+      [
+        "something",
+        0.2
+      ],
+      [
+        "happened",
+        0.44
+      ],
+      [
+        "that",
+        0.76
+      ],
+      [
+        "tells",
+        0.98
+      ],
+      [
+        "you",
+        1.18
+      ],
+      [
+        "how",
+        1.38
+      ],
+      [
+        "much",
+        1.52
+      ],
+      [
+        "this",
+        1.7
+      ],
+      [
+        "market",
+        1.92
+      ],
+      [
+        "values",
+        2.2
+      ],
+      [
+        "distribution.",
+        2.66
+      ]
+    ]
+  },
+  {
+    "text": "In April 2026, SpaceX, which by then owned Elon Musk's AI company xAI, announced a deal with Cursor.",
+    "type": "stock",
+    "prompt": "SpaceX rocket launch",
+    "motion": "zoom_out",
+    "id": "ch05_s026",
+    "start": 147.22,
+    "dur": 8.8,
+    "words_t": [
+      [
+        "In",
+        0.0
+      ],
+      [
+        "April",
+        0.12
+      ],
+      [
+        "2026,",
+        0.32
+      ],
+      [
+        "SpaceX,",
+        1.98
+      ],
+      [
+        "which",
+        2.9
+      ],
+      [
+        "by",
+        3.02
+      ],
+      [
+        "then",
+        3.2
+      ],
+      [
+        "owned",
+        3.44
+      ],
+      [
+        "Elon",
+        3.8
+      ],
+      [
+        "Musk's",
+        4.16
+      ],
+      [
+        "AI",
+        4.62
+      ],
+      [
+        "company",
+        4.9
+      ],
+      [
+        "xAI,",
+        5.38
+      ],
+      [
+        "announced",
+        6.62
+      ],
+      [
+        "a",
+        6.7
+      ],
+      [
+        "deal",
+        6.94
+      ],
+      [
+        "with",
+        7.08
+      ],
+      [
+        "Cursor.",
+        7.32
+      ]
+    ]
+  },
+  {
+    "text": "SpaceX would either pay ten billion dollars for joint work, or buy the whole company for sixty billion.",
+    "type": "chart",
+    "chart": {
+      "kind": "bar",
+      "title": "SpaceX–Cursor deal options, Apr 2026",
+      "x": [
+        "Joint work",
+        "Acquisition"
+      ],
+      "y": [
+        10,
+        60
+      ],
+      "unit": "$B",
+      "highlight": 1
+    },
+    "source": "TechCrunch, Reuters",
+    "motion": "zoom_in",
+    "id": "ch05_s027",
+    "start": 156.02,
+    "dur": 6.14,
+    "words_t": [
+      [
+        "SpaceX",
+        0.0
+      ],
+      [
+        "would",
+        0.58
+      ],
+      [
+        "either",
+        0.88
+      ],
+      [
+        "pay",
+        1.1
+      ],
+      [
+        "ten",
+        1.43
+      ],
+      [
+        "billion",
+        1.76
+      ],
+      [
+        "dollars",
+        1.89
+      ],
+      [
+        "for",
+        2.02
+      ],
+      [
+        "joint",
+        2.72
+      ],
+      [
+        "work,",
+        2.98
+      ],
+      [
+        "or",
+        3.3
+      ],
+      [
+        "buy",
+        3.78
+      ],
+      [
+        "the",
+        3.96
+      ],
+      [
+        "whole",
+        4.1
+      ],
+      [
+        "company",
+        4.3
+      ],
+      [
+        "for",
+        4.62
+      ],
+      [
+        "sixty",
+        4.92
+      ],
+      [
+        "billion.",
+        5.22
+      ]
+    ]
+  },
+  {
+    "text": "Think about what that means. A company with negative gross margins was worth up to sixty billion dollars to a buyer.",
+    "type": "stat",
+    "stat": {
+      "value": "$60B",
+      "label": "for a company with negative gross margins"
+    },
+    "source": "TechCrunch, Reuters",
+    "motion": "zoom_in",
+    "id": "ch05_s028",
+    "start": 162.16,
+    "dur": 6.64,
+    "words_t": [
+      [
+        "Think",
+        0.0
+      ],
+      [
+        "about",
+        0.1
+      ],
+      [
+        "what",
+        0.3
+      ],
+      [
+        "that",
+        0.48
+      ],
+      [
+        "means.",
+        0.64
+      ],
+      [
+        "A",
+        1.62
+      ],
+      [
+        "company",
+        1.74
+      ],
+      [
+        "with",
+        1.96
+      ],
+      [
+        "negative",
+        2.26
+      ],
+      [
+        "gross",
+        2.64
+      ],
+      [
+        "margins",
+        3.0
+      ],
+      [
+        "was",
+        3.44
+      ],
+      [
+        "worth",
+        3.7
+      ],
+      [
+        "up",
+        3.9
+      ],
+      [
+        "to",
+        4.08
+      ],
+      [
+        "sixty",
+        4.32
+      ],
+      [
+        "billion",
+        4.56
+      ],
+      [
+        "dollars",
+        4.75
+      ],
+      [
+        "to",
+        4.94
+      ],
+      [
+        "a",
+        5.5
+      ],
+      [
+        "buyer.",
+        5.64
+      ]
+    ]
+  },
+  {
+    "text": "That buyer wasn't paying for Cursor's profits. It was paying for millions of developers using the product every day, and the data from their work.",
+    "type": "text_card",
+    "prompt": "Buyer gets: users, data, distribution",
+    "motion": "pan_left",
+    "id": "ch05_s029",
+    "start": 168.8,
+    "dur": 8.2,
+    "words_t": [
+      [
+        "That",
+        0.0
+      ],
+      [
+        "buyer",
+        0.16
+      ],
+      [
+        "wasn't",
+        0.5
+      ],
+      [
+        "paying",
+        0.86
+      ],
+      [
+        "for",
+        1.1
+      ],
+      [
+        "Cursor's",
+        1.42
+      ],
+      [
+        "profits.",
+        1.84
+      ],
+      [
+        "It",
+        2.76
+      ],
+      [
+        "was",
+        2.86
+      ],
+      [
+        "paying",
+        2.98
+      ],
+      [
+        "for",
+        3.24
+      ],
+      [
+        "millions",
+        3.52
+      ],
+      [
+        "of",
+        3.74
+      ],
+      [
+        "developers",
+        4.12
+      ],
+      [
+        "using",
+        4.58
+      ],
+      [
+        "the",
+        4.9
+      ],
+      [
+        "product",
+        5.12
+      ],
+      [
+        "every",
+        5.46
+      ],
+      [
+        "day,",
+        5.8
+      ],
+      [
+        "and",
+        6.12
+      ],
+      [
+        "the",
+        6.56
+      ],
+      [
+        "data",
+        6.68
+      ],
+      [
+        "from",
+        6.92
+      ],
+      [
+        "their",
+        7.14
+      ],
+      [
+        "work.",
+        7.34
+      ]
+    ]
+  },
+  {
+    "text": "That's a perfectly rational bet for a giant with its own chips and models.",
+    "type": "stock",
+    "prompt": "data center aisle",
+    "motion": "zoom_in",
+    "id": "ch05_s030",
+    "start": 177.0,
+    "dur": 4.68,
+    "words_t": [
+      [
+        "That's",
+        0.0
+      ],
+      [
+        "a",
+        0.3
+      ],
+      [
+        "perfectly",
+        0.42
+      ],
+      [
+        "rational",
+        0.76
+      ],
+      [
+        "bet",
+        1.24
+      ],
+      [
+        "for",
+        1.5
+      ],
+      [
+        "a",
+        1.72
+      ],
+      [
+        "giant",
+        1.92
+      ],
+      [
+        "with",
+        2.12
+      ],
+      [
+        "its",
+        2.34
+      ],
+      [
+        "own",
+        2.5
+      ],
+      [
+        "chips",
+        2.78
+      ],
+      [
+        "and",
+        3.1
+      ],
+      [
+        "models.",
+        3.36
+      ]
+    ]
+  },
+  {
+    "text": "For an independent app paying someone else for every token, it's a much harder road.",
+    "type": "text_card",
+    "prompt": "What Cursor lacked: its own compute",
+    "motion": "pan_right",
+    "id": "ch05_s031",
+    "start": 181.68,
+    "dur": 5.58,
+    "words_t": [
+      [
+        "For",
+        0.0
+      ],
+      [
+        "an",
+        0.52
+      ],
+      [
+        "independent",
+        0.64
+      ],
+      [
+        "app",
+        1.1
+      ],
+      [
+        "paying",
+        1.44
+      ],
+      [
+        "someone",
+        1.72
+      ],
+      [
+        "else",
+        2.06
+      ],
+      [
+        "for",
+        2.24
+      ],
+      [
+        "every",
+        2.46
+      ],
+      [
+        "token,",
+        2.72
+      ],
+      [
+        "it's",
+        3.54
+      ],
+      [
+        "a",
+        3.68
+      ],
+      [
+        "much",
+        3.76
+      ],
+      [
+        "harder",
+        3.92
+      ],
+      [
+        "road.",
+        4.3
+      ]
+    ]
+  },
+  {
+    "text": "Cursor had paying business customers and a buyer waiting.",
+    "type": "stock",
+    "prompt": "office developers laptops",
+    "motion": "zoom_out",
+    "id": "ch05_s032",
+    "start": 187.26,
+    "dur": 3.38,
+    "words_t": [
+      [
+        "Cursor",
+        0.0
+      ],
+      [
+        "had",
+        0.16
+      ],
+      [
+        "paying",
+        0.42
+      ],
+      [
+        "business",
+        0.72
+      ],
+      [
+        "customers",
+        1.14
+      ],
+      [
+        "and",
+        1.64
+      ],
+      [
+        "a",
+        1.86
+      ],
+      [
+        "buyer",
+        1.98
+      ],
+      [
+        "waiting.",
+        2.26
+      ]
+    ]
+  },
+  {
+    "text": "Now look at what happens when an AI app has tens of millions of users,",
+    "type": "text_card",
+    "prompt": "Tens of millions of users, few payers",
+    "motion": "pan_left",
+    "id": "ch05_s033",
+    "start": 190.64,
+    "dur": 4.1,
+    "words_t": [
+      [
+        "Now",
+        0.0
+      ],
+      [
+        "look",
+        0.04
+      ],
+      [
+        "at",
+        0.22
+      ],
+      [
+        "what",
+        0.34
+      ],
+      [
+        "happens",
+        0.48
+      ],
+      [
+        "when",
+        0.82
+      ],
+      [
+        "an",
+        1.08
+      ],
+      [
+        "AI",
+        1.2
+      ],
+      [
+        "app",
+        1.56
+      ],
+      [
+        "has",
+        1.94
+      ],
+      [
+        "tens",
+        2.2
+      ],
+      [
+        "of",
+        2.46
+      ],
+      [
+        "millions",
+        2.7
+      ],
+      [
+        "of",
+        2.98
+      ],
+      [
+        "users,",
+        3.28
+      ]
+    ]
+  },
+  {
+    "text": "many of them teenagers, and almost no way to make them pay.",
+    "type": "stock",
+    "prompt": "teenagers using phones",
+    "motion": "zoom_in",
+    "id": "ch05_s034",
+    "start": 194.74,
+    "dur": 4.075,
+    "words_t": [
+      [
+        "many",
+        0.0
+      ],
+      [
+        "of",
+        0.16
+      ],
+      [
+        "them",
+        0.26
+      ],
+      [
+        "teenagers,",
+        0.4
+      ],
+      [
+        "and",
+        1.34
+      ],
+      [
+        "almost",
+        1.44
+      ],
+      [
+        "no",
+        1.74
+      ],
+      [
+        "way",
+        2.0
+      ],
+      [
+        "to",
+        2.18
+      ],
+      [
+        "make",
+        2.32
+      ],
+      [
+        "them",
+        2.46
+      ],
+      [
+        "pay.",
+        2.68
+      ]
+    ]
+  }
+]

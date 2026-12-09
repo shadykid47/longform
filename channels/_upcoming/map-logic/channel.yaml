@@ -1,0 +1,13 @@
+# Map Logic: behind the launch gate (docs/multi-channel-sop.md). Nothing runs while status is upcoming.
+# To launch: move this folder to channels/map-logic/, set status (gated, then live), add tasks. Checklist: docs/ops/README.md.
+channel:
+  name: "Map Logic"
+  handle: "@MapLogicYT"
+  niche: "geopolitics explained"
+
+ops:
+  code: ml
+  cb: g
+  emoji: "🗺"
+  status: upcoming
+  tasks: {}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Mark2Market: Isometric Dossier renderer</title>
+<style>
+@font-face { font-family: "M2M Head"; src: url(fonts/Oswald-Bold.ttf); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "M2M Num"; src: url(fonts/Manrope-ExtraBold.ttf); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "M2M Sans"; src: url(fonts/Manrope-SemiBold.ttf); font-weight: 100 600; font-display: block; }
+@font-face { font-family: "M2M Sans"; src: url(fonts/Manrope-Bold.ttf); font-weight: 650 750; font-display: block; }
+@font-face { font-family: "M2M Sans"; src: url(fonts/Manrope-ExtraBold.ttf); font-weight: 751 900; font-display: block; }
+@font-face { font-family: "M2M Mono"; src: url(fonts/IBMPlexMono-Medium.ttf); font-weight: 100 500; font-display: block; }
+@font-face { font-family: "M2M Mono"; src: url(fonts/IBMPlexMono-SemiBold.ttf); font-weight: 501 650; font-display: block; }
+@font-face { font-family: "M2M Mono"; src: url(fonts/IBMPlexMono-Bold.ttf); font-weight: 651 900; font-display: block; }
+@font-face { font-family: "Caveat"; src: url(fonts/Caveat.ttf); font-weight: 400 700; font-display: block; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #f0e6cf; }
+canvas { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; }
+</style>
+<link rel="stylesheet" href="design.gen.css"><!-- dashboard font overrides (pipeline/design.py) -->
+</head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+// ?ch=chNN (default ch01) · nodesign=1 (generic renderers only) · noflat=1 (no flat paper exhibits) · nosub=1 · nohud=1
+// · nomedia=1 (no photo cards) · nopaper=1 (no paper grain overlay) · cam=x,y,z,k (fixed camera, for checks)
+import { makeFilm } from './film.js';
+import { DESIGNS } from './designs/index.js';
+import { loadMedia, mediaDesigns } from './media.js';
+const q = new URLSearchParams(location.search);
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const GL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789$%¢€£×−–—·…“”’.,:;?!()+-→↑↓≈~<>';
+await Promise.all(['700 60px "M2M Head"', '800 60px "M2M Num"', ...[600, 700, 800].map(w => `${w} 40px "M2M Sans"`),
+  ...[500, 600, 800].map(w => `${w} 40px "M2M Mono"`), '700 60px Caveat', '400 60px Caveat'].map(f => document.fonts.load(f, GL)));
+await document.fonts.ready;
+const CH = q.get('ch') || 'ch01';
+const META = await (await fetch('scenes/meta.json')).json();
+const S = await (await fetch(`scenes/${CH}.json`)).json();
+// photo cards for this video (prep.py stages videos/<id>/media/ into media/live/; none = no cards) · nomedia=1 turns them off
+const MEDIA = q.has('nomedia') ? {} : mediaDesigns(await loadMedia('media/live/'));
+const meta = { ...(META.chapters?.[CH] || {}), hero: META.hero, video: META.video, file: META.file, noflat: q.has('noflat'), nocall: q.has('nocall'), designs: q.get('nodesign') ? {} : { ...MEDIA, ...DESIGNS } };
+const film = makeFilm(S, meta);
+const opt = { nosub: q.has('nosub'), nohud: q.has('nohud'), nopaper: q.has('nopaper') };
+if (q.get('cam')) { const [x, y, z, k] = q.get('cam').split(',').map(Number); opt.cam = { x, y, z, k }; }
+window.DUR = film.DUR; window.EV = film.EV; window.CAPS = film.CAPS;
+window.ACTS = film.acts.map(a => ({ t0: a.t0, t1: a.t1, id: a.id, type: a.type, designed: a.designed, flat: !!a.flat }));
+let last = { t: -1, tx: [] };
+window.render = t => { last = { t, tx: film.render(g, t, opt) }; };
+window.TEXTS = t => { if (Math.abs(last.t - t) > 1e-6) window.render(t); return last.tx; };
+window.render(parseFloat(q.get('t') || '0'));
+window.READY = true;
+</script></body></html>
