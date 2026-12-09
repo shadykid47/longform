@@ -42,7 +42,20 @@ PY = os.environ.get("MAC_NARR_PY", str(Path.home() / ".venvs/chatterbox/bin/pyth
 WORKER = "mac"
 POLL_S = 60
 TICK_S = 20
-SYNC = ["pipeline/__init__.py", "pipeline/narrate.py", "assets/lexicon.yaml"]
+SYNC = ["pipeline/__init__.py", "pipeline/narrate.py", "assets/lexicon.yaml", "tools/mac/cb_voice_samples.py"]
+
+
+def cb_ref(voice: str | None) -> str | None:
+    """Reference clip for a cloned Chatterbox voice (dashboard Design tab): voices/refs/<voice>.wav, made by Kokoro
+    the first time (tools/mac/cb_voice_samples.ref_clip). None = Chatterbox's stock voice."""
+    if not voice or voice == "stock":
+        return None
+    p = WORK / "voices" / "refs" / f"{voice}.wav"
+    if not p.exists():
+        subprocess.run([PY, "-c", "import sys; sys.path.insert(0, 'tools/mac'); import cb_voice_samples as c; "
+                        f"c.ref_clip({voice!r}, False)"], cwd=WORK, check=True, capture_output=True, timeout=600,
+                       env={**os.environ, "PYTORCH_ENABLE_MPS_FALLBACK": "1"})
+    return str(p)
 
 
 def log(msg: str):
@@ -143,12 +156,16 @@ def run_item(job: Job, it: dict, k: int, n: int) -> str:
     report.unlink(missing_ok=True)
     prog = out.with_suffix(".progress.json")
     prog.unlink(missing_ok=True)
+    opts = dict(it.get("opts") or {})
+    ref = cb_ref(it.get("cb_voice"))
+    if ref:
+        opts["cb_ref"] = ref
     cmd = ["caffeinate", "-i", PY, "-m", "pipeline.narrate", str(src), str(out), "--engine", "chatterbox",
            "--voice", it.get("voice") or "am_adam", "--speed", str(it.get("speed") or 0.95),
-           "--opts", json.dumps(it.get("opts") or {}), "--report", str(report), "--progress", str(prog)]
+           "--opts", json.dumps(opts), "--report", str(report), "--progress", str(prog)]
     if it.get("slug"):
         cmd += ["--slug", it["slug"]]
-    job.say(f"{Path(it['out']).name}: narrating ({k + 1} of {n})")
+    job.say(f"{Path(it['out']).name}: narrating ({k + 1} of {n}), voice {it.get('cb_voice') or 'stock'}")
     t0 = time.time()
     env = {**os.environ, "PYTORCH_ENABLE_MPS_FALLBACK": "1", "PYTHONUNBUFFERED": "1"}
     p = subprocess.Popen(cmd, cwd=WORK, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,

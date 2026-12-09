@@ -252,7 +252,7 @@ def main():
 
     wav = d / "narration.wav"
     if not wav.exists() and os.environ.get("FC_TTS") != "legacy":
-        from pipeline import macnarr
+        from pipeline import design, macnarr
         if macnarr.use_mac():
             # Chatterbox on the Mac (dashboard Queue page, pipeline/macnarr.py): queue it, stop, and rerun this exact
             # command once narration.wav is back
@@ -260,7 +260,8 @@ def main():
             src.write_text(raw_text)
             item = {"script": macnarr.rel(src), "out": macnarr.rel(wav), "report": macnarr.rel(d / "narration-qa.md"),
                     "voice": o.voice, "speed": o.speed, "slug": "fallen-crowns",
-                    "opts": {"pause_sentence": o.pause, "pause_paragraph": o.pause + .4}}
+                    "opts": {"pause_sentence": o.pause, "pause_paragraph": o.pause + .4},
+                    "cb_voice": (design.voice("fallen-crowns").get("cb_voice") or "stock")}
             def _notify(msg):
                 try:
                     from pipeline.stages.publish import notify

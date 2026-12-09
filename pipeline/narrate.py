@@ -45,6 +45,7 @@ DEFAULTS = {
     "cb_exaggeration": 0.4,      # chatterbox: lower = calmer documentary read
     "cb_cfg_weight": 0.5,
     "cb_retakes": 2,             # chatterbox retakes per sentence (each costs ~7x its length)
+    "cb_ref": None,              # chatterbox: reference wav to clone the voice from (None = stock voice)
 }
 
 ORD = {1: "first", 2: "second", 3: "third", 4: "fourth"}
@@ -223,7 +224,17 @@ class Narrator:
             from chatterbox.tts import ChatterboxTTS
             dev = "mps" if torch.backends.mps.is_available() else "cuda" if torch.cuda.is_available() else "cpu"
             self._pipe = ChatterboxTTS.from_pretrained(device=dev)
-        return self._pipe
+        m = self._pipe
+        if not hasattr(m, "_stock_conds"):
+            m._stock_conds, m._cur_ref = m.conds, None     # one model may serve several voices (samples)
+        ref = self.o.get("cb_ref")
+        if ref != m._cur_ref:
+            if ref:
+                m.prepare_conditionals(ref, exaggeration=self.o["cb_exaggeration"])
+            else:
+                m.conds = m._stock_conds
+            m._cur_ref = ref
+        return m
 
     def take(self, text: str, speed: float, k: int = 0) -> np.ndarray:
         if self.engine == "chatterbox":

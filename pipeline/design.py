@@ -133,7 +133,7 @@ def effective(slug: str) -> dict:
         "fonts": [{"role": r, "label": lab, "family": fam, "default": dv, "value": fonts.get(r) or dv, "custom": r in fonts}
                   for r, lab, fam, dv, _ in sp["fonts"]],
         "font_files": font_files(slug),
-        "voice": {k: voice.get(k, vdef[k]) for k in ("voice", "speed", "pause")} | {
+        "voice": {k: voice.get(k, vdef[k]) for k in ("voice", "speed", "pause")} | {"cb_voice": voice.get("cb_voice", "stock")} | {
             "default": {k: vdef[k] for k in ("voice", "speed", "pause")}, "custom": sorted(voice)},
         "voices": VOICES,
         "notes": o.get("notes", ""),
@@ -176,6 +176,10 @@ def validate(slug: str, data: dict) -> dict:
         if not isinstance(vin["voice"], str) or not VOICE.match(vin["voice"]):
             raise ValueError("voice must be a Kokoro voice id like am_adam")
         voice["voice"] = vin["voice"]
+    if vin.get("cb_voice") not in (None, "stock"):   # Chatterbox (Mac narration): stock voice or a clone of a Kokoro voice
+        if vin["cb_voice"] not in VOICES:
+            raise ValueError("Chatterbox voice must be stock or one of the Kokoro voice ids")
+        voice["cb_voice"] = vin["cb_voice"]
     for k, lo, hi in (("speed", 0.5, 1.5), ("pause", 0.0, 2.0)):
         if k in vin and vin[k] is not None:
             try:

@@ -98,7 +98,8 @@ def _to_mac(v: Video, t: dict):
         opts["pause_sentence"] = t["kokoro_pause"]
     items = [{"script": macnarr.rel(f), "out": macnarr.rel(v.path("audio", f.stem + ".wav")),
               "report": macnarr.rel(v.path("audio", "narration-qa.md")), "voice": t["kokoro_voice"],
-              "speed": t.get("kokoro_speed", 0.95), "slug": "mark2market", "opts": opts} for f in missing]
+              "speed": t.get("kokoro_speed", 0.95), "slug": "mark2market", "opts": opts,
+              "cb_voice": _cb_voice("mark2market")} for f in missing]
     import sys
     from pipeline.core import ROOT
     jid = macnarr.request(channel="mark2market", video=v.id, title=f"Narration of {v.id} ({len(missing)} ch)",
@@ -106,6 +107,15 @@ def _to_mac(v: Video, t: dict):
                           then_title=f"{v.id}: carry on after narration", notify=_notify)
     raise macnarr.WaitingForMac(f"tts: {len(missing)} chapter(s) queued for Chatterbox on the Mac ({jid}); "
                                 f"run.py go {v.id} is queued again when they are done")
+
+
+def _cb_voice(slug: str) -> str:
+    """Chatterbox voice picked on the dashboard Design tab: "stock" or a Kokoro voice id it is cloned from."""
+    try:
+        from pipeline import design
+        return design.voice(slug).get("cb_voice") or "stock"
+    except Exception:
+        return "stock"
 
 
 def _notify(msg: str):

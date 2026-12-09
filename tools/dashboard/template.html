@@ -1565,7 +1565,7 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     if (VBTN === b && VAUDIO) { stopVoice(); return; }
     stopVoice();
     if (!url) { toast("critical", "No sample for " + voice + " yet"); return; }
-    var sp = voice === "chatterbox" ? 1 : parseFloat((document.getElementById("v-speed") || {}).value);  // Chatterbox has no speed setting
+    var sp = /^c(b_|hatterbox)/.test(voice) ? 1 : parseFloat((document.getElementById("v-speed") || {}).value);  // Chatterbox has no speed setting
     VAUDIO = new Audio(localUrl(url) || url);
     VAUDIO.preservesPitch = true;
     VAUDIO.playbackRate = isFinite(sp) && sp >= 0.5 && sp <= 1.5 ? sp : 1;
@@ -1789,7 +1789,7 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     var ds = obj(c.design);
     if (!arr(ds.palette).length) { body.appendChild(h("section", { class: "card wide" }, empty("This channel has no design settings yet (pipeline/design.py SPECS)"))); return; }
     var dr = designDraft[c.slug] = designDraft[c.slug] || {
-      palette: {}, fonts: {}, voice: { voice: obj(ds.voice).voice, speed: obj(ds.voice).speed, pause: obj(ds.voice).pause }, notes: str(ds.notes) };
+      palette: {}, fonts: {}, voice: { voice: obj(ds.voice).voice, speed: obj(ds.voice).speed, pause: obj(ds.voice).pause, cb_voice: str(obj(ds.voice).cb_voice) || "stock" }, notes: str(ds.notes) };
     arr(ds.palette).forEach(function (p) { if (!(p.key in dr.palette)) dr.palette[p.key] = p.value; });
     arr(ds.fonts).forEach(function (f) { if (!(f.role in dr.fonts)) dr.fonts[f.role] = f.value; });
     function val(k) { return dr.palette[k]; }
@@ -1874,13 +1874,40 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     }
     secV.appendChild(h("div", { class: "frow" }, h("label", { class: "fl", for: "v-voice", text: "Kokoro voice" }), h("span", { class: "hint", text: "Used for new narration. Existing audio is not re-voiced." }),
       h("div", { class: "vpick" }, vs, playBtn)));
-    if (VS.chatterbox) {  // Mac narration (pipeline/macnarr.py): Chatterbox's own voice; the Kokoro settings below apply when it is off
-      var cbBtn = btn("Play Chatterbox", "play", "", function () { playVoice("chatterbox", cbBtn); },
-        { "aria-label": "Play the Chatterbox sample (the voice used while Mac narration is on)", "data-key": "vplay-cb" });
+    /* Chatterbox (Mac narration, pipeline/macnarr.py): stock voice or a clone of a Kokoro voice (reference clip read by
+       Kokoro, tools/mac/cb_voice_samples.py). Samples: voice_samples "chatterbox" (stock) and "cb_<kokoro id>". */
+    var cbKey = function (x) { return x === "stock" ? "chatterbox" : "cb_" + x; };
+    var cbNames = ["stock"].concat(arr(ds.voices)).filter(function (x) { return VS[cbKey(x)]; });
+    if (cbNames.length) {
+      var cbLabel = function (x) { return x === "stock" ? "Stock Chatterbox voice" : "Clone of " + x + (/^b/.test(x) ? " · British" : " · American") + (/^.f_/.test(x) ? ", female" : ", male"); };
+      var cs = h("select", { id: "v-cb" }, cbNames.concat(cbNames.indexOf(dr.voice.cb_voice) < 0 ? [dr.voice.cb_voice] : []).map(function (x) {
+        return h("option", { value: x, text: cbLabel(x) + (x === "stock" ? " (default)" : "") });
+      }));
+      cs.value = dr.voice.cb_voice;
+      var cbBtn = btn("Play sample", "play", "", function () { playVoice(cbKey(dr.voice.cb_voice), cbBtn); },
+        { "aria-label": "Play a sample of the selected Chatterbox voice", "data-key": "vplay-cb" });
       cbBtn.removeAttribute("data-act-btn");
-      secV.appendChild(h("div", { class: "frow" }, h("label", { class: "fl", text: "Chatterbox (Mac)" }),
-        h("span", { class: "hint", text: "Used while Mac narration is on (Queue page). Its own voice: the Kokoro voice and speed here apply only when Mac narration is off. Pauses still apply." }),
-        h("div", { class: "vpick" }, cbBtn)));
+      var cbSync = function () { cbBtn.disabled = !VS[cbKey(dr.voice.cb_voice)]; };
+      cs.addEventListener("change", function () { dr.voice.cb_voice = cs.value; markDirty(); stopVoice(); cbSync(); syncCbUse(); });
+      cbSync();
+      secV.appendChild(h("div", { class: "frow" }, h("label", { class: "fl", for: "v-cb", text: "Chatterbox voice (Mac)" }),
+        h("span", { class: "hint", text: "Used while Mac narration is on (Queue page). Clones copy a Kokoro voice's sound. Speed below applies only to Kokoro; pauses apply to both." }),
+        h("div", { class: "vpick" }, cs, cbBtn)));
+      var cdet = h("details", { class: "vall" }, h("summary", { text: "Hear every Chatterbox voice (" + cbNames.length + ")" }));
+      var syncCbUse = function () {
+        cdet.querySelectorAll(".vuse").forEach(function (u) { var on = u.dataset.v === dr.voice.cb_voice; u.disabled = on; u.lastChild.textContent = on ? "Selected" : "Use"; });
+      };
+      cbNames.forEach(function (x) {
+        var pb = btn("Play", "play", "", function () { playVoice(cbKey(x), pb); }, { "aria-label": "Play " + cbLabel(x), "data-key": "vplay-cb-" + x });
+        var use = btn(x === dr.voice.cb_voice ? "Selected" : "Use", "", "", function () {
+          dr.voice.cb_voice = x; cs.value = x; markDirty(); cbSync(); syncCbUse();
+        }, { "aria-label": "Use " + cbLabel(x) + " for Mac narration", "data-key": "vuse-cb-" + x });
+        use.classList.add("vuse"); use.dataset.v = x; use.disabled = x === dr.voice.cb_voice;
+        use.removeAttribute("data-act-btn"); pb.removeAttribute("data-act-btn");
+        cdet.appendChild(h("div", { class: "vrow" }, h("span", { class: "vname" }, h("b", { text: x === "stock" ? "stock" : x }),
+          h("span", { class: "hint", text: x === "stock" ? "Chatterbox's own voice · default" : cbLabel(x).replace(/^Clone of [a-z_]+ · /, "clone · ") })), pb, use));
+      });
+      secV.appendChild(cdet);
     }
     secV.appendChild(num("v-speed", "speed", "Speed", 0.5, 1.5, 0.01, "1.0 is normal pace; samples play at this speed"));
     secV.appendChild(num("v-pause", "pause", "Pause between sentences (s)", 0, 2, 0.01, "seconds of silence; samples use the channel default"));

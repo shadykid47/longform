@@ -518,7 +518,7 @@ class H(BaseHTTPRequestHandler):
             import re
             q = parse_qs(u.query)
             slug, voice = (q.get("slug") or [""])[0], (q.get("voice") or [""])[0]
-            if not re.fullmatch(r"[a-z0-9-]{1,40}", slug) or not (re.fullmatch(r"[a-z]{2}_[a-z]{2,20}", voice) or voice == "chatterbox"):
+            if not re.fullmatch(r"[a-z0-9-]{1,40}", slug) or not re.fullmatch(r"(?:cb_)?[a-z]{2}_[a-z]{2,20}|chatterbox", voice):
                 return self.send(404, {"ok": False, "error": "not found"})
             f = CHANNELS / "_samples" / "voices" / slug / f"{voice}.mp3"
             if not f.is_file():
