@@ -5,7 +5,7 @@ and forwards /api/* here; this listens only on the postiz docker network gateway
   GET  /api/data                 fresh dashboard data (tools/dashboard/build.py collect())
   GET  /api/file?path=<p>        a text file under channels/ (.md .txt .json .srt), for previews
   GET  /api/font?slug=&name=     a renderer font file (Channels page design previews)
-  GET  /api/voice?slug=&voice=   a voice sample mp3 (tools/voice_samples.py), for the Design tab's Play buttons
+  GET  /api/voice?slug=&voice=   a voice sample mp3 (tools/voice_samples.py; voice=chatterbox: the Mac's Chatterbox read), for the Design tab's Play buttons
   GET  /api/joblog?id=<job>      the last 400 lines of a render-queue job's log (secrets from .env masked)
   POST /api/action               {"act": {...}, "action": "approve"|"changes"|"pick", "note": "...", "option": n}
        act = {"type":"gate","code","video","gate"} | {"type":"short","code","video","index"} | {"type":"post","slug","post_id"}
@@ -518,7 +518,7 @@ class H(BaseHTTPRequestHandler):
             import re
             q = parse_qs(u.query)
             slug, voice = (q.get("slug") or [""])[0], (q.get("voice") or [""])[0]
-            if not re.fullmatch(r"[a-z0-9-]{1,40}", slug) or not re.fullmatch(r"[a-z]{2}_[a-z]{2,20}", voice):
+            if not re.fullmatch(r"[a-z0-9-]{1,40}", slug) or not (re.fullmatch(r"[a-z]{2}_[a-z]{2,20}", voice) or voice == "chatterbox"):
                 return self.send(404, {"ok": False, "error": "not found"})
             f = CHANNELS / "_samples" / "voices" / slug / f"{voice}.mp3"
             if not f.is_file():

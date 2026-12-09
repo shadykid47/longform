@@ -75,6 +75,14 @@ def typical(jobs: list[dict]) -> dict:
     return {k: sorted(v)[len(v) // 2] for k, v in by.items()}
 
 
+def _where(remote: str | None) -> str:
+    """Which machine runs a job: the render server, the GCP Spot VM (tools/renderq_remote.py) or the Mac
+    (tools/mac_worker.py, Chatterbox narration)."""
+    if not remote:
+        return "server"
+    return "Mac" if remote == "mac" else "GCP"
+
+
 def collect(chs) -> dict:
     from pipeline import renderq as rq
     by_slug = {c.slug: c for c in chs}
@@ -103,6 +111,7 @@ def collect(chs) -> dict:
             "level": j["level"], "level_label": rq.LEVELS.get(j["level"], ""), "started": (j.get("started") or "")[:16],
             "elapsed_s": _secs(j.get("started")), **_prog(p), "stage": (p or {}).get("stage") or "running",
             "log_tail": _tail(j["log"]),
+            "where": _where(j.get("remote")),
             "cancelling": bool(j.get("cancel_requested")),
             "act": None if j.get("cancel_requested") else {"type": "job", "id": j["id"]}})
     for p in progs:
@@ -112,7 +121,7 @@ def collect(chs) -> dict:
             "id": None, "external": not running, "channel": p["channel"], "emoji": emoji(p["channel"]),
             "video": p["video"], "kind": "render", "title": f"Render of {p['video']}", "level": None, "level_label": "",
             "started": (p.get("started") or "")[:16], "elapsed_s": _secs(p.get("started")), **_prog(p),
-            "log_tail": [], "act": None})
+            "log_tail": [], "where": "Mac" if p.get("worker") == "mac" else "server", "act": None})
 
     typ = typical(jobs)
     est = lambda j: typ.get((j["channel"], j["kind"])) or typ.get(("*", j["kind"]))  # noqa: E731

@@ -310,6 +310,7 @@ pre.joblog { max-height: 60vh; overflow: auto; font: 12px/18px var(--mono); whit
 .srow .who { display: flex; align-items: center; gap: 8px; }
 .srow .ttl { font-weight: 500; word-break: break-word; }
 .srow .sub { font-size: 12px; line-height: 16px; color: var(--text-secondary); display: flex; gap: 4px 12px; flex-wrap: wrap; align-items: center; margin-top: 4px; word-break: break-word; }
+.srow .sub .where { border: 1px solid var(--border); border-radius: 999px; padding: 0 7px; font-weight: 600; color: var(--text-primary, inherit); }
 .srow .prog .track { height: 4px; border-radius: 2px; margin: 0 0 4px; }
 .srow .prog .track > span { border-radius: 2px; }
 .srow .prog .pl { font-size: 12px; line-height: 16px; color: var(--text-secondary); }
@@ -1562,7 +1563,7 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     if (VBTN === b && VAUDIO) { stopVoice(); return; }
     stopVoice();
     if (!url) { toast("critical", "No sample for " + voice + " yet"); return; }
-    var sp = parseFloat((document.getElementById("v-speed") || {}).value);
+    var sp = voice === "chatterbox" ? 1 : parseFloat((document.getElementById("v-speed") || {}).value);  // Chatterbox has no speed setting
     VAUDIO = new Audio(localUrl(url) || url);
     VAUDIO.preservesPitch = true;
     VAUDIO.playbackRate = isFinite(sp) && sp >= 0.5 && sp <= 1.5 ? sp : 1;
@@ -1871,6 +1872,14 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     }
     secV.appendChild(h("div", { class: "frow" }, h("label", { class: "fl", for: "v-voice", text: "Kokoro voice" }), h("span", { class: "hint", text: "Used for new narration. Existing audio is not re-voiced." }),
       h("div", { class: "vpick" }, vs, playBtn)));
+    if (VS.chatterbox) {  // Mac narration (pipeline/macnarr.py): Chatterbox's own voice; the Kokoro settings below apply when it is off
+      var cbBtn = btn("Play Chatterbox", "play", "", function () { playVoice("chatterbox", cbBtn); },
+        { "aria-label": "Play the Chatterbox sample (the voice used while Mac narration is on)", "data-key": "vplay-cb" });
+      cbBtn.removeAttribute("data-act-btn");
+      secV.appendChild(h("div", { class: "frow" }, h("label", { class: "fl", text: "Chatterbox (Mac)" }),
+        h("span", { class: "hint", text: "Used while Mac narration is on (Queue page). Its own voice: the Kokoro voice and speed here apply only when Mac narration is off. Pauses still apply." }),
+        h("div", { class: "vpick" }, cbBtn)));
+    }
     secV.appendChild(num("v-speed", "speed", "Speed", 0.5, 1.5, 0.01, "1.0 is normal pace; samples play at this speed"));
     secV.appendChild(num("v-pause", "pause", "Pause between sentences (s)", 0, 2, 0.01, "seconds of silence; samples use the channel default"));
     // every voice, to compare and pick
@@ -2603,6 +2612,7 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
         h("div", { class: "ttl", text: title }),
         h("div", { class: "sub" }, stage ? h("span", { text: "Now: " + stage }) : null,
           j.external ? null : levelChip(j.level, j.level_label),
+          j.where ? h("span", { class: "where", title: "Machine running this job", text: "on " + str(j.where) }) : null,
           j.started ? h("span", { text: "started " + (timePart(j.started) || fmtWhen(j.started)) }) : null)),
       h("div", { class: "prog" }, track,
         h("div", { class: "pl" }, known ? [h("span", { class: "v", text: j.done + " of " + j.total + " " + unit }), " · " + pct + "%",
