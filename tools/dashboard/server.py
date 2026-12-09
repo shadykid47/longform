@@ -15,6 +15,7 @@ and forwards /api/* here; this listens only on the postiz docker network gateway
        Reject (gate, video, Short, post, style): the item is removed and its files deleted for good, with a one-line
        record in channels/<slug>/rejected.jsonl (pipeline/rejects.py). Refused for anything already published.
            | {"type":"design","slug"} with action save ({"design": {...}}, pipeline/design.py) | undo
+           | {"type":"mac"} with action save ({"mac": {"mode": "always"|"window"|"off", "start", "end"}}, pipeline/macnarr.py)
   POST /api/upload?slug=<s>&kind=brand|font&name=<file>   raw file body: replace or add a brand image / renderer font
 
 Every action is Shubham's own decision made on the page, recorded exactly as the Telegram buttons record it
@@ -367,6 +368,21 @@ def design_action(act: dict, action: str, body: dict) -> str:
     raise Refused("unknown action")
 
 
+def mac_action(action: str, body: dict) -> str:
+    """Mac narration setting (Queue page): when Chatterbox narration may run on the Mac (pipeline/macnarr.py)."""
+    from pipeline import macnarr
+    if action != "save":
+        raise Refused("unknown action")
+    m = body.get("mac")
+    if not isinstance(m, dict):
+        raise Refused("no setting sent")
+    try:
+        s = macnarr.save(m, via=f"dashboard {now()}")
+    except ValueError as e:
+        raise Refused(str(e))
+    return "Mac narration: " + macnarr.describe(s)
+
+
 UPLOAD_MAX = 25 * 1024 * 1024
 UPLOAD_EXT = {"brand": (".png", ".jpg", ".jpeg"), "font": (".ttf", ".otf", ".woff", ".woff2")}
 MAGIC = {".png": (b"\x89PNG",), ".jpg": (b"\xff\xd8",), ".jpeg": (b"\xff\xd8",),
@@ -449,6 +465,8 @@ def do_action(body: dict) -> str:
         return video_action(act, action, note)
     if t == "design":
         return design_action(act, action, body)
+    if t == "mac":
+        return mac_action(action, body)
     if t == "channel":
         return channel_action(act, action, note)
     raise Refused("unknown item type")

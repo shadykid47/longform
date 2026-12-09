@@ -86,8 +86,41 @@ def _speak(text: str, out_path):
 _narrator = None
 
 
+def _to_mac(v: Video, t: dict):
+    """Mac narration on (dashboard Queue page, pipeline/macnarr.py): queue the missing chapters for Chatterbox on the
+    Mac and stop here. When the Mac is done, a queued `run.py go <id>` carries on from the next stage."""
+    from pipeline import macnarr
+    missing = [f for f in sorted(v.path("script").glob("ch*.md")) if not v.path("audio", f.stem + ".wav").exists()]
+    if not missing:
+        return
+    opts = dict(t.get("narrate") or {})
+    if t.get("pause_set"):
+        opts["pause_sentence"] = t["kokoro_pause"]
+    items = [{"script": macnarr.rel(f), "out": macnarr.rel(v.path("audio", f.stem + ".wav")),
+              "report": macnarr.rel(v.path("audio", "narration-qa.md")), "voice": t["kokoro_voice"],
+              "speed": t.get("kokoro_speed", 0.95), "slug": "mark2market", "opts": opts} for f in missing]
+    import sys
+    from pipeline.core import ROOT
+    jid = macnarr.request(channel="mark2market", video=v.id, title=f"Narration of {v.id} ({len(missing)} ch)",
+                          items=items, then=[sys.executable, str(ROOT / "run.py"), "go", v.id],
+                          then_title=f"{v.id}: carry on after narration", notify=_notify)
+    raise macnarr.WaitingForMac(f"tts: {len(missing)} chapter(s) queued for Chatterbox on the Mac ({jid}); "
+                                f"run.py go {v.id} is queued again when they are done")
+
+
+def _notify(msg: str):
+    try:
+        from pipeline.stages.publish import notify
+        notify(msg)
+    except Exception:
+        pass
+
+
 def tts(v: Video):
     t = _tts()
+    from pipeline import macnarr
+    if t["provider"] == "kokoro" and macnarr.use_mac():
+        _to_mac(v, t)
     for f in sorted(v.path("script").glob("ch*.md")):
         out = v.path("audio", f.stem + ".wav")
         if out.exists():

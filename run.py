@@ -17,6 +17,7 @@ import argparse, re, sys, traceback
 from datetime import date
 from pipeline.core import CHANNEL_DIR, ROOT, STAGES, Video
 from pipeline import gates
+from pipeline.macnarr import WaitingForMac
 from pipeline.stages import writing, audio, align, visuals, render, publish, importer
 
 FUNCS = {"research": writing.research, "outline": writing.outline, "script": writing.script,
@@ -56,6 +57,8 @@ def go(v: Video, start: str | None = None):
         renderq.progress(v.dir, f"stage {st}", STAGES.index(st), len(STAGES), "stages")
         try:
             FUNCS[st](v)
+        except WaitingForMac as e:   # narration queued for the Mac (pipeline/macnarr.py): not a failure
+            v.log(str(e)); return
         except Exception as e:
             v.log(f"stage {st} FAILED: {e}")
             publish.notify(f"{v.id}: stage {st} failed: {e}")

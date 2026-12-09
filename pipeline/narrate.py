@@ -1,4 +1,8 @@
-"""Narration engine: script text -> one paced, checked voice track per chapter (Kokoro, local, free).
+"""Narration engine: script text -> one paced, checked voice track per chapter (Kokoro or Chatterbox, local, free).
+
+Engines: "kokoro" (fast, runs anywhere) and "chatterbox" (much better read, ~7x real time on the Mac's GPU; queued to
+the Mac by pipeline/macnarr.py). Chatterbox has no speed control and no IPA input: a retake is a fresh sample with a
+little more expression variance, and lexicon entries use their "say" spelling.
 
 What it does, per chapter:
   1. normalise   money, quarters and fiscal years into words ("$45B" -> "45 billion dollars", "Q3" -> "the third quarter")
@@ -38,6 +42,9 @@ DEFAULTS = {
     "retake_speeds": [0.97, 1.04, 0.92],
     "qa_model": "small.en",
     "level_db": -20.0,
+    "cb_exaggeration": 0.4,      # chatterbox: lower = calmer documentary read
+    "cb_cfg_weight": 0.5,
+    "cb_retakes": 2,             # chatterbox retakes per sentence (each costs ~7x its length)
 }
 
 ORD = {1: "first", 2: "second", 3: "third", 4: "fourth"}
@@ -95,10 +102,10 @@ def normalise(text: str) -> str:
     return re.sub(r"\s+", " ", t).strip()
 
 
-def apply_lexicon(text: str, lex: dict) -> str:
+def apply_lexicon(text: str, lex: dict, ipa: bool = True) -> str:
     for w in sorted(lex, key=len, reverse=True):
         e = lex[w]
-        rep = f"[{w}](/{e['ipa']}/)" if e.get("ipa") else e.get("say", w)
+        rep = f"[{w}](/{e['ipa']}/)" if e.get("ipa") and ipa else e.get("say", w)
         text = re.sub(rf"(?<![\w\[]){re.escape(w)}(?![\w\]])", rep, text)
     return text
 
@@ -187,8 +194,10 @@ def wer(ref: str, hyp: str, skip: set | None = None) -> tuple[float, list[str]]:
 # ---------- audio ----------
 
 class Narrator:
-    def __init__(self, voice: str, speed: float = 0.95, slug: str | None = None, **opts):
-        self.voice, self.speed, self.slug = voice, speed, slug
+    def __init__(self, voice: str, speed: float = 0.95, slug: str | None = None, engine: str = "kokoro",
+                 progress=None, **opts):
+        self.voice, self.speed, self.slug, self.engine = voice, speed, slug, engine
+        self.progress = progress          # progress(done_sentences, total_sentences), e.g. for the Mac worker
         self.o = {**DEFAULTS, **{k: v for k, v in opts.items() if v is not None}}
         self.lex = lexicon(slug)
         self.skip = {w for k in self.lex for w in _words(k)}
@@ -208,7 +217,23 @@ class Narrator:
             self._asr = WhisperModel(self.o["qa_model"], device="cpu", compute_type="int8")
         return self._asr
 
-    def take(self, text: str, speed: float) -> np.ndarray:
+    def cb(self):
+        if self._pipe is None:
+            import torch
+            from chatterbox.tts import ChatterboxTTS
+            dev = "mps" if torch.backends.mps.is_available() else "cuda" if torch.cuda.is_available() else "cpu"
+            self._pipe = ChatterboxTTS.from_pretrained(device=dev)
+        return self._pipe
+
+    def take(self, text: str, speed: float, k: int = 0) -> np.ndarray:
+        if self.engine == "chatterbox":
+            m = self.cb()
+            ex = self.o["cb_exaggeration"] + 0.05 * k          # a retake: same voice, slightly different delivery
+            a = m.generate(apply_lexicon(normalise(text), self.lex, ipa=False), exaggeration=ex,
+                           cfg_weight=self.o["cb_cfg_weight"]).squeeze(0).cpu().numpy().astype(np.float32)
+            if m.sr != SR:
+                a = np.interp(np.arange(0, len(a), m.sr / SR), np.arange(len(a)), a).astype(np.float32)
+            return trim(a) if len(a) else np.zeros(1, np.float32)
         parts = []
         for _, _, a in self.pipe()(apply_lexicon(normalise(text), self.lex), voice=self.voice, speed=speed,
                                    split_pattern=None):
@@ -237,8 +262,11 @@ class Narrator:
     def sentence(self, s: dict, punch: bool) -> dict:
         base = self.speed * (self.o["punch_speed"] if punch else 1.0)
         best, hints = None, self.names(s["text"])
-        for k, sp in enumerate([1.0] + list(self.o["retake_speeds"])):
-            a = self.take(s["text"], base * sp)
+        speeds = [1.0] + list(self.o["retake_speeds"])
+        if self.engine == "chatterbox":
+            speeds = [1.0] * (1 + int(self.o["cb_retakes"]))
+        for k, sp in enumerate(speeds):
+            a = self.take(s["text"], base * sp, k)
             heard = self.hear(a, hints)
             e, missed = wer(normalise(s["text"]), heard, self.skip)   # compare with what the voice was asked to say
             cand = {"audio": a, "wer": e, "heard": heard, "missed": missed, "takes": k + 1}
@@ -268,6 +296,8 @@ class Narrator:
                          "heard": r["heard"], "missed": r["missed"], "punch": punch})
             pieces += [a, silence(gap)]
             t += len(a) / SR + gap
+            if self.progress:
+                self.progress(i + 1, len(ss))
             if r["wer"] > self.o["retake_wer"]:
                 log(f"  narrate: sentence {i} WER {r['wer']:.2f} after {r['takes']} takes: {s['text'][:70]}")
         audio = np.concatenate(pieces)
@@ -326,6 +356,13 @@ if __name__ == "__main__":
     ap.add_argument("script"); ap.add_argument("out")
     ap.add_argument("--voice", default="am_adam"); ap.add_argument("--speed", type=float, default=0.95)
     ap.add_argument("--slug"); ap.add_argument("--report")
+    ap.add_argument("--engine", default="kokoro", choices=["kokoro", "chatterbox"])
+    ap.add_argument("--opts", default="{}", help="JSON of Narrator options (pauses, retake_wer, cb_*)")
+    ap.add_argument("--progress", help="write {done, total} JSON here after every sentence")
     a = ap.parse_args()
-    n = Narrator(a.voice, a.speed, a.slug)
+
+    def prog(done, total):
+        if a.progress:
+            Path(a.progress).write_text(json.dumps({"done": done, "total": total}))
+    n = Narrator(a.voice, a.speed, a.slug, engine=a.engine, progress=prog, **json.loads(a.opts))
     print(json.dumps(n.chapter(Path(a.script).read_text(), Path(a.out), Path(a.report) if a.report else None)))

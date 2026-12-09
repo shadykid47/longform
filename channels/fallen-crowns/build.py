@@ -251,6 +251,27 @@ def main():
     doc = json.loads((d / "scenes.json").read_text())
 
     wav = d / "narration.wav"
+    if not wav.exists() and os.environ.get("FC_TTS") != "legacy":
+        from pipeline import macnarr
+        if macnarr.use_mac():
+            # Chatterbox on the Mac (dashboard Queue page, pipeline/macnarr.py): queue it, stop, and rerun this exact
+            # command once narration.wav is back
+            src = d / "narration.tts.txt"
+            src.write_text(raw_text)
+            item = {"script": macnarr.rel(src), "out": macnarr.rel(wav), "report": macnarr.rel(d / "narration-qa.md"),
+                    "voice": o.voice, "speed": o.speed, "slug": "fallen-crowns",
+                    "opts": {"pause_sentence": o.pause, "pause_paragraph": o.pause + .4}}
+            def _notify(msg):
+                try:
+                    from pipeline.stages.publish import notify
+                    notify(msg)
+                except Exception:
+                    pass
+            jid = macnarr.request(channel="fallen-crowns", video=vid, title=f"Narration of {vid}", items=[item],
+                                  then=[sys.executable, str(Path(__file__).resolve()), *sys.argv[1:]],
+                                  then_title=f"{vid}: build after narration", then_remote_ok=True, notify=_notify)
+            print(f"narration queued for Chatterbox on the Mac ({jid}); this build is queued again when it is done")
+            sys.exit(3)
     if not wav.exists():
         tts(raw_text, wav, o.voice, o.speed, o.pause)
     words_f = d / "words.json"

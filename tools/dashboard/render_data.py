@@ -163,7 +163,13 @@ def collect(chs) -> dict:
                        "ended": (en or "")[:16], "duration_s": dur, "kind": j["kind"], "note": j.get("note"),
                        "act": {"type": "job", "id": j["id"]}, "can_retry": j["status"] in ("failed", "cancelled", "expired", "ended")})
 
-    return {"worker": {"alive": bool(alive), "checked": (hb.get("at") or "")[:16]},
+    from pipeline import macnarr
+    mhb = macnarr.heartbeat()
+    mac = {"settings": {k: v for k, v in macnarr.settings().items() if k in ("mode", "start", "end", "updated")},
+           "describe": macnarr.describe(), "in_window": macnarr.in_window(), "alive": bool(mhb.get("alive")),
+           "state": mhb.get("state"), "title": mhb.get("title"), "sub": mhb.get("sub"), "seen": (mhb.get("at") or "")[:16],
+           "waiting": sum(1 for j in jobs if j["kind"] == macnarr.KIND and j["status"] == "queued")}
+    return {"mac": mac, "worker": {"alive": bool(alive), "checked": (hb.get("at") or "")[:16]},
             "blocked_by": hb.get("blocked_by") if alive and (not running or hb.get("orphan")) else None,
             "orphan": hb.get("orphan") if alive else None,
             "now": now, "queue": queue, "held": held, "recent": recent, "board": board(chs, now, queue, done)}

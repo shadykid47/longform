@@ -219,6 +219,7 @@ def claim() -> dict | None:
         busy = _busy(d)
         remote, window = remote_available(), local_window_ok()
         q = [x for x in ordered(d) if not (x.get("video") and (x["channel"], x["video"]) in busy)
+             and not x["kind"].startswith(MAC_KINDS)
              and not (x["level"] >= 4 and not window)
              and not (remote and remote_safe(x) and _leave_to_remote(x, window))]
         if not q:
@@ -230,6 +231,7 @@ def claim() -> dict | None:
 
 
 REMOTE_KINDS = ("render:", "style-sample")   # pure renders: no gates to open, scripts, uploads or claude -p jobs
+MAC_KINDS = ("narrate:",)   # Chatterbox narration: only the Mac takes these (pipeline/macnarr.py, tools/mac_worker.py)
 LOCAL_FALLBACK_MIN = int(os.environ.get("RENDERQ_LOCAL_FALLBACK_MIN", "20"))
 REMOTE_BEAT_MAX_S = 120
 
@@ -237,6 +239,8 @@ REMOTE_BEAT_MAX_S = 120
 def remote_safe(j: dict) -> bool:
     """A job the GCP worker may run: a pure builder command (render:* kinds, style samples, or a producer's
     meta.remote_ok, e.g. Telegram /final and /rerender builds). Never claude -p jobs, gates, uploads."""
+    if j["kind"].startswith(MAC_KINDS):
+        return False
     return (j["kind"].startswith(REMOTE_KINDS) or bool((j.get("meta") or {}).get("remote_ok"))) and j["level"] >= 1
 
 

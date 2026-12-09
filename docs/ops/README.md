@@ -131,3 +131,13 @@ The server disk is small, so finished videos move to Google Drive with `tools/ar
 
 Setup (once): on a machine with a browser run `rclone authorize "drive"`, then on the server
 `rclone config create gdrive drive scope drive.file token '<json>'`. The token lives in `~/.config/rclone/rclone.conf`; never print or commit it.
+
+## Mac narration (Chatterbox, added 10 Dec 2026)
+Long-video narration runs on Shubham's Mac with Chatterbox, which reads far better than Kokoro, at about 7x real time on the Apple GPU. A 38-min video takes ~4.5 h. Plan and CLI: `pipeline/macnarr.py`. Worker: `tools/mac_worker.py`.
+- Setting: dashboard Queue page → "Mac narration". `always` (default, whenever the Mac is on) | `window` (start/end, may cross midnight) | `off` (Kokoro on the server, as before). Stored in `logs/queue/mac-narration.json`.
+- Flow: the M2M `tts` stage and Fallen Crowns `build.py` queue a `narrate:mac` job and stop without failing. The Mac polls over ssh, claims it, narrates each chapter (lexicon + Whisper QA retakes) and rsyncs the wav back. `done` then queues the waiting command (`run.py go <id>` or the same `build.py` call) as `job:after-narration`.
+- The local render worker and the GCP worker never take `narrate:*` (`renderq.MAC_KINDS`).
+- Mac asleep or offline: the job waits, and the dashboard shows "waits for the Mac". If the Mac stops mid-job, the next claim requeues it and resumes from the first chapter not yet on the server. Cancel on the dashboard stops the current chapter.
+- Heartbeat: `logs/queue/mac-worker.json`.
+- Mac install: `ssh e2e_vid_gen cat /root/longform/tools/mac/setup.sh | sh`. This sets up venv `~/.venvs/chatterbox`, work dir `~/longform-mac` and launchd `com.shubham.mac-narration`, logging to `~/Library/Logs/mac-narration.log`. Rerun it after changing `narrate.py` or `mac_worker.py`.
+- The Mac gets no `.env` or tokens, never uploads and never touches gates.

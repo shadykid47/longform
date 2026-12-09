@@ -2416,10 +2416,13 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     var secH = card("Held", { id: "render-held", wide: !!full, extra: hCount });
     var secR = card("Recent jobs", { id: "render-recent", wide: !!full });
     var secB = card("Pipeline", { wide: true, id: "render-board" });
-    var secs = full ? [secNow, secQ, secH, secR] : [secNow, secQ, secR, secB];
+    var secM = card("Mac narration", { id: "mac-narration", wide: !!full });
+    var secs = full ? [secNow, secQ, secH, secM, secR] : [secNow, secQ, secR, secB];
     secs.forEach(function (s0) { s0.querySelector("h2").setAttribute("tabindex", "-1"); });
     RZ = { full: !!full, zone: h("div", { class: "grid rz" + (full ? " full" : ""), hidden: "" }, secs), note: note, qCount: qCount, hCount: hCount,
-      secB: secB, secH: secH, now: h("div"), queue: h("div"), held: h("div"), recent: h("div"), board: h("div"), keys: {} };
+      secB: secB, secH: secH, now: h("div"), queue: h("div"), held: h("div"), recent: h("div"), board: h("div"), keys: {},
+      macStatus: h("div"), macForm: h("div"), macBuilt: false };
+    secM.appendChild(RZ.macStatus); secM.appendChild(RZ.macForm);
     secNow.appendChild(RZ.now); secQ.appendChild(RZ.queue); secH.appendChild(RZ.held); secR.appendChild(RZ.recent); secB.appendChild(RZ.board);
     if (full) {
       secQ.appendChild(h("div", { class: "hint", style: "margin-top:8px", text: "Run order: moved-to-front jobs, then priority (release, gate work, Shorts, research), channels taking turns, then arrival. One job runs at a time. Start times are estimates from past runs of the same kind." }));
@@ -2500,6 +2503,49 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     repaint("held", JSON.stringify(hl), function () { return heldBody(hl); }, force);
     repaint("recent", JSON.stringify([R.recent, recentFilter, recentAll]), function () { return recentBody(arr(R.recent).map(obj)); }, force);
     if (hasBoard) repaint("board", JSON.stringify(board), function () { return boardBody(board); }, force);
+    if (RZ.full && R.mac) {
+      repaint("macStatus", JSON.stringify(R.mac), function () { return macStatusBody(obj(R.mac)); }, force);
+      if (!RZ.macBuilt) { RZ.macBuilt = true; add(RZ.macForm, macFormBody(obj(R.mac))); }
+    }
+  }
+
+  /* Mac narration (pipeline/macnarr.py): Chatterbox voice tracks are made on the Mac, which pulls narrate:mac jobs.
+     The setting says when the Mac may take one; off = Kokoro on the server. POST {act: {type: "mac"}, action: "save",
+     mac: {mode, start, end}}. The form is built once (a 10 s repaint must not undo an unsaved choice); the status
+     line above it is repainted. */
+  function macStatusBody(m) {
+    var st = m.alive ? (m.state === "narrating" ? "Narrating: " + str(m.title) + (m.sub ? " (" + str(m.sub) + ")" : "") : "Online, idle")
+      : "Offline" + (m.seen ? ", last seen " + fmtWhen(m.seen) : ", never seen");
+    var out = [h("div", { class: "secondary" }, h("span", { text: "Mac: " + st }))];
+    if (m.waiting && !m.alive && obj(m.settings).mode !== "off")
+      out.push(alertLine("warning", "alert", m.waiting + (m.waiting === 1 ? " narration waits" : " narrations wait") + " for the Mac",
+        "They start when the Mac is on and awake with the worker running."));
+    else if (m.waiting && m.alive && !m.in_window)
+      out.push(alertLine("warning", "alert", m.waiting + " waiting for the window", "The Mac takes them from " + str(obj(m.settings).start) + "."));
+    return out;
+  }
+  function macFormBody(m) {
+    var s0 = obj(m.settings), mode = str(s0.mode) || "always";
+    var opts = [["always", "Whenever the Mac is on", "Chatterbox narration runs as soon as a script is approved and the Mac is awake."],
+                ["window", "Only in a time window", "The Mac starts narration only between the two times below (a running job finishes)."],
+                ["off", "Off: use Kokoro on the server", "Faster, lower quality. Nothing waits for the Mac."]];
+    var radios = opts.map(function (o) {
+      var id = "mac-mode-" + o[0];
+      var r = h("input", { type: "radio", name: "mac-mode", id: id, value: o[0] });
+      r.checked = o[0] === mode;
+      return h("div", { style: "margin:4px 0" }, r, h("label", { for: id, style: "margin-left:6px" }, h("b", { text: o[1] })),
+        h("div", { class: "hint", style: "margin-left:22px", text: o[2] }));
+    });
+    var a = h("input", { type: "time", id: "mac-start", value: str(s0.start) || "23:00" });
+    var b = h("input", { type: "time", id: "mac-end", value: str(s0.end) || "07:00" });
+    var win = h("div", { style: "margin:6px 0 8px 22px" }, h("label", { for: "mac-start", text: "From " }), a,
+      h("label", { for: "mac-end", text: " to ", style: "margin-left:6px" }), b);
+    var save = btn("Save", null, "primary", function (bt) {
+      var sel = RZ.macForm.querySelector('input[name="mac-mode"]:checked');
+      send({ act: { type: "mac" }, action: "save", mac: { mode: sel ? sel.value : "always", start: a.value, end: b.value } }, bt, "Saving…");
+    });
+    return [h("fieldset", { style: "border:0;padding:0;margin:8px 0 0" }, h("legend", { class: "hint", text: "When may the Mac narrate?" }), radios, win), save,
+      h("div", { class: "hint", style: "margin-top:8px", text: "Chatterbox reads much better than Kokoro but takes about 7x real time on the Mac (about 4.5 h for a 38-min video). The video waits at narration until the Mac is done, then the build carries on by itself." })];
   }
 
   function nowBody(R, q) {
