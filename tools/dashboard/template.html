@@ -310,6 +310,8 @@ pre.joblog { max-height: 60vh; overflow: auto; font: 12px/18px var(--mono); whit
 .srow .who { display: flex; align-items: center; gap: 8px; }
 .srow .ttl { font-weight: 500; word-break: break-word; }
 .srow .sub { font-size: 12px; line-height: 16px; color: var(--text-secondary); display: flex; gap: 4px 12px; flex-wrap: wrap; align-items: center; margin-top: 4px; word-break: break-word; }
+details.macnarr > summary { cursor: pointer; font-weight: 600; padding: 2px 0; }
+details.macnarr[open] > summary { margin-bottom: 6px; }
 .srow .sub .where { border: 1px solid var(--border); border-radius: 999px; padding: 0 7px; font-weight: 600; color: var(--text-primary, inherit); }
 .srow .prog .track { height: 4px; border-radius: 2px; margin: 0 0 4px; }
 .srow .prog .track > span { border-radius: 2px; }
@@ -2430,8 +2432,12 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     secs.forEach(function (s0) { s0.querySelector("h2").setAttribute("tabindex", "-1"); });
     RZ = { full: !!full, zone: h("div", { class: "grid rz" + (full ? " full" : ""), hidden: "" }, secs), note: note, qCount: qCount, hCount: hCount,
       secB: secB, secH: secH, now: h("div"), queue: h("div"), held: h("div"), recent: h("div"), board: h("div"), keys: {},
-      macStatus: h("div"), macForm: h("div"), macBuilt: false };
-    secM.appendChild(RZ.macStatus); secM.appendChild(RZ.macForm);
+      macStatus: h("div"), macForm: h("div"), macBuilt: false, macSum: h("span", { text: "Mac narration settings" }) };
+    // collapsed by default; the summary line shows the Mac's state and the setting, open/closed is remembered
+    var macDet = h("details", { class: "macnarr" }, h("summary", { "data-key": "mac-sum" }, RZ.macSum), RZ.macStatus, RZ.macForm);
+    try { macDet.open = localStorage.getItem("macnarr-open") === "1"; } catch (e) { /* private mode */ }
+    macDet.addEventListener("toggle", function () { try { localStorage.setItem("macnarr-open", macDet.open ? "1" : "0"); } catch (e) { /* ignore */ } });
+    secM.appendChild(macDet);
     secNow.appendChild(RZ.now); secQ.appendChild(RZ.queue); secH.appendChild(RZ.held); secR.appendChild(RZ.recent); secB.appendChild(RZ.board);
     if (full) {
       secQ.appendChild(h("div", { class: "hint", style: "margin-top:8px", text: "Run order: moved-to-front jobs, then priority (release, gate work, Shorts, research), channels taking turns, then arrival. One job runs at a time. Start times are estimates from past runs of the same kind." }));
@@ -2515,6 +2521,9 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     if (RZ.full && R.mac) {
       repaint("macStatus", JSON.stringify(R.mac), function () { return macStatusBody(obj(R.mac)); }, force);
       if (!RZ.macBuilt) { RZ.macBuilt = true; add(RZ.macForm, macFormBody(obj(R.mac))); }
+      var mm = obj(R.mac);
+      RZ.macSum.textContent = (mm.alive ? (mm.state === "narrating" ? "Mac narrating" : "Mac online") : "Mac offline") + " · " + str(mm.describe) +
+        (mm.waiting ? " · " + mm.waiting + " waiting" : "");
     }
   }
 
