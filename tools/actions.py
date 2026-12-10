@@ -32,7 +32,10 @@ def job_next(ch: str, vid: str, after: str) -> str:
     r, d = recipe.get(ch), gates.vdir(ch, vid)
     if after == "topic":
         return f"script job queued ({_queue(f'script-{vid}', r.script_job(vid, d))})"
-    if after == "script":
+    seq = gates.order(ch)
+    if after == "script" and "direction" in seq:
+        return f"direction pack job queued ({_queue(f'direction-{vid}', r.direction_job(vid, d))})"
+    if after == seq[seq.index("draft") - 1]:
         return f"draft job queued ({_queue(f'draft-{vid}', r.draft_job(vid, d))})"
     if after == "draft":
         return final_render(ch, vid)

@@ -97,7 +97,7 @@ def verify_count(files: list[Path]) -> int:
 
 
 def gate_line(ch: str, vid: str, gate: str) -> str:
-    head = f"{EMOJI.get(ch, '📺')} {gates.NAMES[ch]} · {vid}: {gate.upper()} gate ({gates.GATES.index(gate) + 1}/4) is waiting for you"
+    head = f"{EMOJI.get(ch, '📺')} {gates.NAMES[ch]} · {vid}: {gate.upper()} gate ({gates.order(ch).index(gate) + 1}/{len(gates.order(ch))}) is waiting for you"
     extra = ""
     files = gates.artifact(ch, vid, gate) or []
     if gate == "topic":
@@ -111,6 +111,8 @@ def gate_line(ch: str, vid: str, gate: str) -> str:
                     if f.suffix in (".md", ".txt") and f.name != "factcheck.md")
         v = verify_count(files)
         extra = f"\nScript: {words:,} words (~{words / 140:.0f} min spoken)" + (f", {v} [VERIFY] lines to check." if v else ".")
+    elif gate == "direction":
+        extra = "\nDirection pack ready: pick the hook and the title, check the key scenes. Nothing long is rendered before this."
     elif gate == "draft":
         extra = "\nDraft render ready to watch."
     elif gate == "final":

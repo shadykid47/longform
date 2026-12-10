@@ -45,7 +45,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 CHANNELS = ROOT / "channels"
-TEXT_EXT = {".md", ".txt", ".json", ".srt"}
+TEXT_EXT = {".md", ".txt", ".json", ".srt", ".yaml"}
 ORIGIN = "https://dash.216-48-183-238.sslip.io"
 LOG = ROOT / "logs" / "dashboard" / "actions.log"
 MAX_BODY = 64 * 1024
@@ -102,7 +102,42 @@ def add_note(vdir: Path, what: str, text: str):
 
 
 # --- actions -----------------------------------------------------------------------------
-def gate_action(act: dict, action: str, note: str, option) -> str:
+def save_decision(ch: str, vid: str, dec) -> str:
+    """Direction gate: the owner's picks (which hook, which title + thumbnail) and scores, kept in
+    direction/decision.json for the draft job and the retro. Returns a short text for the message."""
+    from pipeline import gates
+    o = gates.vdir(ch, vid) / "direction"
+    brief = {}
+    try:
+        brief = json.loads((o / "brief.json").read_text())
+    except (OSError, ValueError):
+        pass
+    if not isinstance(dec, dict):
+        dec = {}
+    out, said = {"at": now(), "via": "dashboard"}, []
+    for key, name in (("hook", "hooks"), ("title", "titles")):
+        opts = brief.get(name) or []
+        if not opts:
+            continue
+        try:
+            i = int(dec.get(key))
+        except (TypeError, ValueError):
+            raise Refused(f"pick a {key} first")
+        if not 0 <= i < len(opts):
+            raise Refused(f"pick a {key} first")
+        out[key] = i
+        out[key + "_text"] = str(opts[i].get("title") or opts[i].get("line") or opts[i].get("name") or "")[:300]
+        said.append(f"{key} {i + 1}")
+    sc = dec.get("scores")
+    if isinstance(sc, dict):
+        out["scores"] = {str(k)[:40]: int(v) for k, v in list(sc.items())[:20] if str(v).isdigit() and 1 <= int(v) <= 5}
+    tmp = o / "decision.json.tmp"
+    tmp.write_text(json.dumps(out, indent=2, ensure_ascii=False))
+    tmp.replace(o / "decision.json")
+    return ", ".join(said)
+
+
+def gate_action(act: dict, action: str, note: str, option, decision=None) -> str:
     from pipeline import gates
     ch, vid, gate = act.get("code"), act.get("video"), act.get("gate")
     if ch not in gates.CHANNELS or gate not in gates.GATES or not vid or not VID_RE.fullmatch(vid) or not gates.vdir(ch, vid).is_dir():
@@ -115,8 +150,11 @@ def gate_action(act: dict, action: str, note: str, option) -> str:
             return f"{vid}: {gate} was already approved"
         if cur not in ("pending", "changes"):
             raise Refused(f"the {gate} gate isn't open for review (next: {gates.next_gate(ch, vid)})")
+        picked = save_decision(ch, vid, decision) if gate == "direction" else ""
+        if gate == "direction" and note:
+            add_note(gates.vdir(ch, vid), "direction gate (approved with notes)", note)
         gates.approve(ch, vid, gate, via="dashboard")
-        msg = f"{vid}: {gate} approved" + (" for upload" if gate == "final" else "")
+        msg = f"{vid}: {gate} approved" + (" for upload" if gate == "final" else "") + (f" ({picked})" if picked else "")
         if act.get("start_next") and gate != "final" and not gates.paused(ch, vid):
             import actions
             msg += "; " + actions.job_next(ch, vid, gate)
@@ -348,6 +386,18 @@ def channel_action(act: dict, action: str, note: str) -> str:
         raise Refused("unknown channel")
     if action == "new":
         return actions.new_video(ch, note)
+    if action == "approve_bible":      # Playbook tab: the channel's way of making videos, as the files are right now
+        import direction
+        try:
+            rec = direction.approve_bible(gates.SLUGS[ch], via="dashboard")
+        except ValueError as e:
+            raise Refused(str(e))
+        return f"{gates.NAMES[ch]}: playbook approved (version {rec['version']})"
+    if action == "bible_note":         # a change request on the playbook: written down for the next Claude session
+        import direction
+        with open(direction.bible_dir(gates.SLUGS[ch]) / "change-requests.md", "a") as f:
+            f.write(f"\n## {now()} (from the dashboard)\n\n{note.strip()}\n")
+        return f"{gates.NAMES[ch]}: playbook change request saved"
     raise Refused("unknown action")
 
 
@@ -486,13 +536,13 @@ def style_action(act: dict, action: str, note: str) -> str:
 def do_action(body: dict) -> str:
     act, action = body.get("act") or {}, body.get("action")
     note = (body.get("note") or "").strip()
-    if action in ("changes", "note") and len(note) < 3 and (body.get("act") or {}).get("type") != "job":
+    if action in ("changes", "note", "bible_note") and len(note) < 3 and (body.get("act") or {}).get("type") != "job":
         raise Refused("write what to change")
     if len(note) > 8000:
         raise Refused("note too long")
     t = act.get("type")
     if t == "gate":
-        return gate_action(act, action, note, body.get("option"))
+        return gate_action(act, action, note, body.get("option"), body.get("decision"))
     if t == "short":
         return short_action(act, action, note)
     if t == "post":

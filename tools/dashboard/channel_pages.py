@@ -161,6 +161,60 @@ def shorts_of(c) -> list[dict]:
     return out
 
 
+def _json(p: Path):
+    try:
+        return json.loads(p.read_text())
+    except (OSError, ValueError):
+        return None
+
+
+def direction_of(d: Path) -> dict | None:
+    """The direction pack of one video (tools/direction.py): what the direction gate reviews."""
+    o = d / "direction"
+    if not o.is_dir():
+        return None
+    pack = _json(o / "pack.json")
+    stills = []
+    for s in (pack or {}).get("stills") or []:
+        f = _f(o / s["file"])
+        if f:
+            stills.append({**f, "group": s.get("group"), "label": s.get("label") or "", "sec": s.get("t")})
+    brief = _json(o / "brief.json")
+    for t in (brief or {}).get("titles") or []:          # thumbnail concept images, paths relative to the video folder
+        f = _f(d / str(t.get("thumb_image"))) if isinstance(t, dict) and t.get("thumb_image") else None
+        if f:
+            t["thumb_url"] = f["url"]
+    return {"ready": pack is not None, "pack": pack, "brief": brief, "lint": _json(o / "lint.json"),
+            "decision": _json(o / "decision.json"), "stills": stills,
+            "sheet": _f(o / "sheet.jpg"), "hook": _f(o / "hook.mp4"), "thumbs": _f(o / "thumbs.jpg")}
+
+
+BIBLE_PAGES = [("channel.md", "The channel"), ("long-story.md", "Long videos: story"), ("long-hooks.md", "Long videos: the hook"),
+               ("narration.md", "Narration"), ("direction.md", "Direction"), ("animation.md", "Animation and sound"),
+               ("shorts.md", "Shorts"), ("packaging.md", "Titles and thumbnails"), ("scorecard.md", "Scorecard"),
+               ("rules.yaml", "The numbers"), ("learnings.md", "What we learned"), ("benchmarks.md", "Benchmark study"),
+               ("owner-checklist.md", "Owner checklist")]
+
+
+def bible_of(c) -> dict:
+    """The channel's creative bible (channels/<slug>/bible): the Playbook tab. Text is fetched by the page on demand."""
+    import sys
+    sys.path.insert(0, str(ROOT / "tools"))
+    import direction
+    b = c.dir / "bible"
+    pages = []
+    for name, title in BIBLE_PAGES:
+        p = b / name
+        if p.is_file():
+            pages.append({"file": name, "title": title, "url": "/api/file?path=" + str(p.resolve().relative_to(CHANNELS_DIR)),
+                          "at": datetime.fromtimestamp(p.stat().st_mtime).strftime("%Y-%m-%d %H:%M")})
+    try:
+        card = (direction.rules(c.slug) if (b / "rules.yaml").exists() else {}).get("scorecard") or []
+    except (SystemExit, Exception):
+        card = []
+    return {**direction.bible_status(c.slug), "pages": pages, "scorecard": card, "act": {"type": "channel", "code": c.code}}
+
+
 def videos_of(c, waiting_by_key: dict) -> list[dict]:
     from pipeline import gates
     import render_data
@@ -185,6 +239,7 @@ def videos_of(c, waiting_by_key: dict) -> list[dict]:
             "youtube_id": data.get("youtube_id") or "", "log": _log_tail(data, d),
             "updated": datetime.fromtimestamp(max((p.stat().st_mtime for p in d.iterdir()), default=d.stat().st_mtime)).strftime("%Y-%m-%d %H:%M"),
             "files": video_files(d),
+            "direction": direction_of(d) if "direction" in gates.order(c.code) else None,
             "sync": sync_of(vid),
             "waiting": waiting_by_key.get((c.slug, vid)),
             "act": {"type": "video", "code": c.code, "video": vid},
@@ -229,7 +284,13 @@ def collect(chs, waiting: list[dict], errors: list[str]) -> list[dict]:
         except Exception as e:
             errors.append(f"recipe {c.slug}: {type(e).__name__}: {e}"[:300])
             entry["recipe"] = {"ready": False, "rerender_chapters": False, "rerender_help": ""}
-        for key, fn in (("videos", lambda: videos_of(c, wk)), ("shorts", lambda: shorts_of(c)), ("design", lambda: design_of(c))):
+        try:
+            from pipeline import gates
+            entry["gate_order"] = gates.order(c.code) if c.code in gates.CHANNELS else []
+        except Exception:
+            entry["gate_order"] = ["topic", "script", "draft", "final"]
+        for key, fn in (("videos", lambda: videos_of(c, wk)), ("shorts", lambda: shorts_of(c)), ("design", lambda: design_of(c)),
+                        ("bible", lambda: bible_of(c))):
             try:
                 entry[key] = fn()
             except Exception as e:

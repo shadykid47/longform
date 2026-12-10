@@ -51,3 +51,4 @@ logs/
 token*.json*
 client_secret*
 *.bak
+channels/*/style/scenes/*--direction.json

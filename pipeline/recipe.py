@@ -5,7 +5,9 @@ recipe: recipe.get("m2m") or recipe.get("fallen-crowns") returns that channel's 
 
   where gate state is stored        load_gates(d), save_gates(d, data), on_gate(name, status, data, via)
   what each gate reviews            artifact(d, gate, data) -> files, or None while not ready
-  how each stage is produced        script_job, draft_job, final_job, rerender_job -> a job spec (claude() or cmd())
+  which gates its videos pass       gates (default topic, script, draft, final; "direction" when it has a pack builder)
+  how each stage is produced        script_job, direction_job, draft_job, final_job, rerender_job -> a job spec
+                                    (claude() or cmd()); direction_pack() renders the cheap stills and the hook
   wording for prompts and the page  topic_guide, fix_hint, after_final, rerender_chapters, rerender_help
 
 `d` is always the video folder (gates.vdir(code, vid)); recipes never build that path themselves.
@@ -45,6 +47,7 @@ def cmd(argv: list[str], title: str, remote_ok: bool = False) -> dict:
 class Base:
     """Defaults for every channel. Channel recipes subclass this as `Recipe`."""
     has_recipe = False
+    gates = ("topic", "script", "draft", "final")   # add "direction" once the channel has a bible and a pack builder
     topic_guide = "the channel's channel.yaml (niche, audience, tone)"
     fix_hint = ""                    # how a final-stage fix re-renders only what changed, for the fix prompt
     after_final = "recorded"         # the line shown after the final gate is approved
@@ -88,6 +91,28 @@ class Base:
 
     def final_job(self, vid: str, d: Path) -> dict:
         self._none("full render")
+
+    def direction_job(self, vid: str, d: Path) -> dict:
+        """The job that writes the direction pack (brief, key scenes) and builds it with tools/direction.py."""
+        self._none("direction pack")
+
+    def direction_pack(self, d: Path, out: Path, rules: dict, log=print) -> dict:
+        """Renderer side of tools/direction.py pack: stills of the hook and the key scenes, and the rendered hook.
+        Returns {"stills": [{"file", "t", "label", "group"}], "hook": Path | None, "timing": "real" | "estimated",
+        "seconds": film length, "notes": [...]}. Runs on the server in minutes: no GPU, no long render."""
+        self._none("direction pack")
+
+    def script_text(self, d: Path) -> str:
+        """The narration as spoken (no notes, no markup), for the lints. '' while there is no script."""
+        return ""
+
+    def narration_seconds(self, d: Path) -> float | None:
+        """Length of the finished narration, when it exists (the lints then use the real pace)."""
+        return None
+
+    def script_sections(self, d: Path) -> list[tuple[str, str]]:
+        """[(section title, spoken text)] in order; the first section is the cold open."""
+        return []
 
     def rerender_job(self, vid: str, d: Path, chapters: list[str]) -> tuple[dict, str]:
         """(job spec, what the toast says is being re-rendered)."""

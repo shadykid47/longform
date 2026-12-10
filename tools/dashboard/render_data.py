@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 
-COLUMNS = [("topic", "Topic"), ("script", "Script"), ("draft_render", "Draft render"), ("draft_review", "Draft review"),
+COLUMNS = [("topic", "Topic"), ("script", "Script"), ("direction", "Direction"), ("draft_render", "Draft render"), ("draft_review", "Draft review"),
            ("full_render", "Full render"), ("final_review", "Final review"), ("release", "Scheduled / published"),
            ("shorts", "Shorts")]
 
@@ -299,6 +299,8 @@ def _column(code: str, vid: str, gates) -> str:
         return "topic"
     if st["script"] != "approved":
         return "script"
+    if "direction" in gates.order(code) and st["direction"] != "approved":
+        return "direction"      # brief, hook and key-scene stills: reviewed before any long render
     if st["draft"] in ("pending", "changes"):
         return "draft_review"
     if st["draft"] != "approved":
@@ -334,7 +336,7 @@ def board(chs, now, queue, done) -> dict:
             last = next((j for j in done if j["channel"] == c.slug and j.get("video") == vid), None)
             if last and last["status"] == "failed" and not any(b["kind"] == "rendering" for b in badges):
                 badges.append({"kind": "failed", "text": f"last job failed ({(last.get('ended') or '')[5:16]})"})
-            g = {"topic": "topic", "script": "script", "draft_review": "draft", "final_review": "final"}.get(col)
+            g = {"topic": "topic", "script": "script", "direction": "direction", "draft_review": "draft", "final_review": "final"}.get(col)
             if g and gates.status(c.code, vid, g) == "pending":
                 badges.append({"kind": "waiting", "text": "waiting for your review"})
             elif g and gates.status(c.code, vid, g) == "changes":

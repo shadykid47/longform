@@ -28,7 +28,10 @@ from datetime import date, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-GATES = ["topic", "script", "draft", "final"]
+# Every gate that exists, in order. A channel uses the ones its recipe lists (recipe.gates, pipeline/recipe.py):
+# "direction" (11 Dec 2026) is the creative review before any long render: brief, hook, key-scene stills
+# (tools/direction.py). Channels without a direction pack yet keep the four-gate flow.
+GATES = ["topic", "script", "direction", "draft", "final"]
 # Channels come from the registry (channels/<slug>/channel.yaml, `ops:` block): every live or gated channel.
 from pipeline import channels as _registry  # noqa: E402
 
@@ -153,6 +156,11 @@ def save(ch: str, vid: str, data: dict):
     _recipe(ch).save_gates(vdir(ch, vid), data)
 
 
+def order(ch: str) -> list[str]:
+    """The gates this channel's videos pass, in order (the recipe's `gates`)."""
+    return [g for g in GATES if g in _recipe(ch).gates]
+
+
 def _log(data: dict, msg: str):
     if isinstance(data.get("log"), list):
         data["log"].append(f"{datetime.now():%Y-%m-%d %H:%M:%S} {msg}")
@@ -205,7 +213,7 @@ def set_pending(ch: str, vid: str, name: str, key: str = "") -> dict:
 
 def require(ch: str, vid: str, name: str):
     """Raise GateClosed unless the gate is approved (test videos, radar Shorts and NO_GATE=1 pass)."""
-    if os.environ.get("NO_GATE") or is_test(vid) or is_radar(vid):
+    if os.environ.get("NO_GATE") or is_test(vid) or is_radar(vid) or name not in order(ch):
         return
     st = status(ch, vid, name)
     if st != "approved":
@@ -266,8 +274,9 @@ def refresh(ch: str, vid: str) -> list[str]:
     """Open (set pending) every gate whose earlier gates are approved, whose artifact is ready and new since it was last
     sent. Returns the gates that just became pending. A gate under 'changes' reopens once its artifact changes."""
     opened = []
-    for i, name in enumerate(GATES):
-        if i and status(ch, vid, GATES[i - 1]) != "approved":
+    seq = order(ch)
+    for i, name in enumerate(seq):
+        if i and status(ch, vid, seq[i - 1]) != "approved":
             break
         g = gate(ch, vid, name)
         st = g.get("status", "none")
@@ -282,7 +291,7 @@ def refresh(ch: str, vid: str) -> list[str]:
 
 
 def next_gate(ch: str, vid: str) -> str | None:
-    return next((g for g in GATES if status(ch, vid, g) != "approved"), None)
+    return next((g for g in order(ch) if status(ch, vid, g) != "approved"), None)
 
 
 # --- new video ---------------------------------------------------------------------------
@@ -301,6 +310,27 @@ def new_video(ch: str, topic: str = "") -> str:
     _log(data, f"created from the dashboard (topic hint: {topic or 'none'})")
     save(ch, vid, data)
     return vid
+
+
+def migrate_direction() -> list[str]:
+    """One-off, 11 Dec 2026: the direction gate was added between script and draft. A video that already has a draft
+    (its draft gate is open or decided) was directed before the gate existed, so the gate is recorded as passed and
+    the video keeps its place. Videos still before the draft get the gate for real."""
+    done = []
+    for ch in CHANNELS:
+        if "direction" not in order(ch) or not CHANNELS[ch].is_dir():
+            continue
+        for d in sorted(CHANNELS[ch].iterdir()):
+            if not d.is_dir() or d.name.startswith("_") or is_test(d.name) or is_radar(d.name):
+                continue
+            data = load(ch, d.name)
+            g = data["gates"]
+            if g.get("direction", {}).get("status", "none") == "none" and g.get("draft", {}).get("status", "none") != "none":
+                g["direction"] = {"status": "approved", "at": now(), "via": "migration (draft existed before the direction gate)"}
+                _log(data, "direction gate: passed by migration")
+                save(ch, d.name, data)
+                done.append(f"{ch}/{d.name}: direction passed by migration")
+    return done
 
 
 # --- migration (one-off, 8 Dec 2026) -------------------------------------------------------
@@ -347,7 +377,7 @@ def migrate() -> list[str]:
 def summary(ch: str, vid: str) -> str:
     icon = {"approved": "✅", "pending": "⏳", "changes": "✏️", "none": "·"}
     data = load(ch, vid)
-    parts = [f"{icon.get(data['gates'].get(g, {}).get('status', 'none'), '?')}{g}" for g in GATES]
+    parts = [f"{icon.get(data['gates'].get(g, {}).get('status', 'none'), '?')}{g}" for g in order(ch)]
     return " ".join(parts) + (" ⏸ paused" if data.get("paused") else "")
 
 
@@ -383,6 +413,18 @@ def selftest():
             assert refresh(ch, vid) == ["script"]  # artifact changed: re-opened
             approve(ch, vid, "script")
             require(ch, vid, "script")
+            if ch == "fc":                           # the direction gate sits between script and draft
+                (d / "final.mp4").write_text("v"); mark_render(ch, vid, "draft")
+                assert refresh(ch, vid) == [], "no draft gate before the direction gate"
+                try:
+                    require(ch, vid, "direction"); raise AssertionError("direction gate should be closed")
+                except GateClosed:
+                    pass
+                (d / "direction").mkdir(); (d / "direction" / "pack.json").write_text("{}")
+                assert refresh(ch, vid) == ["direction"]
+                approve(ch, vid, "direction")
+            else:
+                require(ch, vid, "direction")        # a channel without the gate is never blocked by it
             (d / "final.mp4").write_text("v")
             if ch == "m2m":
                 v = _video(vid); v.state["done"] = ["render"]; v.save()  # pipeline progress is Video's, not gates'
@@ -414,6 +456,8 @@ def main(argv):
         for ch in CHANNELS:
             for vid in videos(ch):
                 print(f"{ch:3s} {vid:40s} {summary(ch, vid)}")
+    elif argv[0] == "migrate-direction":
+        print("\n".join(migrate_direction()) or "nothing to migrate")
     elif argv[0] == "migrate":
         print("\n".join(migrate()) or "nothing to migrate")
     elif argv[0] == "selftest":
