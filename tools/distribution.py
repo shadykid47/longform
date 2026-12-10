@@ -49,6 +49,9 @@ def plan(slug: str, vid: str, release: str | None) -> dict:
         sys.exit(f"no video folder {vdir}")
     pk = json.loads((vdir / "package.json").read_text()) if (vdir / "package.json").exists() else {}
     state = json.loads((vdir / "state.json").read_text()) if (vdir / "state.json").exists() else {}
+    sys.path.insert(0, str(ROOT / "tools"))
+    import archive
+    archive.ensure_final(slug, vid)   # no-op unless the video was archived to Drive
     cut = finished_cut(vdir) or vdir / "final.mp4"
     at = release_slot(chan, vid, pk, release)
     yt_url = f"https://youtu.be/{state['youtube_id']}" if state.get("youtube_id") else ""

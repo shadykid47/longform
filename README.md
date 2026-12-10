@@ -40,7 +40,7 @@ To redo a stage, delete its output files (e.g. `channels/mark2market/videos/<id>
 | state.json | progress, cost log, YouTube id |
 
 ## Providers (config.yaml)
-- **images.provider: placeholder** – free text cards, for testing the pipeline end to end. Switch to `fal` (Flux) with `FAL_KEY` for real visuals.
+- **images.provider: agy** (default since 10 Dec 2026) – Google Antigravity via `tools/agy_image.py`: cheap generated stills for stock scenes and thumbnails, falling back to Pexels. Others: `placeholder` (free text cards for tests), `fal` (Flux, `FAL_KEY`), `stock` (Pexels only).
 - **stock scenes** use Pexels when `PEXELS_API_KEY` is set.
 - **tts.provider**: `openai` (default) or `elevenlabs`.
 

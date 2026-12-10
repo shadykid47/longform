@@ -144,8 +144,22 @@ def ffmpeg7_ready() -> bool:
     return FFMPEG7.exists()
 
 
+COMPUTE = rq.QDIR / "compute.json"   # {"filler": "on" | "off", "why": ...}: dashboard / tests switch filler work off
+
+
+def filler_on() -> tuple[bool, str]:
+    try:
+        c = json.loads(COMPUTE.read_text())
+    except (OSError, ValueError):
+        return True, ""
+    return c.get("filler", "on") == "on", c.get("why", "")
+
+
 def tick(dry: bool = False) -> list[str]:
     out = [f"local window until {write_window(dry)}"]
+    on, why = filler_on()
+    if not on:   # the local window is still written: the server worker's idle-time rule needs it
+        return out + [f"filler off ({why or 'compute.json'})"]
     steps = ([sample_shorts] if SAMPLE_SHORTS_ON else []) + ([vertical_style, style_preview] if ffmpeg7_ready() else [])
     if not ffmpeg7_ready():
         out.append("style previews + vertical styles off: no ffmpeg 7 at /opt/ffmpeg7")

@@ -5,7 +5,7 @@ Wants=network-online.target
 
 [Service]
 WorkingDirectory=/root/longform
-Environment=GCP_WORKERS=12 GCP_IDLE_MIN=15
+Environment=GCP_WORKERS=12 GCP_IDLE_MIN=15 GCP_IMAGE=ghcr.io/local/lf-render:2026.12.10d
 ExecStart=/root/longform/.venv/bin/python -u tools/renderq_remote.py --config %i
 Restart=always
 RestartSec=30

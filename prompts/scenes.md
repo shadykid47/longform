@@ -16,6 +16,7 @@ Return ONLY a JSON object: "mood" plus "scenes", an array covering the narration
  "scenes": [{"text": str,                 // exact narration words this scene covers
   "type": "stock"|"chart"|"stat"|"quote"|"title"|"text_card"|"map",
   "prompt": str,               // stock: 2-4 word search query; text_card/title: <= 8 words; map: "A -> B -> C"
+  "image_prompt": str,         // stock only: one-sentence description of the exact still to generate (Antigravity), literal to the sentence, no text in the image
   "chart": {"kind": "line"|"bar"|"hbar"|"step"|"donut", "title": str, "x": [str], "y": [number],
             "unit": str, "highlight": int, "annotations": [[int, str]]},   // only for chart
   "stat": {"value": str, "label": str},                                     // only for stat

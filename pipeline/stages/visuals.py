@@ -13,6 +13,7 @@ Scene types (scenes/chNN.json):
 Every scene may carry "source": "..." which is printed bottom-left. "text" = exact narration covered.
 """
 import json, os, re, shutil, subprocess, textwrap
+from pathlib import Path
 from difflib import SequenceMatcher
 import requests
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -345,9 +346,26 @@ def _fal(prompt: str, out):
     out.write_bytes(requests.get(r.json()["images"][0]["url"], timeout=120).content)
 
 
+def _agy(prompt: str, out) -> bool:
+    """Antigravity (tools/agy_image.py): default generator since 10 Dec 2026 (cheap). False on failure/quota."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
+    try:
+        from agy_image import generate
+        generate(Path(out), f"{prompt}. {CONFIG['images']['style']}", aspect="16:9")
+        return True
+    except Exception as e:
+        print(f"agy image failed ({e}); falling back")
+        return False
+
+
 def make_image(prompt: str, out):
     prov = CONFIG["images"]["provider"]
-    if prov == "fal":
+    if prov == "agy" and _agy(prompt, out):
+        pass
+    elif prov == "agy" and _pexels(prompt, out):
+        pass
+    elif prov == "fal":
         _fal(prompt, out)
     elif prov == "stock" and _pexels(prompt, out):
         pass
@@ -374,8 +392,10 @@ def assets(v: Video):
                 text_card(p, out, source=src)
             elif kind == "map":
                 route_card(p, out, src)
-            elif kind == "stock":   # video clip -> photo -> nothing (render falls back to kinetic captions)
+            elif kind == "stock":   # agy image (default) -> Pexels video -> Pexels photo -> nothing (kinetic captions)
                 vid = v.path("assets", s["id"] + ".mp4")
+                if CONFIG["images"]["provider"] == "agy" and not vid.exists() and _agy(s.get("image_prompt") or p, out):
+                    continue
                 if not vid.exists() and not _pexels_video(p, vid, s.get("dur", 6)):
                     _pexels(p, out)
             else:

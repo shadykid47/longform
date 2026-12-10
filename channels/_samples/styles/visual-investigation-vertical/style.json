@@ -1,0 +1,13 @@
+{
+ "slug": "visual-investigation-vertical",
+ "en": "Visual Investigation, vertical",
+ "based_on": "visual-investigation",
+ "borrows": [],
+ "lang": "en",
+ "size": "1080x1920",
+ "library_version": "439b98a",
+ "created": "2026-12-10",
+ "line": "Visual Investigation re-laid for 9:16: one finding per screen, evidence stacked top to bottom on one clock, big mono readouts and English captions kept out of the Shorts UI zones.",
+ "demo": "Where did the spark start? (Apollo 13, oxygen tank 2)",
+ "dur": 57.0
+}

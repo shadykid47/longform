@@ -35,7 +35,7 @@ align:
   compute_type: int8
 
 images:
-  provider: stock              # stock (Pexels; marked placeholder without key) | fal | placeholder
+  provider: agy                # agy (Antigravity, tools/agy_image.py; default since 10 Dec 2026, falls back to Pexels) | stock (Pexels) | fal | placeholder
   fal_model: fal-ai/flux/schnell
   style: "cinematic documentary still, muted color grade, high detail, no text"
 

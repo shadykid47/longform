@@ -14,6 +14,8 @@ V="$ROOT/channels/mark2market/videos/$VID"; OUT="$V/iso"; mkdir -p "$OUT/events"
 PY="$ROOT/.venv/bin/python"
 # Telegram gate: the iso build needs the draft approved (pipeline/gates.py). NO_GATE=1 skips it for tests.
 (cd "$ROOT" && "$PY" -m pipeline.gates require m2m "$VID" draft) || { echo "build stopped: approve the draft of $VID in Telegram first"; exit 3; }
+# archived to Drive after the final gate? bring iso/ back before building (no-op without ARCHIVED.json)
+(cd "$ROOT" && PYTHONPATH="$ROOT/tools:$ROOT" "$PY" -c "import archive; archive.ensure_local('mark2market', '$VID', ['iso'])")
 python3 "$D/prep.py" "$VID"
 [ -n "$(ls "$D"/sfx/*.wav 2>/dev/null)" ] || "$PY" "$D/sfxbank.py"
 if [ -z "$VENC" ]; then [ "$(uname)" = Darwin ] && VENC=h264_videotoolbox || VENC=libx264; fi

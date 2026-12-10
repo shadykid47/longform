@@ -8,6 +8,8 @@ and cut.start_cue / cut.end_cue (cues as in scenes.json). A legacy bare list in 
 1440x1080 of the picture, scaled to 1080x810, on a parchment card with the title above and the channel below) and writes
   shorts/<id>.mp4        for YouTube Shorts (high bitrate)
   shorts/<id>_reel.mp4   for Instagram Reels, kept under 10 MB (Chrome upload limit)
+Optional manifest field "stills": [{"at": s, "dur": s, "prompt": "..."}]: Antigravity 9:16 engravings shown full frame over the cut
+(pipeline/shorts.py stills()); a failed generation keeps the plain cut.
 """
 import os
 import json
@@ -56,7 +58,7 @@ def main():
     sys.path.insert(0, str(HERE.parents[1]))
     from pipeline import shorts as manifest
     specs = [{"id": s["id"], "title": s.get("card_title") or s["title"], "start": s["cut"]["start_cue"],
-              "end": s["cut"]["end_cue"], "lane": s.get("lane", "cut"), **({"tail": s["cut"]["tail"]} if "tail" in s["cut"] else {})}
+              "end": s["cut"]["end_cue"], "lane": s.get("lane", "cut"), **({"tail": s["cut"]["tail"]} if "tail" in s["cut"] else {}), "stills": s.get("stills") or []}
              for s in manifest.load(d)["shorts"] if s.get("status") != "withdrawn" and "start_cue" in s.get("cut", {})
              and (only is None or s["id"] in only)]
     if only and not specs:
@@ -74,9 +76,12 @@ def main():
         if L > 179:
             sys.exit(f"{s['id']}: {L:.0f}s is over the 3-minute Shorts limit")
         bg = out / f"{s['id']}_card.png"; card(s["title"], bg, "the rise and fall of empires" if s["lane"] == "radar" else "the full documentary is on the channel")
-        vf = (f"[0:v]crop=1440:1080:240:0,scale={PW}:{PH}:flags=lanczos[p];[1:v][p]overlay=0:{PY}:shortest=1,format=yuv420p[v];"
+        st = manifest.stills(d, s["id"], s["stills"], "fallen-crowns") if s["stills"] else []   # optional agy stills (docs/ops/shorts-batch-prompt.md)
+        st_in, st_f, last = manifest.still_filter(2, st, "bv", 24)
+        vf = (f"[0:v]crop=1440:1080:240:0,scale={PW}:{PH}:flags=lanczos[p];[1:v][p]overlay=0:{PY}:shortest=1[bv];"
+              + "".join(x + ";" for x in st_f) + f"[{last}]format=yuv420p[v];"
               f"[0:a]afade=t=in:d=0.25,afade=t=out:st={L - .8:.2f}:d=0.8,loudnorm=I=-14:TP=-1:LRA=11[a]")
-        base = ["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{L}", "-i", str(final), "-loop", "1", "-i", str(bg),
+        base = ["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{L}", "-i", str(final), "-loop", "1", "-i", str(bg), *st_in,
                 "-filter_complex", vf, "-map", "[v]", "-map", "[a]", "-r", "24", "-shortest", "-movflags", "+faststart"]
         subprocess.run(base + ["-c:v", os.environ.get("VENC", "h264_videotoolbox"), "-b:v", "10M", "-c:a", "aac", "-b:a", "192k", str(out / f"{s['id']}.mp4")], check=True)
         kbps = int((9.4 * 8 * 1024) / L) - 128   # whole file under ~9.4 MB

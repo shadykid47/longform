@@ -1,7 +1,8 @@
 #!/bin/sh
 # Create and provision a GCP Spot render worker for tools/renderq_remote.py. Run on the render server.
 #   sh tools/server/gcp-worker-setup.sh <gcloud configuration> [instance] [zone] [machine type]
-# Idempotent: an existing VM is reused, provisioning steps re-run safely. Plan: docs/ops/gcp-burst-workers.md.
+# Idempotent: an existing VM is reused, provisioning steps re-run safely. A broken disk is rebuilt by deleting the VM
+# (keep the static IP) and running this again: the worker holds nothing that is not on the server or Drive. Plan: docs/ops/gcp-burst-workers.md.
 # The VM gets the repo minus secrets (no .env, tokens, client secrets), Lemo-Opuscar, the Kokoro/whisper models and
 # Playwright Chromium. It never uploads and never holds credentials.
 set -eu
@@ -37,6 +38,9 @@ $R 'export DEBIAN_FRONTEND=noninteractive; apt-get update -q && apt-get install 
 if ! node -v 2>/dev/null | grep -q "^v24"; then curl -fsSL https://deb.nodesource.com/setup_24.x | bash - >/dev/null && apt-get install -yq nodejs >/dev/null; fi
 node -v; ffmpeg -version | head -1'
 
+echo "== journald cap (disk is scratch: logs stay small)"
+$R 'mkdir -p /etc/systemd/journald.conf.d && printf "[Journal]\nSystemMaxUse=500M\n" > /etc/systemd/journald.conf.d/lf.conf && systemctl restart systemd-journald && journalctl --vacuum-size=200M >/dev/null 2>&1; true'
+
 echo "== code, library, models (no secrets)"
 E="ssh $O"
 rsync -az --delete -e "$E" --exclude .git/ --exclude .venv/ --exclude __pycache__/ --exclude logs/ --exclude .env --exclude '.env.*' \
@@ -55,6 +59,6 @@ echo "== python venv + playwright deps"
 $R 'cd /root/longform && [ -x .venv/bin/python ] || python3 -m venv .venv
 .venv/bin/pip install -q --upgrade pip && .venv/bin/pip install -q -r requirements.txt
 cd '"$LIB"' && npx -y playwright install-deps chromium >/dev/null 2>&1 || true
-fc-cache -f >/dev/null; mkdir -p /root/longform/logs/queue; echo provisioned'
+fc-cache -f >/dev/null; mkdir -p /root/longform/logs/queue; apt-get clean; rm -rf /root/.cache/pip; echo provisioned'
 
 echo "== done. Worker: systemctl enable --now render-worker-gcp@$CFG"

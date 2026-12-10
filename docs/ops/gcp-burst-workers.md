@@ -89,7 +89,7 @@ Full routing rules: docs/ops/README.md, "Render queue".
 ## Resolved
 - 10 Dec: VM runs around the clock on filler (tools/filler.py: sample Shorts renders, vertical style versions, style previews) while the trial credit lasts; it still stops after 15 idle min if the filler runs dry.
 - 10 Dec: sync size. Push skips outputs every build rebuilds (`PUSH_EXCLUDES` in tools/renderq_remote.py: finals, FC picture.mp4, backups, previews, M2M review/ and the old run.py draft in render/). First push: mongol-empire 11.4 → 3.9 GB, ai-startups 16.4 → 5.8 GB. picture.mp4 is never pulled back and the server's copy is dropped after a remote job (rebuilt from chunks).
-- 10 Dec: VM disk. After each job the worker keeps the 2 most recently used video folders on the VM (`GCP_KEEP_DIRS`) and deletes older ones; logs VM free disk.
+- 10 Dec: VM disk. After each job the worker keeps the most recently used video or sample folder on the VM (`GCP_KEEP_DIRS`, default 1 since 11 Dec) and deletes older ones; logs VM free disk.
 - 10 Dec: link speed server ↔ us-central1: 4 MB/s up, 6 MB/s down, 262 ms RTT (single TCP stream, latency-bound). First FC push ~16 min, final.mp4 back ~10 min.
 - Render workers: already `GCP_WORKERS=12` in the unit (not 7).
 - 10 Dec: remote exit codes. Jobs ran under `setsid`, which forked, so ssh returned 0 for every job (failures showed as ok). Now `setsid -w`.
@@ -97,3 +97,14 @@ Full routing rules: docs/ops/README.md, "Render queue".
 - Routing (10 Dec): remote-safe jobs preferred on the VM, gate-file merge on pull, down-marking, `renderq submit` CLI; documented in docs/ops/README.md and CLAUDE.md.
 - GPU on the render server: none (10 Dec).
 - `render-worker` restarted on the patched code at 01:22 IST, 10 Dec.
+
+## Storage lifecycle (forever)
+- Scratch model: the worker disk (100 GB pd-balanced) holds nothing that is not on the render server or Google Drive. Anything on it can be deleted and pushed again. Jobs run inside the `lf-render` container (no mounts), so job folders live in the container's writable layer under `/var/lib/containerd`.
+- Where the space went (11 Dec, 76 GB used): docker/containerd 37 GB (7 `lf-render` tags of ~32 GB, mostly shared layers, plus the RunPod slim image and the nvidia base), `/root` 25 GB (`.cache` 7 GB: pip 3.2, huggingface 2.8, playwright 1.4; `lemo-opuscar` 9 GB; `longform` 8 GB), `/srv/lf-payload` 9 GB (RunPod payload parts), apt cache 0.5 GB, journal 0.2 GB.
+- Keep-1 rule: after each job `cleanup_remote` keeps only that job's folder (`channels/*/videos/<id>` or `channels/_samples/styles/<x>`) and deletes the rest (`GCP_KEEP_DIRS=1`).
+- Pre-job guard (`disk_guard`, after the VM is up, before the push): free < `GCP_MIN_FREE_GB` (default 30) runs the deep clean. Still < 15 GB: the job fails with "worker disk full" (no retry used), the worker is marked down for 60 min, and a Telegram notice goes out.
+- Deep clean (`deep_clean`): all video and sample folders except the current job's (VM and container), `/tmp` files older than 1 day, `apt-get clean`, `journalctl --vacuum-size=200M`, pip and npm caches, and every docker image no running container uses (the `GCP_IMAGE` stays). Never touched: huggingface and playwright caches (model weights), `lemo-opuscar`, `/opt/ffmpeg7`, `/srv/lf-payload`, `/root/lf-render-build`.
+- Weekly: ops task `gcp-clean` (Sun 11:30 IST) runs `python tools/renderq_remote.py clean --deep`. It skips while a job runs on the worker or when the VM is stopped, and never starts the VM.
+- Alerts and numbers: after every job the free GB is written to `logs/queue/vm-<config>-disk.json` (`free_gb`, `at`, `alerted`) for the dashboard and digest. Free < 20 GB sends one Telegram text per day.
+- Rebuild from scratch: delete the VM (keep static IP `lf-worker-1-ip`), then `sh tools/server/gcp-worker-setup.sh lf-render-1`. It is idempotent, recreates the 100 GB disk, packages, venv, models and the journald cap (`SystemMaxUse=500M`). Rebuild or pull the `lf-render` image if `GCP_IMAGE` is used, then `systemctl restart render-worker-gcp@lf-render-1` when no job is running.
+- End of trial (~9 Mar 2027): delete the VM, its disk and the static IP (`gcloud compute instances delete lf-worker-1`, `gcloud compute addresses delete lf-worker-1-ip`), or the card is charged.

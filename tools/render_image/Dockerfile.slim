@@ -1,0 +1,68 @@
+# lf-render-slim: the RunPod variant of lf-render (same system layers). The heavy part (repo venv, model weights,
+# Lemo-Opuscar library with its venv and browsers) is not in the image: tools/render_image/fetch-payload.sh pulls it from
+# GHCR at pod start with parallel ranged requests (docker pull fetches one big layer over one slow connection).
+# Built with build-slim.sh; the payload with make-payload.sh.
+# --- lf-render: one render package for every render node (RunPod GPU pods, the GCP VM, tests).
+# Holds dependencies only: system tools, Python and Node packages, browsers, model weights, Blender and a snapshot of
+# the Lemo-Opuscar library (public, CC BY 4.0; third-party parts under their own terms). No repo code, no secrets:
+# tools/renderq_runpod.py and tools/renderq_remote.py sync /root/longform code and the job's folder for each job.
+# Build (on the GCP VM, which has the disk): tools/render_image/build.sh <version>. Plan: docs/ops/runpod-workers.md.
+FROM nvidia/cuda:12.6.3-runtime-ubuntu24.04
+
+ENV DEBIAN_FRONTEND=noninteractive TZ=Asia/Kolkata LANG=C.UTF-8 LC_ALL=C.UTF-8 \
+    NVIDIA_DRIVER_CAPABILITIES=all NVIDIA_VISIBLE_DEVICES=all \
+    HF_HOME=/root/.cache/huggingface PLAYWRIGHT_BROWSERS_PATH=/root/.cache/ms-playwright \
+    PATH=/root/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/sbin
+
+# system: build tools, audio libs, fonts, sshd (RunPod logs in over ssh), GL/EGL/Vulkan loaders for headless Chrome and
+# Blender on the NVIDIA driver the host mounts in, X libs Blender links against even in background mode
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      ca-certificates curl wget git rsync openssh-server tzdata xz-utils unzip jq procps psmisc bc time \
+      python3 python3-venv python3-dev build-essential pkg-config \
+      espeak-ng libsndfile1 sox \
+      fontconfig fonts-dejavu fonts-noto-core fonts-noto-cjk fonts-noto-color-emoji \
+      libegl1 libgl1 libgles2 libvulkan1 vulkan-tools mesa-vulkan-drivers libglvnd0 \
+      libxi6 libxkbcommon0 libxkbcommon-x11-0 libsm6 libice6 libxrender1 libxxf86vm1 libxfixes3 libx11-6 libxext6 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Vulkan/EGL vendor files for the NVIDIA driver (the container toolkit mounts the libraries; RunPod hosts do not always
+# mount the json). Harmless where the host already provides them.
+RUN mkdir -p /etc/vulkan/icd.d /usr/share/glvnd/egl_vendor.d && \
+    [ -f /etc/vulkan/icd.d/nvidia_icd.json ] || printf '{"file_format_version":"1.0.0","ICD":{"library_path":"libGLX_nvidia.so.0","api_version":"1.3"}}\n' > /etc/vulkan/icd.d/nvidia_icd.json; \
+    [ -f /usr/share/glvnd/egl_vendor.d/10_nvidia.json ] || printf '{"file_format_version":"1.0.0","ICD":{"library_path":"libEGL_nvidia.so.0"}}\n' > /usr/share/glvnd/egl_vendor.d/10_nvidia.json
+
+# ffmpeg 7.0.2 static: the exact binaries the render server uses (/opt/ffmpeg7), so every node encodes alike
+COPY ctx/ffmpeg7/ /opt/ffmpeg7/
+RUN ln -sf /opt/ffmpeg7/ffmpeg /usr/local/bin/ffmpeg && ln -sf /opt/ffmpeg7/ffprobe /usr/local/bin/ffprobe && ffmpeg -hide_banner -version | head -1
+
+# custom fonts from the server (brand fonts, Lemo fonts fetched there)
+COPY ctx/fonts/ /usr/share/fonts/truetype/custom/
+RUN fc-cache -f >/dev/null
+
+# Node 24 + uv
+RUN curl -fsSL https://deb.nodesource.com/setup_24.x | bash - && apt-get install -y --no-install-recommends nodejs && rm -rf /var/lib/apt/lists/* \
+    && curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/usr/local/bin sh && node --version && uv --version
+
+# Blender (headless; Cycles on CUDA/OptiX through the host driver)
+ARG BLENDER_VER=4.2.5
+RUN curl -fsSL https://download.blender.org/release/Blender${BLENDER_VER%.*}/blender-${BLENDER_VER}-linux-x64.tar.xz | tar -xJ -C /opt \
+    && ln -s /opt/blender-${BLENDER_VER}-linux-x64 /opt/blender && ln -s /opt/blender/blender /usr/local/bin/blender \
+    && blender -b --version | head -1
+
+# light layers: zstd for the payload, Chrome's system libraries (playwright install-deps, same version as Lemo's),
+# HyperFrames and OpenFilm
+ARG HYPERFRAMES_VER=0.9.34
+ARG OPENFILM_VER=latest
+RUN apt-get update && apt-get install -y --no-install-recommends zstd poppler-utils && rm -rf /var/lib/apt/lists/* \
+    && npx -y playwright-core@1.63.0 install-deps chromium-headless-shell && rm -rf /var/lib/apt/lists/* /root/.npm \
+    && npm install -g --no-audit --no-fund hyperframes@${HYPERFRAMES_VER} openfilm@${OPENFILM_VER} && npm ls -g --depth=0
+
+RUN mkdir -p /run/sshd /root/.ssh && chmod 700 /root/.ssh \
+    && sed -i 's/^#\?PermitRootLogin.*/PermitRootLogin prohibit-password/; s/^#\?PasswordAuthentication.*/PasswordAuthentication no/' /etc/ssh/sshd_config \
+    && printf 'ClientAliveInterval 30\nClientAliveCountMax 6\nAcceptEnv *\n' >> /etc/ssh/sshd_config
+COPY start.sh smoke.sh fetch-payload.sh /usr/local/bin/
+RUN chmod +x /usr/local/bin/start.sh /usr/local/bin/smoke.sh /usr/local/bin/fetch-payload.sh \
+    && mkdir -p /root/longform/logs/queue /workspace && echo "lf-render-slim $(date -u +%F)" > /etc/lf-render-slim
+
+WORKDIR /root/longform
+CMD ["/usr/local/bin/start.sh"]

@@ -129,6 +129,7 @@ def main():
     a.add_argument("--max-mb", type=float, default=9.5)
     a.add_argument("--words", help="alignment words json of the chapter (preferred over the srt)")
     a.add_argument("--chapter-start", type=float, default=0.0)
+    a.add_argument("--stills", help="JSON list or file: [{at, dur, prompt}] Antigravity 9:16 stills shown full frame (captions stay on top)")
     a.add_argument("--fix", default="", help="misheard=Script,other=Fix")
     o = a.parse_args()
     dur = o.end - o.start
@@ -139,10 +140,22 @@ def main():
     inputs = ["-ss", f"{o.start:.3f}", "-t", f"{dur:.3f}", "-i", o.video, "-loop", "1", "-t", f"{dur:.3f}", "-i", str(tmp / "bg.png")]
     fl = [f"[0:v]scale={W}:608,setsar=1[film]", f"[1:v][film]overlay=0:{VID_Y}[b0]"]
     last = "b0"
+    st_in = []
+    if o.stills:
+        import json, sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+        from pipeline import shorts as manifest
+        raw = Path(o.stills).read_text() if Path(o.stills).exists() else o.stills
+        out_p = Path(o.out)
+        st = manifest.stills(out_p.parent.parent, out_p.stem, json.loads(raw), "mark2market")
+        st_in, st_f, last = manifest.still_filter(2, st, last, 30)
+        fl += st_f
+        inputs += st_in
+    n0 = 2 + len(st_in) // 2   # caption inputs follow the still inputs
     for i, (s, e, t) in enumerate(cues):
         caption_png(t, tmp / f"c{i}.png")
         inputs += ["-i", str(tmp / f"c{i}.png")]
-        fl.append(f"[{last}][{i + 2}:v]overlay=0:{CAP_Y}:enable='between(t,{s:.3f},{e:.3f})'[b{i + 1}]")
+        fl.append(f"[{last}][{n0 + i}:v]overlay=0:{CAP_Y}:enable='between(t,{s:.3f},{e:.3f})'[b{i + 1}]")
         last = f"b{i + 1}"
     fl.append(f"[0:a]afade=t=in:d=0.25,afade=t=out:st={max(dur - 0.8, 0):.3f}:d=0.8[a]")
     audio_k = 128

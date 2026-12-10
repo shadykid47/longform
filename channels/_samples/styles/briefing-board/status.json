@@ -1,6 +1,9 @@
 {
-  "state": "queued",
-  "job": "q-1210-030610-d631",
+  "state": "not queued",
+  "job": null,
   "queued": "2026-12-10 03:06:10",
-  "tries": 0
+  "tries": 0,
+  "started": "2026-12-10 08:02:11",
+  "ended": null,
+  "rc": null
 }

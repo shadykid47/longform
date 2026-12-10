@@ -12,6 +12,10 @@ defaults:                # applied to every task unless the task sets its own va
 network:
   digest:  {at: "08:30", cmd: "python tools/ops.py digest"}
   cleanup: {at: "11:00", days: [sun], cmd: "python tools/ops.py cleanup"}
-  archive: {at: "04:00", cmd: "python tools/archive.py auto"}   # videos on YouTube > 3 days -> Google Drive, local media deleted after rclone check
+  archive: {at: "04:00", cmd: "python tools/archive.py auto --days 1"}   # step A: final gate approved -> intermediates to Drive; step B: on YouTube > 1 day -> everything bulky; local copies deleted only after rclone check; low disk (<25 GB) archives now
+  archive-pm: {at: "16:00", cmd: "python tools/archive.py auto --days 1"}   # second daily run (same command)
+  gcp-clean: {at: "11:30", days: [sun], cmd: "python tools/renderq_remote.py clean --deep"}   # weekly deep clean of the GCP worker disk; skips while a job runs or the VM is stopped (docs/ops/gcp-burst-workers.md "Storage lifecycle")
   dashboard: {every: 15m, cmd: "python tools/dashboard/build.py"}
+  runpod-reaper: {every: 5m, cmd: "python tools/runpod_reaper.py tick"}   # deletes lost/idle/over-cap lf-rp-* pods (docs/ops/runpod-workers.md)
+  style-matrix-check: {every: 30m, prompt: docs/ops/style-matrix-check-prompt.md}   # Phase 6 style matrix watcher (11 Dec); disables itself when done
   filler: {every: 5m, cmd: "python tools/filler.py tick"}   # idle-time Shorts/Reels samples + style previews (docs/ops/README.md "Filler")   # https://dash.216-48-183-238.sslip.io (docs/server.md)

@@ -205,7 +205,7 @@ def render_chunks(d, vid, doc, draft):
         if f.exists() and kf.exists() and kf.read_text() == key:
             continue
         raw = cd / f"c{k:03d}_raw.mp4"
-        cmd = ["node", "core/render/video.mjs", str(STYLE), "--fps", "24", "--workers", "6",
+        cmd = ["node", "core/render/video.mjs", str(STYLE), "--fps", "24", "--workers", os.environ.get("WORKERS", "6"),
                "--q", f"f={vid}&t0={t0}&t1={t1}" + ("&draft=1" if draft else ""), "--out", str(raw)]
         print("+", " ".join(cmd)[:200])
         if rc := renderq.watch(cmd, d, cwd=LIB):   # frame counter -> dashboard progress inside the chunk
@@ -301,6 +301,8 @@ def main():
         print("cues past the end:", len(bad), "| plates missing:", missing or "none")
         return
     pic = d / "picture.mp4"
+    sys.path.insert(0, str(ROOT / "tools")); import archive   # pruned to Drive after the final gate: bring chunks/ back before a re-render (no-op otherwise)
+    archive.ensure_local("fallen-crowns", vid, ["chunks"])
     if render_chunks(d, vid, out, o.draft) or not pic.exists():
         join_chunks(d, pic)
 
@@ -334,7 +336,7 @@ def main():
     from pipeline import renderq
     renderq.progress(d, "sound mix + mux")
     run(["ffmpeg", "-v", "error", "-y", "-i", str(pic), *inputs, "-filter_complex", ";".join(fl), "-map", "0:v", "-map", "[a]",
-         "-c:v", os.environ.get("VENC", "h264_videotoolbox"), "-b:v", "12M", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", str(final)])
+         "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", str(final)])   # picture.mp4 is already the encoded chunks: no second encode
     if not gates.is_test(vid):
         gates.mark_render("fc", vid, "draft" if o.draft else "full")  # the bot opens the draft or final gate from this
     renderq.progress(d, "ready")

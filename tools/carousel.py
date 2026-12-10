@@ -83,6 +83,9 @@ def main():
     a = ap.parse_args()
     vdir = Path(a.video_dir).resolve()
     from pipeline.core import finished_cut
+    sys.path.insert(0, str(ROOT / "tools"))
+    import archive
+    archive.ensure_final(vdir.parent.parent.name, vdir.name)   # no-op unless archived to Drive
     video = finished_cut(vdir) or vdir / "final.mp4"
     pk = json.loads((vdir / "package.json").read_text()) if (vdir / "package.json").exists() else {}
     title = a.title or pk.get("title") or vdir.name

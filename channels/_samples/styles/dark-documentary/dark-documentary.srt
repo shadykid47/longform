@@ -4,12 +4,12 @@
 For three days, the dish at Parkes had tracked Apollo 11 to the Moon, under clear skies.
 
 2
-00:00:09,050 --> 00:00:13,286
+00:00:09,050 --> 00:00:13,277
 可到了月面行走那天，一场风暴压了过来。
 Then, on the day of the moonwalk, a storm came in.
 
 3
-00:00:13,350 --> 00:00:18,427
+00:00:13,350 --> 00:00:18,429
 天线放倒到极限，等着月亮升起。
 The dish lay tipped to its limit, waiting for the Moon to rise.
 

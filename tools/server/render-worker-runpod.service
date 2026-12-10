@@ -1,0 +1,15 @@
+[Unit]
+Description=RunPod GPU render worker (tools/renderq_runpod.py): narration, WebGL, Blender; pods on demand
+After=network-online.target render-worker.service
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/root/longform
+ExecStart=/root/longform/.venv/bin/python -u tools/renderq_runpod.py
+Restart=always
+RestartSec=30
+StandardOutput=append:/root/longform/logs/queue/worker-runpod.log
+StandardError=append:/root/longform/logs/queue/worker-runpod.log
+
+[Install]
+WantedBy=multi-user.target

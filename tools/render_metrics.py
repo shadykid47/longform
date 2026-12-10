@@ -43,6 +43,12 @@ def output_of(j: dict) -> Path | None:
     if not v or not ch:
         return None
     d = ROOT / "channels" / ch / "videos" / v
+    try:   # archived video: bring the cut back from Drive (no-op otherwise)
+        sys.path.insert(0, str(ROOT / "tools"))
+        import archive
+        archive.ensure_final(ch, v)
+    except Exception:
+        pass
     for name in ("final_iso.mp4", "final.mp4"):
         if (d / name).exists():
             return d / name
@@ -69,7 +75,16 @@ def record(j: dict) -> dict:
          "status": j.get("status"), "rc": j.get("rc"), "queued_at": j.get("queued_at"), "started": j.get("started"),
          "ended": j.get("ended"), "wait_s": _secs(j.get("waiting_since") or j.get("queued_at"), j.get("started")),
          "run_s": run_s, "sync_up_s": j.get("sync_up_s"), "sync_down_s": j.get("sync_down_s"),
-         "workers": (j.get("env") or {}).get("WORKERS")}
+         "workers": (j.get("env") or {}).get("WORKERS"), "machine_label": j.get("machine"),
+         "machine_ready_s": j.get("machine_ready_s"), "check": (j.get("check") or {}).get("ok")}
+    # cost: RunPod pods are billed per second at the pod's rate (machine start + sync included); GCP is on trial credit
+    if str(m["machine"]).startswith("runpod") and run_s:
+        try:
+            sys.path.insert(0, str(ROOT / "tools"))
+            import runpod_api
+            m["cost_usd"] = round(run_s / 3600 * float(runpod_api.state().get("rate") or 0.22), 4)
+        except Exception:
+            pass
     out = output_of(j) if j.get("status") == "ok" else None
     if out and out.exists():
         st = out.stat()
@@ -106,7 +121,7 @@ def summary(days: float = 7, kind: str = "") -> str:
     for m in rows:
         groups.setdefault((m["machine"], m["kind"]), []).append(m)
     lines = [f"{'machine':12} {'kind':22} {'jobs':>4} {'ok':>3} {'fail':>4} {'avg run':>8} {'avg wait':>8} "
-             f"{'avg sync':>8} {'fps':>5} {'busy h':>6} {'cancel':>6}"]
+             f"{'avg sync':>8} {'fps':>5} {'busy h':>6} {'cancel':>6} {'cost $':>7}"]
     for (mach, kind_), ms in sorted(groups.items()):
         ok = [m for m in ms if m["status"] == "ok"]
         bad = [m for m in ms if m["status"] in ("failed", "ended", "expired")]
@@ -117,7 +132,8 @@ def summary(days: float = 7, kind: str = "") -> str:
         fps = [m["fps_render"] for m in ok if m.get("fps_render")]
         avg = lambda xs: sum(xs) / len(xs) if xs else 0  # noqa: E731
         lines.append(f"{mach:12} {kind_[:22]:22} {len(ms):4} {len(ok):3} {len(bad):4} {avg(run) / 60:7.1f}m "
-                     f"{avg(wait) / 60:7.1f}m {avg(sync) / 60:7.1f}m {avg(fps):5.1f} {sum(run) / 3600:6.1f} {len(cx):6}")
+                     f"{avg(wait) / 60:7.1f}m {avg(sync) / 60:7.1f}m {avg(fps):5.1f} {sum(run) / 3600:6.1f} {len(cx):6} "
+                     f"{sum(m.get('cost_usd') or 0 for m in ms):7.2f}")
     span = f"last {days:g} day(s)" + (f", kind {kind}*" if kind else "")
     busy = {}
     for m in rows:

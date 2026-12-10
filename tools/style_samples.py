@@ -165,11 +165,14 @@ def catalog() -> list[dict]:
     return rows
 
 
-def workers() -> str:
+HEAVY_WORKERS = {"map-explainer": 2}   # 3D terrain on SwiftShader: more than 2 browser workers time out page.screenshot
+
+
+def workers(slug: str = "") -> str:
     """Browser workers for a demo render: the job's WORKERS, capped at half this machine's cores (software WebGL:
     6 workers on the 4-core server timed out page.screenshot, 10 Dec 2026). Server 2, GCP VM 6."""
     want = int(os.environ.get("WORKERS", "6"))
-    return str(max(1, min(want, (os.cpu_count() or 2) // 2)))
+    return str(max(1, min(want, HEAVY_WORKERS.get(slug, want), (os.cpu_count() or 2) // 2)))
 
 
 def build(slug: str) -> int:
@@ -183,9 +186,13 @@ def build(slug: str) -> int:
     set_status(slug, state="rendering", started=now(), ended=None, rc=None)
     # build in place: demo scripts reach the library by relative paths (../../../core, .venv/bin/python from the
     # repo root), so a copy outside LIB breaks them. Then copy the outputs to OUT/<slug>.
-    env = os.environ | {"LIB": str(LIB), "WORKERS": workers()}
+    env = os.environ | {"LIB": str(LIB), "WORKERS": workers(slug)}
     env.pop("OUT", None)
-    rc = subprocess.call(["sh", str(src / "demo" / "build.sh")], env=env, cwd=LIB)
+    cmd = ["sh", str(src / "demo" / "build.sh")]
+    if env.get("STYLE_TRACE"):   # tools/style_matrix.py: every build command with its start time, for per-stage timings
+        cmd = ["bash", "-x", str(src / "demo" / "build.sh")]   # bash: PS4 runs $(date)
+        env["PS4"] = "+[$(date +%s)] "
+    rc = subprocess.call(cmd, env=env, cwd=LIB)
     dst.mkdir(parents=True, exist_ok=True)
     for name in (f"{slug}.mp4", "poster.jpg", f"{slug}.srt"):
         if (src / name).exists():
@@ -208,7 +215,8 @@ def queue() -> None:
         # WORKERS=6: the demos are WebGL on SwiftShader (no GPU on the server or the GCP VM); 12 browser workers on
         # 16 vCPU starve each other until page.screenshot times out (dark-documentary, 10 Dec 2026)
         jid = renderq.submit(channel="_network", kind="style-sample", video=f"style-{slug}", level=4, env={"WORKERS": "6", "ASR_WARN_ONLY": "1", "LEMO_ANGLE": "swiftshader", "PATH": FF7_PATH},
-                             title=f"Style sample: {name}", argv=[sys.executable, str(Path(__file__).resolve()), "build", slug])
+                             title=f"Style sample: {name}", argv=[sys.executable, str(Path(__file__).resolve()), "build", slug],
+                             meta=route_meta(slug))
         set_status(slug, state="queued", job=jid, queued=now())
         print(f"{slug}: queued {jid}")
 
@@ -244,6 +252,16 @@ def build_custom(slug: str) -> int:
     return 0 if ok else 1
 
 
+def route_meta(slug: str) -> dict:
+    """Routing for a style's render (tools/style_routes.py -> logs/queue/style-routes.json): WebGL-heavy styles prefer
+    a RunPod GPU pod (Vulkan); the rest run on the CPU VM."""
+    try:
+        r = json.loads((ROOT / "logs/queue/style-routes.json").read_text()).get(slug) or {}
+    except (OSError, ValueError):
+        r = {}
+    return {"prefer": ["gpu"]} if r.get("route") == "gpu" else {}
+
+
 def queue_next(level: int = 4) -> str | None:
     """Queue the next style that has no sample yet and no active job (curated list first, then the library), one at a
     time: tools/filler.py calls this when the render workers would otherwise sit idle."""
@@ -259,7 +277,7 @@ def queue_next(level: int = 4) -> str | None:
         jid = renderq.submit(channel="_network", kind="style-sample", video=f"style-{slug}", level=level,
                              env={"WORKERS": "6", "ASR_WARN_ONLY": "1", "LEMO_ANGLE": "swiftshader", "PATH": FF7_PATH},
                              title=f"Style sample: {name}", argv=[sys.executable, str(Path(__file__).resolve()), "build", slug],
-                             meta={"via": "filler"})
+                             meta={"via": "filler", **route_meta(slug)})
         set_status(slug, state="queued", job=jid, queued=now(), tries=(st.get("tries") or 0) + (st.get("state") == "failed"))
         return jid
     return None

@@ -1,5 +1,10 @@
 {
-  "state": "queued",
+  "state": "blocked",
   "job": "q-1210-015211-09b9",
-  "queued": "2026-12-10 03:06:03"
+  "queued": "2026-12-10 03:06:03",
+  "started": "2026-12-10 04:09:14",
+  "ended": "2026-12-10 04:09:15",
+  "rc": 1,
+  "blocked": true,
+  "note": "needs 11 anime character/scene images from an image generator (demo/tools/gen_all.sh; core/image/gen_image.py needs the Codex CLI signed in to an image-capable account). Codex CLI not installed and no image API key in .env; no free local image model on this server."
 }

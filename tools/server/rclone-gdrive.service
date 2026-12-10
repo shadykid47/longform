@@ -1,0 +1,15 @@
+[Unit]
+Description=Read-only rclone mount of gdrive:longform at /mnt/gdrive (dashboard plays archived media from it via Caddy /archive/*)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+ExecStartPre=/bin/mkdir -p /mnt/gdrive
+ExecStart=/usr/bin/rclone mount gdrive:longform /mnt/gdrive --read-only --vfs-cache-mode full --vfs-cache-max-size 10G --vfs-cache-max-age 24h --dir-cache-time 5m --allow-other --cache-dir /var/cache/rclone-gdrive
+ExecStop=/bin/fusermount -uz /mnt/gdrive
+Restart=on-failure
+RestartSec=15
+
+[Install]
+WantedBy=multi-user.target
