@@ -9,6 +9,7 @@ Only the `ops:` block is read here:
     emoji: "🎬"
     status: live           # live | gated | upcoming | paused
     video_marker: state.json
+    youtube_token: token-<slug>.json   # OAuth token file at the repo root (this is the default)
     social: {ig, page | ig_env, page_env, token_env, tag}
     tasks: {<name>: {at: "HH:MM" | every: 15m, days: [mon..], prompt: <md> | cmd: "<shell>", heavy, lock_wait_h,
                      max_late_h, requires: published, enabled}}
@@ -41,6 +42,8 @@ class Channel:
     video_marker: str = "state.json"
     tasks: dict = field(default_factory=dict)
     social: dict = field(default_factory=dict)
+    youtube_channel_id: str = ""    # channel.youtube_channel_id: the only channel this channel's token may upload to
+    youtube_token: str = ""         # ops.youtube_token: OAuth token file at the repo root (default token-<slug>.json)
 
     @property
     def videos_dir(self) -> Path:
@@ -84,7 +87,9 @@ def _read(p: Path) -> Channel | None:
     return Channel(slug=p.parent.name, code=str(ops["code"]), cb=str(ops.get("cb") or ops["code"]),
                    name=(d.get("channel") or {}).get("name", p.parent.name), status=status, dir=p.parent,
                    emoji=ops.get("emoji", "📺"), video_marker=ops.get("video_marker", "state.json"),
-                   tasks=ops.get("tasks") or {}, social=ops.get("social") or {})
+                   tasks=ops.get("tasks") or {}, social=ops.get("social") or {},
+                   youtube_channel_id=str((d.get("channel") or {}).get("youtube_channel_id") or ""),
+                   youtube_token=str(ops.get("youtube_token") or f"token-{p.parent.name}.json"))
 
 
 def load_all() -> list[Channel]:

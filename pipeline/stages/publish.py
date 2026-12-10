@@ -1,5 +1,5 @@
 """Stages: package (title/description/chapters/thumbnail) and upload (YouTube Data API)."""
-import json, os
+import json, os, sys
 import requests
 from pipeline.core import CHANNEL_DIR, CONFIG, ROOT, Video, llm, extract_json, prompt_file
 from pipeline.stages.visuals import make_image, text_card
@@ -45,7 +45,11 @@ def notify(msg: str):
     if tok and chat:
         base = os.environ.get("TELEGRAM_API_BASE", "").rstrip("/") or "https://api.telegram.org"  # local Bot API server once the review bot uses it
         requests.post(f"{base}/bot{tok}/sendMessage", json={"chat_id": chat, "text": msg}, timeout=30)
-    os.system(f"osascript -e 'display notification \"{msg[:180]}\" with title \"YT pipeline\"' 2>/dev/null")
+    if sys.platform == "darwin":     # argv, not a shell string: titles and error text contain quotes
+        import subprocess
+        txt = msg[:180].replace("\\", " ").replace('"', "'")
+        subprocess.run(["osascript", "-e", f'display notification "{txt}" with title "YT pipeline"'],
+                       stderr=subprocess.DEVNULL, check=False)
 
 
 def package(v: Video):
@@ -85,18 +89,21 @@ def package(v: Video):
     notify(f"Ready for review: {pk['title']} ({v.id}). Approve with: python run.py approve {v.id}")
 
 
-YT_CHANNEL_IDS = {"mark2market": "UCcdaPxu9lfFrutzI-yJW7eg", "fallen-crowns": "UCIzVSu6xupXTanDQgyT9AFw"}
-
-
 def _youtube(channel="mark2market"):
-    """YouTube client for one channel. Each channel has its own OAuth token: token.json (Mark2Market),
-    token-<slug>.json for the others. At sign-in, pick that channel in Google's channel chooser."""
+    """YouTube client for one channel. Each channel has its own OAuth token file and YouTube channel id, both from its
+    channel.yaml (ops.youtube_token, default token-<slug>.json; channel.youtube_channel_id). At sign-in, pick that
+    channel in Google's channel chooser."""
+    from pipeline import channels as _registry
+    reg = _registry.get(channel)
+    if not reg.youtube_channel_id:
+        # without the id the wrong-channel check below cannot run, and a token would upload wherever it is signed in
+        raise SystemExit(f"{channel}: set channel.youtube_channel_id in {reg.dir.relative_to(ROOT)}/channel.yaml before any upload")
     from google.oauth2.credentials import Credentials
     from google_auth_oauthlib.flow import InstalledAppFlow
     from google.auth.transport.requests import Request
     from googleapiclient.discovery import build
     scopes = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.force-ssl"]
-    tok = ROOT / ("token.json" if channel == "mark2market" else f"token-{channel}.json")
+    tok = ROOT / reg.youtube_token
     creds = Credentials.from_authorized_user_file(tok, scopes) if tok.exists() else None
     if not creds or not creds.valid:
         if creds and creds.expired and creds.refresh_token:
@@ -109,7 +116,7 @@ def _youtube(channel="mark2market"):
         tok.write_text(creds.to_json())
     yt = build("youtube", "v3", credentials=creds)
     # A token signed in to the wrong channel would upload there silently (a Fallen Crowns sign-in once picked Mark2Market).
-    want = YT_CHANNEL_IDS.get(channel)
+    want = reg.youtube_channel_id
     got = [c["id"] for c in yt.channels().list(part="id", mine=True).execute().get("items", [])]
     if want and want not in got:
         tok.unlink()  # useless and dangerous: never leave a wrong-channel token on disk
@@ -121,6 +128,10 @@ def _youtube(channel="mark2market"):
 def _video_file(v: Video):
     """The full render (final_iso.mp4, else final_dossier.mp4) replaces the legacy final.mp4 when it exists."""
     from pipeline.core import finished_cut
+    import sys
+    sys.path.insert(0, str(ROOT / "tools"))
+    import archive
+    archive.ensure_final(CHANNEL_DIR.name, v.id)   # no-op unless the video was archived to Drive
     return finished_cut(v.dir) or v.path("final.mp4")
 
 
@@ -129,7 +140,14 @@ def upload(v: Video):
         v.log(f"upload skipped: already on YouTube as https://youtu.be/{v.state['youtube_id']}")
         return
     if not v.state.get("approved"):
-        raise SystemExit(f"{v.id} not approved yet - review {_video_file(v).name} then: python run.py approve {v.id}")
+        raise SystemExit(f"{v.id} not approved yet - review {_video_file(v).name}, then approve the final gate on the dashboard")
+    from pipeline import gates
+    ch = next((code for code, d in gates.CHANNELS.items() if d == v.dir.parent), None)
+    if ch and not gates.is_test(v.id):       # state.approved alone is not enough: the final gate decides, pause blocks
+        if gates.status(ch, v.id, "final") != "approved":
+            raise SystemExit(f"{v.id}: the final gate is not approved (now: {gates.status(ch, v.id, 'final')}); approve it on the dashboard")
+        if gates.paused(ch, v.id):
+            raise SystemExit(f"{v.id} is paused; resume it on the dashboard before uploading")
     from googleapiclient.http import MediaFileUpload
     slug = v.dir.parent.parent.name  # channels/<slug>/videos/<id>
     pk, yc, yt = v.read_json("package.json"), CONFIG["youtube"], _youtube(slug)
@@ -150,11 +168,18 @@ def upload(v: Video):
                              media_body=MediaFileUpload(str(_video_file(v)), chunksize=64 * 1024 * 1024, resumable=True))
     resp = None
     while resp is None:
-        status, resp = req.next_chunk()
-        if status:
-            print(f"upload {status.progress()*100:.0f}%")
+        prog, resp = req.next_chunk()      # not `status`: that is the privacy dict logged below
+        if prog:
+            print(f"upload {prog.progress()*100:.0f}%")
     vid = resp["id"]
     v.state["youtube_id"] = vid
+    v.save()      # before thumbnail/captions: a crash there must not lose the id and upload a second copy on retry
+    try:
+        from pipeline import events
+        events.emit("system", "uploaded", channel=slug, video=v.id, title=f"uploaded to YouTube: {pk['title'][:80]}",
+                    why=f"https://youtu.be/{vid}")
+    except Exception:
+        pass
     yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(v.path("thumbnail.jpg")))).execute()
     yt.captions().insert(part="snippet", body={"snippet": {"videoId": vid, "language": CONFIG["channel"]["language"], "name": "English"}},
                          media_body=MediaFileUpload(str(v.path("captions.srt")))).execute()

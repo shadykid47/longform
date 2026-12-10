@@ -46,6 +46,7 @@ ops:
   emoji: "🎬"
   status: live                  # live | gated | upcoming | paused
   video_marker: state.json      # file that marks a video folder (run.py pipeline)
+  youtube_token: token.json     # OAuth token file at the repo root (other channels: token-<slug>.json)
   social:                       # Instagram + Facebook Page, used by tools/social/publish.py
     ig: "17841480337401136"
     page: "1426808203856624"

@@ -59,7 +59,7 @@ a { color: var(--link); text-decoration: none; }
 a:hover, a:focus-visible { text-decoration: underline; }
 :focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
 .wrap { max-width: 1440px; margin: 0 auto; padding: 24px 24px 48px; }
-@media (max-width: 640px) { .wrap { padding: 16px 12px 40px; } }
+@media (max-width: 640px) { .wrap { padding: 16px 12px 40px; } .ev { grid-template-columns: minmax(0, 1fr); gap: 0; } }
 header.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0 4px 16px; }
 header.top h1 { font-size: 24px; line-height: 32px; margin: 0; font-weight: 500; }
 .secondary { color: var(--text-secondary); }
@@ -586,6 +586,33 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
 @media (forced-colors: active) {
   .chip > i, .track > span, .onair { forced-color-adjust: none; }
 }
+/* status strip + history feed (render zone) */
+.sstrip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 900px) { .sstrip { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.stile { display: block; width: 100%; text-align: left; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.stile:hover { background: var(--page); text-decoration: none; }
+.stile .n { display: block; font-size: 24px; line-height: 28px; font-weight: 600; }
+.stile .l { display: block; font-size: 12px; line-height: 16px; color: var(--text-secondary); }
+.stile.warn { box-shadow: inset 3px 0 0 var(--warning); }
+.stile.bad { box-shadow: inset 3px 0 0 var(--critical); }
+.mach { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 12px 0 0; }
+@media (min-width: 640px) { .mach { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .mach { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.mach > div { padding: 8px 12px; border-radius: 8px; background: var(--page); font-size: 12px; line-height: 16px; min-width: 0; word-break: break-word; }
+.mach .nm { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 20px; font-weight: 600; }
+.mach .nm .st { font-weight: 400; color: var(--text-secondary); }
+.sdot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
+.mach .busy .sdot { background: var(--series-1); }
+.mach .idle .sdot { background: var(--good); }
+.mach .down .sdot { background: var(--critical); }
+.sfail { margin-top: 12px; }
+.sfail .alert-line { margin-bottom: 8px; }
+.ev { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-top: 1px solid var(--grid); }
+.ev .t { font: 400 12px/20px var(--mono); color: var(--text-secondary); }
+.ev .line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; word-break: break-word; }
+.ev .why { font-size: 12px; line-height: 16px; color: var(--text-secondary); word-break: break-word; margin-top: 2px; }
+.qrow .why { font-size: 12px; line-height: 16px; color: var(--text-secondary); word-break: break-word; margin-top: 4px; }
+.stale { color: var(--serious); }
 </style>
 </head>
 <body>
@@ -953,6 +980,13 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
 
   /* ---------- whole-page render (re-run after an action with fresh /api/data) ---------- */
   var D = null;
+  function safeCard(fn) {   // one card that throws must not blank every card after it
+    try { fn(); } catch (e) {
+      if (window.console) console.error(e);
+      var g = app.querySelector(".grid:not(.rz)") || app;
+      g.appendChild(h("section", { class: "card" }, alertLine("warning", "alert", "card failed", "A card could not be drawn (" + str(e && e.message) + "). The rest of the page is unaffected.")));
+    }
+  }
   function renderAll(data) {
   charts = [];
   app.textContent = "";
@@ -987,7 +1021,7 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
   var targets = obj(D.targets);
 
   /* 2. sprint */
-  (function () {
+  safeCard(function () {
     var sc = channels.filter(function (c) { return c.sprint && typeof c.sprint === "object"; });
     var sec = card("Sprint to YouTube Partner Program");
     var hero = h("div", { class: "hero" },
@@ -1033,10 +1067,10 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     });
     add(sec, source("metrics"));
     grid.appendChild(sec);
-  })();
+  });
 
   /* 3. waiting on you */
-  (function () {
+  safeCard(function () {
     var w = arr(D.waiting).map(obj);
     document.title = (w.length ? "(" + w.length + ") " : "") + "Channel ops";
     var sec = card("Waiting on you", { id: "waiting", extra: h("span", { class: "count", text: String(w.length), "aria-label": w.length + " items" }) });
@@ -1063,11 +1097,13 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
       });
     });
     add(sec, source("gates"));
-    grid.appendChild(sec);
-  })();
+    // what needs you comes first: right under the status strip (in the page grid when there is no queue data)
+    if (RZ && D.render) { sec.classList.add("wide"); RZ.zone.insertBefore(sec, RZ.zone.children[1] || null); }
+    else grid.appendChild(sec);
+  });
 
   /* 3b. upload timeline: when and where each upload goes out */
-  (function () {
+  safeCard(function () {
     var rp = obj(D.release_plan);
     var lanes = arr(rp.lanes).map(obj), items = arr(rp.items).map(obj);
     if (!lanes.length) return;
@@ -1217,7 +1253,7 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
       })));
     add(sec, source("release_plan"));
     grid.appendChild(sec);
-  })();
+  });
 
   /* 4. channels */
   /* "fallen-crowns/shorts-batch" -> [FC] Shorts batch; other task names stay as they are */
@@ -1233,7 +1269,7 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     if (st === "upcoming") return qs("", "circle", "upcoming");
     return qs("", "minus", st ? str(st) : "unknown");
   }
-  (function () {
+  safeCard(function () {
     var sec = card("Channels", { wide: true });
     var main = channels.filter(function (c) { return c.status === "live" || c.status === "gated"; });
     var rest = channels.filter(function (c) { return main.indexOf(c) < 0; });
@@ -1274,10 +1310,10 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     }
     add(sec, source("metrics"));
     grid.appendChild(sec);
-  })();
+  });
 
   /* 5. output */
-  (function () {
+  safeCard(function () {
     var o = obj(D.output), days = arr(o.days).map(obj);
     var tgt = isNum(o.target_per_day) ? o.target_per_day : null;
     var sec = card("Output");
@@ -1294,10 +1330,10 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
       tile("Long videos, last 7 days", fmtInt(o.long_last7), isNum(o.long_last7) ? null : "no data")));
     add(sec, source("shorts"));
     grid.appendChild(sec);
-  })();
+  });
 
   /* 6. next 7 days: running order by day; the first 3 days open, the rest behind one disclosure */
-  (function () {
+  safeCard(function () {
     var items = arr(D.upcoming).map(obj).slice().sort(function (a, b) { return str(a.at) < str(b.at) ? -1 : str(a.at) > str(b.at) ? 1 : 0; });
     var sec = card("Next 7 days", { extra: items.length ? h("span", { class: "count", text: String(items.length), "aria-label": items.length + " items" }) : null });
     if (!items.length) sec.appendChild(empty("Nothing scheduled for the next 7 days"));
@@ -1330,10 +1366,10 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     });
     add(sec, source("queue"));
     grid.appendChild(sec);
-  })();
+  });
 
   /* 7. pipeline */
-  (function () {
+  safeCard(function () {
     var rows = arr(D.pipeline).map(obj);
     var sec = card("Pipeline", { id: "pipeline-gates" });
     if (!rows.length) sec.appendChild(empty("No long videos in production"));
@@ -1350,10 +1386,10 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     });
     add(sec, source("gates"));
     grid.appendChild(sec);
-  })();
+  });
 
   /* 8. scheduler health */
-  (function () {
+  safeCard(function () {
     var tasks = arr(D.tasks).map(obj);
     var failed = tasks.filter(function (t) { return t.failed_24h; }).length;
     var sec = card("Scheduler health", { extra: failed ? chip("critical", "x", failed + " failed in 24 h") : (tasks.length ? qs("good", "check", "all ok") : null) });
@@ -1380,10 +1416,10 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     }
     add(sec, source("tasks"));
     grid.appendChild(sec);
-  })();
+  });
 
   /* 9. trend radar */
-  (function () {
+  safeCard(function () {
     var rad = arr(D.radar).map(obj);
     var sec = card("Trend radar", { wide: true });
     if (!rad.length) sec.appendChild(empty("No radar results yet"));
@@ -1408,10 +1444,10 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     if (rad.length) sec.appendChild(wrap);
     add(sec, source("radar"));
     grid.appendChild(sec);
-  })();
+  });
 
   /* 10. top videos */
-  (function () {
+  safeCard(function () {
     var tv = arr(D.top_videos).map(obj);
     if (!tv.length) return;
     var sec = card("Top videos", { wide: true });
@@ -1426,7 +1462,7 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     sec.appendChild(h("div", { class: "tbl-wrap" }, tbl));
     add(sec, source("metrics"));
     grid.appendChild(sec);
-  })();
+  });
 
   /* footer */
   var src = obj(D.sources), keys = Object.keys(src).filter(function (k) { return src[k]; });
@@ -1664,7 +1700,7 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
       note: ["Note for " + v.video, "Saved to review-notes.md; the next run acts on it. It does not change any gate.", "Save note", "Saving…"],
       fix: ["Fix " + v.video + " now?", "A Claude job acts on the newest review-notes.md entries and re-renders only what changed, within approved gates.", "Queue it", "Queuing…"],
       final: ["Start the full render of " + v.video + "?", "Runs on the GCP render worker when it is up (else this server). The final gate opens when it is done.", "Render", "Queuing…"],
-      rerender: ["Re-render " + v.video + "?", c.code === "m2m" ? "Name the chapters to re-render, e.g. ch05 ch07. Their current renders are deleted first." : "Re-renders the chunks that changed since the last render.", "Re-render", "Queuing…"] }[action];
+      rerender: ["Re-render " + v.video + "?", str(obj(c.recipe).rerender_help) || "Re-renders what changed since the last render.", "Re-render", "Queuing…"] }[action];
     openSheet(action === "note" ? "Add note" : cap({ go: "move forward", final: "full render", rerender: "re-render", fix: "fix now" }[action] || action), opener, true);
     sheetBody.appendChild(h("p", { class: "lead", text: T[0] }));
     sheetBody.appendChild(h("p", { class: "sub", text: T[1] }));
@@ -1674,7 +1710,7 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
       sheetBody.appendChild(h("label", { class: "fl", for: "vnote", text: action === "go" ? "Note (optional)" : "Note" }));
       sheetBody.appendChild(ta);
     }
-    if (action === "rerender" && c.code === "m2m") {
+    if (action === "rerender" && obj(c.recipe).rerender_chapters) {
       ta = h("input", { id: "vnote", type: "text", maxlength: "200", placeholder: "ch05 ch07" });
       sheetBody.appendChild(h("label", { class: "fl", for: "vnote", text: "Chapters" }));
       sheetBody.appendChild(ta);
@@ -1683,7 +1719,7 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     var ok = btn(T[2], action === "pause" ? "pause" : action === "note" ? "send" : "play", "primary", function (b) {
       var note = ta ? ta.value.trim() : "";
       if (action === "note" && note.length < 3) { toast("critical", "Write at least 3 characters"); ta.focus(); return; }
-      if (action === "rerender" && c.code === "m2m" && !/ch\d+/i.test(note)) { toast("critical", "Name at least one chapter, e.g. ch05"); ta.focus(); return; }
+      if (action === "rerender" && obj(c.recipe).rerender_chapters && !/ch\d+/i.test(note)) { toast("critical", "Name at least one chapter, e.g. ch05"); ta.focus(); return; }
       send({ act: a, action: action, note: note }, b, T[3]);
     });
     sheetFoot.appendChild(ok);
@@ -2449,17 +2485,25 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
   function buildRenderZone(full) {
     var note = h("span", { class: "live-note", "aria-live": "polite" });
     var qCount = h("span", { class: "count", text: "0" }), hCount = h("span", { class: "count", text: "0" });
+    var secS = card("Right now", { wide: true, id: "status" });
+    var secE = card("What happened", { wide: true, id: "events" });
     var secNow = card("Rendering now", { wide: true, id: "render-now", extra: note });
     var secQ = card(full ? "Up next" : "Queue", { id: "render-queue", wide: !!full, extra: qCount });
     var secH = card("Held", { id: "render-held", wide: !!full, extra: hCount });
     var secR = card("Recent jobs", { id: "render-recent", wide: !!full });
     var secB = card("Pipeline", { wide: true, id: "render-board" });
     var secM = card("Mac narration", { id: "mac-narration", wide: !!full });
-    var secs = full ? [secNow, secQ, secH, secM, secR] : [secNow, secQ, secR, secB];
+    var secC = card("Compute", { id: "compute", wide: !!full });
+    var secs = full ? [secS, secNow, secQ, secH, secC, secM, secR, secE] : [secS, secNow, secQ, secR, secB, secE];
     secs.forEach(function (s0) { s0.querySelector("h2").setAttribute("tabindex", "-1"); });
     RZ = { full: !!full, zone: h("div", { class: "grid rz" + (full ? " full" : ""), hidden: "" }, secs), note: note, qCount: qCount, hCount: hCount,
       secB: secB, secH: secH, now: h("div"), queue: h("div"), held: h("div"), recent: h("div"), board: h("div"), keys: {},
-      macStatus: h("div"), macForm: h("div"), macBuilt: false, macSum: h("span", { text: "Mac narration settings" }) };
+      macStatus: h("div"), macForm: h("div"), macBuilt: false, macSum: h("span", { text: "Mac narration settings" }),
+      cpStatus: h("div"), cpForm: h("div"), cpBuilt: false, status: h("div"), events: h("div") };
+    secS.appendChild(RZ.status); secE.appendChild(RZ.events);
+    secE.appendChild(h("div", { class: "hint", style: "margin-top:8px", text: "Every job, scheduled task, gate and dashboard action of every channel, newest first (logs/events.jsonl)" }));
+    var cpDet = h("details", { class: "macnarr" }, h("summary", { text: "RunPod settings" }), RZ.cpForm);
+    secC.appendChild(RZ.cpStatus); secC.appendChild(cpDet);
     // collapsed by default; the summary line shows the Mac's state and the setting, open/closed is remembered
     var macDet = h("details", { class: "macnarr" }, h("summary", { "data-key": "mac-sum" }, RZ.macSum), RZ.macStatus, RZ.macForm);
     try { macDet.open = localStorage.getItem("macnarr-open") === "1"; } catch (e) { /* private mode */ }
@@ -2534,6 +2578,9 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     if (oldPipe) oldPipe.hidden = hasBoard;
     RZ.qCount.textContent = String(q.length);
     RZ.qCount.setAttribute("aria-label", q.length + (q.length === 1 ? " job queued" : " jobs queued"));
+    repaint("status", JSON.stringify([R.status || null, arr(D && D.waiting).length]), function () { return statusBody(obj(R.status || obj(D && D.render).status)); }, force);
+    repaint("events", JSON.stringify([R.events, evFilter, evAll]), function () { return eventsBody(arr(R.events || obj(D && D.render).events).map(obj)); }, force);
+    autoRefresh(obj(R.status).stamp);
     repaint("now", JSON.stringify([R.now, R.worker, R.blocked_by, q[0] || null]), function () { return nowBody(R, q); }, force);
     var hl = arr(R.held).map(obj);
     RZ.hCount.textContent = String(hl.length);
@@ -2545,6 +2592,10 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     repaint("held", JSON.stringify(hl), function () { return heldBody(hl); }, force);
     repaint("recent", JSON.stringify([R.recent, recentFilter, recentAll]), function () { return recentBody(arr(R.recent).map(obj)); }, force);
     if (hasBoard) repaint("board", JSON.stringify(board), function () { return boardBody(board); }, force);
+    if (RZ.full && R.compute) {
+      repaint("cpStatus", JSON.stringify(R.compute), function () { return computeBody(obj(R.compute)); }, force);
+      if (!RZ.cpBuilt && obj(R.compute).runpod) { RZ.cpBuilt = true; add(RZ.cpForm, runpodFormBody(obj(obj(R.compute).runpod))); }
+    }
     if (RZ.full && R.mac) {
       repaint("macStatus", JSON.stringify(R.mac), function () { return macStatusBody(obj(R.mac)); }, force);
       if (!RZ.macBuilt) { RZ.macBuilt = true; add(RZ.macForm, macFormBody(obj(R.mac))); }
@@ -2552,6 +2603,126 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
       RZ.macSum.textContent = (mm.alive ? (mm.state === "narrating" ? "Mac narrating" : "Mac online") : "Mac offline") + " · " + str(mm.describe) +
         (mm.waiting ? " · " + mm.waiting + " waiting" : "");
     }
+  }
+
+  /* "Right now": what waits on the owner, what failed in 24 h, what runs on which machine. Data: render.status
+     (tools/dashboard/render_data.py status()), repainted on every poll. */
+  function jump(id, hash) {
+    return function () {
+      if (hash !== undefined && route().page !== (hash === "#queue" ? "queue" : "overview")) location.hash = hash;
+      setTimeout(function () { var el = document.getElementById(id); if (el) { el.scrollIntoView({ block: "start" }); var hd = el.querySelector("h2"); if (hd) hd.focus({ preventScroll: true }); } }, 60);
+    };
+  }
+  function stile(n, label, cls, onClick, key) {
+    var b = h("button", { type: "button", class: "stile" + (cls ? " " + cls : ""), "data-key": key },
+      h("span", { class: "n", text: String(n) }), h("span", { class: "l", text: label }));
+    b.addEventListener("click", onClick);
+    return b;
+  }
+  var MSTATE = { busy: "working", idle: "ready", down: "not available" };
+  function statusBody(S) {
+    var w = arr(D && D.waiting).length, f = arr(S.failed_24h).map(obj), ms = arr(S.machines).map(obj);
+    var out = [h("div", { class: "sstrip" },
+      stile(w, w === 1 ? "item waiting on you" : "items waiting on you", w ? "warn" : "", jump("waiting", "#"), "st-wait"),
+      stile(f.length, (f.length === 1 ? "problem in the last 24 h" : "problems in the last 24 h") + (S.sample_failed_24h ? " · " + S.sample_failed_24h + " test renders failed" : ""), f.length ? "bad" : "",
+        function () { evFilter = "problems"; if (lastRender) paintRender(lastRender, true); jump("events")(); }, "st-fail"),
+      stile(isNum(S.running) ? S.running : 0, S.running === 1 ? "job running" : "jobs running", "", jump("render-now"), "st-run"),
+      stile(isNum(S.queued) ? S.queued : 0, "queued" + (S.held ? " · " + S.held + " held" : ""), "", jump("render-queue", "#queue"), "st-queue"))];
+    if (ms.length) out.push(h("div", { class: "mach", role: "list", "aria-label": "Machines" }, ms.map(function (m) {
+      var jobs = arr(m.jobs).map(str);
+      return h("div", { class: str(m.state), role: "listitem" },
+        h("div", { class: "nm" }, h("span", { class: "sdot", "aria-hidden": "true" }), h("span", { text: str(m.name) }),
+          h("span", { class: "st", text: MSTATE[m.state] || str(m.state) })),
+        h("div", { class: "secondary", text: jobs.length ? jobs.join(" · ") : str(m.note) }));
+    })));
+    if (f.length) {
+      var box = h("div", { class: "sfail" });
+      f.slice(0, 3).forEach(function (e) {
+        box.appendChild(alertLine("critical", "x", "failed", (e.channel ? chName(e.channel) + ": " : "") + str(e.title) + (e.why ? " — " + str(e.why) : "") + " (" + evTime(e.ts) + ")"));
+      });
+      if (f.length > 3) box.appendChild(h("div", { class: "hint", text: (f.length - 3) + " more under What happened" }));
+      out.push(box);
+    }
+    return out;
+  }
+
+  /* "What happened": render.events, newest first. */
+  var evFilter = "all", evAll = false;
+  var EV_F = [["all", "Everything"], ["problems", "Problems"], ["decisions", "Gates and your actions"], ["jobs", "Jobs and tasks"]];
+  var EV_WORD = { started: "started", ok: "finished", failed: "failed", requeued: "back in the queue", cancelled: "cancelled", expired: "expired",
+    ended: "ended, result unknown", held: "held", released: "released", waiting: "waiting for you", approved: "approved", changes: "changes requested",
+    paused: "paused", resumed: "resumed", skipped: "skipped", uploaded: "uploaded" };
+  function evTime(ts) {
+    ts = str(ts);
+    var today = str(D && D.built).slice(0, 10);
+    return (ts.slice(0, 10) === today ? "" : fmtDay(ts) + " ") + ts.slice(11, 16);
+  }
+  function evMatch(e, f) {
+    if (f === "problems") return e.level === "error" || e.level === "warn";
+    if (f === "decisions") return e.src === "gate" || e.src === "action";
+    if (f === "jobs") return e.src === "queue" || e.src === "task";
+    return true;
+  }
+  function eventsBody(evs) {
+    var out = [], fl = h("div", { class: "filters", role: "group", "aria-label": "Filter the history" });
+    EV_F.forEach(function (f) {
+      var n = evs.filter(function (e) { return evMatch(e, f[0]); }).length;
+      var b = h("button", { type: "button", class: "fchip", "aria-pressed": f[0] === evFilter ? "true" : "false", "data-key": "ef-" + f[0], text: f[1] + " " + n });
+      b.addEventListener("click", function () { evFilter = f[0]; evAll = false; paintRender(lastRender, true); });
+      fl.appendChild(b);
+    });
+    out.push(fl);
+    var rows = evs.filter(function (e) { return evMatch(e, evFilter); });
+    if (!rows.length) { out.push(empty(evs.length ? "Nothing of this kind in the last 3 days" : "Nothing recorded yet")); return out; }
+    var limit = evAll ? 1e9 : (RZ && RZ.full ? 30 : 12);
+    out.push(h("div", { role: "list" }, rows.slice(0, limit).map(function (e) {
+      var word = e.src === "action" ? "you" : (EV_WORD[e.event] || str(e.event));
+      var mark = e.level === "error" ? chip("critical", "x", word) : e.level === "warn" ? chip("warning", "alert", word) :
+        e.level === "ok" ? qs("good", "check", word) : qs("", "circle", word);
+      var mach = e.machine && e.src === "queue" ? { server: "server", gcp: "GCP", runpod: "RunPod", mac: "Mac" }[e.machine] || str(e.machine) : "";
+      return h("div", { class: "ev " + str(e.level), role: "listitem" },
+        h("span", { class: "t", text: evTime(e.ts) }),
+        h("div", null,
+          h("div", { class: "line" }, e.channel ? chMark(e.channel, chName(e.channel)) : null,
+            h("span", { text: (e.video && e.channel !== "_network" && str(e.title).indexOf(e.video) < 0 ? vidLabel(e.video) + ": " : "") + (e.src === "queue" || e.src === "task" ? jobTitle(e) : str(e.title)) }),
+            mark, mach ? h("span", { class: "secondary small", text: "on " + mach }) : null),
+          e.why ? h("div", { class: "why", text: str(e.why) }) : null));
+    })));
+    if (rows.length > limit) {
+      var more = h("button", { type: "button", class: "linkbtn", "data-key": "ev-more", text: "Show " + (rows.length - limit) + " more" });
+      more.addEventListener("click", function () { evAll = true; paintRender(lastRender, true); });
+      out.push(more);
+    }
+    return out;
+  }
+
+  /* The page data (gates, Shorts, timeline) is a snapshot; render.status.stamp changes when something happened
+     that it shows. Then the page reloads its data quietly, unless you are in the middle of something. */
+  var lastStamp = null, refreshing = false;
+  function busyHere() {
+    var ae = document.activeElement, tag = ae && ae.tagName;
+    if (sheet.open || busy || tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return true;
+    var media = document.querySelectorAll("video, audio");
+    for (var i = 0; i < media.length; i++) if (!media[i].paused && !media[i].ended) return true;
+    return false;
+  }
+  function autoRefresh(stamp) {
+    stamp = str(stamp);
+    if (lastStamp === null) lastStamp = str(obj(obj(DATA && DATA.render).status).stamp) || stamp;
+    if (!stamp || stamp === lastStamp || refreshing || !canPoll || busyHere()) return;
+    refreshing = true;
+    var y = window.scrollY, seen = stamp;
+    fetch("/api/data", { credentials: "same-origin", cache: "no-store" }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }).then(function (data) {
+      refreshing = false;
+      if (busyHere()) return;           // started something meanwhile: try again on the next change or poll
+      lastStamp = seen;
+      lastRender = data.render || lastRender;
+      renderAll(data);
+      window.scrollTo(0, y);
+    }, function () { refreshing = false; });
   }
 
   /* Mac narration (pipeline/macnarr.py): Chatterbox voice tracks are made on the Mac, which pulls narrate:mac jobs.
@@ -2591,6 +2762,42 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     });
     return [h("fieldset", { style: "border:0;padding:0;margin:8px 0 0" }, h("legend", { class: "hint", text: "When may the Mac narrate?" }), radios, win), save,
       h("div", { class: "hint", style: "margin-top:8px", text: "Chatterbox reads much better than Kokoro but takes about 7x real time on the Mac (about 4.5 h for a 38-min video). The video waits at narration until the Mac is done, then the build carries on by itself." })];
+  }
+
+  /* Compute (tools/renderq_remote.py GCP VM, tools/renderq_runpod.py RunPod pods): who is up, the pod and spend.
+     POST {act: {type: "runpod"}, action: "save", runpod: {mode, daily_cap_usd, monthly_cap_usd, cpu_jobs}}. */
+  function money(x) { return "$" + (isNum(x) ? x : 0).toFixed(2); }
+  function computeBody(c) {
+    var out = [], rp = obj(c.runpod), rs = obj(rp.settings);
+    arr(c.workers).map(obj).forEach(function (w) {
+      var nm = w.kind === "runpod" ? "RunPod" : "GCP VM (" + str(w.name) + ")";
+      var st = !w.alive ? "worker offline" + (w.seen ? ", last seen " + fmtWhen(w.seen) : "")
+        : w.down ? "paused: " + str(w.down) : w.starting ? "starting a pod" : w.job ? "running " + str(w.job) : "idle";
+      out.push(h("div", { class: "secondary" }, h("span", { text: nm + ": " + st })));
+    });
+    if (rp.error) { out.push(h("div", { class: "hint", text: "RunPod: " + str(rp.error) })); return out; }
+    out.push(h("div", { class: "secondary" }, h("span", { text: "RunPod " + str(rs.mode) + (rp.pod ? " · pod " + str(rp.gpu || "") + " " + money(rp.rate) + "/h since " + fmtWhen(rp.since) : " · no pod running") })));
+    out.push(h("div", { class: "secondary" }, h("span", { text: "Spend today " + money(rp.spend_today) + " of " + money(rs.daily_cap_usd) +
+      " · this month " + money(rp.spend_month) + " of " + money(rs.monthly_cap_usd) })));
+    if (rp.over_cap) out.push(alertLine("warning", "alert", "RunPod paused", str(rp.over_cap)));
+    return out;
+  }
+  function runpodFormBody(rp) {
+    var s0 = obj(rp.settings);
+    var mode = h("select", { id: "rp-mode" }, h("option", { value: "on", text: "On" }), h("option", { value: "off", text: "Off" }));
+    mode.value = str(s0.mode) || "on";
+    var day = h("input", { type: "number", id: "rp-day", step: "0.5", min: "0", value: String(s0.daily_cap_usd) });
+    var mon = h("input", { type: "number", id: "rp-mon", step: "1", min: "0", value: String(s0.monthly_cap_usd) });
+    var cpu = h("select", { id: "rp-cpu" }, h("option", { value: "never", text: "Never (GPU work only)" }),
+      h("option", { value: "fallback", text: "When the GCP VM is down or busy" }), h("option", { value: "always", text: "Always (after the GCP trial)" }));
+    cpu.value = str(s0.cpu_jobs) || "fallback";
+    var row = function (lab, id, el) { return h("div", { style: "margin:6px 0" }, h("label", { for: id, text: lab + " " }), el); };
+    var save = btn("Save", null, "primary", function (bt) {
+      send({ act: { type: "runpod" }, action: "save", runpod: { mode: mode.value, daily_cap_usd: day.value, monthly_cap_usd: mon.value, cpu_jobs: cpu.value } }, bt, "Saving…");
+    });
+    return [row("RunPod", "rp-mode", mode), row("Daily cap $", "rp-day", day), row("Monthly cap $", "rp-mon", mon),
+      row("Plain CPU renders on pods", "rp-cpu", cpu), save,
+      h("div", { class: "hint", style: "margin-top:8px", text: "Pods start only when a job needs one and are deleted after " + str(s0.idle_min) + " idle minutes. A reached cap stops new pods and deletes running ones; narration then falls back to the Mac." })];
   }
 
   function nowBody(R, q) {
@@ -2802,7 +3009,7 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
   function recentRow(j) {
     var m = RECENT[j.status] || ["", "minus", str(j.status) || "unknown", qs];
     var failed = j.status === "failed", a = validAct(j.act);
-    var acts = RZ && RZ.full && a ? h("div", { class: "acts" },
+    var acts = RZ && (RZ.full || failed) && a ? h("div", { class: "acts" },
       btn("Log", "eye", "quiet", function (b) { openLog(j, b); }, { "aria-label": "Log of " + jobTitle(j), "data-key": "log-" + a.id, "data-home": "render-recent" }),
       j.can_retry ? btn("Retry", "send", failed ? "" : "quiet", function (b) { quickJob(j, a, "retry", b, "Queueing…"); },
         { "aria-label": "Run " + jobTitle(j) + " again", "data-key": "retry-" + a.id, "data-home": "render-recent" }) : null) : null;
@@ -2811,7 +3018,9 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
         h("div", { class: "line" }, chTag(j), h("span", { text: jobTitle(j) })),
         h("div", { class: "meta" }, m[3](m[0], m[1], m[2]), j.ended ? h("span", { text: "ended " + fmtWhen(j.ended) }) : (j.started ? h("span", { text: "started " + fmtWhen(j.started) }) : null),
           isNum(j.duration_s) ? h("span", { text: "took " + fmtDur(j.duration_s) }) : null,
-          failed && isNum(j.rc) ? h("span", { text: "exit code " + j.rc }) : null, j.note ? h("span", { text: str(j.note) }) : null),
+          j.where && j.where !== "server" ? h("span", { text: "on " + str(j.where) }) : null,
+          failed && isNum(j.rc) ? h("span", { text: "exit code " + j.rc }) : null, j.note && j.note !== j.why ? h("span", { text: str(j.note) }) : null),
+        j.why ? h("div", { class: "why", text: "Why: " + str(j.why) }) : null,
         acts));
   }
 

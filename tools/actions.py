@@ -17,105 +17,41 @@ sys.path.insert(0, str(ROOT / "tools"))
 import jobs  # noqa: E402
 from pipeline import gates  # noqa: E402
 
-PY = str(ROOT / ".venv" / "bin" / "python")
-FC_BUILD = "channels/fallen-crowns/build.py"
+from pipeline import recipe  # noqa: E402
 
 
-def _m2m_videos() -> Path:
-    return gates.vdir("m2m", "_").parent
-
-
-def m2m_has_llm_files(vid: str) -> bool:
-    d = _m2m_videos() / vid
-    try:
-        n = len(json.loads((d / "outline.json").read_text())["chapters"])
-    except Exception:
-        return False
-    return all((d / "scenes" / f"ch{i:02d}.json").exists() for i in range(1, n + 1)) and (d / "package.json").exists()
-
-
-def m2m_look(vid: str) -> str:
-    """'iso' (Isometric renderer, ai-startups on) unless the video was already built in the old Halftone Dossier."""
-    d = _m2m_videos() / vid
-    return "dossier" if (d / "dossier").is_dir() and not (d / "iso").is_dir() else "iso"
+def _queue(name: str, spec: dict) -> str:
+    """Queue a recipe's job spec (pipeline/recipe.py claude() / cmd()); returns the job id."""
+    if "claude" in spec:
+        return jobs.claude(name, spec["claude"], spec["title"])
+    return jobs.start(name, spec["argv"], spec["title"], remote_ok=bool(spec.get("remote_ok")))
 
 
 def job_next(ch: str, vid: str, after: str) -> str:
-    """Start the work that follows an approved gate."""
-    d = gates.vdir(ch, vid)
-    rel = d.relative_to(ROOT)
+    """Start the work that follows an approved gate. The steps are the channel's: channels/<slug>/recipe.py."""
+    r, d = recipe.get(ch), gates.vdir(ch, vid)
     if after == "topic":
-        if ch == "m2m":
-            task = (f"Mark2Market video `{vid}`: the topic gate is approved (state.json `topic`, and `topic-proposals.json` "
-                    f"`chosen`). Research it and write the full script to channels/mark2market/scripts/{vid}.md following "
-                    "docs/mark2market-production-standard.md and the existing scripts in that folder (35–40 min, acts, "
-                    "[VERIFY] on every fact Shubham must check). Log the pick in docs/topic-log.md. Then run "
-                    f"`.venv/bin/python run.py import {vid} channels/mark2market/scripts/{vid}.md`. Stop there: the script "
-                    "gate goes to Shubham.")
-        else:
-            task = (f"Fallen Crowns video folder `{rel}`: the topic gate is approved (gates.json `topic`, "
-                    "`topic-proposals.json` `chosen`). Draft `narration.txt` (about 135 wpm, 40–60 min, numbers written as "
-                    "spoken), `factcheck.md` and `visual-plan.md`, and a STATUS.md, as daily-run-prompt-fallen-crowns.md "
-                    "step 4 describes. Mark every fact that needs Shubham's check. Log it in docs/topic-log.md. Stop there.")
-        return f"script job queued ({jobs.claude(f'script-{vid}', task, f'script for {vid}')})"
+        return f"script job queued ({_queue(f'script-{vid}', r.script_job(vid, d))})"
     if after == "script":
-        if ch == "m2m":
-            if m2m_has_llm_files(vid):
-                jid = jobs.start(f"draft-{vid}", [PY, "run.py", "go", vid], f"draft render of {vid}")
-            else:
-                jid = jobs.claude(f"draft-{vid}", (
-                    f"Mark2Market video `{vid}`: the script gate is approved. Run `.venv/bin/python run.py go {vid}`. "
-                    "When it stops for a missing LLM file, write it (scenes/chNN.json per prompts/scenes.md for every "
-                    "chapter; package.json per prompts/package.md) and run `go` again, until the render and package "
-                    "stages are done. Don't run the iso build.sh: the draft gate goes to Shubham first."),
-                    f"draft render of {vid}")
-        else:
-            jid = jobs.claude(f"draft-{vid}", (
-                f"Fallen Crowns video folder `{rel}`: the script gate is approved. Make the draft: run `sh plates/gen.sh` "
-                "in the folder (skip on Antigravity quota) and `style/plates/ink_alpha.py` on new plates, write "
-                f"scenes.json if it is missing (see STYLE.md and style/film.js), check with `{PY} {FC_BUILD} {rel} --check`, "
-                f"then queue the draft render: `{PY} -m pipeline.renderq submit --channel fallen-crowns --video {vid} "
-                f"--kind render:fc-draft -- {PY} {FC_BUILD} {rel} --draft`. Update STATUS.md. Don't run a full render."),
-                f"draft for {vid}")
-        return f"draft job queued ({jid})"
+        return f"draft job queued ({_queue(f'draft-{vid}', r.draft_job(vid, d))})"
     if after == "draft":
         return final_render(ch, vid)
-    return "nothing more to build: uploads go per the week plan" if ch == "m2m" else \
-        "recorded; it uploads once the remaining upload.md items are ticked"
+    return r.after_final
 
 
 def final_render(ch: str, vid: str) -> str:
     if gates.status(ch, vid, "draft") != "approved":
         raise ValueError(f"{vid}: approve the draft first")
-    d = gates.vdir(ch, vid)
-    if ch == "m2m":
-        look = m2m_look(vid)
-        jid = jobs.start(f"final-{vid}", ["sh", f"channels/mark2market/{look}/build.sh", vid], f"{look} build of {vid}",
-                         remote_ok=True)
-    else:
-        rel = str(d.relative_to(ROOT))
-        jid = jobs.start(f"final-{vid}", ["bash", "-c", f'"{PY}" {FC_BUILD} "{rel}" && "{PY}" channels/fallen-crowns/shorts.py "{rel}"'],
-                         f"full render of {vid}", remote_ok=True)
+    jid = _queue(f"final-{vid}", recipe.get(ch).final_job(vid, gates.vdir(ch, vid)))
     return f"full render queued ({jid}); the final gate opens when it is done"
 
 
 def rerender(ch: str, vid: str, chapters: list[str]) -> str:
-    """M2M: re-render the named chapters (deletes their mp4 first). FC: re-render the changed chunks."""
+    """Re-render part of a video: named chapters or the changed chunks, as the channel's recipe decides."""
     if gates.status(ch, vid, "draft") != "approved":
         raise ValueError(f"{vid}: approve the draft first")
-    if ch == "m2m":
-        chs = [c.lower() for c in chapters if c.lower().startswith("ch") and c[2:].isdigit()]
-        if not chs:
-            raise ValueError("name the chapters, e.g. ch05 ch07")
-        look = m2m_look(vid)
-        for c in chs:
-            (_m2m_videos() / vid / look / f"{c}.mp4").unlink(missing_ok=True)
-        jid = jobs.start(f"rerender-{vid}", ["sh", f"channels/mark2market/{look}/build.sh", vid, *chs],
-                         f"re-render {vid} {' '.join(chs)}", remote_ok=True)
-        return f"re-render of {' '.join(chs)} queued ({jid})"
-    rel = str(gates.vdir(ch, vid).relative_to(ROOT))
-    jid = jobs.start(f"rerender-{vid}", [PY, FC_BUILD, rel], f"re-render changed chunks of {vid}", remote_ok=True)
-    return f"re-render of the changed chunks queued ({jid})"
+    spec, what = recipe.get(ch).rerender_job(vid, gates.vdir(ch, vid), chapters)
+    return f"re-render of {what} queued ({_queue(f'rerender-{vid}', spec)})"
 
 
 def fix_job(ch: str, vid: str, gate: str | None = None) -> str:
@@ -123,8 +59,8 @@ def fix_job(ch: str, vid: str, gate: str | None = None) -> str:
     task = (f"{gates.NAMES[ch]} video `{rel}`: Shubham left change notes on the dashboard"
             + (f" on the {gate} gate" if gate else "") + f". Read `{rel}/review-notes.md` (newest entries first) and make "
             "the changes. Re-render only what changed, staying within approved gates: a draft-stage fix re-runs the draft "
-            "render; a final-stage fix re-renders only the changed chapters (M2M: delete iso/chNN.mp4 and run "
-            "`sh channels/mark2market/iso/build.sh <id> chNN`; FC: build.py re-renders changed chunks). Queue renders with "
+            "render; a final-stage fix re-renders only what changed"
+            + (f" ({recipe.get(ch).fix_hint})" if recipe.get(ch).fix_hint else "") + ". Queue renders with "
             "`python -m pipeline.renderq submit ... -- <command>` instead of running them inline. Then add a line under "
             "the note saying what you did.")
     return f"fix job queued ({jobs.claude(f'fix-{vid}', task, f'fix {vid}')})"
@@ -142,8 +78,7 @@ def more_topics(ch: str, vid: str) -> str:
 def new_video(ch: str, topic: str = "") -> str:
     vid = gates.new_video(ch, topic)
     rel = gates.vdir(ch, vid).relative_to(ROOT)
-    guide = ("docs/mark2market-production-standard.md and what has worked on the channel" if ch == "m2m"
-             else "channels/fallen-crowns/STYLE.md and channel.yaml (empires and collapses)")
+    guide = recipe.get(ch).topic_guide
     jid = jobs.claude(f"topics-{vid}", (
         f"New {gates.NAMES[ch]} long video, folder `{rel}`. Write `{rel}/topic-proposals.json` with 3 options"
         + (f" built around Shubham's idea: “{topic}” (different angles on it)" if topic else

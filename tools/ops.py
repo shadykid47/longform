@@ -8,6 +8,7 @@ channels/<slug>/channel.yaml (ops.tasks) and ops.yaml (network tasks). Adding a 
   python tools/ops.py exec <slug|_network> <task>   run one task in the foreground (what tick starts)
   python tools/ops.py digest               morning Telegram digest for all channels (network task)
   python tools/ops.py cleanup              disk report; deletes nothing (network task)
+  python tools/ops.py events [N] [--failed]   what happened, every channel (logs/events.jsonl, pipeline/events.py)
 
 Task keys: at "HH:MM" or every "15m"; days [mon..sun]; prompt <md> (runs `claude -p`) or cmd "<shell>" ({slug},
 {code} substituted; a leading `python` means the repo venv); heavy (take the shared render lock); lock_wait_h;
@@ -33,7 +34,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from pipeline import channels  # noqa: E402
+from pipeline import channels, events  # noqa: E402
 
 CFG = yaml.safe_load((ROOT / "ops.yaml").read_text())
 TZ = ZoneInfo(CFG.get("timezone", "Asia/Kolkata"))
@@ -180,7 +181,12 @@ def tick(dry: bool = False):
         if dry:
             print(f"{key:32s} {'skip: ' + why if why else 'START'}  (slot {slot:%a %H:%M})")
             continue
-        update_state(key, slot=slot.isoformat(), note="", **({"skipped": why, "skipped_at": t0.isoformat()} if why else {}))
+        # skipped=None on a run that starts: a stale "skipped" from an earlier day no longer shows on the dashboard
+        update_state(key, slot=slot.isoformat(), note="", skipped=why or None, **({"skipped_at": t0.isoformat()} if why else {}))
+        if why.startswith("missed"):
+            c = t["channel"]
+            events.emit("task", "skipped", channel=c.slug if c else "", ref=key, why=why,
+                        title=f"{c.name if c else 'Network'}: {t['name']}")
         if not why:
             spawn(t["owner"], t["name"])
 
@@ -246,9 +252,35 @@ def execute(owner: str, name: str) -> int:
         print(f"=== {now():%c} {key}: queued as {jid}", flush=True)
         return 0
     held = None
+    queued_job = bool(os.environ.get("RENDERQ_JOB"))      # the queue already records start/end of its own jobs
+    prev_rc = load_state().get(key, {}).get("rc")
+    c = t["channel"]
+    ev = dict(channel=c.slug if c else "", ref=key, title=f"{c.name if c else 'Network'}: {name}")
     update_state(key, started=now().isoformat(), pid=os.getpid())
-    rc = subprocess.run(command(t), cwd=ROOT, env={**os.environ, **ENV}).returncode
+    quiet or queued_job or events.emit("task", "started", **ev)
+    # a hung command would hold this task's lock for ever and every later slot would be skipped silently
+    limit_s = float(s.get("timeout_h", 12 if s.get("heavy") or "prompt" in s else 2)) * 3600
+    why = ""
+    try:
+        rc = subprocess.run(command(t), cwd=ROOT, env={**os.environ, **ENV}, timeout=limit_s).returncode
+    except subprocess.TimeoutExpired:
+        rc, why = -9, f"killed: ran past {limit_s / 3600:g} h"
+        print(f"=== {now():%c} {key}: {why}", flush=True)
+    except OSError as e:
+        rc, why = 127, f"could not start: {e}"
+        print(f"=== {now():%c} {key}: {why}", flush=True)
     update_state(key, rc=rc, ended=now().isoformat())
+    if not queued_job:
+        if rc and (not quiet or not prev_rc):     # an interval task that keeps failing is reported once, not every 5 min
+            events.emit("task", "failed", why=why or f"exit code {rc}; see logs/ops/{owner}/{name}-{now():%Y-%m-%d}.log",
+                        rc=rc, **ev)
+            if quiet or why:
+                try:
+                    notify(f"❌ {ev['title']}: failed ({why or f'exit {rc}'})\nhttps://dash.216-48-183-238.sslip.io")
+                except Exception:
+                    pass
+        elif not rc and (not quiet or prev_rc):
+            events.emit("task", "ok", why="working again" if quiet else "", **ev)
     quiet or print(f"=== {now():%c} {key} end ({rc})", flush=True)
     return rc
 
@@ -326,11 +358,33 @@ def digest(send: bool = True) -> str:
     free = shutil.disk_usage(ROOT).free / 1e9
     lines.append("\n📊 Dashboard: https://dash.216-48-183-238.sslip.io")
     lines.append(f"⚙️ Server: {free:.0f} GB free" + (f" · failed in last 24 h: {', '.join(failed)}" if failed else " · all runs OK"))
+    lines.append(compute_line())
     msg = "\n".join(lines)
     print(msg)
     if send:
         notify(msg)
     return msg
+
+
+def compute_line() -> str:
+    """Digest line for the remote workers: GCP VM busy hours and RunPod spend vs its caps (last 24 h)."""
+    try:
+        sys.path.insert(0, str(ROOT / "tools"))
+        import render_metrics as rm
+        import runpod_api as rp
+        busy: dict = {}
+        jobs = rm.load(days=1)
+        for m in jobs:
+            busy[m["machine"]] = busy.get(m["machine"], 0) + (m.get("run_s") or 0)
+        s = rp.settings()
+        bad = sum(1 for m in jobs if m.get("status") == "failed")
+        parts = [f"{k} {v / 3600:.1f} h" for k, v in sorted(busy.items())]
+        pods = rp.state().get("pod")
+        return (f"🖥️ Compute 24 h: {', '.join(parts) or 'idle'} · {len(jobs)} jobs, {bad} failed · RunPod "
+                f"${rp.spend_today():.2f} today, ${rp.spend_month():.2f} of ${float(s['monthly_cap_usd']):.0f} this month"
+                + (f" · pod {pods} running" if pods else ""))
+    except Exception as e:
+        return f"🖥️ Compute: unavailable ({e})"
 
 
 def cleanup(threshold_gb: float = 25) -> str:
@@ -357,6 +411,17 @@ def cleanup(threshold_gb: float = 25) -> str:
                 bulky = [(n, g) for n, g in bulky if g > 0.5]
                 if bulky:
                     lines.append(f"  {d.name} (on YouTube): prune candidates " + ", ".join(f"{n}/ {g:.1f} GB" for n, g in bulky))
+    try:
+        import archive
+        stages: dict[str, int] = {}
+        for f in ROOT.glob("channels/*/videos/*/ARCHIVED.json"):
+            st = json.loads(f.read_text()).get("stage", "full")
+            stages[st] = stages.get(st, 0) + 1
+        about = archive.rclone("about", archive.REMOTE.split(":", 1)[0] + ":", check=False).stdout.split("\n")
+        used = next((l.split(":", 1)[1].strip() for l in about if l.startswith("Used")), "?")
+        lines.append(f"Drive: {used} used, archived videos: " + (", ".join(f"{k} {v}" for k, v in sorted(stages.items())) or "none"))
+    except Exception as e:
+        lines.append(f"Drive: unavailable ({e})")
     logs = ROOT / "logs"
     old = [p for p in logs.rglob("*.log") if _time.time() - p.stat().st_mtime > 30 * 86400]
     if old:
@@ -383,6 +448,8 @@ def main(a: list[str]):
         digest(send="--print" not in a)
     elif a[0] == "cleanup":
         cleanup()
+    elif a[0] == "events":      # what happened, all channels: python tools/ops.py events [N] [--failed]
+        subprocess.run([PY, "-m", "pipeline.events", *a[1:]], cwd=ROOT)
     else:
         sys.exit(__doc__)
 

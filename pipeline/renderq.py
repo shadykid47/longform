@@ -59,8 +59,58 @@ def _locked():
     with open(LOCK, "w") as lk:
         fcntl.flock(lk, fcntl.LOCK_EX)
         data = _read()
+        before = {j["id"]: (j["status"], j.get("remote"), j.get("note")) for j in data["jobs"]}
         yield data
+        changed = _transitions(before, data)
         _write(data)
+    for args in changed:          # outside the lock: history never slows the queue
+        _emit(*args)
+
+
+TERMINAL = ("ok", "failed", "cancelled", "expired", "ended")
+
+
+def _transitions(before: dict, d: dict) -> list[tuple]:
+    """Status changes made inside one _locked() block, as (event, job) pairs for the history (pipeline/events.py).
+    A job that fails with no note gets the last lines of its log as the reason ("why"), kept on the job itself so the
+    dashboard and the notifier show why without opening the log."""
+    out = []
+    for j in d["jobs"]:
+        old, _, old_note = before.get(j["id"], (None, None, None))
+        new = j["status"]
+        if old == new:
+            continue
+        if new == "queued":
+            ev = "queued" if old is None else "released" if old == "held" else "requeued"
+        elif new == "running":
+            ev = "started"
+        else:
+            ev = new
+        if new in ("failed", "ended") and not j.get("why"):
+            from pipeline import events
+            note = j.get("note") if j.get("note") != old_note else ""     # an old requeue note is not the reason
+            j["why"] = note or events.log_tail(j.get("log") or "") or j.get("note") or f"exit code {j.get('rc')}"
+        out.append((ev, {**j, "remote": j.get("remote") or before.get(j["id"], (None, None, None))[1]}))
+    return out
+
+
+def machine(j: dict) -> str:
+    """Where a job runs or ran: server, gcp, runpod or mac."""
+    r = str(j.get("remote") or "")
+    return "server" if not r else "runpod" if r.startswith("runpod") else "mac" if r.startswith("mac") else "gcp"
+
+
+def _emit(ev: str, j: dict):
+    try:
+        from pipeline import events
+        m = j.get("meta") or {}
+        events.emit("queue", ev, channel=j.get("channel", ""), video=j.get("video", ""), ref=j["id"],
+                    title=j.get("title") or j.get("kind", ""), kind=j.get("kind"), job_level=j.get("level"),
+                    why=(j.get("why") or "") if ev in ("failed", "ended") else (j.get("note") or "") if ev == "requeued" else "",
+                    machine=machine(j) if ev != "queued" else None, rc=j.get("rc") if ev in TERMINAL else None,
+                    via=m.get("via"), level="info" if m.get("via") == "filler" and ev in ("queued", "started", "ok") else "")
+    except Exception:
+        pass
 
 
 def _read() -> dict:
@@ -220,6 +270,8 @@ def claim() -> dict | None:
         remote, window = remote_available(), local_window_ok()
         q = [x for x in ordered(d) if not (x.get("video") and (x["channel"], x["video"]) in busy)
              and not x["kind"].startswith(MAC_KINDS)
+             and not (needs(x) & {"gpu", "blender"})          # this server has no GPU: RunPod only
+             and (x.get("meta") or {}).get("only") in (None, "local")   # pinned to a remote worker (tests)
              and not (x["level"] >= 4 and not window)
              and not (remote and remote_safe(x) and _leave_to_remote(x, window))]
         if not q:
@@ -283,25 +335,94 @@ def remote_workers() -> list[dict]:
 def remote_available() -> bool:
     """True when at least one remote worker beat in the last REMOTE_BEAT_MAX_S and is not marked down
     (VM could not start: Spot stockout, quota, billing)."""
+    return bool(healthy())
+
+
+# --- capability routing (10 Dec 2026: E2E orchestrator + GCP CPU VM + RunPod GPU pods + Mac backup) -----------------
+# A job's needs: meta.needs (hard: only a worker with all of them may run it) and meta.prefer (soft: a worker with the
+# preferred cap gets it first; others take it after PREFER_WAIT_MIN). Caps of the workers:
+#   gcp     {"cpu"}                                  CPU renders; WebGL through SwiftShader (slow)
+#   runpod  {"cpu", "gpu", "webgl", "blender", "narrate"}   on-demand GPU pods (tools/renderq_runpod.py)
+#   local   (claim(), this server)                   anything without hard GPU needs, as last resort
+# Narration (narrate:*) needs "narrate": RunPod first, the Mac when no narrating worker is up or the job has waited
+# MAC_AFTER_MIN (pipeline/macnarr.claim).
+HARD = ("gpu", "blender", "narrate")
+PREFER_WAIT_MIN = int(os.environ.get("RENDERQ_PREFER_WAIT_MIN", "30"))
+CPU_FALLBACK_MIN = int(os.environ.get("RENDERQ_CPU_FALLBACK_MIN", "20"))
+
+
+def needs(j: dict) -> set:
+    m = j.get("meta") or {}
+    n = set(m.get("needs") or [])
+    if j["kind"].startswith(MAC_KINDS):
+        n.add("narrate")
+    return n
+
+
+def prefer(j: dict) -> set:
+    return set((j.get("meta") or {}).get("prefer") or [])
+
+
+def healthy(cap: str | None = None, exclude: str = "") -> list[dict]:
+    """Heartbeats of remote workers that beat recently, are not marked down and (if cap) declare that cap."""
+    out = []
     for hb in remote_workers():
-        at = parse(hb.get("at"))
-        down = parse(hb.get("down_until"))
-        if at and (now() - at).total_seconds() < REMOTE_BEAT_MAX_S and not (down and down > now()):
-            return True
-    return False
+        at, down = parse(hb.get("at")), parse(hb.get("down_until"))
+        if not at or (now() - at).total_seconds() >= REMOTE_BEAT_MAX_S or (down and down > now()):
+            continue
+        if hb.get("remote") == exclude:
+            continue
+        if cap is None or cap in (hb.get("caps") or ["cpu"]):
+            out.append(hb)
+    return out
 
 
-def claim_remote(worker: str) -> dict | None:
-    """Like claim(), for a remote render worker (tools/renderq_remote.py): only remote_safe() jobs, marked with the
-    worker's name in "remote". The local worker never closes out or recovers jobs that carry "remote"."""
+def remote_ok_for(j: dict, worker: str, caps: set) -> bool:
+    """Whether a remote worker with these caps should take this job now."""
+    n = needs(j)
+    only = (j.get("meta") or {}).get("only")          # tests pin a job to one worker (tools/style_matrix.py)
+    if only and not worker.startswith(only):
+        return False
+    if "narrate" in n:
+        return "narrate" in caps
+    if not remote_safe(j):
+        return False
+    if not n <= caps:                       # hard needs unmet (e.g. Blender on the CPU VM)
+        return False
+    p = prefer(j) - caps
+    if p and healthy(next(iter(p)), exclude=worker) and _waited_min(j) < PREFER_WAIT_MIN:
+        return False                        # a worker with the preferred cap (GPU) is up: leave it to that one
+    if "gpu" in caps and not (n & {"gpu", "blender"}) and not (prefer(j) & caps - {"cpu"}):
+        # a plain CPU job on a paid GPU pod: per runpod.json cpu_jobs (never | fallback | always)
+        mode = (caps_policy().get("cpu_jobs") or "fallback")
+        if mode == "never":
+            return False
+        if mode == "fallback" and healthy("cpu", exclude=worker) and _waited_min(j) < CPU_FALLBACK_MIN:
+            return False
+    return True
+
+
+def caps_policy() -> dict:
+    try:
+        return json.loads((QDIR / "runpod.json").read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def claim_remote(worker: str, caps: set | list | None = None) -> dict | None:
+    """Like claim(), for a remote worker (tools/renderq_remote.py, tools/renderq_runpod.py): jobs routed to its caps
+    (remote_ok_for), marked with the worker's name in "remote". The local worker never closes out or recovers jobs
+    that carry "remote". caps None = the GCP VM's {"cpu"}."""
+    caps = set(caps or {"cpu"})
     with _locked() as d:
         busy = _busy(d)
-        q = [x for x in ordered(d) if remote_safe(x) and (x["channel"], x["video"]) not in busy]
+        q = [x for x in ordered(d) if (x["channel"], x["video"]) not in busy and remote_ok_for(x, worker, caps)]
         if not q:
             return None
         j = next(x for x in d["jobs"] if x["id"] == q[0]["id"])
         j.update(status="running", started=ts(), front=None, remote=worker, pid=None, worker_pid=None)
-        d["last_channel"] = j["channel"]
+        if not j["kind"].startswith(MAC_KINDS):
+            d["last_channel"] = j["channel"]
         return dict(j)
 
 

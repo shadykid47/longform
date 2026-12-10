@@ -100,6 +100,8 @@ def main(argv: list[str]) -> int:
                        f"isn't uploaded. https://dash.216-48-183-238.sslip.io")
             continue
         f = vdir / "shorts" / s["file"]
+        import archive
+        archive.ensure_local(slug, vdir.name, [f"shorts/{s['file']}"])   # no-op unless archived to Drive
         if not f.exists():
             print(f"{s['id']}: missing {f}")
             continue
@@ -112,7 +114,8 @@ def main(argv: list[str]) -> int:
             continue
         if yt is None:
             from google.oauth2.credentials import Credentials
-            tok = ROOT / ("token.json" if slug == "mark2market" else f"token-{slug}.json")
+            from pipeline import channels as _registry
+            tok = ROOT / _registry.get(slug).youtube_token      # channel.yaml ops.youtube_token
             creds = Credentials.from_authorized_user_file(str(tok)) if tok.exists() else None
             if not creds or not (creds.valid or creds.refresh_token):
                 # _youtube() would start an interactive sign-in and hang this scheduled run

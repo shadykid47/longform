@@ -51,6 +51,7 @@ MODES = ("always", "window", "off")
 DEFAULT = {"mode": "always", "start": "23:00", "end": "07:00"}
 HHMM = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 BEAT_MAX_S = 180
+MAC_AFTER_MIN = 20   # with RunPod up, the Mac takes a narration job only after it has waited this long
 
 
 class WaitingForMac(Exception):
@@ -90,9 +91,16 @@ def save(data: dict, via: str = "dashboard") -> dict:
     return s
 
 
+def runpod_on() -> bool:
+    """RunPod narration is set up and switched on (logs/queue/runpod.json, dashboard Queue page)."""
+    p = rq.caps_policy()
+    return bool(p) and p.get("mode", "on") == "on"
+
+
 def use_mac() -> bool:
-    """Narration of long videos goes to the Mac (Chatterbox) instead of Kokoro on the server."""
-    return settings()["mode"] != "off"
+    """Narration of long videos is queued for Chatterbox (RunPod pod first, the Mac as backup) instead of Kokoro
+    on the server. Kokoro only when both are off."""
+    return settings()["mode"] != "off" or runpod_on()
 
 
 def in_window(s: dict | None = None, at: datetime | None = None) -> bool:
@@ -147,8 +155,13 @@ def request(*, channel: str, video: str, title: str, items: list[dict], then: li
                           "via": "macnarr"})
     if jid not in before and notify:
         hb = heartbeat()
-        where = ("the Mac is on, it starts soon" if hb.get("alive") else "the Mac is offline: it starts when the Mac is on")
-        notify(f"🎙 {title}: queued for Chatterbox on the Mac ({describe()}); {where}.")
+        if rq.healthy("narrate"):
+            where = "a RunPod GPU pod takes it (the Mac is the backup)"
+        elif hb.get("alive"):
+            where = "the Mac is on, it starts soon"
+        else:
+            where = "RunPod is down and the Mac is offline: it starts when one of them is back"
+        notify(f"🎙 {title}: queued for Chatterbox; {where}.")
     return jid
 
 
@@ -162,17 +175,51 @@ def claim(worker: str) -> dict:
             if j["kind"] == KIND and j["status"] == "running" and j.get("remote") == worker:
                 j.update(status="queued", started=None, remote=None, note="Mac lost the job; requeued",
                          waiting_since=rq.ts())
-            if j["kind"] == KIND and j["status"] == "queued" and s["mode"] == "off":
+            if j["kind"] == KIND and j["status"] == "queued" and s["mode"] == "off" and not runpod_on():
                 j.update(status="cancelled", ended=rq.ts(), note="Mac narration switched off; the stage uses Kokoro")
         if not in_window(s):
             return {}
         busy = rq._busy(d)
-        q = [x for x in rq.ordered(d) if x["kind"] == KIND and (x["channel"], x["video"]) not in busy]
+        # RunPod first (10 Dec 2026): while a narrating worker (tools/renderq_runpod.py) is up, the Mac takes a job only
+        # once it has waited MAC_AFTER_MIN (no GPU in stock, cap reached, pod still starting for another job).
+        gpu_up = bool(rq.healthy("narrate"))
+        q = [x for x in rq.ordered(d) if x["kind"].startswith(rq.MAC_KINDS) and (x["channel"], x["video"]) not in busy
+             and not (gpu_up and rq._waited_min(x) < MAC_AFTER_MIN)]
         if not q:
             return {}
         j = next(x for x in d["jobs"] if x["id"] == q[0]["id"])
         j.update(status="running", started=rq.ts(), front=None, remote=worker, pid=None, worker_pid=None)
         return dict(j)
+
+
+MAC_LOST_MIN = 15
+
+
+def reap_lost() -> list[str]:
+    """Jobs the Mac holds as running while it has been silent for MAC_LOST_MIN (asleep, off, no network) go back in
+    the queue, so RunPod can take them and the video is not blocked. Without this a job stayed "running" until the Mac
+    next asked for work, which could be never. The third loss fails the job. Called by the render worker's loop."""
+    hb = heartbeat()
+    at = rq.parse(hb.get("at"))
+    if at and (rq.now() - at).total_seconds() < MAC_LOST_MIN * 60:
+        return []
+    out = []
+    with rq._locked() as d:
+        for j in d["jobs"]:
+            if j["kind"] == KIND and j["status"] == "running" and j.get("remote") \
+                    and not str(j["remote"]).startswith("runpod"):
+                st = rq.parse(j.get("started"))
+                if st and (rq.now() - st).total_seconds() < MAC_LOST_MIN * 60:
+                    continue        # just claimed: the heartbeat file may be older than the claim
+                meta = j.setdefault("meta", {})
+                meta["mac_lost"] = meta.get("mac_lost", 0) + 1
+                if meta["mac_lost"] >= 3:
+                    j.update(status="failed", rc=-1, ended=rq.ts(), note="the Mac went silent 3 times while narrating")
+                else:
+                    j.update(status="queued", started=None, remote=None, waiting_since=rq.ts(),
+                             note=f"the Mac went silent for {MAC_LOST_MIN} min; back in the queue")
+                out.append(j["id"])
+    return out
 
 
 def status(jid: str) -> dict:
@@ -197,9 +244,10 @@ def done(jid: str, rc: int, note: str = "", notify=None) -> dict:
                                 meta={"via": "macnarr", "after": jid, "quiet": True,
                                       **({"remote_ok": True} if m.get("then_remote_ok") else {})})
     if notify:
-        notify(f"🎙 {j['title']}: " + {"ok": "narration done on the Mac; the build carries on",
-                                       "failed": f"Mac narration FAILED (rc {rc}). {note}".strip(),
-                                       "cancelled": "Mac narration cancelled"}[st])
+        on = "RunPod" if str(j.get("remote") or "").startswith("runpod") else "the Mac"
+        notify(f"🎙 {j['title']}: " + {"ok": f"narration done on {on}; the build carries on",
+                                       "failed": f"narration on {on} FAILED (rc {rc}). {note}".strip(),
+                                       "cancelled": "narration cancelled"}[st])
     return out
 
 

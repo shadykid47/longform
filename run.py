@@ -85,7 +85,8 @@ def main():
             gates.require("m2m", v.id, NEEDS[a.args[1]])  # raises GateClosed with the reason
         FUNCS[a.args[1]](v); v.mark_done(a.args[1])
     elif a.cmd == "approve":
-        v = Video(a.args[0]); v.state["approved"] = True; v.log("approved for upload")
+        sys.exit(f"{a.args[0]}: approval is on the dashboard (final gate). `run.py approve` no longer sets it: "
+                 "it skipped the gate, and upload now checks the gate itself.")
     elif a.cmd == "next":
         tf = CHANNEL_DIR / "topics.txt"
         lines = tf.read_text().splitlines()

@@ -30,6 +30,7 @@ Cron has a single line on the render server:
 - `dashboard` (network, every 15 min): `tools/dashboard/build.py` rebuilds https://dash.216-48-183-238.sslip.io (docs/server.md). The page also previews and approves (gates, Shorts, IG/FB posts) through `tools/dashboard/server.py`; nothing on it uploads directly. The **Channels** page (`#channels/<slug>`) shows per live channel: the pipeline (gates, stage, log; Move forward = Telegram /go, Pause/Resume, Add note), every preview file (cuts, previews, chapter renders, thumbnails, scripts), every Short by state, and the **Design** tab: palette, fonts, Kokoro voice, style notes and brand images, saved to `channels/<slug>/brand/design.json` (pipeline/design.py). Voice: **Play sample** next to the picker (plays at the chosen speed) and **Hear every voice** (Play / Use per voice); samples are `channels/_samples/voices/<slug>/<voice>.mp3` from `tools/voice_samples.py` (run it once for a new channel), served by `GET /api/voice`. Renderers read the generated `design.gen.json`/`design.gen.css` next to them; changes apply to renders made after saving (M2M: chapters that already exist need `REDO=1 sh iso/build.sh`).
 - **Styles** page (`#styles`): style sample films from `tools/style_samples.py` (Lemo-Opuscar demo films of candidate documentary looks, rendered through the render queue at level 3 into `channels/_samples/styles/<slug>/`), plus the Mark2Market style tests and the styles in use. Internal preview only; the library demos are CC BY 4.0 with third-party parts under their own terms (each folder's CREDITS).
 - **Reject** on the dashboard (gates and videos, Shorts, IG/FB posts, style samples): the item is removed and its files are deleted for good, no undo (Shubham, 9 Dec 2026). A gate's Reject deletes the whole video folder. Each rejection leaves one line (what, when, optional reason; no files) in `channels/<slug>/rejected.jsonl` (`pipeline/rejects.py`; `python -m pipeline.rejects` lists them), so later runs don't propose the same thing again. Refused for anything already on YouTube/IG/FB and for videos with a queued or running job. Rejected style samples are listed in `channels/_samples/styles/rejected.json` and never queued again.
+- Shorts stills: manifest field `stills` [{at, dur, prompt}] adds Antigravity 9:16 stills to a Short (pipeline/shorts.py `stills()`, channel style in `STILL_STYLE`; falls back to the plain cut on agy failure or quota).
 - `shorts-batch` (daily, live channels): `docs/ops/shorts-batch-prompt.md`, renders tomorrow's 3 Shorts for approval.
 
 ## Statuses
@@ -58,11 +59,20 @@ go to the GCP worker (below), so the night is mostly the `claude -p` sessions th
    (its own renderer, voice and angle: no shared templates across channels, per the policy guardrails).
 4. Add social ids to `ops.social` (token in .env as `<CODE>_META_TOKEN`, never in YAML) and create `social/queue.json`.
 5. Add tasks: copy Fallen Crowns' `daily`, `social`, `comments` and `analytics`, with a free `at` slot for `daily`.
-6. Set `status: gated`, then run `tools/ops.py list` and `tools/ops.py tick --dry-run`. Restart the notifier and the
-   dashboard API (`systemctl restart m2m-telegram-bot dashboard-api`) so they know the new channel code.
-7. The per-channel steps of dashboard actions (which build command Full render / the draft step runs, what an approved final means) are
-   still written for m2m and fc in tools/actions.py: add the new channel's branch there before its first video.
-8. Set `status: live` only when Shubham says the channel may publish.
+6. Write `channels/<slug>/recipe.py`: the channel adapter (contract and defaults: `pipeline/recipe.py`). Copy the
+   recipe of the channel whose renderer it shares (`channels/fallen-crowns/recipe.py` or `channels/mark2market/recipe.py`)
+   and edit paths and prompts. It holds everything shared code used to branch on: where gate state is stored, which
+   files each gate reviews, and the script, draft, full-render and re-render steps the dashboard starts. No shared file
+   changes. Without it the channel still gets the topic gate, and every production action on the dashboard refuses
+   with a message that names the missing file. Check: `python -m pipeline.gates selftest` and
+   `python -c "from pipeline import recipe; print(recipe.get('<slug>').final_job('<id>', __import__('pathlib').Path('channels/<slug>/videos/<id>').resolve()))"`.
+7. YouTube: `channel.youtube_channel_id` in channel.yaml is required before any upload (the wrong-channel token check
+   needs it; `publish._youtube` refuses without it). Token file: `ops.youtube_token`, default `token-<slug>.json`.
+8. Set `status: gated`, then run `tools/ops.py list` and `tools/ops.py tick --dry-run`. The dashboard API and the
+   notifier pick up the new channel and its recipe without a restart (gates follow channel.yaml since 11 Dec 2026).
+9. Not in the recipe yet (still per-channel code, do these by hand): palette and fonts in `pipeline/design.py` `SPECS`,
+   Shorts still style in `pipeline/shorts.py` `STILL_STYLE`, archive intermediates in `tools/archive.py` `INTERMEDIATE`.
+10. Set `status: live` only when Shubham says the channel may publish.
 
 ## Render queue (one heavy job at a time, all channels)
 Heavy work never takes the render lock by hand. `pipeline/renderq.py` holds the queue (`logs/queue/queue.json`); the
@@ -94,6 +104,26 @@ never overlap. Producers: `tools/ops.py` heavy tasks (`heavy: true`; optional `l
   Cancelling a render keeps finished chapters/chunks; the next run resumes.
 - Logs: `logs/queue/<id>.log`, worker log `logs/queue/worker.log`.
 
+## History: what happened, one place (since 11 Dec 2026)
+
+`logs/events.jsonl` is the single append-only record for every channel (`pipeline/events.py`). Each line is one event:
+`ts, src (queue | task | gate | action | system), event, level (info | ok | warn | error), channel, video, ref, title, why`.
+
+- Queue: every status change of every job on every worker (server, GCP, RunPod, Mac) is recorded in one place,
+  `renderq._locked()`; no worker has to remember to log. A job that fails keeps the reason on itself (`why`: its note,
+  or the last lines of its log), so the dashboard and the Telegram line say why without opening the log.
+- Scheduler: `tools/ops.py` records start and end of fixed-time tasks, and an interval task only when it starts or
+  stops failing. A task that runs past `timeout_h` (default 2 h; 12 h for heavy and `claude -p` tasks) is killed and
+  recorded, so a hung command can no longer hold its lock and skip every later slot silently.
+- Gates (`pipeline/gates.py`), dashboard actions (`tools/dashboard/server.py`) and YouTube uploads are recorded too.
+- Read it: dashboard "Right now" strip and "What happened" card (Overview and Queue pages, live every 10 s), or
+  `python tools/ops.py events [N] [--failed]`.
+- New code that changes state calls `events.emit(src, event, channel=..., video=..., title=..., why=...)`. It never raises.
+- The file trims itself to its newest half at 8 MB.
+
+The dashboard reloads its page data by itself when something it shows changed (`render.status.stamp`), unless a
+sheet is open, a field has focus or a video is playing.
+
 ## Filler: both machines busy all the time (since 10 Dec 2026)
 Shubham: "use the compute of both the server and gcp efficiently and all the time; work on samples of Shorts and
 Reels all the time". `tools/filler.py tick` runs every 5 min (`ops.yaml` network task `filler`); `tools/filler.py status`
@@ -120,14 +150,17 @@ video's YouTube id (state.json or `related_video`) and gets "Full documentary: <
 line warns when a slot is under 3 h away and still waiting. IG/FB Reels with `after_short` in social/queue.json post only
 after their YouTube Short is uploaded (tools/social/publish.py `short_pending`).
 
-## Google Drive archive (`archive`, daily 04:00, network task)
+## Google Drive archive (`archive`, daily 04:00 and 16:00, network tasks)
 
-The server disk is small, so finished videos move to Google Drive with `tools/archive.py` (rclone, remote `gdrive:`, folder `longform/<channel>/videos/<id>/`).
+The server disk is small, so Drive (`gdrive:`, folder `longform/<channel>/videos/<id>/`) is the store and the server keeps work in progress. `tools/archive.py` moves files in two steps:
 
-- `auto` (the daily task) pushes every video that has been on YouTube (`state.json` `youtube_id`) for more than 3 days and has no queued/running/held render-queue job.
-- `push` copies the folder, runs `rclone check --one-way` (size + md5), and deletes local media only when the check passes. Metadata (json, md, txt, srt, yaml, thumbnail*.jpg) stays, plus `ARCHIVED.json` listing what was deleted. `--all` deletes the whole folder; `--keep GLOB` keeps extra files.
-- `fetch <channel> <id> [subpath]` restores from Drive; do it before a re-render, Shorts cut or carousel from an archived video.
-- `status` shows remote, free disk, archived folders, Drive quota.
+- Step A, `prune`: when the **final gate is approved**, the rebuildable intermediates go to Drive and are deleted locally (`INTERMEDIATE` in archive.py: M2M `iso/ render/ review/` plus `final.mp4` once a `final_iso`/`final_dossier` cut exists; Fallen Crowns `chunks/ picture.mp4`). `ARCHIVED.json` gets `stage: intermediates`.
+- Step B, `push`: 1 day after the YouTube upload (`--days`, default 1) everything bulky goes (finals, shorts). `stage: full`. A record without `stage` counts as `full`.
+- `auto` runs A then B for every channel, skipping videos with a queued/running/held render-queue job. If free disk is under 25 GB it runs B with `--days 0` and also moves old (14 days) style-sample media from `channels/_samples/styles/` to `gdrive:longform/_samples/styles/`. Any rclone failure is sent to Telegram (text) via `ops.notify`; nothing is deleted when `rclone check --one-way` fails.
+- Deleted files always stay listed in `ARCHIVED.json` (`deleted`); metadata (json, md, txt, srt, yaml, thumbnail*.jpg) stays on the server.
+- **Fetch is automatic**: `ensure_local(channel, id, [rel, ...])` in archive.py restores missing archived files. It is wired into `shorts_upload`, `distribution`, `carousel`, `render_metrics`, `pipeline/stages/publish.py`, `channels/fallen-crowns/build.py` (chunks), `channels/mark2market/iso/build.sh` (iso) and `tools/renderq_remote.py` (before the push to GCP). It does nothing without `ARCHIVED.json`. A restored video gets `stage: restored` and is archived again after 1 day. Manual: `fetch <channel> <id> [subpath]`.
+- `push` options: `--all` deletes the whole folder; `--keep GLOB` keeps extra files. `prune <channel> <id> [--dry-run]` runs step A for one video. `status` shows remote, free disk, archived folders per stage, Drive quota; `ops.py cleanup` (Sunday) also reports Drive usage and the stage counts.
+- **Dashboard**: archived videos play from a read-only rclone mount, `/mnt/gdrive` (`rclone-gdrive.service`, unit in tools/server/, `--vfs-cache-max-size 10G`). Caddy (`/root/postiz/Caddyfile`, the compose file mounts `/mnt/gdrive` at `/srv/gdrive`) serves `/archive/<channel>/videos/<id>/<file>` with Range support; `tools/dashboard/build.py media()` uses that URL when a file is listed in `deleted`.
 
 Setup (once): on a machine with a browser run `rclone authorize "drive"`, then on the server
 `rclone config create gdrive drive scope drive.file token '<json>'`. The token lives in `~/.config/rclone/rclone.conf`; never print or commit it.

@@ -30,6 +30,8 @@ from __future__ import annotations
 import argparse
 import fcntl
 import json
+import re
+import threading
 import sys
 import traceback
 from datetime import datetime
@@ -55,6 +57,21 @@ class Refused(Exception):
 
 def now() -> str:
     return f"{datetime.now():%Y-%m-%d %H:%M}"
+
+
+VID_RE = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.-]*")   # a video folder name: never ".", "..", a path or a hidden folder
+
+
+def record(body: dict, msg: str):
+    """Every accepted dashboard action goes into the shared history (logs/events.jsonl)."""
+    try:
+        from pipeline import events, gates
+        act = body.get("act") or {}
+        slug = act.get("channel") or gates.SLUGS.get(act.get("code"), "")
+        events.emit("action", str(body.get("action") or act.get("type") or "action"), channel=slug or "",
+                    video=str(act.get("video") or ""), ref=str(act.get("id") or ""), title=str(msg)[:300], level="info")
+    except Exception:
+        traceback.print_exc()
 
 
 def audit(msg: str):
@@ -88,7 +105,7 @@ def add_note(vdir: Path, what: str, text: str):
 def gate_action(act: dict, action: str, note: str, option) -> str:
     from pipeline import gates
     ch, vid, gate = act.get("code"), act.get("video"), act.get("gate")
-    if ch not in gates.CHANNELS or gate not in gates.GATES or not vid or "/" in vid or not gates.vdir(ch, vid).is_dir():
+    if ch not in gates.CHANNELS or gate not in gates.GATES or not vid or not VID_RE.fullmatch(vid) or not gates.vdir(ch, vid).is_dir():
         raise Refused("unknown video or gate")
     cur = gates.status(ch, vid, gate)
     if action == "approve":
@@ -129,7 +146,7 @@ def gate_action(act: dict, action: str, note: str, option) -> str:
 def short_action(act: dict, action: str, note: str) -> str:
     from pipeline import gates, shorts
     ch, vid = act.get("code"), act.get("video")
-    if ch not in gates.CHANNELS or not vid or "/" in vid:
+    if ch not in gates.CHANNELS or not vid or not VID_RE.fullmatch(vid):
         raise Refused("unknown channel or video")
     vdir = gates.vdir(ch, vid)
     data = shorts.load(vdir)
@@ -279,7 +296,7 @@ def video_action(act: dict, action: str, note: str) -> str:
     """Channels page: pause / resume a video, move it forward (same Claude job as Telegram /go), or leave a note."""
     from pipeline import gates
     ch, vid = act.get("code"), act.get("video")
-    if ch not in gates.CHANNELS or not vid or "/" in vid or vid not in gates.videos(ch):
+    if ch not in gates.CHANNELS or not vid or not VID_RE.fullmatch(vid) or vid not in gates.videos(ch):
         raise Refused("unknown video")
     if action == "pause":
         gates.set_paused(ch, vid, True)
@@ -383,6 +400,29 @@ def mac_action(action: str, body: dict) -> str:
     return "Mac narration: " + macnarr.describe(s)
 
 
+def runpod_action(action: str, body: dict) -> str:
+    """RunPod settings (Queue page, Compute card): on/off, spend caps, whether pods take plain CPU renders
+    (tools/runpod_api.py). Never starts or stops a pod itself: the worker and the reaper act on the new settings."""
+    import sys
+    sys.path.insert(0, str(ROOT / "tools"))
+    import runpod_api as rp
+    if action != "save":
+        raise Refused("unknown action")
+    m = body.get("runpod")
+    if not isinstance(m, dict):
+        raise Refused("no setting sent")
+    allowed = {k: m[k] for k in ("mode", "daily_cap_usd", "monthly_cap_usd", "cpu_jobs") if k in m}
+    try:
+        for k in ("daily_cap_usd", "monthly_cap_usd"):
+            if k in allowed:
+                allowed[k] = float(allowed[k])
+        s = rp.save(allowed, via=f"dashboard {now()}")
+    except (ValueError, TypeError) as e:
+        raise Refused(str(e))
+    return (f"RunPod {s['mode']}: caps ${float(s['daily_cap_usd']):.2f}/day, ${float(s['monthly_cap_usd']):.2f}/month, "
+            f"CPU renders {s['cpu_jobs']}")
+
+
 UPLOAD_MAX = 25 * 1024 * 1024
 UPLOAD_EXT = {"brand": (".png", ".jpg", ".jpeg"), "font": (".ttf", ".otf", ".woff", ".woff2")}
 MAGIC = {".png": (b"\x89PNG",), ".jpg": (b"\xff\xd8",), ".jpeg": (b"\xff\xd8",),
@@ -467,6 +507,8 @@ def do_action(body: dict) -> str:
         return design_action(act, action, body)
     if t == "mac":
         return mac_action(action, body)
+    if t == "runpod":
+        return runpod_action(action, body)
     if t == "channel":
         return channel_action(act, action, note)
     raise Refused("unknown item type")
@@ -552,7 +594,7 @@ class H(BaseHTTPRequestHandler):
         u = urlparse(self.path)
         if u.path not in ("/api/action", "/api/upload"):
             return self.send(404, {"ok": False, "error": "not found"})
-        if self.headers.get("X-Dash") != "1" or self.headers.get("Origin", ORIGIN) != ORIGIN:
+        if self.headers.get("X-Dash") != "1" or self.headers.get("Origin") != ORIGIN:
             return self.send(403, {"ok": False, "error": "refused"})
         if u.path == "/api/upload":
             return self.do_upload(parse_qs(u.query))
@@ -569,7 +611,8 @@ class H(BaseHTTPRequestHandler):
             traceback.print_exc()
             return self.send(500, {"ok": False, "error": f"{type(e).__name__}: {e}"[:300]})
         audit(f"OK {body.get('action')} {json.dumps(body.get('act'), ensure_ascii=False)} -> {msg}")
-        tell(msg)
+        record(body, msg)
+        threading.Thread(target=tell, args=(msg,), daemon=True).start()   # Telegram must not hold up the reply
         rebuild()
         self.send(200, {"ok": True, "message": msg})
 
@@ -589,7 +632,7 @@ def _upload_handler(self, q):
         traceback.print_exc()
         return self.send(500, {"ok": False, "error": f"{type(e).__name__}: {e}"[:300]})
     audit(f"OK upload {json.dumps(meta, ensure_ascii=False)} ({n} bytes) -> {msg}")
-    tell(msg)
+    threading.Thread(target=tell, args=(msg,), daemon=True).start()
     rebuild()
     self.send(200, {"ok": True, "message": msg})
 

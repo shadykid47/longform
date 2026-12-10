@@ -32,10 +32,68 @@ GATES = ["topic", "script", "draft", "final"]
 # Channels come from the registry (channels/<slug>/channel.yaml, `ops:` block): every live or gated channel.
 from pipeline import channels as _registry  # noqa: E402
 
-_ACTIVE = _registry.active()
-CHANNELS = {c.code: c.videos_dir for c in _ACTIVE}
-NAMES = {c.code: c.name for c in _ACTIVE}
-MARKERS = {c.code: c.video_marker for c in _ACTIVE}
+
+
+class _Registry(dict):
+    """A dict filled from the channel registry that follows channel.yaml: long-lived processes (the dashboard API, the
+    notifier) see a new channel or a status change without a restart. Re-read only when a channel.yaml changed."""
+    _stamp = None
+
+    def __init__(self, pick):
+        super().__init__()
+        self._pick = pick
+        self._sync()
+
+    def _sync(self):
+        files = list((ROOT / "channels").glob("*/channel.yaml")) + list((ROOT / "channels/_upcoming").glob("*/channel.yaml"))
+        stamp = tuple(sorted((str(f), f.stat().st_mtime) for f in files))
+        if stamp != self._stamp:
+            self._stamp = stamp
+            try:
+                fresh = {c.code: self._pick(c) for c in _registry.active()}
+            except Exception:
+                return          # a half-saved channel.yaml: keep the last good list
+            super().clear()
+            super().update(fresh)
+
+    def __getitem__(self, k):
+        self._sync()
+        return super().__getitem__(k)
+
+    def __contains__(self, k):
+        self._sync()
+        return super().__contains__(k)
+
+    def __iter__(self):
+        self._sync()
+        return super().__iter__()
+
+    def get(self, k, default=None):
+        self._sync()
+        return super().get(k, default)
+
+    def keys(self):
+        self._sync()
+        return super().keys()
+
+    def items(self):
+        self._sync()
+        return super().items()
+
+
+CHANNELS = _Registry(lambda c: c.videos_dir)
+NAMES = _Registry(lambda c: c.name)
+MARKERS = _Registry(lambda c: c.video_marker)
+SLUGS = _Registry(lambda c: c.slug)
+EMOJI = _Registry(lambda c: c.emoji)
+
+
+def _event(ch: str, vid: str, event: str, title: str, why: str = "", level: str = ""):
+    try:
+        from pipeline import events
+        events.emit("gate", event, channel=SLUGS.get(ch, ch), video=vid, title=title, why=why, level=level)
+    except Exception:
+        pass
 
 
 class GateClosed(Exception):
@@ -72,43 +130,27 @@ def videos(ch: str) -> list[str]:
 
 
 # --- storage -------------------------------------------------------------------------
-# keys gates.py writes into a Mark2Market state.json; everything else (done, log, cost...) belongs to the pipeline
-GATE_KEYS = ("gates", "paused", "approved", "review_status", "approved_via", "topic", "topic_hint")
+# Where a channel keeps its gate state, what each gate reviews and what an approval changes are the channel's own:
+# channels/<slug>/recipe.py (pipeline/recipe.py). Nothing below branches on a channel.
+def _recipe(ch: str):
+    from pipeline import recipe
+    return recipe.get(ch)
 
 
 def _video(vid: str):
-    from pipeline.core import Video  # lazy: core loads config.yaml and .env
-    return Video(vid, base=CHANNELS["m2m"])
+    """Mark2Market's core.Video for a video (its gate state lives in state.json)."""
+    return _recipe("m2m").video(vdir("m2m", vid))
 
 
 def load(ch: str, vid: str) -> dict:
-    """The gate store: for M2M a copy of the video's state (gates under "gates"), for FC gates.json."""
-    if ch == "m2m":
-        data = json.loads(json.dumps(_video(vid).state))
-    else:
-        p = vdir(ch, vid) / "gates.json"
-        data = json.loads(p.read_text()) if p.exists() else {}
+    """The gate store of a video (M2M: a copy of state.json; default: gates.json), always with a "gates" dict."""
+    data = _recipe(ch).load_gates(vdir(ch, vid))
     data.setdefault("gates", {})
     return data
 
 
 def save(ch: str, vid: str, data: dict):
-    if ch == "m2m":
-        # re-read through Video and change only the gate keys (plus new log lines), so a concurrent stage's
-        # progress isn't overwritten by this older copy
-        v = _video(vid)
-        for k in GATE_KEYS:
-            if k in data:
-                v.state[k] = data[k]
-        known = set(v.state.get("log", []))
-        v.state.setdefault("log", []).extend(l for l in data.get("log", []) if l not in known)
-        v.save(own=GATE_KEYS)
-        return
-    p = vdir(ch, vid) / "gates.json"
-    p.parent.mkdir(parents=True, exist_ok=True)
-    tmp = p.with_suffix(".tmp")
-    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False))
-    tmp.replace(p)
+    _recipe(ch).save_gates(vdir(ch, vid), data)
 
 
 def _log(data: dict, msg: str):
@@ -133,6 +175,7 @@ def set_paused(ch: str, vid: str, on: bool):
     data["paused"] = on
     _log(data, "paused" if on else "resumed")
     save(ch, vid, data)
+    _event(ch, vid, "paused" if on else "resumed", "video paused" if on else "video resumed")
 
 
 def _set(ch: str, vid: str, name: str, st: str, via: str = "", **extra) -> dict:
@@ -140,12 +183,11 @@ def _set(ch: str, vid: str, name: str, st: str, via: str = "", **extra) -> dict:
     g = data["gates"].setdefault(name, {})
     g.update({"status": st, "at": now(), **({"via": via} if via else {}), **extra})
     _log(data, f"gate {name}: {st}" + (f" ({via})" if via else ""))
-    if ch == "m2m" and name == "final":
-        if st == "approved":
-            data.update(approved=True, review_status="approved", approved_via=via or f"gates {now()}")
-        elif st == "changes":
-            data["review_status"] = "changes_requested"
+    _recipe(ch).on_gate(name, st, data, via or f"gates {now()}")
     save(ch, vid, data)
+    _event(ch, vid, {"pending": "waiting", "approved": "approved", "changes": "changes"}.get(st, st),
+           f"{name} gate: " + {"pending": "waiting for you", "approved": "approved", "changes": "changes requested"}.get(st, st),
+           why=via if st != "pending" else "", level="warn" if st == "pending" else "")
     return g
 
 
@@ -200,52 +242,19 @@ def _files_key(files) -> str:
 
 def script_source(vid: str) -> Path | None:
     """M2M: the imported script (state.imported_from), else None."""
-    if not vdir("m2m", vid).is_dir():
-        return None
-    src = load("m2m", vid).get("imported_from")
-    if not src:
-        return None
-    sp = Path(src) if Path(src).is_absolute() else ROOT / src
-    if not sp.exists():
-        sp = ROOT / "channels" / "mark2market" / "scripts" / Path(src).name
-    return sp if sp.exists() else None
+    return _recipe("m2m").script_source(vdir("m2m", vid))
 
 
 def artifact(ch: str, vid: str, name: str) -> list[Path] | None:
-    """Files that make up the gate's review, or None while it is not ready."""
+    """Files that make up the gate's review, or None while it is not ready. The topic gate is the same everywhere;
+    script, draft and final are the channel's (recipe.artifact)."""
+    if name not in GATES:
+        raise ValueError(name)
     d = vdir(ch, vid)
-    data = load(ch, vid)
     if name == "topic":
         p = d / "topic-proposals.json"
         return [p] if p.exists() else None
-    if name == "script":
-        if ch == "m2m":
-            src = script_source(vid)
-            chs = sorted((d / "script").glob("ch??.md"))
-            return ([src] if src else chs) or None
-        n = d / "narration.txt"
-        return [n] + [p for p in [d / "factcheck.md"] if p.exists()] if n.exists() else None
-    if name == "draft":
-        f = d / "final.mp4"
-        if ch == "m2m":
-            # The isometric cut is the Mark2Market look (from ai-startups on): review it when it exists, never the
-            # plain run.py final.mp4 behind it (Shubham saw the old look in the draft gate on 9 Dec).
-            from pipeline.core import finished_cut
-            cut = finished_cut(d)
-            if cut:
-                return [cut]
-            return [f] if f.exists() and "render" in data.get("done", []) else None
-        return [f] if f.exists() and data.get("last_render") == "draft" else None
-    if name == "final":
-        if ch == "m2m":
-            from pipeline.core import finished_cut
-            f, pk = finished_cut(d), d / "package.json"
-            return [f, pk] + [p for p in [d / "thumbnail.jpg"] if p.exists()] if f and pk.exists() else None
-        f = d / "final.mp4"
-        if f.exists() and data.get("last_render") == "full":
-            return [f] + [p for p in [d / "upload.md", d / "thumbnail.jpg"] if p.exists()]
-        return None
-    raise ValueError(name)
+    return _recipe(ch).artifact(d, name, load(ch, vid))
 
 
 def artifact_key(ch: str, vid: str, name: str) -> str:
@@ -345,8 +354,9 @@ def summary(ch: str, vid: str) -> str:
 # --- self-test ----------------------------------------------------------------------------
 def selftest():
     import tempfile
-    global CHANNELS
-    saved = CHANNELS
+    global CHANNELS, _event
+    saved, saved_event = CHANNELS, _event
+    _event = lambda *a, **k: None      # the test's fake videos must not appear in the real history (logs/events.jsonl)
     with tempfile.TemporaryDirectory() as t:
         CHANNELS = {"m2m": Path(t) / "m", "fc": Path(t) / "f"}
         for ch in CHANNELS:
@@ -395,7 +405,7 @@ def selftest():
                 assert "approved" not in load(ch, vid)
             set_paused(ch, vid, True); assert paused(ch, vid)
         assert is_test("mongol-test") and is_test("pilot-nvidia-cold-open") and not is_test("ai-startups")
-    CHANNELS = saved
+    CHANNELS, _event = saved, saved_event
     print("selftest ok")
 
 

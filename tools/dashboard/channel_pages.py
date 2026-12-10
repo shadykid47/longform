@@ -222,6 +222,13 @@ def collect(chs, waiting: list[dict], errors: list[str]) -> list[dict]:
         if not c.active:
             continue
         entry = {"slug": c.slug, "name": c.name, "code": c.code, "status": c.status, "videos": [], "shorts": [], "design": {}}
+        try:        # what the page needs to know about the channel's recipe (channels/<slug>/recipe.py)
+            from pipeline import recipe
+            r = recipe.get(c.slug)
+            entry["recipe"] = {"ready": r.has_recipe, "rerender_chapters": r.rerender_chapters, "rerender_help": r.rerender_help}
+        except Exception as e:
+            errors.append(f"recipe {c.slug}: {type(e).__name__}: {e}"[:300])
+            entry["recipe"] = {"ready": False, "rerender_chapters": False, "rerender_help": ""}
         for key, fn in (("videos", lambda: videos_of(c, wk)), ("shorts", lambda: shorts_of(c)), ("design", lambda: design_of(c))):
             try:
                 entry[key] = fn()

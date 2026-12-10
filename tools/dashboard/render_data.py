@@ -75,12 +75,24 @@ def typical(jobs: list[dict]) -> dict:
     return {k: sorted(v)[len(v) // 2] for k, v in by.items()}
 
 
+def _why(j: dict) -> str:
+    """Why a job failed: kept on the job by the queue (renderq._transitions); read from the log for older jobs."""
+    if j["status"] not in ("failed", "ended"):
+        return ""
+    if j.get("why"):
+        return j["why"][:300]
+    from pipeline import events
+    return (j.get("note") or events.log_tail(j.get("log") or "") or "")[:300]
+
+
 def _where(remote: str | None) -> str:
     """Which machine runs a job: the render server, the GCP Spot VM (tools/renderq_remote.py) or the Mac
     (tools/mac_worker.py, Chatterbox narration)."""
     if not remote:
         return "server"
-    return "Mac" if remote == "mac" else "GCP"
+    if remote == "mac":
+        return "Mac"
+    return "RunPod" if str(remote).startswith("runpod") else "GCP"
 
 
 def collect(chs) -> dict:
@@ -170,6 +182,8 @@ def collect(chs) -> dict:
         recent.append({"id": j["id"], "channel": j["channel"], "emoji": emoji(j["channel"]), "video": j.get("video", ""),
                        "title": j["title"], "status": j["status"], "rc": j.get("rc"), "started": (st or "")[:16],
                        "ended": (en or "")[:16], "duration_s": dur, "kind": j["kind"], "note": j.get("note"),
+                       "why": _why(j),
+                       "where": _where(j.get("remote")) if st else "",
                        "act": {"type": "job", "id": j["id"]}, "can_retry": j["status"] in ("failed", "cancelled", "expired", "ended")})
 
     from pipeline import macnarr
@@ -178,10 +192,105 @@ def collect(chs) -> dict:
            "describe": macnarr.describe(), "in_window": macnarr.in_window(), "alive": bool(mhb.get("alive")),
            "state": mhb.get("state"), "title": mhb.get("title"), "sub": mhb.get("sub"), "seen": (mhb.get("at") or "")[:16],
            "waiting": sum(1 for j in jobs if j["kind"] == macnarr.KIND and j["status"] == "queued")}
-    return {"mac": mac, "worker": {"alive": bool(alive), "checked": (hb.get("at") or "")[:16]},
+    comp = compute()
+    feed = history()
+    return {"mac": mac, "compute": comp, "worker": {"alive": bool(alive), "checked": (hb.get("at") or "")[:16]},
+            "events": feed, "status": status(now, queue, held, alive, comp, mac, feed),
             "blocked_by": hb.get("blocked_by") if alive and (not running or hb.get("orphan")) else None,
             "orphan": hb.get("orphan") if alive else None,
             "now": now, "queue": queue, "held": held, "recent": recent, "board": board(chs, now, queue, done)}
+
+
+def history(hours: float = 72, n: int = 150) -> list[dict]:
+    """The "What happened" feed: logs/events.jsonl (pipeline/events.py), newest first. Left out: "queued" lines and
+    the routine start/finish of test renders (style samples, idle-time filler; their failures stay), so the feed reads as a story."""
+    from pipeline import events
+    out = []
+    for e in events.tail(600, hours=hours):
+        test = e.get("via") == "filler" or str(e.get("kind") or "").startswith("style-sample")
+        if e.get("event") == "queued" or (test and e.get("level") != "error"):
+            continue
+        out.append({k: e.get(k) for k in ("ts", "src", "event", "level", "channel", "video", "ref", "title", "why",
+                                          "machine", "kind", "via") if e.get(k) not in (None, "")})
+        if len(out) >= n:
+            break
+    return out
+
+
+def status(now: list, queue: list, held: list, worker_alive: bool, comp: dict, mac: dict, feed: list) -> dict:
+    """The strip at the top of the page: what runs on each machine, how much waits, what failed in the last 24 h.
+    `stamp` changes whenever something happened that the rest of the page shows (a gate, an action, a finished job),
+    so an open page reloads its data then instead of waiting for a click."""
+    from datetime import timedelta
+    on = lambda where: [n for n in now if n.get("where") == where and n.get("id")]  # noqa: E731
+    label = lambda n: f"{n.get('title') or n.get('kind')}"[:90]  # noqa: E731
+
+    def machine(key, name, alive, jobs, off="", idle="idle"):
+        st = "busy" if jobs else "down" if not alive else "idle"
+        return {"key": key, "name": name, "state": st, "jobs": [label(j) for j in jobs],
+                "note": (off if st == "down" else idle if st == "idle" else "")}
+
+    ws = {w.get("kind") or "gcp": w for w in comp.get("workers", [])}
+    g, r = ws.get("gcp") or {}, ws.get("runpod") or {}
+    rp = comp.get("runpod") or {}
+    machines = [
+        machine("server", "Server", worker_alive, on("server"), off="render worker is not running"),
+        machine("gcp", "GCP", bool(g.get("alive")) and not g.get("down"), on("GCP"),
+                off=(f"paused: {g['down']}"[:120] if g.get("down") else "worker not running" if g else "not set up"),
+                idle="idle (VM starts on demand)"),
+        machine("runpod", "RunPod", bool(r.get("alive")) and not r.get("down") and not rp.get("over_cap"), on("RunPod"),
+                off=("over the spend cap" if rp.get("over_cap") else f"paused: {r['down']}"[:120] if r.get("down")
+                     else "worker not running" if r else "not set up"),
+                idle="idle (pods start on demand)" if not rp.get("pod") else "pod up, idle"),
+        machine("mac", "Mac", bool(mac.get("alive")), on("Mac"), off="offline", idle="online, idle"),
+    ]
+    day = (datetime.now() - timedelta(hours=24)).strftime("%Y-%m-%d %H:%M:%S")
+    last = [e for e in feed if e.get("ts", "") >= day]
+    fixed = {(e.get("channel"), e.get("title")) for e in last if e.get("event") == "ok"}
+    failed, seen = [], set()
+    for e in last:          # newest first: a job that failed and then passed on a retry is not a problem any more
+        k = (e.get("channel"), e.get("title"))
+        if e.get("level") != "error" or k in seen:
+            continue
+        seen.add(k)
+        if k in fixed and next(x for x in last if (x.get("channel"), x.get("title")) == k).get("event") == "ok":
+            continue
+        failed.append(e)
+    # test renders (style samples, idle-time filler) are counted apart: they never block a release
+    minor = lambda e: str(e.get("kind") or "").startswith("style-sample") or e.get("via") == "filler"  # noqa: E731
+    samples = len([e for e in failed if minor(e)])
+    failed = [e for e in failed if not minor(e)]
+    stamp = next((e["ts"] for e in feed if e.get("src") in ("gate", "action", "system", "task")
+                  or e.get("event") in ("ok", "failed", "cancelled", "ended", "expired")), "")
+    return {"machines": machines, "running": len([n for n in now if n.get("id")]), "queued": len(queue),
+            "held": len(held), "failed_24h": failed[:20], "sample_failed_24h": samples, "stamp": stamp}
+
+
+def compute() -> dict:
+    """Remote workers for the Queue page's Compute card: GCP VM and RunPod (settings, spend from the ledger, current
+    pod). No RunPod API call here (this runs every 10 s); tools/runpod_api.py status has the live view."""
+    import sys
+    from pipeline import renderq as rq
+    sys.path.insert(0, str(ROOT / "tools"))
+    out = {"workers": []}
+    for hb in rq.remote_workers():
+        at = rq.parse(hb.get("at"))
+        alive = bool(at and (rq.now() - at).total_seconds() < rq.REMOTE_BEAT_MAX_S)
+        down = hb.get("down_until") and rq.parse(hb["down_until"]) and rq.parse(hb["down_until"]) > rq.now()
+        out["workers"].append({"name": hb.get("remote"), "kind": hb.get("kind") or "gcp", "alive": alive,
+                               "down": hb.get("down") if down else None, "down_until": hb.get("down_until") if down else None,
+                               "job": hb.get("job"), "starting": hb.get("starting"), "seen": (hb.get("at") or "")[:16]})
+    try:
+        import runpod_api as rp
+        s = rp.settings()
+        st = rp.state()
+        out["runpod"] = {"settings": {k: s[k] for k in ("mode", "daily_cap_usd", "monthly_cap_usd", "cpu_jobs", "idle_min",
+                                                         "max_rate", "image")},
+                         "spend_today": rp.spend_today(), "spend_month": rp.spend_month(), "over_cap": rp.over_cap(s),
+                         "pod": st.get("pod"), "gpu": st.get("gpu"), "rate": st.get("rate"), "since": (st.get("since") or "")[:16]}
+    except Exception as e:
+        out["runpod"] = {"error": str(e)[:200]}
+    return out
 
 
 def _column(code: str, vid: str, gates) -> str:

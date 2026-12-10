@@ -15,6 +15,7 @@ import json
 import os
 import shutil
 import sys
+import threading
 import traceback
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
@@ -143,6 +144,18 @@ CHANNELS_DIR = Path(__file__).resolve().parents[2] / "channels"
 VIDEO_EXT, IMAGE_EXT, TEXT_EXT = (".mp4", ".webm", ".mov"), (".jpg", ".jpeg", ".png"), (".md", ".txt", ".json", ".srt")
 
 
+def _archived(rel: Path) -> bool:
+    """rel = <channel>/videos/<id>/<path>: is it listed in that video's ARCHIVED.json `deleted` (so it lives on Drive)?"""
+    parts = rel.parts
+    if len(parts) < 4 or parts[1] != "videos":
+        return False
+    try:
+        rec = json.loads((CHANNELS_DIR / parts[0] / "videos" / parts[2] / "ARCHIVED.json").read_text())
+    except (OSError, ValueError):
+        return False
+    return "/".join(parts[3:]) in rec.get("deleted", [])
+
+
 def media(files) -> list[dict]:
     """Preview links for the dashboard. Videos/images: /media/<path under channels/> (Caddy file_server, Range support).
     Text: /api/file?path=<path under channels/> (tools/dashboard/server.py, text types only)."""
@@ -153,11 +166,16 @@ def media(files) -> list[dict]:
             rel = f.resolve().relative_to(CHANNELS_DIR)
         except ValueError:
             continue
+        archived = False
         if not f.exists():
-            continue
+            archived = _archived(rel)   # deleted locally but on Drive: play it from the /mnt/gdrive mount
+            if not archived:
+                continue
         ext = f.suffix.lower()
         kind = "video" if ext in VIDEO_EXT else "image" if ext in IMAGE_EXT else "text" if ext in TEXT_EXT else None
-        if kind:
+        if archived and kind != "text":
+            out.append({"kind": kind, "label": f.name, "url": "/archive/" + str(rel)})
+        elif kind and not archived:
             out.append({"kind": kind, "label": f.name, "url": ("/media/" if kind != "text" else "/api/file?path=") + str(rel)})
     return out
 
@@ -186,7 +204,11 @@ def waiting_gates(chs) -> list[dict]:
                             "act": {"type": "gate", "code": code, "video": vid, "gate": g},
                             "media": section(f"gate media {vid}", [])(lambda: media(gates.artifact(code, vid, g)))}
                     if g == "topic":
-                        tp = read_json(gates.vdir(code, vid) / "topic-proposals.json") or {}
+                        try:        # a missing or half-written file must not empty the whole "Waiting on you" list
+                            tp = read_json(gates.vdir(code, vid) / "topic-proposals.json") or {}
+                        except (OSError, ValueError) as e:
+                            ERRORS.append(f"topic options: {c.slug}/{vid}: {type(e).__name__}: {e}"[:300])
+                            tp = {}
                         item["options"] = [{"n": i, "title": o.get("title", ""), "angle": o.get("angle", ""),
                                             "why_now": o.get("why_now", ""), "sources": o.get("sources", [])[:4]}
                                            for i, o in enumerate(tp.get("options", []))]
@@ -529,7 +551,15 @@ def style_samples() -> dict:
     return {"candidates": cand, "tests": tests, "in_use": use}
 
 
+_BUILD = threading.RLock()     # the API server builds from several request threads; ERRORS is shared
+
+
 def collect() -> dict:
+    with _BUILD:
+        return _collect()
+
+
+def _collect() -> dict:
     ERRORS.clear()
     now = now_ist()
     deadline, targets = date(2027, 1, 31), {"subscribers": 1000, "watch_hours_365d": 4000, "shorts_views_90d": 10_000_000}
@@ -590,7 +620,7 @@ def render(data: dict) -> str:
 def write(page: str) -> Path:
     SITE.mkdir(parents=True, exist_ok=True)
     out = SITE / "index.html"
-    tmp = SITE / f".index.html.{os.getpid()}.tmp"
+    tmp = SITE / f".index.html.{os.getpid()}.{threading.get_ident()}.tmp"
     tmp.write_text(page)
     os.replace(tmp, out)
     return out
