@@ -28,6 +28,10 @@ from datetime import date, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# Keys of a video's state file that belong to the gates (approvals, pause, topic). A render on another machine never
+# overwrites them: tools/renderq_remote.py merge_gate_file keeps the server's values.
+GATE_KEYS = ("gates", "paused", "approved", "review_status", "approved_via", "topic", "topic_hint")
+
 # Every gate that exists, in order. A channel uses the ones its recipe lists (recipe.gates, pipeline/recipe.py):
 # "direction" (11 Dec 2026) is the creative review before any long render: brief, hook, key-scene stills
 # (tools/direction.py). Channels without a direction pack yet keep the four-gate flow.
@@ -263,6 +267,23 @@ def artifact(ch: str, vid: str, name: str) -> list[Path] | None:
         p = d / "topic-proposals.json"
         return [p] if p.exists() else None
     return _recipe(ch).artifact(d, name, load(ch, vid))
+
+
+def require_long(ch: str, vid: str):
+    """Before anything long (the full narration, a draft or a full render) on a channel that has the direction gate
+    switched on: the direction gate is approved and the channel's playbook is approved. A no-op for channels without
+    the switch, test videos, radar Shorts and NO_GATE=1."""
+    if os.environ.get("NO_GATE") or is_test(vid) or is_radar(vid) or "direction" not in order(ch):
+        return
+    require(ch, vid, "direction")
+    import sys
+    sys.path.insert(0, str(ROOT / "tools"))
+    import direction
+    why = direction.bible_block(SLUGS.get(ch, ch))
+    if why:
+        e = GateClosed(ch, vid, "direction", "playbook not approved")
+        e.args = (why,)
+        raise e
 
 
 def artifact_key(ch: str, vid: str, name: str) -> str:

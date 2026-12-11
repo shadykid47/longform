@@ -52,3 +52,4 @@ token*.json*
 client_secret*
 *.bak
 channels/*/style/scenes/*--direction.json
+channels/*/style/scenes/*--s-*.json

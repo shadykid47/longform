@@ -26,7 +26,6 @@ BIBLE = f"{REL}/bible"
 STYLE = HERE / "style"
 LIB = Path(os.environ.get("LIB", Path.home() / "lemo-opuscar"))
 HEADING = re.compile(r"^#\s*((?:COLD OPEN|CHAPTER|EPILOGUE|PROLOGUE|PART)\b.*)$")
-KEY_AUTO = 16      # key scenes picked from the scene file when the brief names none
 
 
 def _build():
@@ -63,17 +62,17 @@ class Recipe(Base):
     fix_hint = "build.py re-renders only the changed chunks"
     after_final = "recorded; it uploads once the remaining upload.md items are ticked"
     rerender_help = "Re-renders the chunks that changed since the last render."
-    gates = ("topic", "script", "direction", "draft", "final")   # direction: creative review before any long render
+    can_direct = True
+    direct_hint = (f"Scenes go in `scenes.json` (see {REL}/STYLE.md and style/film.js); plates with `plates/gen.sh` and "
+                   "`style/plates/ink_alpha.py`.")
 
     # --- what each gate reviews ---------------------------------------------------------------
     def artifact(self, d: Path, name: str, data: dict) -> list[Path] | None:
         if name == "script":
             n = d / "narration.txt"
             return [n] + [p for p in [d / "factcheck.md"] if p.exists()] if n.exists() else None
-        if name == "direction":      # tools/direction.py pack writes pack.json last, and only when the checks pass
-            o = d / "direction"
-            files = [o / n for n in ("pack.json", "brief.json", "sheet.jpg", "hook.mp4")]
-            return [f for f in files if f.exists()] if (o / "pack.json").exists() else None
+        if name == "direction":
+            return super().artifact(d, name, data)
         f = d / "final.mp4"
         if name == "draft":
             return [f] if f.exists() and data.get("last_render") == "draft" else None
@@ -112,8 +111,41 @@ class Recipe(Base):
             out.append((title, "\n".join(cur).strip()))
         return out
 
-    # --- direction pack: stills and the hook, in minutes, on the server ---------------------------
-    def direction_pack(self, d: Path, out: Path, rules: dict, hook: bool = True, log=print) -> dict:
+    # --- retro: what was said and shown at a time (tools/retro.py) -------------------------------
+    def spoken_at(self, d: Path, t0: float, t1: float) -> str:
+        """Sentence(s) of words.json overlapping t0..t1, widened to whole sentences, at most 240 characters."""
+        try:
+            words = json.loads((d / "words.json").read_text())
+        except (OSError, ValueError):
+            return ""
+        hit = [i for i, w in enumerate(words) if w["e"] >= t0 and w["s"] <= t1]
+        if not hit:
+            return ""
+        end = re.compile(r"[.!?…][\"')\]]*$")
+        a, b = hit[0], hit[-1]
+        while a > 0 and not end.search(words[a - 1]["w"]):
+            a -= 1
+        while b < len(words) - 1 and not end.search(words[b]["w"]):
+            b += 1
+        text = " ".join(w["w"] for w in words[a:b + 1])
+        return text if len(text) <= 240 else text[:237].rstrip() + "..."
+
+    def on_screen_at(self, d: Path, t0: float, t1: float) -> list[str]:
+        """Scene types starting in t0..t1 in the resolved scene file; when none starts, the last one before t0 (still showing)."""
+        try:
+            doc = json.loads((STYLE / "scenes" / f"{d.name}.json").read_text())
+        except (OSError, ValueError):
+            return []
+        sc = sorted((s for s in doc.get("scenes", []) if isinstance(s.get("at"), (int, float)) and s.get("type") not in ("terrain", "camera")),
+                    key=lambda s: s["at"])
+        inside = [s["type"] for s in sc if t0 <= s["at"] <= t1]
+        if not inside:
+            before = [s["type"] for s in sc if s["at"] < t0]
+            inside = before[-1:]
+        return list(dict.fromkeys(inside))
+
+    # --- direction pack: what only this renderer can do (tools/direction.py pack does the rest) ----
+    def timeline(self, d: Path, out: Path, rules: dict, hook: bool = True, log=print) -> dict:
         from pipeline import design
         b = _build()
         vid, notes = d.name, []
@@ -125,7 +157,7 @@ class Recipe(Base):
         secs = self.script_sections(d)
         nh = len([w for w in secs[0][1].split() if b.norm(w)]) if len(secs) > 1 else 0
         L = rules.get("long", {})
-        wpm = sum(L.get("wpm", [130, 140])) / 2
+        wpm = float(L.get("wpm_now") or sum(L.get("wpm", [130, 140])) / 2)
         dv = {**design.voice_default(self.slug), **design.voice(self.slug)}
         wav, heard, hook_audio = d / "narration.wav", [], None
         if wav.exists() and (d / "words.json").exists():
@@ -166,78 +198,26 @@ class Recipe(Base):
         (STYLE / "scenes").mkdir(exist_ok=True)
         (STYLE / "scenes" / f"{fid}.json").write_text(json.dumps(sdoc))
         hook_end = round(min((times[nh] - .25) if 0 < nh < len(times) else min(60.0, audio), 150.0), 2) if nh else 0
-
-        # stills: the hook every few seconds, then the key scenes
-        H = L.get("hook", {})
-        step = float(H.get("still_step_s", 3))
-        while hook_end and hook_end / step > 20:
-            step += 1
-        shots = [(round(.6 + k * step, 2), "hook", f"{int(.6 + k * step)}s") for k in range(int(max(0, hook_end - .6) / step) + 1)] if hook_end else []
-        try:
-            brief = json.loads((out / "brief.json").read_text())
-        except (OSError, ValueError):
-            brief = {}
-        keys = [(cue_of(k["at"], "brief.key_scenes"), "key", str(k.get("label", ""))) for k in brief.get("key_scenes") or []]
-        key_count = len(keys) if keys else None
-        if not keys:
-            ch = [(s["at"] + 2.5, "key", "chapter card") for s in scenes if s["type"] == "chapter"][:1]   # the cards all look alike: one is enough
-            rest = sorted((s["at"] + 2.2, "key", f"{s['type']} {s.get('name') or s.get('title') or ''}".strip())
-                          for s in scenes if s["type"] in ("plate", "battle", "quote", "timeline", "frontier") and s["at"] > hook_end)
-            room = max(0, KEY_AUTO - len(ch))
-            pick = [rest[int(i * len(rest) / room)] for i in range(room)] if rest and room else []
-            keys = sorted(set(ch + pick))
-            notes.append("Key scenes were picked from the scene file (the brief names none).")
-        keys = [k for k in keys if 0 <= k[0] < dur]
-        shots += [(round(t, 2), g, lab) for t, g, lab in sorted(keys)]
-        sd = out / "stills"
-        shutil.rmtree(sd, ignore_errors=True)
-        sd.mkdir(parents=True)
-        stills = []
-        if shots:
-            ts = sorted({f"{t:.2f}" for t, _, _ in shots}, key=float)
-            log(f"rendering {len(ts)} stills ({timing} timing)")
-            subprocess.run(["node", "core/render/still.mjs", str(STYLE), *ts, "--q", f"f={fid}&draft=1", "--out", str(sd), "--prefix", "raw_"],
-                           cwd=LIB, check=True, stdout=subprocess.DEVNULL)
-            from PIL import Image
-            for i, (t, g, lab) in enumerate(shots):
-                src = sd / f"raw_{t:.2f}.jpg"
-                slug = re.sub(r"[^a-z0-9]+", "-", lab.lower()).strip("-")[:28]
-                name = f"{i + 1:02d}-{g}-{int(t // 60)}m{int(t % 60):02d}" + (f"-{slug}" if g == "key" and slug else "") + ".jpg"
-                im = Image.open(src).convert("RGB")
-                im.resize((1280, 1280 * im.height // im.width)).save(sd / name, quality=86)
-                stills.append({"file": f"stills/{name}", "t": t, "group": g, "label": lab})
-            for f in sd.glob("raw_*.jpg"):
-                f.unlink()
-
-        # the hook as video
-        hv = out / "hook.mp4"
-        if hook and hook_end:
-            final = d / "final.mp4"
-            code = b.chunk_key(sdoc, 0, hook_end, True)
-            src = f"cut:{final.stat().st_mtime_ns}" if timing == "real" and final.exists() else f"render:{code}:{hook_audio.stat().st_mtime_ns if hook_audio else 0}"
-            kf = out / "hook.mp4.key"
-            if not (hv.exists() and kf.exists() and kf.read_text() == src):
-                small = ["-vf", "scale=1280:-2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p",
-                         "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart"]
-                if src.startswith("cut:"):
-                    log("hook: cut from the existing render")
-                    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(final), "-t", str(hook_end), *small, str(hv)], check=True)
-                    notes.append("hook.mp4 is cut from the existing render, with its music and effects.")
-                else:
-                    log(f"hook: rendering {hook_end:.0f} s")
-                    rawv = out / "hook_raw.mp4"
-                    subprocess.run(["node", "core/render/video.mjs", str(STYLE), "--fps", "24", "--workers", os.environ.get("WORKERS", "6"),
-                                    "--q", f"f={fid}&t0=0&t1={hook_end}&draft=1", "--out", str(rawv)], cwd=LIB, check=True,
-                                   stdout=subprocess.DEVNULL)
-                    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(rawv), "-i", str(hook_audio), "-t", str(hook_end),
-                                    "-af", "loudnorm=I=-14:TP=-1:LRA=11", "-map", "0:v", "-map", "1:a", *small, str(hv)], check=True)
-                    rawv.unlink()
-                    notes.append("hook.mp4 has the narration only: music and effects are added in the draft render.")
-                kf.write_text(src)
-        events = sorted({round(s["at"], 2) for s in scenes if isinstance(s.get("at"), (int, float)) and s["type"] != "terrain"})
-        return {"stills": stills, "timing": timing, "seconds": dur, "notes": notes,
+        ch = [(s["at"] + 2.5, "chapter card") for s in scenes if s["type"] == "chapter"][:1]   # the cards all look alike
+        rest = sorted((s["at"] + 2.2, f"{s['type']} {s.get('name') or s.get('title') or ''}".strip())
+                      for s in scenes if s["type"] in ("plate", "battle", "quote", "timeline", "frontier") and s["at"] > hook_end)
+        final = d / "final.mp4"
+        return {"timing": timing, "seconds": dur, "hook_end": hook_end, "notes": notes,
+                "events": sorted({round(s["at"], 2) for s in scenes if isinstance(s.get("at"), (int, float)) and s["type"] != "terrain"}),
+                "cue": lambda v: cue_of(v, "brief.key_scenes"), "auto_keys": ch + rest,
+                "hook_audio": hook_audio, "full_video": final if timing == "real" and final.exists() else None,
                 "voice": {k: dv.get(k) for k in ("voice", "speed", "cb_voice") if dv.get(k) is not None},
-                "scenes": {"events": events, "hook_end": hook_end, "seconds": dur, "key_count": key_count}}
+                "key": b.chunk_key(sdoc, 0, hook_end, True) if hook_end else "", "state": fid}
+
+    def render_stills(self, d: Path, state, times: list[float], outdir: Path) -> dict:
+        ts = [f"{t:.2f}" for t in times]
+        subprocess.run(["node", "core/render/still.mjs", str(STYLE), *ts, "--q", f"f={state}&draft=1", "--out", str(outdir), "--prefix", "raw_"],
+                       cwd=LIB, check=True, stdout=subprocess.DEVNULL)
+        return {t: outdir / f"raw_{t:.2f}.jpg" for t in times}
+
+    def render_clip(self, d: Path, state, t0: float, t1: float, out: Path):
+        subprocess.run(["node", "core/render/video.mjs", str(STYLE), "--fps", "24", "--workers", os.environ.get("WORKERS", "6"),
+                        "--q", f"f={state}&t0={t0}&t1={t1}&draft=1", "--out", str(out)], cwd=LIB, check=True, stdout=subprocess.DEVNULL)
 
     # --- production ---------------------------------------------------------------------------
     def script_job(self, vid: str, d: Path) -> dict:
@@ -252,24 +232,6 @@ class Recipe(Base):
             "brief errors are expected at this stage). Mark every fact that needs Shubham's check. Log it in "
             "docs/topic-log.md. Stop there.",
             f"script for {vid}")
-
-    def direction_job(self, vid: str, d: Path) -> dict:
-        rel = d.relative_to(ROOT)
-        return claude(
-            f"Fallen Crowns video folder `{rel}`: the script gate is approved. Build the direction pack, the creative "
-            f"review Shubham does before any long render. Read every file in `{BIBLE}/` first (`direction.md` has the "
-            "exact format of the brief and what a key scene is). Then: 1. Write `direction/brief.json` (viewer question, "
-            "promise, 3 hook options with one recommended, 3 title + thumbnail options, story spine with retention "
-            "beats, narrator delivery notes, key_scenes as narration cues, the one experiment, the Shorts planned from "
-            "this video with their own hooks). If the recommended hook differs from the cold open in narration.txt, "
-            "rewrite the cold open to it. 2. Write `scenes.json` for the cold open in full and for each key scene (see "
-            f"{REL}/STYLE.md and style/film.js); make only the plates those scenes need (`plates/gen.sh`, "
-            "`style/plates/ink_alpha.py`; thumbnail concept images with tools/agy_image.py into `direction/`). "
-            f"3. Run `{PY} tools/direction.py pack {self.slug} {vid}`: it lints the script and the scenes, renders the "
-            "stills, the contact sheet and the hook. Fix every error it prints and rerun until the pack is written; "
-            "look at `direction/sheet.jpg` yourself and fix what breaks the bible before Shubham sees it. 4. Update "
-            "STATUS.md. Do not narrate the full film and do not queue any render: both wait for the direction gate.",
-            f"direction pack for {vid}")
 
     def draft_job(self, vid: str, d: Path) -> dict:
         rel = d.relative_to(ROOT)
@@ -287,6 +249,9 @@ class Recipe(Base):
         rel = d.relative_to(ROOT)
         return cmd(["bash", "-c", f'"{PY}" {BUILD} "{rel}" && "{PY}" {REL}/shorts.py "{rel}"'],
                    f"full render of {vid}", remote_ok=True)
+
+    def short_job(self, vid: str, d: Path, short_id: str) -> dict:
+        return cmd([PY, f"{REL}/short_build.py", str(d.relative_to(ROOT)), short_id], f"native Short {short_id} of {vid}")
 
     def rerender_job(self, vid: str, d: Path, chapters: list[str]) -> tuple[dict, str]:
         return (cmd([PY, BUILD, str(d.relative_to(ROOT))], f"re-render changed chunks of {vid}", remote_ok=True),

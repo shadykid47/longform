@@ -3,16 +3,18 @@
 
   python tools/direction.py pack <slug> <video> [--force] [--no-hook]   lint, stills, contact sheet, rendered hook, scorecard
   python tools/direction.py lint <slug> <video>                         the checks only (prints, writes direction/lint.json)
+  python tools/direction.py lint-short <slug> <narration.txt> [scenes-doc.json]   a native Short against rules.yaml `shorts`
   python tools/direction.py rules <slug>                                the channel's numbers (bible/rules.yaml) as read here
   python tools/direction.py approve-bible <slug> [--via who]            record that the bible as it is now is approved
+  python tools/direction.py new-bible <slug>                            start a channel's playbook from assets/bible-template
 
 What the writer makes first (a Claude job, recipe.direction_job): videos/<id>/direction/brief.json and the scene
 file for the cold open and the key scenes. What this tool adds, in minutes on the server (no GPU, no long render):
 
   direction/lint.json      script and scene checks against channels/<slug>/bible/rules.yaml
-  direction/stills/*.jpg   the hook every few seconds, then one frame per key scene        (recipe.direction_pack)
+  direction/stills/*.jpg   the hook every few seconds, then one frame per key scene        (the channel's renderer) 
   direction/sheet.jpg      contact sheet of those stills
-  direction/hook.mp4       the cold open rendered for real with its narration             (recipe.direction_pack)
+  direction/hook.mp4       the cold open rendered for real with its narration             (the channel's renderer) 
   direction/thumbs.jpg     the title + thumbnail options at phone size
   direction/pack.json      manifest: what was built, timing kind, lint summary; the gate opens when this exists
 
@@ -92,6 +94,195 @@ def approve_bible(slug: str, via: str = "dashboard") -> dict:
     except Exception:
         pass
     return rec
+
+
+# --- the playbook as data: started from a template, edited on the dashboard, for any channel -------------
+TEMPLATE = ROOT / "assets" / "bible-template"
+PAGES = BIBLE_FILES + ["scorecard.md", "learnings.md", "owner-checklist.md"]     # what the dashboard may write
+
+
+def _channel_words(slug: str) -> dict:
+    """Words from the channel's channel.yaml that fill the template's {placeholders}."""
+    c = channels.get(slug)
+    try:
+        y = yaml.safe_load((c.dir / "channel.yaml").read_text()) or {}
+    except (OSError, ValueError):
+        y = {}
+    ch, v = y.get("channel") or {}, y.get("video") or {}
+    tm = v.get("target_minutes") or 30
+    wpm = v.get("words_per_minute") or 145
+    return {"name": c.name, "slug": slug, "niche": ch.get("niche") or "(describe the niche)",
+            "audience": ch.get("audience") or "(describe the viewer)", "tone": ch.get("tone") or "(describe the voice)",
+            "min_lo": int(tm * .85), "min_hi": int(tm * 1.2), "wpm_lo": int(wpm) - 8, "wpm_hi": int(wpm) + 8}
+
+
+def new_bible(slug: str, via: str = "cli") -> list[str]:
+    """Start a channel's playbook from the shared template (assets/bible-template). Only missing pages are written;
+    nothing existing is touched. The pages hold the craft every channel shares; the parts marked FILL IN are the
+    channel's own."""
+    if not TEMPLATE.is_dir():
+        raise ValueError("the playbook template (assets/bible-template) is missing")
+    b = bible_dir(slug)
+    b.mkdir(parents=True, exist_ok=True)
+    words, made = _channel_words(slug), []
+    for src in sorted(TEMPLATE.iterdir()):
+        if src.is_file() and src.suffix in (".md", ".yaml") and not (b / src.name).exists():
+            text = src.read_text()
+            for k, v in words.items():
+                text = text.replace("{{" + k + "}}", str(v))
+            (b / src.name).write_text(text)
+            made.append(src.name)
+    if made:
+        _emit(slug, f"playbook started from the template ({len(made)} pages)", via)
+    return made
+
+
+def _emit(slug: str, title: str, via: str):
+    try:
+        from pipeline import events
+        events.emit("dashboard" if via == "dashboard" else "gate", "playbook", channel=slug, title=title, why=via)
+    except Exception:
+        pass
+
+
+def check_rules(text: str) -> dict:
+    """A rules.yaml text must be a mapping whose regular expressions compile; raises ValueError naming the problem."""
+    try:
+        R = yaml.safe_load(text)
+    except yaml.YAMLError as e:
+        raise ValueError(f"not valid YAML: {str(e)[:200]}")
+    if not isinstance(R, dict):
+        raise ValueError("the rules file must be a list of `key: value` settings")
+
+    def walk(node, path):
+        if isinstance(node, dict):
+            for k, v in node.items():
+                walk(v, f"{path}.{k}" if path else str(k))
+        elif isinstance(node, list) and any(w in path for w in ("markers", "banned")):
+            for pat in node:
+                try:
+                    re.compile(str(pat))
+                except re.error as e:
+                    raise ValueError(f"{path}: the pattern {pat!r} is not valid ({e})")
+    walk(R, "")
+    return R
+
+
+def _write(slug: str, name: str, text: str):
+    b = bible_dir(slug)
+    p = b / name
+    if p.exists():                                   # keep what was there: bible/.history/<time>-<file>
+        h = b / ".history"
+        h.mkdir(exist_ok=True)
+        (h / f"{datetime.now():%Y%m%d-%H%M%S}-{name}").write_text(p.read_text())
+    tmp = b / f".{name}.tmp"
+    tmp.write_text(text)
+    tmp.replace(p)
+
+
+def save_page(slug: str, name: str, text: str, via: str = "dashboard", owner: bool = True) -> str:
+    """Write one playbook page. An edit by the owner on the dashboard keeps an approved playbook approved (he is the
+    one who approves); any other edit leaves it waiting for him."""
+    if name not in PAGES:
+        raise ValueError(f"{name} is not a playbook page")
+    if len(text) > 200_000:
+        raise ValueError("page too long")
+    if name.endswith(".yaml"):
+        check_rules(text)
+    was = bible_status(slug)["approved"]
+    _write(slug, name, text if text.endswith("\n") else text + "\n")
+    if was and owner and name in BIBLE_FILES:
+        approve_bible(slug, via=f"{via} (edit of {name})")
+    _emit(slug, f"playbook page {name} edited", via)
+    return name
+
+
+_LEAF = re.compile(r"^(\s*)([A-Za-z_][\w-]*):\s*(.*?)\s*(?:#\s*(.*))?$")
+
+
+def rule_fields(slug: str) -> list[dict]:
+    """The simple settings of rules.yaml as form fields: numbers, switches, short texts and lists of numbers, each
+    with the comment beside it as its help line. Patterns and long lists are edited in the page itself."""
+    p = bible_dir(slug) / "rules.yaml"
+    if not p.exists():
+        return []
+    out, stack = [], []
+    for line in p.read_text().splitlines():
+        if not line.strip() or line.lstrip().startswith(("#", "-")):
+            continue
+        m = _LEAF.match(line)
+        if not m:
+            continue
+        ind, key, val, help_ = len(m.group(1)), m.group(2), m.group(3), m.group(4) or ""
+        while stack and stack[-1][0] >= ind:
+            stack.pop()
+        path = ".".join([k for _, k in stack] + [key])
+        if val == "":
+            stack.append((ind, key))
+            continue
+        if path.startswith("scorecard"):
+            continue
+        try:
+            v = yaml.safe_load(val)
+        except yaml.YAMLError:
+            continue
+        kind = ("bool" if isinstance(v, bool) else "number" if isinstance(v, (int, float)) else
+                "range" if isinstance(v, list) and v and all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in v) else
+                "text" if isinstance(v, str) and len(v) < 80 else None)
+        if kind:
+            out.append({"path": path, "group": path.split(".")[0], "key": key, "value": v, "kind": kind, "help": help_})
+    return out
+
+
+def set_rules(slug: str, values: dict, via: str = "dashboard", owner: bool = True) -> list[str]:
+    """Change simple settings in rules.yaml in place, keeping every comment. `values` maps a field path from
+    rule_fields ("long.hook.max_s") to its new value of the same kind."""
+    p = bible_dir(slug) / "rules.yaml"
+    fields = {f["path"]: f for f in rule_fields(slug)}
+    lines, stack, changed = p.read_text().splitlines(), [], []
+    for i, line in enumerate(lines):
+        m = _LEAF.match(line) if line.strip() and not line.lstrip().startswith(("#", "-")) else None
+        if not m:
+            continue
+        ind, key, val = len(m.group(1)), m.group(2), m.group(3)
+        while stack and stack[-1][0] >= ind:
+            stack.pop()
+        path = ".".join([k for _, k in stack] + [key])
+        if val == "":
+            stack.append((ind, key))
+            continue
+        if path not in values or path not in fields:
+            continue
+        f, new = fields[path], values[path]
+        try:
+            if f["kind"] == "bool":
+                if not isinstance(new, bool):
+                    raise ValueError
+                txt = "true" if new else "false"
+            elif f["kind"] == "number":
+                new = float(new)
+                txt = str(int(new)) if new == int(new) and isinstance(f["value"], int) else repr(new)
+            elif f["kind"] == "range":
+                nums = [float(x) for x in new]
+                if len(nums) != len(f["value"]) or nums != sorted(nums):
+                    raise ValueError
+                txt = "[" + ", ".join(str(int(x)) if x == int(x) else repr(x) for x in nums) + "]"
+            else:
+                txt = json.dumps(str(new)[:80], ensure_ascii=False)
+        except (TypeError, ValueError):
+            raise ValueError(f"{path}: not a valid value")
+        if yaml.safe_load(txt) == f["value"]:
+            continue
+        head = line[:m.start(3)]
+        tail = line[m.end(3):]
+        lines[i] = head + txt + (tail if tail.strip() else "")
+        changed.append(path)
+    unknown = [k for k in values if k not in fields]
+    if unknown:
+        raise ValueError(f"not a setting: {', '.join(unknown[:3])}")
+    if changed:
+        save_page(slug, "rules.yaml", "\n".join(lines) + "\n", via=via, owner=owner)
+    return changed
 
 
 def bible_block(slug: str) -> str | None:
@@ -244,6 +435,96 @@ def lint(slug: str, vid: str, scenes_info: dict | None = None) -> dict:
     return {"errors": err, "warnings": warn, "facts": facts}
 
 
+# --- Shorts lint (bible/rules.yaml `shorts:`) ---------------------------------------------
+_STOP = set("the a an and or but of to in on at for with from by as is was were are be been it its this that these those they them their he she his her "
+            "we you i not no so than then there here when while which who whom what why how all any some one two three four five six seven eight nine ten "
+            "had has have did does do into out over under up down back more most very just also only even still".split())
+_YEAR_WORDS = "ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split()
+_GREET = ("hello", "hi ", "hey", "welcome", "good morning", "good evening", "what's up", "whats up", "greetings")
+_TURN = ("but", "except", "until", "then")
+_NOT_PICTURE = {"terrain"}   # ink in the background; not a change the eye reads
+
+
+def short_events(doc: dict) -> list[float]:
+    """Times (s) of picture changes in a resolved scenes doc: every scene start except terrain, plus a plate leaving. Caption cards are not counted."""
+    ev = []
+    for sc in doc.get("scenes", []):
+        if sc.get("type") in _NOT_PICTURE:
+            continue
+        for k in ("at", "until"):
+            v = sc.get(k)
+            if isinstance(v, (int, float)) and (k == "at" or sc.get("type") == "plate"):
+                ev.append(float(v))
+        for sub in (sc.get("captions") or []) if sc.get("type") == "plate" else []:   # a plate's own text cards
+            if isinstance(sub.get("at"), (int, float)):
+                ev.append(float(sub["at"]))
+    return sorted(ev)
+
+
+def lint_short(slug: str, text: str, events: list[float], seconds: float | None = None) -> dict:
+    """Checks a native Short against bible/rules.yaml `shorts`. text = narration; events = picture-change times in s (short_events);
+    seconds = measured narration length, else estimated at 160 wpm. Returns {"errors": [...], "warnings": [...], "facts": {...}}."""
+    R = rules(slug).get("shorts", {})
+    err, warn, facts = [], [], {}
+    text = "\n".join(l for l in text.splitlines() if not l.lstrip().startswith("#")).strip()
+    if not text:
+        return {"errors": ["no narration"], "warnings": [], "facts": {}}
+    words = re.findall(r"[A-Za-z0-9'’\-]+", text)
+    n = len(words)
+    sents = _sentences(text)
+    first, last = sents[0], sents[-1]
+    measured = seconds is not None
+    secs = seconds if measured else n / 160 * 60
+    facts.update(words=n, seconds=round(secs, 1), seconds_measured=measured, hook_words=_words(first), sentences=len(sents))
+    wlo, whi = R.get("words", [75, 140])
+    if not wlo <= n <= whi:
+        err.append(f"{n} words; a Short is {wlo} to {whi}")
+    slo, shi = R.get("seconds", [28, 58])
+    if not slo <= secs <= shi:
+        err.append(f"{secs:.0f} s ({'measured' if measured else 'estimated at 160 wpm'}); a Short is {slo} to {shi} s")
+    hmax = R.get("hook_max_words", 9)
+    if _words(first) > hmax:
+        err.append(f"hook is {_words(first)} words ('{first[:60]}'); at most {hmax}")
+    low = text.lower()
+    fl = first.lower().strip(" \"'“")
+    if fl.startswith("did you know"):
+        err.append("opens with 'did you know'")
+    if re.match(r"in\s+(\d{3,4}\b|(?:%s)\b)" % "|".join(_YEAR_WORDS), fl):
+        err.append("opens with a year ('In <year>'): start on the stakes, not the date")
+    if fl.startswith("let me tell you"):
+        err.append("opens with 'let me tell you'")
+    if any(fl.startswith(g) for g in _GREET):
+        err.append("opens with a greeting")
+    if re.search(r"subscribe", low):
+        err.append("spoken call to action ('like and subscribe'): the loop is the call to action")
+    # picture changes
+    mx = R.get("picture_change_max_s", 3)
+    pts = sorted({0.0, *[e for e in events if 0 <= e <= secs], secs})
+    gaps = [(b - a, a) for a, b in zip(pts, pts[1:])]
+    gap, at = max(gaps) if gaps else (0, 0)
+    facts.update(events=len(events), longest_gap_s=round(gap, 1), longest_gap_at_s=round(at, 1))
+    if not events:
+        warn.append("no picture events given: picture-change check skipped")
+    elif gap > 2 * mx:
+        err.append(f"nothing changes on screen for {gap:.1f} s (from {at:.1f} s); at most {mx} s, error past {2 * mx} s")
+    elif gap > mx:
+        warn.append(f"longest gap between picture changes is {gap:.1f} s (from {at:.1f} s); aim for {mx} s or less")
+    # the turn
+    lo, hi = R.get("rehook_at", [0.4, 0.6])
+    toks = [w.lower() for w in words]
+    hit = [i / max(n - 1, 1) for i, w in enumerate(toks) if w in _TURN and lo <= i / max(n - 1, 1) <= hi]
+    facts["turn_at"] = round(hit[0], 2) if hit else None
+    if not hit:
+        warn.append(f"no turn word ({', '.join(_TURN)}) between {int(lo * 100)} and {int(hi * 100)}% of the words")
+    # loop
+    content = lambda t: {w for w in re.findall(r"[a-z']+", t.lower().replace("’", "'")) if len(w) > 3 and w not in _STOP}
+    shared = content(first) & content(last)
+    facts["loop_words"] = sorted(shared)
+    if not shared:
+        warn.append("last sentence shares no content word with the first: it will not read as a loop")
+    return {"errors": err, "warnings": warn, "facts": facts}
+
+
 # --- pack --------------------------------------------------------------------------------
 def _font(size: int, slug: str):
     from PIL import ImageFont
@@ -314,10 +595,81 @@ def thumbs_sheet(slug: str, d: Path, brief: dict, out: Path) -> bool:
     return True
 
 
+KEY_AUTO = 16      # key scenes picked from the channel's candidates when the brief names none
+
+
+def build_pictures(r, d: Path, out: Path, R: dict, hook: bool, log) -> dict:
+    """Stills of the cold open and the key scenes, and the cold open as video, for any channel: the recipe says when
+    things happen and draws frames (timeline / render_stills / render_clip); everything else is decided here."""
+    import shutil
+    from PIL import Image
+    tl = r.timeline(d, out, R, hook=hook, log=log)
+    notes, hook_end, dur = list(tl.get("notes") or []), tl.get("hook_end") or 0, tl["seconds"]
+    step = float((R.get("long", {}).get("hook") or {}).get("still_step_s", 3))
+    while hook_end and hook_end / step > 20:
+        step += 1
+    shots = [(round(.6 + k * step, 2), "hook", f"{int(.6 + k * step)}s") for k in range(int(max(0, hook_end - .6) / step) + 1)] if hook_end else []
+    try:
+        brief = json.loads((out / "brief.json").read_text())
+    except (OSError, ValueError):
+        brief = {}
+    keys = [(float(tl["cue"](k["at"])), "key", str(k.get("label", ""))) for k in brief.get("key_scenes") or []]
+    key_count = len(keys) if keys else None
+    if not keys:
+        cand = sorted(tl.get("auto_keys") or [])
+        n = min(KEY_AUTO, len(cand))
+        keys = sorted({(cand[int(i * len(cand) / n)][0], "key", cand[int(i * len(cand) / n)][1]) for i in range(n)}) if n else []
+        if keys:
+            notes.append("Key scenes were picked from the scene file (the brief names none).")
+    shots += [(round(t, 2), g, lab) for t, g, lab in sorted(k for k in keys if 0 <= k[0] < dur)]
+    sd = out / "stills"
+    shutil.rmtree(sd, ignore_errors=True)
+    sd.mkdir(parents=True)
+    stills = []
+    if shots:
+        times = sorted({t for t, _, _ in shots})
+        log(f"rendering {len(times)} stills ({tl['timing']} timing)")
+        made = r.render_stills(d, tl.get("state"), times, sd)
+        for i, (t, g, lab) in enumerate(shots):
+            slug_ = re.sub(r"[^a-z0-9]+", "-", lab.lower()).strip("-")[:28]
+            name = f"{i + 1:02d}-{g}-{int(t // 60)}m{int(t % 60):02d}" + (f"-{slug_}" if g == "key" and slug_ else "") + ".jpg"
+            im = Image.open(made[t]).convert("RGB")
+            im.resize((1280, 1280 * im.height // im.width)).save(sd / name, quality=86)
+            stills.append({"file": f"stills/{name}", "t": t, "group": g, "label": lab})
+        for f in set(made.values()):
+            Path(f).unlink(missing_ok=True)
+    hv = out / "hook.mp4"
+    if hook and hook_end:
+        full, audio = tl.get("full_video"), tl.get("hook_audio")
+        src = f"cut:{full.stat().st_mtime_ns}" if full else f"render:{tl.get('key')}:{audio.stat().st_mtime_ns if audio else 0}"
+        kf = out / "hook.mp4.key"
+        if not (hv.exists() and kf.exists() and kf.read_text() == src):
+            small = ["-vf", "scale=1280:-2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p",
+                     "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart"]
+            if full:
+                log("hook: cut from the existing render")
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(full), "-t", str(hook_end), *small, str(hv)], check=True)
+            else:
+                log(f"hook: rendering {hook_end:.0f} s")
+                rawv = out / "hook_raw.mp4"
+                r.render_clip(d, tl.get("state"), 0, hook_end, rawv)
+                sound = ["-i", str(audio)] if audio else ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]
+                loud = ["-af", "loudnorm=I=-14:TP=-1:LRA=11"] if audio else []
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(rawv), *sound, "-t", str(hook_end), *loud,
+                                "-map", "0:v", "-map", "1:a", *small, str(hv)], check=True)
+                rawv.unlink()
+            kf.write_text(src)
+        notes.append("hook.mp4 is cut from the existing render, with its music and effects." if full else
+                     "hook.mp4 has the narration only: music and effects are added in the draft render." if audio else
+                     "hook.mp4 is silent: there is no narration of the cold open yet.")
+    return {"stills": stills, "timing": tl["timing"], "seconds": dur, "notes": notes, "voice": tl.get("voice"),
+            "scenes": {"events": tl.get("events") or [], "hook_end": hook_end, "seconds": dur, "key_count": key_count}}
+
+
 def pack(slug: str, vid: str, force: bool = False, hook: bool = True) -> int:
     r = recipe.get(slug)
-    if "direction" not in r.gates:
-        sys.exit(f"{slug}: this channel does not use the direction gate yet (recipe.gates)")
+    if not r.can_direct:
+        sys.exit(f"{slug}: this channel's recipe cannot draw a direction pack yet (timeline / render_stills / render_clip)")
     d = gates.vdir(r.code, vid)
     if not d.is_dir():
         sys.exit(f"no video folder {d}")
@@ -328,7 +680,7 @@ def pack(slug: str, vid: str, force: bool = False, hook: bool = True) -> int:
     t0 = time.time()
     R = rules(slug)
     renderq.progress(d, "direction pack: stills", 0, 3, "steps")
-    res = r.direction_pack(d, out, R, hook=hook, log=lambda m: print(m, flush=True))
+    res = build_pictures(r, d, out, R, hook, lambda m: print(m, flush=True))
     renderq.progress(d, "direction pack: checks", 2, 3, "steps")
     rep = lint(slug, vid, res.get("scenes"))
     (out / "lint.json").write_text(json.dumps(rep, indent=2, ensure_ascii=False))
@@ -377,12 +729,20 @@ def main(a: list[str]) -> int:
         (d / "lint.json").write_text(json.dumps(rep, indent=2, ensure_ascii=False))
         print(json.dumps(rep, indent=2, ensure_ascii=False))
         return 2 if rep["errors"] else 0
+    if len(a) >= 3 and a[0] == "lint-short":   # lint-short <slug> <narration.txt> [scenes-doc.json]
+        doc = json.loads(Path(a[3]).read_text()) if len(a) > 3 else {}
+        rep = lint_short(a[1], Path(a[2]).read_text(), short_events(doc), doc.get("audio") or None)
+        print(json.dumps(rep, indent=2, ensure_ascii=False))
+        return 2 if rep["errors"] else 0
     if len(a) == 2 and a[0] == "rules":
         print(yaml.safe_dump(rules(a[1]), sort_keys=False, allow_unicode=True))
         return 0
     if len(a) >= 2 and a[0] == "approve-bible":
         via = a[a.index("--via") + 1] if "--via" in a else "cli"
         print(approve_bible(a[1], via))
+        return 0
+    if len(a) == 2 and a[0] == "new-bible":
+        print("\n".join(new_bible(a[1])) or "nothing to add: every page exists")
         return 0
     if len(a) == 2 and a[0] == "bible":
         print(json.dumps(bible_status(a[1]), indent=2))

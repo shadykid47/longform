@@ -264,6 +264,24 @@ details.more > summary { cursor: pointer; color: var(--text-secondary); width: m
 .pb-t { font-weight: 500; word-break: break-word; }
 .pb-view { min-width: 0; }
 @media (max-width: 760px) { .pb { grid-template-columns: minmax(0, 1fr); gap: 12px; } .pb-list { display: none; } .pb-select { display: block; } }
+.pb-bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; margin: 0 0 8px; }
+.pb-bar .acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+textarea.pb-edit { display: block; width: 100%; min-height: 60vh; resize: vertical; padding: 12px; border-radius: 8px; border: 0; box-shadow: inset 0 0 0 1px var(--axis); background: var(--page); color: var(--text-primary); font: 13px/1.5 var(--mono); tab-size: 2; }
+.pb-preview { min-height: 60vh; padding: 4px 16px 12px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--border); }
+.st-form { margin-top: 12px; }
+.st-group { margin: 0 0 20px; }
+.st-group > h3 { font-size: 15px; line-height: 24px; margin: 0 0 4px; font-weight: 500; }
+.st-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 260px); gap: 6px 16px; padding: 10px 0; border-top: 1px solid var(--grid); align-items: center; }
+.st-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.st-t .fl { font-weight: 500; }
+.st-c input[type=number], .st-c input[type=text] { width: 100%; font: 13px var(--mono); padding: 6px 8px; border-radius: 6px; border: 0; box-shadow: inset 0 0 0 1px var(--axis); background: var(--page); color: var(--text-primary); min-height: 36px; }
+.st-c input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--critical); }
+.st-rg { display: grid; grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; }
+.st-sw { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; cursor: pointer; }
+.st-sw input { width: 18px; height: 18px; }
+.st-bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: flex-end; position: sticky; bottom: 0; padding: 12px 0; background: var(--surface-1); border-top: 1px solid var(--grid); }
+.st-bar .hint { margin-right: auto; }
+@media (max-width: 600px) { .st-row { grid-template-columns: minmax(0, 1fr); } }
 .md { line-height: 1.55; word-break: break-word; }
 .md h3, .md h4, .md h5, .md h6 { margin: 16px 0 4px; line-height: 1.3; }
 .md h3 { font-size: 18px; } .md h4 { font-size: 16px; } .md h5, .md h6 { font-size: 14px; }
@@ -569,6 +587,7 @@ dl.detail dd a { display: block; word-break: break-all; }
 .ch-switch a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 10px; background: var(--surface-1); color: var(--text-primary); box-shadow: 0 0 0 1px var(--border); font-weight: 500; }
 .ch-switch a:hover { text-decoration: none; box-shadow: 0 0 0 1px var(--axis); }
 .ch-switch a[aria-selected="true"] { box-shadow: 0 0 0 1px var(--text-secondary); background: color-mix(in srgb, var(--text-primary) 4%, var(--surface-1)); text-decoration: none; }
+.ch-switch .ch-tag { font: 500 11px/16px var(--mono); padding: 0 6px; border-radius: 8px; color: var(--text-secondary); box-shadow: inset 0 0 0 1px var(--border); }
 .ch-switch .badge { font: 500 12px/16px var(--mono); padding: 0 6px; border-radius: 8px; background: color-mix(in srgb, var(--warning) 22%, var(--surface-1)); color: var(--text-primary); }
 .ch-tabs { margin-bottom: 16px; }
 .ch-page .card { grid-column: 1 / -1; }
@@ -1553,10 +1572,10 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     if (/^#queue/.test(location.hash || "")) return { page: "queue" };
     var m = /^#channels(?:\/([a-z0-9-]+))?(?:\/([a-z]+))?/.exec(location.hash || "");
     if (!m) return { page: "overview" };
-    return { page: "channels", slug: m[1] || "", tab: m[2] || "pipeline" };
+    return { page: "channels", slug: m[1] || "", tab: m[2] || "" };
   }
-  function go(hash) { if (location.hash !== hash) location.hash = hash; else renderAll(D); }
-  window.addEventListener("hashchange", function () { if (!D) return; if (sheet.open && !busy) closeSheet(true); renderAll(D); window.scrollTo(0, 0); });
+  function go(hash) { if (!pbLeave()) return; if (location.hash !== hash) location.hash = hash; else renderAll(D); }
+  window.addEventListener("hashchange", function () { if (!D) return; if (!pbHashOk()) return; if (sheet.open && !busy) closeSheet(true); renderAll(D); window.scrollTo(0, 0); });
 
   function navBar(r) {
     var nav = h("nav", { class: "pagenav", "aria-label": "Pages" });
@@ -1580,26 +1599,29 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
   function stateChip(map, st) { var m = map[st] || ["", "minus", str(st) || "unknown", qs]; return m[3](m[0], m[1], m[2]); }
 
   function renderChannelsPage(r) {
-    var pages = arr(D.channel_pages).map(obj);
+    var pages = arr(D.channel_pages).map(obj).map(function (c, i) { return { c: c, i: i }; })
+      .sort(function (a, b) { return (chActive(a.c) ? 0 : 1) - (chActive(b.c) ? 0 : 1) || a.i - b.i; }).map(function (x) { return x.c; });  // live ones first
     document.title = "Channels · Channel ops";
     if (!pages.length) { app.appendChild(h("section", { class: "card" }, empty("No live channels in the data. Rebuild with tools/dashboard/build.py"))); return; }
     var cp = pages.filter(function (c) { return c.slug === r.slug; })[0];
-    if (!cp) { cp = pages[0]; history.replaceState(null, "", "#channels/" + cp.slug + "/" + r.tab); }
-    var tab = CH_TABS.some(function (t) { return t[0] === r.tab; }) ? r.tab : "pipeline";
+    if (!cp) { cp = pages[0]; history.replaceState(null, "", "#channels/" + cp.slug + (r.tab ? "/" + r.tab : "")); }
+    var live = chActive(cp), tabList = live ? CH_TABS : CH_TABS.slice(1, 2).concat(CH_TABS.slice(0, 1), CH_TABS.slice(2));  // not producing: Playbook first
+    var tab = CH_TABS.some(function (t) { return t[0] === r.tab; }) ? r.tab : live ? "pipeline" : "playbook";
 
     var chs = h("div", { class: "ch-switch", role: "tablist", "aria-label": "Channel" });
     pages.forEach(function (c) {
       var waitN = arr(c.videos).filter(function (v) { return v.waiting; }).length +
         arr(c.shorts).filter(function (s) { return s.state === "pending"; }).length;
-      var a = h("a", { href: "#channels/" + c.slug + "/" + tab, role: "tab", "aria-selected": c.slug === cp.slug ? "true" : "false" },
+      var a = h("a", { href: "#channels/" + c.slug + "/" + (chActive(c) || tab === "playbook" ? tab : "playbook"), role: "tab", "aria-selected": c.slug === cp.slug ? "true" : "false" },
         chMark(c.slug, c.name), h("span", { text: str(c.name || c.slug) }),
+        chActive(c) ? null : h("span", { class: "ch-tag", text: str(c.status) || "not live", title: "This channel is not producing yet" }),
         waitN ? h("span", { class: "badge", text: String(waitN), title: waitN + " waiting on you" }) : null);
       chs.appendChild(a);
     });
     app.appendChild(chs);
 
     var tabs = h("div", { class: "tabs ch-tabs", role: "tablist", "aria-label": "Section" });
-    CH_TABS.forEach(function (t) {
+    tabList.forEach(function (t) {
       var n = t[0] === "shorts" ? arr(cp.shorts).length : t[0] === "pipeline" ? arr(cp.videos).filter(function (v) { return !v.radar; }).length : null;
       var b = h("button", { type: "button", role: "tab", "aria-selected": t[0] === tab ? "true" : "false", text: t[1] + (isNum(n) ? " (" + n + ")" : "") });
       b.addEventListener("click", function () { go("#channels/" + cp.slug + "/" + t[0]); });
@@ -1608,8 +1630,9 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     app.appendChild(tabs);
     var body = h("div", { class: "grid ch-page" });
     app.appendChild(body);
-    if (tab === "pipeline") chPipeline(cp, body);
-    else if (tab === "playbook") chPlaybook(cp, body);
+    if (tab === "playbook") chPlaybook(cp, body);
+    else if (!live) body.appendChild(h("section", { class: "card wide" }, empty("This channel is not producing yet. Its playbook is on the Playbook tab.")));
+    else if (tab === "pipeline") chPipeline(cp, body);
     else if (tab === "previews") chPreviews(cp, body);
     else if (tab === "shorts") chShorts(cp, body);
     else chDesign(cp, body);
@@ -1681,7 +1704,8 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
   }
   window.addEventListener("hashchange", stopVoice);
 
-  /* ---------- gate names, Playbook tab and direction review (Fallen Crowns style channels) ---------- */
+  /* ---------- gate names, Playbook tab and direction review (any channel; everything comes from its data) ---------- */
+  function chActive(c) { return obj(c).active !== false; }   // old data without the key counts as producing
   var GATES4 = ["topic", "script", "draft", "final"];
   var GATE_LABEL = { topic: "Topic", script: "Script", direction: "Direction", draft: "Draft", final: "Final" };
   function gateLabel(k) { return GATE_LABEL[k] || cap(k); }
@@ -1785,15 +1809,158 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
       return res.text().then(function (txt) { if (!res.ok) throw new Error("HTTP " + res.status); PB_CACHE[key] = txt; return txt; });
     });
   }
+  /* unsaved-change guard shared by the page editor and the settings form */
+  var pbDirty = false, pbHash = location.hash, pbRevert = false;
+  function pbLeave() {
+    if (!pbDirty) return true;
+    if (!window.confirm("You have unsaved changes in the playbook. Leave and lose them?")) return false;
+    pbDirty = false; return true;
+  }
+  function pbHashOk() {   // called first in the hashchange handler; false = stop (change reverted or already handled)
+    if (pbRevert) { pbRevert = false; return false; }
+    if (pbDirty && location.hash !== pbHash) {
+      if (!window.confirm("You have unsaved changes in the playbook. Leave and lose them?")) { pbRevert = true; location.hash = pbHash; return false; }
+      pbDirty = false;
+    }
+    pbHash = location.hash;
+    return true;
+  }
+  window.addEventListener("beforeunload", function (e) { if (pbDirty) { e.preventDefault(); e.returnValue = ""; } });
+
+  var PB_GROUPS = { long: "Long videos", shorts: "Shorts", packaging: "Titles and thumbnails", gates: "Gates" };
+  var PB_WORDS = { wpm: "words per minute", max: "maximum", min: "minimum", pct: "percent", avg: "average", num: "number" };
+  function pbLabel(key) {
+    var w = str(key).split("_").filter(Boolean), unit = "";
+    if (w.length > 1 && w[w.length - 1] === "s") { w.pop(); unit = " (seconds)"; }
+    var t = w.map(function (x) { return PB_WORDS[x] || x; }).join(" ") + unit;
+    return cap(t);
+  }
+  function pbSameVal(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+
+  /* Settings: a form built only from bible.fields; sends only the changed paths with rules_set */
+  function pbSettings(c, view) {
+    var bb = obj(c.bible), act = obj(bb.act), fields = arr(bb.fields).map(obj), changed = {}, bad = {};
+    view.textContent = "";
+    view.appendChild(h("div", { class: "pb-meta hint", text: "Settings · the numbers and switches of this channel's playbook" }));
+    var form = h("div", { class: "st-form" }), count = h("span", { class: "hint", "aria-live": "polite" });
+    var save = btn("Save settings", "check", "primary", function (b) {
+      var paths = Object.keys(changed);
+      if (!paths.length || Object.keys(bad).length) return;
+      var values = {}; paths.forEach(function (k) { values[k] = changed[k]; });
+      send({ act: act, action: "rules_set", values: values }, b, "Saving…", function () { pbDirty = false; return refresh(); });
+    });
+    var reset = btn("Discard changes", "", "", function () { if (pbLeave()) pbSettings(c, view); });
+    function paint() {
+      var n = Object.keys(changed).length, nb = Object.keys(bad).length;
+      count.textContent = nb ? "Fix the highlighted values first" : n ? n + (n === 1 ? " change" : " changes") + " not saved yet" : "No changes";
+      save.disabled = busy || !n || !!nb; reset.disabled = busy || !n;
+      pbDirty = n > 0;
+    }
+    function track(f, val, ok, row) {
+      if (pbSameVal(val, f.value)) delete changed[f.path]; else changed[f.path] = val;
+      if (ok) delete bad[f.path]; else bad[f.path] = 1;
+      row.classList.toggle("bad", !ok); paint();
+    }
+    var groups = [];
+    fields.forEach(function (f) { var g = str(f.group) || str(str(f.path).split(".")[0]); if (groups.indexOf(g) < 0) groups.push(g); });
+    groups.forEach(function (g) {
+      var gs = h("section", { class: "st-group" }, h("h3", { text: PB_GROUPS[g] || cap(g) }));
+      fields.filter(function (f) { return (str(f.group) || str(str(f.path).split(".")[0])) === g; }).forEach(function (f, i) {
+        var id = "st-" + g + "-" + i, segs = str(f.path).split("."), mid = segs.slice(1, -1).join(" / ");
+        var special = f.path === "gates.direction", off = special && !bb.can_direct;
+        var label = special ? "Direction review before any long render" : pbLabel(f.key);
+        var help = str(f.help);
+        var row = h("div", { class: "st-row" });
+        var txt = h("div", { class: "st-t" }, h("label", { class: "fl", for: id, text: label }),
+          mid ? h("span", { class: "hint", text: mid }) : null,
+          help ? h("span", { class: "hint", id: id + "-h", text: help }) : null,
+          off ? h("span", { class: "hint", text: "This channel's renderer cannot draw a direction pack yet." }) : null);
+        var ctl = h("div", { class: "st-c" });
+        var desc = help ? id + "-h" : null;
+        if (f.kind === "bool") {
+          var cb = h("input", { type: "checkbox", id: id, "aria-describedby": desc });
+          cb.checked = !!f.value; cb.disabled = off;
+          var st = h("span", { text: cb.checked ? "On" : "Off" });
+          cb.addEventListener("change", function () { st.textContent = cb.checked ? "On" : "Off"; track(f, cb.checked, true, row); });
+          ctl.appendChild(h("label", { class: "st-sw" }, cb, st));
+        } else if (f.kind === "range" && arr(f.value).length === 2) {
+          var lo = h("input", { type: "number", step: "any", id: id, value: String(f.value[0]), "aria-label": label + ", from" });
+          var hi = h("input", { type: "number", step: "any", value: String(f.value[1]), "aria-label": label + ", to" });
+          var upd = function () {
+            var a = parseFloat(lo.value), z = parseFloat(hi.value), ok = isFinite(a) && isFinite(z) && a <= z;
+            lo.setAttribute("aria-invalid", ok ? "false" : "true"); hi.setAttribute("aria-invalid", ok ? "false" : "true");
+            track(f, [a, z], ok, row);
+          };
+          lo.addEventListener("input", upd); hi.addEventListener("input", upd);
+          ctl.appendChild(h("span", { class: "st-rg" }, h("span", { class: "hint", text: "from" }), lo, h("span", { class: "hint", text: "to" }), hi));
+        } else if (f.kind === "number") {
+          var ni = h("input", { type: "number", step: "any", id: id, value: String(f.value), "aria-describedby": desc });
+          ni.addEventListener("input", function () { var v = parseFloat(ni.value), ok = isFinite(v); ni.setAttribute("aria-invalid", ok ? "false" : "true"); track(f, v, ok, row); });
+          ctl.appendChild(ni);
+        } else {
+          var ti = h("input", { type: "text", id: id, value: str(f.value), "aria-describedby": desc });
+          ti.addEventListener("input", function () { track(f, ti.value, true, row); });
+          ctl.appendChild(ti);
+        }
+        row.appendChild(txt); row.appendChild(ctl); gs.appendChild(row);
+      });
+      form.appendChild(gs);
+    });
+    view.appendChild(form);
+    view.appendChild(h("div", { class: "st-bar" }, count, reset, save));
+    paint();
+  }
+
+  /* one page: reader, with an Edit button that turns it into an editor */
+  function pbEditor(c, p, txt, view, back) {
+    var act = obj(obj(c.bible).act), yaml = /\.ya?ml$/i.test(str(p.file)), orig = str(txt);
+    view.textContent = "";
+    var ta = h("textarea", { class: "pb-edit", spellcheck: "false", "aria-label": "Text of " + str(p.file), wrap: "soft" });
+    ta.value = orig;
+    var prev = h("div", { class: "pb-preview", hidden: "" });
+    var pvBtn = yaml ? null : btn("Preview", "eye", "", function () {
+      var on = prev.hidden;
+      prev.hidden = !on; ta.hidden = on;
+      if (on) { prev.textContent = ""; prev.appendChild(mdRender(ta.value)); }
+      pvBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      pvBtn.querySelector(".bl").textContent = on ? "Edit text" : "Preview";
+    });
+    if (pvBtn) pvBtn.setAttribute("aria-pressed", "false");
+    var save = btn("Save", "check", "primary", function (b) {
+      if (ta.value === orig) return;
+      send({ act: act, action: "bible_save", file: str(p.file), text: ta.value }, b, "Saving…", function () {
+        pbDirty = false;
+        Object.keys(PB_CACHE).forEach(function (k) { if (k.indexOf(str(localUrl(p.url)) + "|") === 0) delete PB_CACHE[k]; });
+        return refresh();
+      });
+    });
+    var cancel = btn("Cancel", "", "", function () { if (pbLeave()) back(); });
+    var sync = function () { pbDirty = ta.value !== orig; save.disabled = busy || !pbDirty; };
+    ta.addEventListener("input", sync);
+    view.appendChild(h("div", { class: "pb-bar" }, h("div", { class: "pb-meta hint", text: "Editing " + str(p.file) }),
+      h("div", { class: "acts" }, pvBtn, cancel, save)));
+    view.appendChild(ta); view.appendChild(prev);
+    view.appendChild(h("p", { class: "hint", text: "Saving a page of an approved playbook keeps it approved: you are the approver." }));
+    sync(); ta.focus();
+  }
   function chPlaybook(c, body) {
+    pbDirty = false; pbHash = location.hash;
     var bb = obj(c.bible), pages = arr(bb.pages).map(obj), dir = hasDirection(c), act = obj(bb.act);
+    var fields = arr(bb.fields).map(obj), editable = arr(bb.editable).map(str);
     var sec = card("Playbook", { wide: true, id: "ch-playbook", extra: pages.length ? h("span", { class: "count", text: pages.length + (pages.length === 1 ? " page" : " pages") }) : null });
     sec.querySelector("h2").setAttribute("tabindex", "-1");
     body.appendChild(sec);
     var missing = arr(bb.missing).map(str);
-    if (!pages.length) {
+    function startBtn() {
+      var many = pages.length > 0;
+      return btn(many ? "Add the " + missing.length + " missing " + (missing.length === 1 ? "page" : "pages") : "Start the playbook from the template", "plus", many ? "" : "primary",
+        function (b) { send({ act: act, action: "bible_new" }, b, "Starting…"); });
+    }
+    var canStart = missing.length > 0 && !!bb.can_start;
+    if (!pages.length && !fields.length) {
       sec.appendChild(empty("No playbook yet for this channel"));
-      if (dir && missing.length) sec.appendChild(h("p", { class: "hint", text: "Still to write: " + missing.join(", ") }));
+      if (missing.length) sec.appendChild(h("p", { class: "hint", text: "Pages to write: " + missing.join(", ") }));
+      if (canStart) sec.appendChild(h("div", { class: "acts" }, startBtn()));
       return;
     }
     var ok = !!bb.approved && !bb.stale, line;
@@ -1806,35 +1973,44 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     if (dir && !ok) sec.appendChild(h("p", { class: "sub", text: "Long renders for this channel are blocked until the playbook is approved." }));
     var acts = h("div", { class: "acts" });
     if (bb.exists && !ok) acts.appendChild(btn("Approve playbook", "check", "primary", function (b) { openApproveBible(c, b); }));
+    if (canStart) acts.appendChild(startBtn());
     acts.appendChild(btn("Ask for a change", "pencil", "", function (b) { openBibleNote(c, b); }));
     sec.appendChild(acts);
 
-    var cur = pages.filter(function (p) { return p.file === pbSel[c.slug]; })[0] || pages[0];
+    var items = (fields.length ? [{ settings: true, file: "__settings", title: "Settings" }] : []).concat(pages);
+    var cur = items.filter(function (p) { return p.file === pbSel[c.slug]; })[0] || items[0];
     var list = h("div", { class: "pb-list", role: "list", "aria-label": "Playbook pages" });
     var sel = h("select", { class: "pb-select", "aria-label": "Playbook page" });
     var view = h("div", { class: "pb-view", tabindex: "-1", "aria-live": "polite" });
-    var btns = [];
-    pages.forEach(function (p, i) {
+    var btns = [], shown = cur;
+    items.forEach(function (p, i) {
       var b = h("button", { type: "button", class: "pb-item", role: "listitem", "aria-current": "false" },
-        h("span", { class: "pb-t", text: str(p.title) || str(p.file) }), h("span", { class: "hint", text: p.at ? "edited " + fmtWhen(p.at) : "" }));
+        h("span", { class: "pb-t", text: str(p.title) || str(p.file) }), h("span", { class: "hint", text: p.settings ? "numbers and switches" : p.at ? "edited " + fmtWhen(p.at) : "" }));
       b.addEventListener("click", function () { show(p); });
       btns.push(b); list.appendChild(b);
       sel.appendChild(h("option", { value: String(i), text: str(p.title) || str(p.file) }));
     });
-    sel.addEventListener("change", function () { show(pages[+sel.value]); });
+    sel.addEventListener("change", function () { show(items[+sel.value]); });
     var token = 0;
     function show(p) {
+      if (p !== shown && !pbLeave()) { sel.value = String(items.indexOf(shown)); return; }
+      pbDirty = pbDirty && p === shown;
+      shown = p;
       var mine = ++token;
       pbSel[c.slug] = p.file;
-      var idx = pages.indexOf(p);
+      var idx = items.indexOf(p);
       btns.forEach(function (b, j) { b.setAttribute("aria-current", j === idx ? "true" : "false"); });
       sel.value = String(idx);
       view.textContent = "";
+      if (p.settings) { pbSettings(c, view); return; }
       view.appendChild(h("div", { class: "hint", text: "Loading…" }));
       pbFetch(p).then(function (txt) {
         if (mine !== token) return;
         view.textContent = "";
-        view.appendChild(h("div", { class: "pb-meta hint", text: str(p.file) + (p.at ? " · last edited " + fmtWhen(p.at) : "") }));
+        var bar = h("div", { class: "pb-bar" }, h("div", { class: "pb-meta hint", text: str(p.file) + (p.at ? " · last edited " + fmtWhen(p.at) : "") }));
+        if (editable.indexOf(str(p.file)) >= 0) bar.appendChild(h("div", { class: "acts" }, btn("Edit", "pencil", "", function () { pbEditor(c, p, txt, view, function () { show(p); }); },
+          { "aria-label": "Edit " + str(p.file) })));
+        view.appendChild(bar);
         if (/\.ya?ml$/i.test(str(p.file))) view.appendChild(h("pre", { class: "log", tabindex: "0", text: txt || "(empty file)" }));
         else view.appendChild(mdRender(txt));
       }, function (e) {

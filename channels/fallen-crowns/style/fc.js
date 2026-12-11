@@ -3,7 +3,10 @@
 // Nothing here is shared with the Mark2Market dossier renderer (policy: each channel keeps its own visual system).
 import { LAND, LAKES, RIVERS } from './data/geo.js';
 
-export const W = 1920, H = 1080, TAU = Math.PI * 2;
+// Vertical Shorts: page query v=1 renders a 1080x1920 canvas (channels/fallen-crowns/short_build.py); no v=1 = the 16:9 film, unchanged.
+export const VERT = new URLSearchParams(location.search).get('v') === '1';
+export const W = VERT ? 1080 : 1920, H = VERT ? 1920 : 1080, TAU = Math.PI * 2;
+export const UI = VERT ? 1.4 : 1;   // map-label and mark scale: a phone screen is small
 // Channel design overrides from the dashboard (channels/fallen-crowns/brand/design.json -> design.gen.json, written by
 // pipeline/design.py). Missing file or no overrides: the palette below stays as it is.
 const DESIGN = await fetch(new URL('./design.gen.json', import.meta.url)).then(r => r.ok ? r.json() : {}).catch(() => ({}));
@@ -177,7 +180,7 @@ export function arrow(g, route, p, { w0 = 3, w1 = 15, alpha = 1, color = C.ox } 
   if (p <= 0) return null;
   const pts = partial(catmull(route.map(([lo, la]) => LL(lo, la))), clamp(p));
   if (pts.length < 2) return null;
-  const n = pts.length, sc = clamp(Math.sqrt(cam.z), .7, 1.6), L = [], R = [];
+  const n = pts.length, sc = clamp(Math.sqrt(cam.z), .7, 1.6) * (VERT ? 1.5 : 1), L = [], R = [];
   for (let i = 0; i < n; i++) {
     const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
     const w = lerp(w0, w1, Math.pow(i / (n - 1), .8)) * sc / 2, nx = -dy / l * w, ny = dx / l * w;
@@ -198,7 +201,7 @@ export function arrow(g, route, p, { w0 = 3, w1 = 15, alpha = 1, color = C.ox } 
 export function dashed(g, route, p, { color = C.inkA(.85), width = 2.2, dash = [10, 8], head = false, smooth = true } = {}) {
   if (p <= 0) return;
   const raw = route.map(([lo, la]) => LL(lo, la)), pts = partial(smooth ? catmull(raw) : raw, clamp(p));
-  g.save(); g.strokeStyle = color; g.lineWidth = width * clamp(Math.sqrt(cam.z), .8, 1.5); g.setLineDash(dash); g.lineCap = 'round';
+  g.save(); g.strokeStyle = color; g.lineWidth = width * clamp(Math.sqrt(cam.z), .8, 1.5) * UI; g.setLineDash(dash); g.lineCap = 'round';
   g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); g.setLineDash([]);
   if (head && pts.length > 2) { const [hx, hy] = pts[pts.length - 1], [px, py] = pts[pts.length - 3], a = Math.atan2(hy - py, hx - px); g.beginPath(); g.moveTo(hx - Math.cos(a - .5) * 16, hy - Math.sin(a - .5) * 16); g.lineTo(hx, hy); g.lineTo(hx - Math.cos(a + .5) * 16, hy - Math.sin(a + .5) * 16); g.stroke(); }
   g.restore();
@@ -223,25 +226,26 @@ export function city(g, lon, lat, name, alpha, { side = 1, size = 22, italic = f
   g.save(); g.globalAlpha = alpha;
   g.fillStyle = C.land; g.strokeStyle = C.ink; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 8, 0, TAU); g.fill(); g.stroke();
   g.fillStyle = C.ink; g.beginPath(); g.arc(x, y, 3.2, 0, TAU); g.fill();
-  label(g, name, x + side * 17, y + 9, { size, align: side > 0 ? 'left' : 'right', family: italic ? F.fell : F.cinzel, italic, alpha: 1 });
+  label(g, name, x + side * 17 * UI, y + 9 * UI, { size, align: side > 0 ? 'left' : 'right', family: italic ? F.fell : F.cinzel, italic, alpha: 1 });
   g.restore();
 }
 export function ring(g, lon, lat, p, r = 34) { // an inked circle drawn around a place
   if (p <= 0) return; const [x, y] = LL(lon, lat);
-  g.save(); g.strokeStyle = C.ox; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.arc(x, y, r, -2.1, -2.1 + TAU * 1.08 * eo(clamp(p))); g.stroke(); g.restore();
+  g.save(); g.strokeStyle = C.ox; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.arc(x, y, r * UI, -2.1, -2.1 + TAU * 1.08 * eo(clamp(p))); g.stroke(); g.restore();
 }
 export function swords(g, lon, lat, p, caption) { // crossed sabres: a battle
-  if (p <= 0) return; const [x, y] = LL(lon, lat), s = 36 * back(clamp(p * 1.6));
+  if (p <= 0) return; const [x, y] = LL(lon, lat), s = 36 * UI * back(clamp(p * 1.6));
   g.save(); g.translate(x, y); g.lineCap = 'round';
   for (const d of [-1, 1]) { g.save(); g.rotate(d * .75); g.strokeStyle = C.ink; g.lineWidth = 4.5; g.beginPath(); g.moveTo(0, s); g.quadraticCurveTo(d * s * .18, 0, 0, -s); g.stroke(); g.strokeStyle = C.gold; g.lineWidth = 3; g.beginPath(); g.moveTo(-s * .32, s * .55); g.lineTo(s * .32, s * .55); g.stroke(); g.restore(); }
   g.restore();
-  if (caption) label(g, caption, x, y + 66, { size: 27, family: F.fell, italic: true, align: 'center', alpha: clamp((p - .4) * 2), fill: C.ox });
+  if (caption) label(g, caption, x, y + 66 * UI, { size: 27, family: F.fell, italic: true, align: 'center', alpha: clamp((p - .4) * 2), fill: C.ox });
 }
 const back = u => { const c = 1.7; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
 
 // type: Cinzel for names of powers and places, IM Fell for notes; letter-spaced, never outlined
-export function label(g, s, x, y, { size = 24, family = F.cinzel, weight = 600, italic = false, align = 'left', fill = C.ink, alpha = 1, ls = 0, rot = 0 } = {}) {
+export function label(g, s, x, y, { size = 24, family = F.cinzel, weight = 600, italic = false, align = 'left', fill = C.ink, alpha = 1, ls = 0, rot = 0, fixed = false } = {}) {
   if (alpha <= 0) return;
+  if (!fixed) { size *= UI; ls *= UI; }   // vertical: bigger; fixed = already sized for the frame (HUD, captions)
   g.save(); g.globalAlpha *= alpha; g.fillStyle = fill; g.textAlign = align; g.textBaseline = 'alphabetic';
   g.font = `${italic ? 'italic ' : ''}${family === F.cinzel ? weight : 400} ${size}px ${family}`;
   if ('letterSpacing' in g) g.letterSpacing = `${ls}px`;
@@ -256,21 +260,22 @@ export function cartouche(g, years, t, alpha = 1) {
   let i = -1; for (let k = 0; k < years.length; k++) if (t >= years[k][0]) i = k;
   const x = 70, y = 860, w = 280, h = 150;
   g.save(); g.globalAlpha = alpha;
+  if (VERT) { g.translate(40 - x, 70 - y); g.translate(x, y); g.scale(1.3, 1.3); g.translate(-x, -y); }   // top left, bigger
   g.fillStyle = 'rgba(234,219,184,.92)'; g.fillRect(x, y, w, h);
   g.strokeStyle = C.ink; g.lineWidth = 2.5; g.strokeRect(x, y, w, h); g.lineWidth = 1; g.strokeRect(x + 7, y + 7, w - 14, h - 14);
   for (const [cx, cy] of [[x + 7, y + 7], [x + w - 7, y + 7], [x + 7, y + h - 7], [x + w - 7, y + h - 7]]) { g.fillStyle = C.gold; g.beginPath(); g.moveTo(cx, cy - 6); g.lineTo(cx + 6, cy); g.lineTo(cx, cy + 6); g.lineTo(cx - 6, cy); g.closePath(); g.fill(); }
-  label(g, 'ANNO DOMINI', x + w / 2, y + 42, { size: 17, align: 'center', ls: 5, fill: C.ox, weight: 700 });
+  label(g, 'ANNO DOMINI', x + w / 2, y + 42, { size: 17, align: 'center', ls: 5, fill: C.ox, weight: 700, fixed: true });
   g.beginPath(); g.rect(x + 10, y + 50, w - 20, h - 58); g.clip();
   if (i >= 0) {
     const u = eo(seg(t, years[i][0], years[i][0] + .7));
     const fit = str => { g.save(); g.font = `400 72px ${F.fell}`; const m = g.measureText(str).width; g.restore(); return Math.min(72, 72 * (w - 40) / m); };   // long texts ("1180s – 1200s") shrink to fit
-    label(g, years[i][1], x + w / 2, y + 128 + (1 - u) * 60, { size: fit(years[i][1]), family: F.fell, align: 'center', alpha: u });
-    if (i > 0) label(g, years[i - 1][1], x + w / 2, y + 128 - u * 60, { size: fit(years[i - 1][1]), family: F.fell, align: 'center', alpha: 1 - u });
+    label(g, years[i][1], x + w / 2, y + 128 + (1 - u) * 60, { size: fit(years[i][1]), family: F.fell, align: 'center', alpha: u, fixed: true });
+    if (i > 0) label(g, years[i - 1][1], x + w / 2, y + 128 - u * 60, { size: fit(years[i - 1][1]), family: F.fell, align: 'center', alpha: 1 - u, fixed: true });
   }
   g.restore();
 }
 export function compass(g, t, alpha = 1) {
-  const x = 1770, y = 925, r = 62; g.save(); g.globalAlpha = alpha; g.translate(x, y); g.rotate(Math.sin(t * .15) * .03);
+  const x = VERT ? W - 110 : 1770, y = VERT ? 190 : 925, r = 62; g.save(); g.globalAlpha = alpha; g.translate(x, y); g.rotate(Math.sin(t * .15) * .03);
   g.strokeStyle = C.inkA(.8); g.lineWidth = 1.2; g.beginPath(); g.arc(0, 0, r, 0, TAU); g.stroke(); g.beginPath(); g.arc(0, 0, r - 7, 0, TAU); g.stroke();
   for (let k = 0; k < 32; k++) { const a = k / 32 * TAU, l = k % 4 ? 4 : 9; g.beginPath(); g.moveTo(Math.cos(a) * (r - 7), Math.sin(a) * (r - 7)); g.lineTo(Math.cos(a) * (r - 7 - l), Math.sin(a) * (r - 7 - l)); g.stroke(); }
   for (let k = 0; k < 8; k++) {
@@ -278,7 +283,7 @@ export function compass(g, t, alpha = 1) {
     for (const s of [-1, 1]) { g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(a) * L, Math.sin(a) * L); g.lineTo(Math.cos(a + s * Math.PI / 2) * wd, Math.sin(a + s * Math.PI / 2) * wd); g.closePath(); g.fillStyle = s > 0 ? (k === 0 ? C.ox : C.ink) : (k === 0 ? C.oxA(.35) : C.land); g.fill(); g.strokeStyle = C.ink; g.lineWidth = 1; g.stroke(); }
   }
   g.fillStyle = C.gold; g.beginPath(); g.arc(0, 0, 4, 0, TAU); g.fill();
-  g.restore(); label(g, 'N', x, y - r - 10, { size: 20, align: 'center', weight: 700, alpha });
+  g.restore(); label(g, 'N', x, y - r - 10, { size: 20, align: 'center', weight: 700, alpha, fixed: true });
 }
 // a cracked gold crown, the channel mark
 export function crown(g, x, y, s, alpha = 1, crack = 1) {
@@ -292,7 +297,7 @@ export function crown(g, x, y, s, alpha = 1, crack = 1) {
 }
 // finish: burnt edges, vignette, fibres, a whisper of flicker
 export function finish(g, frame) {
-  const v = g.createRadialGradient(W / 2, H / 2, H * .38, W / 2, H / 2, H * 1.02);
+  const HV = VERT ? W : H, v = g.createRadialGradient(W / 2, H / 2, HV * .38, W / 2, H / 2, HV * 1.02);
   v.addColorStop(0, 'rgba(60,35,15,0)'); v.addColorStop(.75, 'rgba(60,35,15,.16)'); v.addColorStop(1, 'rgba(45,25,10,.5)');
   g.fillStyle = v; g.fillRect(0, 0, W, H);
   g.save(); g.globalAlpha = .9; const ox = (frame * 37) % 7, oy = (frame * 53) % 5; g.drawImage(FIBRE, -ox, -oy); g.restore();
@@ -375,7 +380,7 @@ export function riders(g, route, p, t, { n = 6, files = 2, size = 32, gap = 44, 
     const u = (tgt - L[i - 1]) / (L[i] - L[i - 1] || 1), a = pts[i - 1], b = pts[i];
     return [lerp(a[0], b[0], u), lerp(a[1], b[1], u), Math.atan2(b[1] - a[1], b[0] - a[0])];
   };
-  const s = size * clamp(Math.sqrt(cam.z), .8, 1.4);
+  const s = size * clamp(Math.sqrt(cam.z), .8, 1.4) * (VERT ? 1.4 : 1);
   g.save(); g.globalAlpha *= alpha;
   for (let k = n - 1; k >= 0; k--) {
     const row = Math.floor(k / files), file = k % files - (files - 1) / 2, q = at(46 + row * gap * s / size + hash(k, 2) * 6);

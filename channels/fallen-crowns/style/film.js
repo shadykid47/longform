@@ -21,7 +21,8 @@
 //   units      at, until, head, items:[{big,name,note,at}]  a row of figures that ink in one by one (e.g. 10 / 100 / 1,000 / 10,000)
 //   endcard    at, title, subtitle                         closing card (crown, title, channel name); stays to the end
 import * as fc from './fc.js';
-const { C, F, W, H, clamp, seg, eo, lerp } = fc;
+const { C, F, W, H, clamp, seg, eo, lerp, VERT } = fc;
+const FAST = VERT;   // vertical Shorts: no slow ink-in; the first frame already has its picture
 
 export function platesOf(doc, t0 = -1e9, t1 = 1e9) {   // only the plates on screen somewhere in [t0, t1)
   const out = {};
@@ -44,7 +45,7 @@ export function makeFilm(doc) {
   const S = doc.scenes, dur = doc.dur, caps = doc.caps || [];
   const by = type => S.filter(s => s.type === type);
   const fadeOut = (s, t, d = 1) => s.until == null ? 1 : 1 - seg(t, s.until, s.until + d);
-  const life = (s, t, d = .7) => eo(seg(t, s.at, s.at + d)) * fadeOut(s, t, .6);
+  const life = (s, t, d = FAST ? .35 : .7) => eo(seg(t, s.at, s.at + d)) * fadeOut(s, t, .6);
 
   // camera: keys sorted, held before the first and after the last; drift is local to each move (a 45-min film must not creep)
   const keys = by('camera').map(s => [s.at, ...s.to]).sort((a, b) => a[0] - b[0]);
@@ -69,7 +70,7 @@ export function makeFilm(doc) {
   const endc = by('endcard')[0];
   const tEnd = endc ? endc.at : title && title.until == null ? title.at : dur + 99;   // HUD and captions stop here
 
-  const upOf = (s, t) => eo(seg(t, s.at, s.at + 1.1)) * (s.until == null ? 1 : 1 - seg(t, s.until, s.until + .9));
+  const upOf = (s, t) => eo(seg(t, s.at, s.at + (FAST ? .4 : 1.1))) * (s.until == null ? 1 : 1 - seg(t, s.until, s.until + .9));
   const coverUp = t => Math.max(0, ...plates.filter(s => s.full !== false).map(s => upOf(s, t)), ...overlays.map(s => upOf(s, t)));
 
   // ---------------- the map ----------------
@@ -77,14 +78,14 @@ export function makeFilm(doc) {
     camera(t);
     fc.drawBase(g);
     for (const s of by('terrain')) {
-      const a = eo(seg(t, s.at, s.at + 2.6));
+      const a = eo(seg(t, s.at, s.at + (FAST ? 1 : 2.6)));
       (s.forests || []).forEach(([a0, b0, a1, b1, n]) => fc.trees(g, [a0, b0, a1, b1], n || 300, a * .9));
       (s.deserts || []).forEach(d => fc.stipple(g, d.poly, d.n || 2000, a));
       if (s.ranges) fc.mountains(g, s.ranges, a);
     }
     for (const s of by('territory')) fc.territory(g, s.poly, eo(seg(t, s.at, s.at + (s.grow ?? 2.4))), s.origin || s.poly[0], { alpha: fadeOut(s, t, 1.2), hatch: s.hatch !== false, edge: s.edge !== false, tone: s.tone || 'ox' });
     for (const s of by('campaign')) {
-      const p = eo(seg(t, s.at, s.arrive ?? s.at + 3)), al = fadeOut(s, t);
+      const p = eo(seg(t, s.at, s.arrive ?? s.at + (FAST ? 1.8 : 3))), al = fadeOut(s, t);
       if (s.retreat) { fc.dashed(g, s.route, p, { head: true, color: C.inkA(.85 * al) }); continue; }
       const head = fc.arrow(g, s.route, p, { alpha: al });
       if (head && s.riders !== false) fc.riders(g, s.route, p, t, { alpha: al * (1 - seg(t, (s.arrive ?? s.at + 3) + .4, (s.arrive ?? s.at + 3) + 2.2)) });
@@ -99,7 +100,7 @@ export function makeFilm(doc) {
       else fc.placeLabel(g, s.text, s.lon, s.lat, a, o);
     }
     // the opening: bare parchment that the map inks through
-    const v = 1 - eo(seg(t, .1, 2.2)); if (v > 0) { g.fillStyle = C.paperA(v.toFixed(3)); g.fillRect(0, 0, W, H); }
+    const v = FAST ? 0 : 1 - eo(seg(t, .1, 2.2)); if (v > 0) { g.fillStyle = C.paperA(v.toFixed(3)); g.fillRect(0, 0, W, H); }
   }
 
   // ---------------- overlays ----------------
@@ -108,7 +109,7 @@ export function makeFilm(doc) {
       const up = upOf(s, t); if (up <= 0) continue;
       const x = s.glide ? lerp(s.glide[0], s.glide[1], seg(t, s.at, (s.until ?? dur) + .9)) : (s.x ?? W / 2);
       const y = (s.y ?? H / 2) - (s.bob ? Math.abs(Math.sin(t * 7.5)) * 14 : 0);
-      fc.plate(g, s.name, t, { x, y, w: s.w ?? W, p: eo(seg(t, s.at, s.at + 1.6)), alpha: s.until == null ? 1 : 1 - seg(t, s.until, s.until + .9),
+      fc.plate(g, s.name, t, { x, y, w: s.w ?? (VERT ? W * 1.45 : W), p: eo(seg(t, s.at, s.at + (FAST ? .7 : 1.6))), alpha: s.until == null ? 1 : 1 - seg(t, s.until, s.until + .9),
         t0: s.at, life: (s.until ?? dur) - s.at + 1, push: s.push ?? .05, from: s.from || [.6, .45], fps: s.fps ?? 24, loop: !!s.loop });
       for (const c of s.captions || []) {
         const a = eo(seg(t, c.at ?? s.at + .6, (c.at ?? s.at + .6) + .7)) * (s.until == null ? 1 : 1 - seg(t, s.until, s.until + .6));
@@ -134,7 +135,7 @@ export function makeFilm(doc) {
   function quoteDraw(g, s, t) {
     const a = eo(seg(t, s.at + .3, s.at + 1.3)) * (s.until == null ? 1 : 1 - seg(t, s.until, s.until + .7));
     if (a <= 0) return;
-    const font = 'italic 400 54px "IM Fell English"', lines = wrap(g, s.text, font, 1300), lh = 74, y0 = H / 2 - (lines.length - 1) * lh / 2 - 30;
+    const font = 'italic 400 54px "IM Fell English"', lines = wrap(g, s.text, font, VERT ? W - 160 : 1300), lh = 74, y0 = H / 2 - (lines.length - 1) * lh / 2 - 30;
     g.save(); g.font = font; const mw = Math.max(...lines.map(l => g.measureText(l).width)); g.restore();
     fc.label(g, '“', W / 2 - mw / 2 - 120, y0 + 40, { size: 180, family: F.fell, alpha: a * .35, fill: C.ox });
     lines.forEach((l, i) => fc.label(g, l, W / 2, y0 + i * lh, { size: 54, family: F.fell, italic: true, align: 'center', alpha: a * clamp((t - s.at - .3 - i * .25) / .6) }));
@@ -202,13 +203,30 @@ export function makeFilm(doc) {
 
   // ---------------- HUD + captions ----------------
   function hud(g, t) {
-    const a = eo(seg(t, 1.2, 2.6)) * (1 - seg(t, tEnd, tEnd + .8)) * (1 - coverUp(t));
+    const a = (FAST ? eo(seg(t, .2, .8)) : eo(seg(t, 1.2, 2.6))) * (1 - seg(t, tEnd, tEnd + .8)) * (1 - coverUp(t));
     if (years.length) fc.cartouche(g, years, t, a);
     fc.compass(g, t, a * .9);
-    fc.label(g, doc.footnote || 'Boundaries and routes approximate · coastlines: Natural Earth', W - 70, H - 30, { size: 17, family: F.fell, italic: true, align: 'right', alpha: a * .7 });
+    if (VERT) fc.label(g, doc.footnote || 'Boundaries and routes approximate', W / 2, H * .79, { size: 22, family: F.fell, italic: true, align: 'center', alpha: a * .6, fixed: true });   // above the bottom fifth
+    else fc.label(g, doc.footnote || 'Boundaries and routes approximate · coastlines: Natural Earth', W - 70, H - 30, { size: 17, family: F.fell, italic: true, align: 'right', alpha: a * .7 });
+  }
+  // vertical: 2-4 words, Cinzel capitals, centre of the frame, on a parchment band; two lines when one is too wide
+  function captionsV(g, t, c) {
+    const [a, b, s0] = c, s = s0.toUpperCase(), al = Math.min(seg(t, a - .05, a + .08), 1 - seg(t, b - .1, b)), pop = .92 + .08 * eo(seg(t, a, a + .18));
+    let size = 96; const font = z => `700 ${z}px "Cinzel"`, ls = 5, MAXW = W - 120;
+    const wd = (txt, z) => { g.save(); g.font = font(z); g.letterSpacing = ls + 'px'; const w = g.measureText(txt).width; g.restore(); return w; };
+    let lines = [s];
+    if (wd(s, size) > MAXW) { const ws = s.split(' '); let best = [s], bd = 1e9; for (let k = 1; k < ws.length; k++) { const L = [ws.slice(0, k).join(' '), ws.slice(k).join(' ')], d = Math.abs(wd(L[0], size) - wd(L[1], size)); if (d < bd) { bd = d; best = L; } } lines = best; }
+    while (size > 54 && Math.max(...lines.map(l => wd(l, size))) > MAXW) size -= 4;
+    const lh = size * 1.18, cy = 1010, bw = Math.max(...lines.map(l => wd(l, size))) + 90, bh = lines.length * lh + 50;
+    g.save(); g.globalAlpha = al; g.translate(W / 2, cy); g.scale(pop, pop);
+    g.fillStyle = 'rgba(236,222,188,.93)'; g.beginPath(); g.roundRect(-bw / 2, -bh / 2, bw, bh, 10); g.fill();
+    g.strokeStyle = C.ink; g.lineWidth = 3; g.stroke(); g.strokeStyle = C.inkA(.5); g.lineWidth = 1; g.beginPath(); g.roundRect(-bw / 2 + 8, -bh / 2 + 8, bw - 16, bh - 16, 6); g.stroke();
+    lines.forEach((l, i) => fc.label(g, l, 0, -bh / 2 + 25 + lh * (i + .8), { size, weight: 700, ls, align: 'center', fixed: true, fill: C.ink }));
+    g.restore();
   }
   function captions(g, t) {
     const c = caps.find(([a, b]) => t >= a - .05 && t < b); if (!c || t > tEnd + .4) return;
+    if (VERT) return captionsV(g, t, c);
     const [a, b, s] = c, al = Math.min(seg(t, a - .05, a + .12), 1 - seg(t, b - .12, b));
     g.save(); g.font = 'italic 400 42px "IM Fell English"'; const w = g.measureText(s).width; g.restore();
     const y = 1000, x0 = W / 2 - w / 2 - 34, bw = w + 68, band = g.createLinearGradient(x0, 0, x0 + bw, 0);

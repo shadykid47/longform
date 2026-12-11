@@ -245,10 +245,7 @@ def main():
             # nothing long (the full narration, a draft or a full render) before the creative review: the direction
             # gate (tools/direction.py) and an approved channel bible
             gates.require("fc", vid, "script")
-            gates.require("fc", vid, "direction")
-            sys.path.insert(0, str(ROOT / "tools")); import direction
-            if not gates.is_test(vid) and not os.environ.get("NO_GATE") and (why := direction.bible_block("fallen-crowns")):
-                print(why); sys.exit(3)
+            gates.require_long("fc", vid)
         if not o.check and not o.draft:
             gates.require("fc", vid, "draft")
     except gates.GateClosed as e:

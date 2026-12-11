@@ -2,6 +2,9 @@
 # Words explain the rules in the other pages of the bible; this file is what the machine enforces.
 # Change a number only together with the page that explains it, and only with evidence (learnings.md).
 
+gates:
+  direction: true                 # creative review before any long render (dashboard: Playbook, Settings)
+
 long:
   target_minutes: [40, 60]
   wpm: [135, 150]                 # narration pace over the whole film, pauses included (narration.md)

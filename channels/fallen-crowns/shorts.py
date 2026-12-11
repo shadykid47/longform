@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Fallen Crowns Shorts and Reels: vertical cuts of a finished film.
+"""Fallen Crowns Shorts and Reels: vertical cuts of a finished film (kind "cut").
+
+Native Shorts (own narration, own vertical scene file, rendered by the map renderer) are made by short_build.py instead:
+  .venv/bin/python channels/fallen-crowns/short_build.py channels/fallen-crowns/videos/<id> <short-id> [--check] [--stills] [--force]
 
   .venv/bin/python channels/fallen-crowns/shorts.py channels/fallen-crowns/videos/<id> [--only id[,id]]
 

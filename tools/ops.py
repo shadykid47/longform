@@ -57,8 +57,12 @@ def now() -> datetime:
 def tasks() -> list[dict]:
     """Every configured task: {owner, name, spec, channel|None}. Channels that are upcoming/paused contribute nothing."""
     out = [{"owner": NET, "name": n, "spec": {**DEF, **s}, "channel": None} for n, s in (CFG.get("network") or {}).items()]
+    shared = CFG.get("channel_tasks") or {}      # tasks every channel gets; a channel's own task of the same name wins
     for c in channels.load_all():
-        for n, s in c.tasks.items():
+        own = c.tasks
+        if not own:                                # a channel with no tasks of its own is not running yet
+            continue
+        for n, s in {**shared, **own}.items():
             out.append({"owner": c.slug, "name": n, "spec": {**DEF, **s}, "channel": c})
     return out
 

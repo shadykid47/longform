@@ -29,16 +29,38 @@ Channels without a bible yet (Mark2Market today) still run the four-gate flow.
 3. **After publishing**, retention and click-through are read (needs the analytics sign-in), the result goes into the film's retro and one line into `bible/learnings.md`.
 4. **After three films** agree, a change to the bible is proposed with the evidence. The owner approves it on the Playbook tab.
 
+## Feedback loop (retro)
+
+Reads what viewers did and writes it back into the playbook. Needs the owner's one-time read-only analytics sign-in (`python tools/research/metrics.py auth <slug>`, port 8765 forwarded from the Mac); without it every command prints a one-line "sign-in missing" and exits 0.
+
+    python tools/research/metrics.py video <slug> <video> [--age auto|48h|7d|28d]   # snapshot -> channels/<slug>/ops/video-metrics/<youtube_id>.json (Short: <video>:<short id>)
+    python tools/research/metrics.py videos <slug>                                   # every published long video and Short that is due (scheduled)
+    python tools/retro.py set <slug> <video> --impressions N --ctr 4.2               # owner copies these two from Studio: the API has no thumbnail impressions or CTR
+    python tools/retro.py <slug> <video>                                             # videos/<id>/retro.md + retro.json: hook result, experiment, dips mapped to sentence and scenes, packaging, sources, findings
+    python tools/retro.py learn <slug> <video>                                       # one dated row per finding into bible/learnings.md, fills the Experiments result (no duplicates)
+    python tools/retro.py review <slug>                                              # 3+ films with the same finding: bible/proposals/<date>-<type>.md (never edits the bible)
+
+Snapshots are kept per age (48h, 7d, 28d) and never overwritten. Channel specifics (sentence and scenes at a time) come from the recipe methods `spoken_at` and `on_screen_at`. `learnings.md` is not in `tools/direction.py` BIBLE_FILES, so appending does not un-approve the playbook; proposals are for the owner to apply.
+
 ## Commands
 
     python tools/direction.py lint  <slug> <video>     # check a script against the rules
     python tools/direction.py pack  <slug> <video>     # stills, hook, sheet, checks; writes pack.json when the checks pass
     python tools/direction.py bible <slug>             # is the playbook complete and approved
 
-## Adding the system to another channel
+## Setting up any channel (nothing is particular to one channel)
 
-1. Benchmark study for the niche into `bible/benchmarks.md` (8 long videos, 12 Shorts; what is measured, not guessed).
-2. Write the bible pages from the Fallen Crowns ones. Keep the page names; `rules.yaml` keys are read by the lint.
-3. In `channels/<slug>/recipe.py`: add `"direction"` to `gates`, implement `script_text`, `script_sections`, `direction_pack` (stills and hook with the channel's renderer), `direction_job`, and the `direction` artifact.
-4. `python -m pipeline.gates migrate-direction` so videos already past the draft keep their place.
-5. The owner approves the playbook.
+Every channel in the registry, producing or not, has a Playbook tab on the dashboard. All of this is done there:
+
+1. **Start the playbook from the template** (button). It copies the shared pages from `assets/bible-template/` and fills in the channel's name, niche, audience and tone from its channel.yaml. The craft every channel shares is already written; blocks marked FILL IN are the channel's own.
+2. **Edit pages** in the browser (Edit, Preview, Save). Earlier versions are kept in `bible/.history/`.
+3. **Settings**: the numbers the checks enforce (lengths, pace, hook limits, Shorts limits) as a form, built from the channel's `bible/rules.yaml`. The switch "Direction review before any long render" turns the direction gate on for that channel.
+4. **Approve playbook.** Edits you make on the dashboard keep it approved; edits made by a job put it back to waiting.
+
+Ground the pages in a benchmark study of the niche (`bible/benchmarks.md`: 8 long videos and 12 Shorts, measured, not guessed). Where the study contradicts a template rule, the study wins.
+
+What stays in code, per channel, is only what its renderer does: `channels/<slug>/recipe.py` implements `timeline`, `render_stills` and `render_clip` (when things happen, draw a frame, draw a clip) and sets `can_direct = True`. Stills, the hook video, the contact sheet, the checks, the gate, the job prompt and the review screen are shared (`tools/direction.py`, `pipeline/recipe.py`, `pipeline/gates.py`). Today Fallen Crowns and Mark2Market can draw packs.
+
+After switching the gate on for a channel with videos in progress, run `python -m pipeline.gates migrate-direction` once so videos already past the draft keep their place.
+
+Native Shorts: `recipe.short_job` builds one vertical Short from its own narration and scenes (Fallen Crowns: `short_build.py`); `python tools/direction.py lint-short <slug> <narration.txt>` checks it against the channel's Shorts numbers.

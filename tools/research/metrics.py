@@ -4,6 +4,8 @@
   python tools/research/metrics.py --channel mark2market         # collect today's row
   python tools/research/metrics.py auth mark2market              # one-time read-only YouTube sign-in (see below)
   python tools/research/metrics.py sprint mark2market            # print the YPP sprint pace line
+  python tools/research/metrics.py video fallen-crowns mongol-empire [--age auto|48h|7d|28d]   # per-video snapshot
+  python tools/research/metrics.py videos fallen-crowns          # every published long video + Short that is due a snapshot
 
 YouTube, best source first:
   1. YouTube Analytics API with a read-only token, token-analytics-<slug>.json (scopes youtube.readonly +
@@ -193,10 +195,186 @@ def sprint(slug: str) -> str:
     src = "" if y.get("source") == "analytics-api" else " · watch hours need the analytics sign-in"
     return f"YPP sprint, {days} days to 31 Jan: " + " · ".join(parts) + src
 
+# --- per-video analytics (feedback loop: tools/retro.py reads these files) -------------------------------------------
+# channels/<slug>/ops/video-metrics/<youtube_id>.json:
+#   {"slug", "video": folder id, "short": Short id or null, "kind": "long"|"short", "youtube_id", "published": ISO,
+#    "duration_s": float|null, "snapshots": {"48h": snap, "7d": snap, "28d": snap}, "manual": {"impressions", "ctr"}}
+#   snap = {"age", "taken", "start", "end", "totals": {views, estimatedMinutesWatched, ...}, "retention": [[ratio,
+#           audienceWatchRatio, relativeRetentionPerformance], ...], "traffic": [{"source","views","minutes"}],
+#           "engaged_views": n (Shorts), "errors": {...}}
+# Snapshots are keyed by age and never overwritten. The Analytics API has no thumbnail impressions or impression
+# click-through rate (developers.google.com/youtube/analytics/metrics lists only annotation, card and ad impressions),
+# so those two numbers are entered by hand: `python tools/retro.py set <slug> <video> --impressions N --ctr 4.2`.
+AGES = [("48h", 2), ("7d", 7), ("28d", 28)]
+TOTALS = "views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,subscribersGained,likes,comments,shares"
+PUB_KEYS = ("published_at", "uploaded_at", "upload_time", "published", "uploaded", "publish_at_utc")
+
+
+def vm_dir(slug: str) -> Path:
+    return channels.get(slug).dir / "ops" / "video-metrics"
+
+
+def vm_load(path: Path) -> dict:
+    try:
+        return json.loads(path.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def vm_save(path: Path, data: dict):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, indent=1, ensure_ascii=False))
+    tmp.replace(path)
+
+
+def parse_time(v) -> datetime | None:
+    if not v:
+        return None
+    s = str(v).replace("Z", "").replace("T", " ")[:19]
+    for f in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(s, f)
+        except ValueError:
+            pass
+    return None
+
+
+def published_items(slug: str) -> list[dict]:
+    """Every long video (state.json youtube_id) and Short (shorts/shorts.json youtube_id) of the channel with a YouTube id."""
+    out = []
+    for vd in sorted((channels.get(slug).dir / "videos").glob("*/")):
+        st = vm_load(vd / "state.json")
+        if st.get("youtube_id"):
+            t = next((parse_time(st[k]) for k in PUB_KEYS if parse_time(st.get(k))), None) or \
+                datetime.utcfromtimestamp((vd / "state.json").stat().st_mtime)
+            out.append({"video": vd.name, "short": None, "kind": "long", "youtube_id": st["youtube_id"], "published": t})
+        for sh in (vm_load(vd / "shorts" / "shorts.json").get("shorts") or []):
+            if sh.get("youtube_id"):
+                t = parse_time(sh.get("publish_at_utc")) or parse_time(sh.get("uploaded")) or datetime.utcnow()
+                out.append({"video": vd.name, "short": sh.get("id"), "kind": "short", "youtube_id": sh["youtube_id"], "published": t})
+    return out
+
+
+def due_age(published: datetime, taken, now: datetime | None = None) -> str | None:
+    """The latest age whose time has come and that has no snapshot yet (None: nothing due)."""
+    days = ((now or datetime.utcnow()) - published).total_seconds() / 86400
+    due = [a for a, d in AGES if days >= d and a not in taken]
+    return due[-1] if due else None
+
+
+def fetch_video(ya, item: dict, age: str, today: date | None = None) -> dict:
+    """One snapshot from the Analytics API. `ya` is a youtubeAnalytics v2 service (or a fake with the same .reports().query())."""
+    today = today or date.today()
+    start, vid = item["published"].date(), item["youtube_id"]
+    common = dict(ids="channel==MINE", startDate=f"{start}", endDate=f"{today}")
+    snap = {"age": age, "taken": datetime.now().isoformat(timespec="minutes"), "start": f"{start}", "end": f"{today}", "errors": {}}
+
+    def q(**kw):
+        return ya.reports().query(**common, **kw).execute()
+    try:
+        r = q(metrics=TOTALS, filters=f"video=={vid}")
+        snap["totals"] = dict(zip(TOTALS.split(","), (r.get("rows") or [[]])[0]))
+    except Exception as e:
+        snap["errors"]["totals"] = str(e)[:200]
+    try:
+        r = q(metrics="audienceWatchRatio,relativeRetentionPerformance", dimensions="elapsedVideoTimeRatio",
+              filters=f"video=={vid};audienceType==ORGANIC")
+        snap["retention"] = [list(x) for x in r.get("rows", [])]
+    except Exception as e:
+        snap["errors"]["retention"] = str(e)[:200]
+    try:
+        r = q(metrics="views,estimatedMinutesWatched", dimensions="insightTrafficSourceType", filters=f"video=={vid}", sort="-views")
+        snap["traffic"] = [{"source": x[0], "views": x[1], "minutes": x[2]} for x in r.get("rows", [])]
+    except Exception as e:
+        snap["errors"]["traffic"] = str(e)[:200]
+    if item["kind"] == "short":
+        try:
+            r = q(metrics="engagedViews", filters=f"video=={vid}")
+            snap["engaged_views"] = (r.get("rows") or [[None]])[0][0]
+        except Exception as e:
+            snap["errors"]["engagedViews"] = str(e)[:200]
+    if not snap["errors"]:
+        del snap["errors"]
+    return snap
+
+
+def take_snapshot(ya, slug: str, item: dict, age: str, out_dir: Path | None = None) -> str:
+    p = (out_dir or vm_dir(slug)) / f"{item['youtube_id']}.json"
+    data = vm_load(p) or {"slug": slug, "video": item["video"], "short": item["short"], "kind": item["kind"],
+                          "youtube_id": item["youtube_id"], "published": item["published"].isoformat(timespec="minutes"),
+                          "duration_s": None, "snapshots": {}, "manual": {}}
+    if age in data["snapshots"]:
+        return f"{item['youtube_id']}: {age} snapshot already taken, kept"
+    data["snapshots"][age] = fetch_video(ya, item, age)
+    vm_save(p, data)
+    try:
+        from pipeline import events
+        events.emit("task", "ok", channel=slug, video=item["video"], title=f"video metrics {age} {item['youtube_id']}")
+    except Exception:
+        pass
+    return f"{item['youtube_id']} ({item['video']}): {age} snapshot saved"
+
+
+def _analytics_service(slug: str):
+    """The Analytics service, or None (with the one-line message printed) when the read-only sign-in is missing."""
+    try:
+        c = creds(slug)
+    except Exception as e:
+        c, why = None, str(e)[:80]
+    if not c:
+        print(f"analytics sign-in missing for {slug} (token-analytics-{slug}.json): run `python tools/research/metrics.py auth {slug}`")
+        return None
+    from googleapiclient.discovery import build
+    return build("youtubeAnalytics", "v2", credentials=c)
+
+
+def cmd_video(slug: str, folder: str, age: str = "auto") -> int:
+    short = None
+    if ":" in folder:
+        folder, short = folder.split(":", 1)
+    items = [i for i in published_items(slug) if i["video"] == folder and i["short"] == short]
+    ya = _analytics_service(slug)
+    if ya is None:
+        return 0
+    if not items:
+        print(f"{slug}/{folder}: no youtube_id yet (state.json), nothing to read")
+        return 0
+    it = items[0]
+    have = vm_load(vm_dir(slug) / f"{it['youtube_id']}.json").get("snapshots", {})
+    a = due_age(it["published"], have) if age == "auto" else age
+    if not a:
+        print(f"{slug}/{folder}: no snapshot due")
+        return 0
+    print(take_snapshot(ya, slug, it, a))
+    return 0
+
+
+def cmd_videos(slug: str) -> int:
+    ya = _analytics_service(slug)
+    if ya is None:
+        return 0
+    n = 0
+    for it in published_items(slug):
+        have = vm_load(vm_dir(slug) / f"{it['youtube_id']}.json").get("snapshots", {})
+        a = due_age(it["published"], have)
+        if a:
+            try:
+                print(take_snapshot(ya, slug, it, a))
+                n += 1
+            except Exception as e:
+                print(f"{it['youtube_id']}: failed: {str(e)[:120]}")
+    print(f"{slug}: {n} snapshot(s) taken")
+    return 0
+
 
 def main(a: list[str]):
     if len(a) == 2 and a[0] == "auth":
         print("signed in" if creds(a[1], interactive=True) else "sign-in failed")
+    elif a and a[0] == "video" and len(a) in (3, 5) and (len(a) == 3 or a[3] == "--age"):
+        sys.exit(cmd_video(a[1], a[2], a[4] if len(a) == 5 else "auto"))
+    elif len(a) == 2 and a[0] == "videos":
+        sys.exit(cmd_videos(a[1]))
     elif len(a) == 2 and a[0] == "sprint":
         print(sprint(a[1]))
     elif len(a) == 2 and a[0] == "--channel":

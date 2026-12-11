@@ -50,6 +50,8 @@ def go(v: Video, start: str | None = None):
         if st in NEEDS:
             try:
                 gates.require("m2m", v.id, NEEDS[st])
+                if st == "tts":
+                    gates.require_long("m2m", v.id)   # direction gate + approved playbook, when the channel uses them
             except gates.GateClosed as e:
                 v.log(str(e)); publish.notify(f"⏸ {e}"); return
         v.log(f"stage {st} starting")
@@ -83,6 +85,8 @@ def main():
         v = Video(a.args[0])
         if a.args[1] in NEEDS:
             gates.require("m2m", v.id, NEEDS[a.args[1]])  # raises GateClosed with the reason
+            if a.args[1] == "tts":
+                gates.require_long("m2m", v.id)
         FUNCS[a.args[1]](v); v.mark_done(a.args[1])
     elif a.cmd == "approve":
         sys.exit(f"{a.args[0]}: approval is on the dashboard (final gate). `run.py approve` no longer sets it: "

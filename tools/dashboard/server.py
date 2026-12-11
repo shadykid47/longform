@@ -377,27 +377,47 @@ def video_action(act: dict, action: str, note: str) -> str:
     raise Refused("unknown action")
 
 
-def channel_action(act: dict, action: str, note: str) -> str:
+def channel_action(act: dict, action: str, note: str, body: dict | None = None) -> str:
     """Channels page: start a new long video (topic idea optional; Claude proposes 3 topics for the topic gate)."""
     from pipeline import gates
     import actions
-    ch = act.get("code")
-    if ch not in gates.CHANNELS:
+    from pipeline import channels
+    allc = channels.load_all()
+    c = (next((x for x in allc if act.get("slug") and x.slug == act.get("slug")), None)
+         or next((x for x in allc if act.get("code") and x.code == act.get("code")), None))
+    if c is None:
         raise Refused("unknown channel")
-    if action == "new":
-        return actions.new_video(ch, note)
-    if action == "approve_bible":      # Playbook tab: the channel's way of making videos, as the files are right now
+    ch = c.code
+    # The playbook is data: every channel in the registry has one, producing or not.
+    if action in ("bible_new", "bible_save", "rules_set", "approve_bible", "bible_note"):
         import direction
+        body = body or {}
         try:
-            rec = direction.approve_bible(gates.SLUGS[ch], via="dashboard")
+            if action == "bible_new":
+                made = direction.new_bible(c.slug, via="dashboard")
+                return f"{c.name}: playbook started ({len(made)} pages)" if made else f"{c.name}: every page already exists"
+            if action == "bible_save":
+                name = direction.save_page(c.slug, str(body.get("file") or ""), str(body.get("text") or ""), via="dashboard")
+                return f"{c.name}: {name} saved"
+            if action == "rules_set":
+                vals = body.get("values")
+                if not isinstance(vals, dict) or not vals or len(vals) > 60:
+                    raise Refused("nothing to change")
+                changed = direction.set_rules(c.slug, vals, via="dashboard")
+                return f"{c.name}: {len(changed)} setting(s) changed" if changed else f"{c.name}: nothing changed"
+            if action == "approve_bible":
+                rec = direction.approve_bible(c.slug, via="dashboard")
+                return f"{c.name}: playbook approved (version {rec['version']})"
+            direction.bible_dir(c.slug).mkdir(parents=True, exist_ok=True)   # bible_note: for the next writing session
+            with open(direction.bible_dir(c.slug) / "change-requests.md", "a") as f:
+                f.write(f"\n## {now()} (from the dashboard)\n\n{note.strip()}\n")
+            return f"{c.name}: playbook change request saved"
         except ValueError as e:
             raise Refused(str(e))
-        return f"{gates.NAMES[ch]}: playbook approved (version {rec['version']})"
-    if action == "bible_note":         # a change request on the playbook: written down for the next Claude session
-        import direction
-        with open(direction.bible_dir(gates.SLUGS[ch]) / "change-requests.md", "a") as f:
-            f.write(f"\n## {now()} (from the dashboard)\n\n{note.strip()}\n")
-        return f"{gates.NAMES[ch]}: playbook change request saved"
+    if ch not in gates.CHANNELS:
+        raise Refused("this channel is not producing yet")
+    if action == "new":
+        return actions.new_video(ch, note)
     raise Refused("unknown action")
 
 
@@ -560,7 +580,7 @@ def do_action(body: dict) -> str:
     if t == "runpod":
         return runpod_action(action, body)
     if t == "channel":
-        return channel_action(act, action, note)
+        return channel_action(act, action, note, body)
     raise Refused("unknown item type")
 
 

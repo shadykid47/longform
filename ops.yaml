@@ -8,6 +8,12 @@ defaults:                # applied to every task unless the task sets its own va
   lock_wait_h: 4         # heavy tasks wait this long for the render lock, then give up
   statuses: [live, gated]
 
+# Tasks every channel gets, without a line in its channel.yaml (a channel task with the same name replaces it).
+# {slug} is the channel. Both stay quiet until the channel has a public video and the analytics sign-in is done.
+channel_tasks:
+  video-metrics: {at: "07:30", cmd: "python tools/research/metrics.py videos {slug}", requires: published}   # retention, watch time, traffic per video at 48 h, 7 d, 28 d
+  retro-review:  {at: "10:45", days: [sun], cmd: "python tools/retro.py review {slug}", requires: published}  # same finding on 3 videos -> a proposed playbook change
+
 # Tasks for the whole network (not one channel). Same keys as channel tasks.
 network:
   digest:  {at: "08:30", cmd: "python tools/ops.py digest"}

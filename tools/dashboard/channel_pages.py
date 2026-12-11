@@ -212,7 +212,16 @@ def bible_of(c) -> dict:
         card = (direction.rules(c.slug) if (b / "rules.yaml").exists() else {}).get("scorecard") or []
     except (SystemExit, Exception):
         card = []
-    return {**direction.bible_status(c.slug), "pages": pages, "scorecard": card, "act": {"type": "channel", "code": c.code}}
+    try:
+        from pipeline import recipe
+        can = bool(recipe.get(c.slug).can_direct)
+    except Exception:
+        can = False
+    return {**direction.bible_status(c.slug), "pages": pages, "scorecard": card, "act": {"type": "channel", "code": c.code, "slug": c.slug},
+            "fields": direction.rule_fields(c.slug),          # the simple settings of rules.yaml, as a form
+            "editable": [p for p in direction.PAGES],            # pages the dashboard may write (action bible_save)
+            "can_start": direction.TEMPLATE.is_dir(),            # a template exists to start missing pages from
+            "can_direct": can}                                   # the renderer can draw a direction pack (gate switch works)
 
 
 def videos_of(c, waiting_by_key: dict) -> list[dict]:
@@ -274,9 +283,17 @@ def collect(chs, waiting: list[dict], errors: list[str]) -> list[dict]:
             wk[(w["channel"], a.get("video"))] = w
     out = []
     for c in chs:
-        if not c.active:
+        entry = {"slug": c.slug, "name": c.name, "code": c.code, "status": c.status, "active": c.active,
+                 "videos": [], "shorts": [], "design": {}}
+        if not c.active:      # not producing yet: the page is there to set the channel up (its playbook)
+            try:
+                entry["bible"] = bible_of(c)
+                entry["gate_order"] = ["topic", "script", "draft", "final"]
+                entry["recipe"] = {"ready": False, "rerender_chapters": False, "rerender_help": ""}
+            except Exception as e:
+                errors.append(f"channel page {c.slug} bible: {type(e).__name__}: {e}"[:300])
+            out.append(entry)
             continue
-        entry = {"slug": c.slug, "name": c.name, "code": c.code, "status": c.status, "videos": [], "shorts": [], "design": {}}
         try:        # what the page needs to know about the channel's recipe (channels/<slug>/recipe.py)
             from pipeline import recipe
             r = recipe.get(c.slug)

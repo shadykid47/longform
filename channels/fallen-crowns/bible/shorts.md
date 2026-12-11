@@ -57,6 +57,26 @@ Each long film plans 4 to 6 Shorts in its direction brief (`shorts`), from diffe
 
 Read the first line alone. Would a stranger stop? Read the last line and then the first. Does it loop? Cover the sound and look at the first frame. Is there a picture? If any answer is no, rewrite before rendering.
 
+## How to make a native Short
+
+Folder `videos/<film>/shorts/<short-id>/` holds `narration.txt` (75 to 140 words, one fact, hook first, loop last) and `scenes.json` (scene types and cues as in a long film, see `style/film.js`). Then:
+
+```
+.venv/bin/python channels/fallen-crowns/short_build.py channels/fallen-crowns/videos/<film> <short-id> --check    # narrate, align, write the scenes doc, lint
+.venv/bin/python channels/fallen-crowns/short_build.py channels/fallen-crowns/videos/<film> <short-id> --stills   # sheet.jpg: a frame every 3 s; look at it
+.venv/bin/python channels/fallen-crowns/short_build.py channels/fallen-crowns/videos/<film> <short-id>            # render, mix, <short-id>.mp4 + _reel.mp4, manifest entry (kind native, unapproved)
+.venv/bin/python tools/direction.py lint-short fallen-crowns <narration.txt> [scenes-doc.json]                   # the lint alone
+```
+
+Vertical direction notes (renderer `v=1`, 1080x1920, done by the build):
+- Camera zoom z shows 1080/(29.7 z) degrees of longitude by 1920/(40 z) of latitude: a tall slice, so use zoom 1.5 to 2.3 for a region and 0.6 to 1.1 for a continent. Move the camera every 3 s or so.
+- Every map scene without `until` stays on screen: give labels, arrows, battles and rings an `until`, or they pile up.
+- Big labels: `{"type":"label","screen":[540,640],"kind":"ox","style":{"size":38}}` (screen coordinates, y 300 to 1500). Labels and marks are scaled 1.4x in vertical. Keep text out of y > 1536 and x > 960.
+- Plates: first frame should be a plate (`"at": -1` so it is already up at 0 s); default width is 1.45 x the frame, set `w` and `y` (the engravings carry their art in the lower half, `y` about 1000). Plate captions use screen coordinates (x 540).
+- Captions are made by the build: 2 to 4 words, Cinzel capitals, centre. Chapter, title, timeline and units cards are not laid out for vertical; do not use them.
+- Year cartouche sits top left, compass top right; they fade in at 0.2 s.
+- Do not load the same moving plate under two names (memory); reuse one name in two scenes.
+
 ## What we learned so far
 
 The 9 Dec Königgrätz Short was sent back: it read as a slow mini-documentary on a static map. The Mongol film's first Shorts were centre crops of the wide film on a parchment card. Both are the same mistake: a long film made smaller. Shubham's rule from 10 Dec stands: Shorts are written for Shorts.

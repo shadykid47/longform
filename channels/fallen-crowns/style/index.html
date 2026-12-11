@@ -7,13 +7,15 @@
 html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #E8D9B5; }
 canvas { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
 </style>
+<script>if (new URLSearchParams(location.search).get('v') === '1') document.write('<style>html,body{width:1080px;height:1920px}canvas{width:1080px;height:1920px}</style>')</script>
 <link rel="stylesheet" href="design.gen.css"><!-- dashboard font overrides (pipeline/design.py) -->
 </head>
 <body><canvas id="c" width="1920" height="1080"></canvas>
 <script type="module">
 import * as fc from './fc.js';
 const q = new URLSearchParams(location.search), FPS = 24;
-const g = document.getElementById('c').getContext('2d');
+const cv = document.getElementById('c'); if (fc.VERT) { cv.width = fc.W; cv.height = fc.H; }
+const g = cv.getContext('2d');
 await Promise.all(['700 40px "Cinzel"', '400 40px "IM Fell English"', 'italic 400 40px "IM Fell English"'].map(f => document.fonts.load(f, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÜabcdefghijklmnopqrstuvwxyz0123456789·–,.')));
 const S = await (await fetch(`scenes/${q.get('f') || 'sample'}.json`)).json();
 const T0 = parseFloat(q.get('t0') || '0'), T1 = parseFloat(q.get('t1') || String(S.dur));   // a chunk of the film: [t0, t1)
