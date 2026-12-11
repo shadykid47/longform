@@ -218,6 +218,8 @@ def job_dirs(j: dict) -> list[str]:
     """Repo-relative folders a job reads and writes."""
     if j["kind"].startswith("style-sample"):
         return [f"channels/_samples/styles/{j['video'].removeprefix('style-')}"]
+    if j["kind"].startswith("music:"):          # generated music (pipeline/musicgen.py): the takes land in the inbox
+        return ["assets/music/inbox/generated"]
     if j.get("video"):
         return [f"channels/{j['channel']}/videos/{j['video']}"]
     return []

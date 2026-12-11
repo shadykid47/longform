@@ -175,6 +175,8 @@ class RunpodBackend:
         k = j["kind"]
         if k.startswith("narrate:"):
             return ["torch-venv", "tts-models", "asr-models"]
+        if k.startswith("music:"):
+            return []                    # ACE-Step installs its own venv and models (tools/musicgen_pod.sh)
         if k == "style-sample" or k.startswith(("render:lemo", "job:vertical-style")):
             return ["lemo-runtime", "lemo-core", "asr-models"]
         if k.startswith(("render:still", "render:blender")):
@@ -195,8 +197,8 @@ class RunpodBackend:
         fix = "f=$(grep -l /compat /etc/ld.so.conf.d/* 2>/dev/null); [ -z \"$f\" ] || { rm -f $f; ldconfig; }; "
         # system tools the slim-2026.12.10c image lacks (in Dockerfile.slim from the next build)
         fix += "command -v pdftoppm >/dev/null || { apt-get update -qq && apt-get install -y -qq poppler-utils; } >/dev/null 2>&1; "
-        cmd = fix + " ".join(f"{k}={shlex.quote(v)}" for k, v in env.items()) + \
-            " bash /root/longform/tools/render_image/fetch-payload.sh " + " ".join(parts)
+        cmd = fix + (" ".join(f"{k}={shlex.quote(v)}" for k, v in env.items()) +
+                     " bash /root/longform/tools/render_image/fetch-payload.sh " + " ".join(parts) if parts else "true")
         if "lemo-runtime" in parts:
             # payload 2026.12.10c was packed from an image whose Lemo venv lacked librosa (blueprint mix.py) and brotli
             # (fontTools woff2 in kino-montage). Top the venv up once per pod; a no-op once the payload has them.

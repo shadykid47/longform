@@ -14,7 +14,8 @@ and forwards /api/* here; this listens only on the postiz docker network gateway
            | {"type":"job","id"} with action cancel | front | hold | release | retry (render queue)
            | {"type":"style","slug"} with action reject (Styles page samples)
            | {"type":"music"} with action music_status ({"id","status":"approved"|"rejected"}) | music_tag ({"id","moods","tags",
-             "description","credit"}) | music_index (queue `tools/music.py index`)  (Music page, pipeline/music.py)
+             "description","credit"}) | music_index (queue `tools/music.py index`)
+             | music_generate ({"channel"}: ACE-Step takes for the channel's gaps, pipeline/musicgen.py)  (Music page, pipeline/music.py)
        Reject (gate, video, Short, post, style): the item is removed and its files deleted for good, with a one-line
        record in channels/<slug>/rejected.jsonl (pipeline/rejects.py). Refused for anything already published.
            | {"type":"design","slug"} with action save ({"design": {...}}, pipeline/design.py) | undo
@@ -563,6 +564,8 @@ def music_action(act: dict, action: str, body: dict) -> str:
     try:
         if action == "music_index":
             return actions.music_index()
+        if action == "music_generate":
+            return actions.music_generate(str(act.get("channel") or body.get("channel") or ""))
         if action == "music_status":
             return actions.music_status(tid, str(body.get("status") or ""), str(body.get("note") or ""))
         if action == "music_tag":

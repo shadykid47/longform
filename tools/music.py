@@ -11,6 +11,9 @@
   python tools/music.py list [<channel>] [--status pending|approved|rejected]   the catalog, or what a channel may use
   python tools/music.py gaps <channel>               mood x energy cells with fewer than 2 usable tracks: what to source next
   python tools/music.py clip <track-id> [--start S] [--seconds 20]   short MP3 preview in /tmp for a listen
+  python tools/music.py generate <channel> [--mood m] [--energy e] [--feel "..."] [--seconds 90] [--n 3]
+                              [--gaps [--max 4]] [--dry]   queue ACE-Step takes on the RunPod GPU (pipeline/musicgen.py);
+                                                     they come back as pending tracks for the owner to approve
 
 Agents: before writing a `music` need into scenes/moods.json, a film's scenes.json or a Short, run `find` with the
 scene's mood and feel, read the 5 lines, and either write the need or the chosen track id.
@@ -53,6 +56,10 @@ def main():
         p.add_argument("--" + k)
     p = sub.add_parser("list"); p.add_argument("channel", nargs="?"); p.add_argument("--status")
     p = sub.add_parser("gaps"); p.add_argument("channel")
+    p = sub.add_parser("generate"); p.add_argument("channel")
+    p.add_argument("--mood"); p.add_argument("--energy"); p.add_argument("--feel"); p.add_argument("--seconds", type=float, default=90)
+    p.add_argument("--n", type=int, default=3); p.add_argument("--gaps", action="store_true"); p.add_argument("--max", type=int, default=4)
+    p.add_argument("--dry", action="store_true", help="print the prompts, queue nothing")
     p = sub.add_parser("clip"); p.add_argument("id"); p.add_argument("--start", type=float); p.add_argument("--seconds", type=float, default=20)
     o = ap.parse_args()
 
@@ -73,6 +80,29 @@ def main():
             sys.exit(f"no usable track for {o.channel}: check `tools/music.py gaps {o.channel}` and sources.yaml clearance")
         for sc, t, why in res:
             print(line(t, sc, why))
+        return
+    if o.cmd == "generate":
+        from pipeline import musicgen as G
+        if o.gaps:
+            needs = G.gap_needs(o.channel, o.max)
+            if o.feel:
+                needs = [{**n, "feel": o.feel} for n in needs]
+        else:
+            if not o.mood:
+                sys.exit("give --mood (and --energy / --feel), or --gaps")
+            need = {"mood": [m.strip() for m in o.mood.split(",")]}
+            if o.energy: need["energy"] = o.energy
+            if o.feel: need["feel"] = o.feel
+            needs = [need]
+        if not needs:
+            sys.exit(f"{o.channel}: no gaps to fill")
+        for n in needs:
+            cap, bpm = G.caption(n, o.channel)
+            print(f"{o.n} x {o.seconds:.0f}s  bpm {bpm or 'auto'}  {cap}")
+        if o.dry:
+            return
+        jid = G.request(o.channel, needs, o.seconds, o.n)
+        print(f"queued {jid}: runs on the RunPod GPU pod; the takes come back as pending tracks (dashboard: Music)")
         return
     cat = M.load(); ids = M.by_id(cat)
     if o.cmd in ("show", "tag", "clip") and o.id not in ids:

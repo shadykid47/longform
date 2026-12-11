@@ -115,6 +115,20 @@ def music_tag(track_id: str, moods, tags, description, credit) -> str:
     return f"music {t['id']}: words saved"
 
 
+def music_generate(slug: str) -> str:
+    """Queue ACE-Step takes (RunPod GPU) for the channel's emptiest mood x energy cells; they return as pending."""
+    from pipeline import channels, musicgen
+    try:
+        slug = channels.get(slug).slug
+    except KeyError as e:
+        raise ValueError(str(e))
+    needs = musicgen.gap_needs(slug, 4)
+    if not needs:
+        return f"{slug}: no gaps to fill"
+    jid = musicgen.request(slug, needs, 90, 3)
+    return f"{slug}: music generation queued ({jid}), {len(needs)} cells x 3 takes; they arrive as pending tracks"
+
+
 def music_index() -> str:
     """Scan assets/music/inbox/<source>/ and measure new tracks (~5 s each) through the render queue."""
     jid = jobs.start("music-index", [jobs.PY, str(ROOT / "tools" / "music.py"), "index"], "re-index music library")

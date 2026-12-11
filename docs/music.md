@@ -57,3 +57,16 @@ Before writing a music need, run:
 Then read the 5 lines it returns. Write the need, or the chosen `track` id. `show <id>` draws the energy curve, and `clip <id>` cuts a 20 s preview.
 
 Never approve tracks, and never add a channel to `cleared_channels` without the owner.
+
+## Generating music (ACE-Step 1.5)
+ACE-Step 1.5 is MIT-licensed for both code and weights (github.com/ACE-Music/ACE-Step-1.5, pinned in `pipeline/musicgen.py`). It runs on the RunPod GPU pod through the render queue, the same way narration does.
+
+- **From the CLI:** `python tools/music.py generate <slug> --mood tense --energy rising --feel "war drums" [--seconds 90] [--n 3]`. With `--gaps [--max 4]`, it makes one request per empty mood × energy cell. `--dry` prints the prompts and queues nothing.
+- **From the dashboard:** the Music page has a **Generate for gaps** button for each channel in the Gaps panel.
+- **The prompt:** `musicgen.caption()` turns a need into an ACE-Step caption. It is an instrumental bed for narration, with no vocals, coloured by the bible's `prefer` words. BPM follows the energy.
+- **The job:** kind `music:gen`, which needs `gpu`, so it runs on RunPod only and waits in the queue when no GPU worker is up.
+  - On the pod, `tools/musicgen_pod.sh` installs ACE-Step into its own venv, once per pod. It needs torch 2.10/cu128; the repo venv keeps torch 2.6.
+  - `tools/musicgen_ace.py` then generates the takes as MP3s with sidecars.
+  - The models (about 10 GB) download on a fresh pod. Bake them into a payload part once generation is in regular use.
+- **When the takes come back:** `renderq_worker.after()` indexes them. They enter the catalog as **pending**, source `generated`, cleared for every channel. The owner listens and approves on the Music page. Reject takes that sound like a known piece.
+- **Platform rules:** declare AI-generated audio where a platform asks.

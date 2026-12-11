@@ -328,7 +328,7 @@ def main():
         L = round(b - a, 3); ms = int(a * 1000)
         inputs += ["-stream_loop", "-1", "-ss", f"{m['start']:.2f}", "-i", str(m["file"])]
         fade_in = "afade=t=in:d=3" if j == 0 else f"afade=t=in:d={XF}"
-        fl.append(f"[{j + 2}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{L},asetpts=N/SR/TB,{fade_in},afade=t=out:st={max(0, L - (5 if j == len(sheet) - 1 else XF))}:d={5 if j == len(sheet) - 1 else XF},adelay={ms}|{ms}[m{j}]")
+        fl.append(f"[{j + 2}:a]aresample=48000,aformat=channel_layouts=stereo,volume={m.get('gain_db', 0)}dB,atrim=0:{L},asetpts=N/SR/TB,{fade_in},afade=t=out:st={max(0, L - (5 if j == len(sheet) - 1 else XF))}:d={5 if j == len(sheet) - 1 else XF},adelay={ms}|{ms}[m{j}]")
     if sheet:
         fl.append(f"{''.join(f'[m{j}]' for j in range(len(sheet)))}amix=inputs={len(sheet)}:normalize=0:duration=longest,apad=whole_dur={dur},atrim=0:{dur},volume=-21dB[mus]")
         fl += ["[nar]asplit=2[n1][n2]", "[mus][n2]sidechaincompress=threshold=0.02:ratio=4:attack=250:release=900[duck]"]

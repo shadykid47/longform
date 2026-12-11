@@ -58,6 +58,12 @@ def after(job: dict):
             ops.update_state(key, rc=job.get("rc"), ended=ops.now().isoformat())
         except Exception:
             traceback.print_exc()
+    if job["kind"].startswith("music:") and job["status"] == "ok":   # generated takes: into the catalog as pending
+        try:
+            from pipeline import music
+            music.index(verbose=False)
+        except Exception:
+            traceback.print_exc()
     try:
         import render_metrics   # logs/queue/metrics.jsonl: run time, wait, sync, fps per job and machine
         render_metrics.record(job)

@@ -131,7 +131,7 @@ def mix_and_encode(raw, wav, doc, out, reel):
         L, ms = round(b - a, 3), int(a * 1000)
         inputs += ["-stream_loop", "-1", "-ss", f"{m['start']:.2f}", "-i", str(m["file"])]
         fo = 1.0 if j == len(sheet) - 1 else XF
-        fl.append(f"[{j + 2}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{L},asetpts=N/SR/TB,"
+        fl.append(f"[{j + 2}:a]aresample=48000,aformat=channel_layouts=stereo,volume={m.get('gain_db', 0)}dB,atrim=0:{L},asetpts=N/SR/TB,"
                   f"afade=t=in:d={0.05 if j == 0 else XF},afade=t=out:st={max(0, L - fo):.2f}:d={fo},adelay={ms}|{ms}[m{j}]")
     if sheet:
         fl.append(f"{''.join(f'[m{j}]' for j in range(len(sheet)))}amix=inputs={len(sheet)}:normalize=0:duration=longest,"

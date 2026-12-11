@@ -55,3 +55,13 @@ freesound:
   cleared_channels: "*"
   content_id: low
   fetch: manual            # has an API (token/OAuth2); better for ambience beds and loops than scored music
+
+generated:
+  name: Generated (ACE-Step 1.5)
+  url: https://github.com/ACE-Music/ACE-Step-1.5
+  licence: our own output of ACE-Step 1.5 (code and weights MIT)
+  credit_required: false
+  cleared_channels: "*"
+  content_id: "low: original output, but listen for takes that sound like a known piece and reject them"
+  fetch: "tools/music.py generate <channel> ... (RunPod GPU job music:gen, pipeline/musicgen.py)"
+  notes: Declare AI-generated audio where a platform asks (YouTube altered/synthetic content setting).

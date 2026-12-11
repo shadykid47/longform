@@ -1848,6 +1848,10 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
             return h("td", { class: n < 2 ? "gap" : "", text: String(n) + (n < 2 ? "  source" : "") });
           }));
         })))));
+      var slug = str(c.slug);
+      gc.appendChild(h("div", { class: "acts" }, btn("Generate for gaps", "play", "", function (b) {
+        send({ act: { type: "music", channel: slug }, action: "music_generate" }, b, "Queueing…");
+      }), h("span", { class: "hint", text: " ACE-Step on the RunPod GPU: 3 takes for each of the 4 emptiest cells, back as pending tracks." })));
     });
     if (!arr(M.channels).length) gc.appendChild(empty("No live channels"));
     body.appendChild(gc);

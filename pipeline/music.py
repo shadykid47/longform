@@ -44,6 +44,7 @@ INBOX = MDIR / "inbox"
 AUDIO_EXT = {".mp3", ".wav", ".flac", ".ogg", ".m4a", ".aac"}
 MOODS = ["tense", "curious", "somber", "warm", "triumphant", "ambient", "mysterious", "epic", "dark", "hopeful",
          "playful", "melancholic", "urgent", "reflective", "majestic"]
+REF_LUFS = -10.5        # loudness the mixers' fixed levels were tuned on (the Epidemic beds); sheet() adds gain_db
 ENERGY_WORDS = {"low": 0.2, "calm": 0.2, "mid": 0.5, "medium": 0.5, "high": 0.8, "intense": 0.9}
 
 # ---------------------------------------------------------------- catalog and settings
@@ -305,7 +306,10 @@ def sheet(slug: str, spec, total: float, video: str = "", kind: str = "long", lo
         if not t:
             continue
         st = best_start(t, krules.get("energy_min"), s["seconds"]) if kind == "short" else 0.0
-        out.append({"at": s["at"], "file": path(t), "id": t["id"], "start": st})
+        # gain_db: brings this track to the loudness of the reference library (REF_LUFS) before the mixer's own level,
+        # so a quiet generated take and a loud library track sit at the same level under the voice
+        out.append({"at": s["at"], "file": path(t), "id": t["id"], "start": st,
+                    "gain_db": round(REF_LUFS - float(t.get("lufs") if t.get("lufs") not in (None, -70.0) else REF_LUFS), 1)})
     if out_dir is not None and log:   # the record recent_ids() reads (it travels back from the render worker)
         Path(out_dir).mkdir(parents=True, exist_ok=True)
         (Path(out_dir) / "music.json").write_text(json.dumps({"kind": kind, "picks": [{**m, "file": str(m["file"].relative_to(ROOT))} for m in out]}, indent=1))
@@ -493,7 +497,8 @@ def index(remeasure: bool = False, verbose: bool = True) -> dict:
             rel = str(tgt.relative_to(ROOT))
             t = _new_entry(tgt, sd.name, srcs, status="pending", taken={x["id"] for x in cat["tracks"]})
             t.update({k: v for k, v in extra.items() if k in ("title", "artist", "url", "licence", "credit", "tags",
-                                                                "description", "moods", "cleared_channels")})
+                                                                "description", "moods", "cleared_channels", "prompt", "seed",
+                                                                "model", "generated_for")})
             cat["tracks"].append(t); have[rel] = t
             if verbose:
                 print("inbox ->", rel, "(pending)")
@@ -535,6 +540,7 @@ def _new_entry(f: Path, src: str, srcs: dict, status: str, taken: set = frozense
     m = _guess_meta(f)
     s = srcs.get(src, {}) or {}
     base = slugify(f"{m['title']}-{m['artist']}" if m["artist"] else m["title"]) or slugify(f.stem)
+    base = base.removeprefix(f"{src[:3]}-")      # generated files are already named gen-...
     tid, k = f"{src[:3]}-{base}", 2
     while tid in taken:
         tid, k = f"{src[:3]}-{base}-{k}", k + 1
