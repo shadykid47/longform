@@ -197,6 +197,12 @@ class RunpodBackend:
         fix += "command -v pdftoppm >/dev/null || { apt-get update -qq && apt-get install -y -qq poppler-utils; } >/dev/null 2>&1; "
         cmd = fix + " ".join(f"{k}={shlex.quote(v)}" for k, v in env.items()) + \
             " bash /root/longform/tools/render_image/fetch-payload.sh " + " ".join(parts)
+        if "lemo-runtime" in parts:
+            # payload 2026.12.10c was packed from an image whose Lemo venv lacked librosa (blueprint mix.py) and brotli
+            # (fontTools woff2 in kino-montage). Top the venv up once per pod; a no-op once the payload has them.
+            lv = "/root/lemo-opuscar/.venv/bin/python"
+            cmd += (f"; rc=$?; ({lv} -c 'import librosa, brotli' 2>/dev/null || "
+                    f"uv pip install --python {lv} -q librosa brotli) >/dev/null 2>&1; exit $rc")
         t0 = time.time()
         r = subprocess.run(self.ssh_base() + [cmd], capture_output=True, text=True, timeout=45 * 60)
         for line in (r.stdout + r.stderr).strip().splitlines()[-12:]:

@@ -108,3 +108,11 @@ Full routing rules: docs/ops/README.md, "Render queue".
 - Alerts and numbers: after every job the free GB is written to `logs/queue/vm-<config>-disk.json` (`free_gb`, `at`, `alerted`) for the dashboard and digest. Free < 20 GB sends one Telegram text per day.
 - Rebuild from scratch: delete the VM (keep static IP `lf-worker-1-ip`), then `sh tools/server/gcp-worker-setup.sh lf-render-1`. It is idempotent, recreates the 100 GB disk, packages, venv, models and the journald cap (`SystemMaxUse=500M`). Rebuild or pull the `lf-render` image if `GCP_IMAGE` is used, then `systemctl restart render-worker-gcp@lf-render-1` when no job is running.
 - End of trial (~9 Mar 2027): delete the VM, its disk and the static IP (`gcloud compute instances delete lf-worker-1`, `gcloud compute addresses delete lf-worker-1-ip`), or the card is charged.
+
+## Storage and setup fixes (11 Dec, style-sample failures)
+- Floors: `GCP_MIN_FREE_GB` 24 (was 30: the disk sits at ~27 GB free once scratch is gone, so every job ran a deep clean), `GCP_FAIL_FREE_GB` 12 (was a fixed 15), `GCP_CONTAINER_RW_GB` 3.
+- Style builds run in place in the container (`/root/lemo-opuscar/styles/<slug>/demo`), so `out/`, `out_*`, `chk/` pile up in its writable layer, where the `channels/` cleanup never looked. `cleanup_remote` now deletes them per style job; the deep clean deletes them for every style and recreates `lf-render` from the image when its writable layer is over 3 GB.
+- The worker recreates the container when its image ID differs from the `GCP_IMAGE` tag (it compared only the tag name before).
+- A `clean --deep` run from a shell has no `GCP_IMAGE`; it used to delete the tagged image (every image no running container uses). The CLI now reads `GCP_IMAGE` from the unit file, and `reset_container` refuses to run without it.
+- Image `2026.12.10d` on the VM = rebuilt image + poppler-utils, librosa, brotli (a thin layer build in /root/lf-patch2). The repo Dockerfile already lists them for the next full build.
+- Source gaps (gitignored in Lemo, missing on the server too, not synced away): comic-history `demo/src/sheet-*.png`, text-flash-cuts `demo/assets/*.png|jpg`. They were Codex image generations; they need new generations, not a sync fix.

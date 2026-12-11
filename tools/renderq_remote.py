@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shlex
 import subprocess
 import sys
@@ -127,7 +128,7 @@ class GcpBackend:
         """Start the lf-render container (sshd on 2222) if the image is on the VM. False: run natively."""
         img = shlex.quote(self.image)
         cmd = (f"docker image inspect {img} >/dev/null 2>&1 || exit 9; "
-               f"if [ \"$(docker inspect -f '{{{{.Config.Image}}}}' lf-render 2>/dev/null)\" != {img} ]; then "
+               f"if [ \"$(docker inspect -f '{{{{.Image}}}}' lf-render 2>/dev/null)\" != \"$(docker image inspect -f '{{{{.Id}}}}' {img})\" ]; then "
                f"docker rm -f lf-render >/dev/null 2>&1; "
                f"docker run -d --name lf-render --restart unless-stopped --shm-size 8g -p 127.0.0.1:2222:22 "
                f"-e PUBLIC_KEY=\"$(cat /root/.ssh/authorized_keys)\" {img} >/dev/null || exit 8; fi; "
@@ -199,8 +200,17 @@ PUSH_EXCLUDES = ["/final.mp4", "/picture.mp4", "/final_iso.mp4", "/*.prelimit.mp
                  "/iso/backup_*", "/iso/preview_*.mp4", "/review/", "/render/joined.mp4", "/render/ch*.mp4"]
 PULL_EXCLUDES = ["/picture.mp4"]
 KEEP_DIRS = int(os.environ.get("GCP_KEEP_DIRS", "1"))   # video/sample folders kept on the machine (the last job's)
-MIN_FREE_GB = float(os.environ.get("GCP_MIN_FREE_GB", "30"))   # below this before a job: deep clean first
-FAIL_FREE_GB = 15.0    # still below this after the deep clean: fail the job (no retries burned) and alert
+# 11 Dec: the 100 GB disk holds ~27 GB free once everything scratch is gone (image content 11 GB + unpacked image 19 GB +
+# RunPod payload 9 GB + host copies of the library/venv 17 GB + model caches 4 GB), so a 30 GB floor ran a deep clean
+# before every job and could never be met. A style build can need up to ~15 GB at its peak.
+MIN_FREE_GB = float(os.environ.get("GCP_MIN_FREE_GB", "24"))   # below this before a job: deep clean first
+FAIL_FREE_GB = float(os.environ.get("GCP_FAIL_FREE_GB", "12"))  # still below this after the deep clean: fail the job (no retries burned) and alert
+CONTAINER_RW_GB = float(os.environ.get("GCP_CONTAINER_RW_GB", "3"))   # deep clean recreates lf-render when its writable layer is bigger
+# Lemo build products inside the container/pod: style builds run in place in /root/lemo-opuscar/styles/<slug>/demo, so
+# frames and intermediates pile up in the container's writable layer where the channels/ cleanup never looks.
+# The finished mp4/poster/srt are copied to channels/_samples/styles/<slug> by tools/style_samples.py, and the push
+# excludes out/, so deleting these is always safe. Downloaded sources (raw/, .models) stay: they cost a re-download.
+LEMO_SCRATCH = "demo/out demo/out_* demo/chk demo/frames* demo/.tmp"
 WARN_FREE_GB = 20.0    # below this after a job: one Telegram notice per day
 
 
@@ -326,6 +336,10 @@ def cleanup_remote(j: dict):
     vids = [d for d in job_dirs(j) if d.startswith("channels/") and ("/videos/" in d or "/_samples/" in d)]
     if not vids:
         return
+    if j["kind"].startswith("style-sample"):
+        slug = j["video"].removeprefix("style-")
+        r = ssh(f"cd {LIB}/styles/{shlex.quote(slug)} 2>/dev/null && rm -rf {LEMO_SCRATCH}; true", timeout=300)
+        log(f"cleanup: Lemo build products of {slug}" + ("" if r.returncode == 0 else f" (rc {r.returncode})"))
     sf = rq.QDIR / f"vm-{BE.name}-dirs.json"
     try:
         recent = json.loads(sf.read_text())
@@ -396,18 +410,38 @@ def deep_clean(protect: list[str]) -> None:
             f'[ -d "$d" ] || continue; case "$d" in {keep}) continue;; esac; rm -rf "$d"; done; '
             "find /tmp -mindepth 1 -type f -mmin +1440 -delete 2>/dev/null; true")
     img = shlex.quote(getattr(BE, "image", "") or "")
-    cmd = ("(" + dirs + "); if docker ps -q -f name=lf-render | grep -q .; then docker exec lf-render sh -c "
-           + shlex.quote(dirs) + "; fi; apt-get clean; journalctl --vacuum-size=200M >/dev/null 2>&1; "
+    lemo = f"cd {LIB}/styles 2>/dev/null && for s in */; do (cd $s && rm -rf {LEMO_SCRATCH}); done; true"
+    cmd = ("(" + dirs + "); (" + lemo + "); if docker ps -q -f name=lf-render | grep -q .; then docker exec lf-render sh -c "
+           + shlex.quote(dirs + "; " + lemo) + "; fi; apt-get clean; journalctl --vacuum-size=200M >/dev/null 2>&1; "
            "rm -rf /root/.cache/pip /root/.npm/_cacache; "
            # docker: every image no running container uses (the configured
            # GCP_IMAGE stays); old lf-render tags are 30 GB each and are rebuilt/pulled when needed
-           "if command -v docker >/dev/null; then k=$( (docker ps -q | xargs -r docker inspect -f '{{.Image}}'; "
+           f"if command -v docker >/dev/null && [ -n {img} ]; then k=$( (docker ps -q | xargs -r docker inspect -f '{{.Image}}'; "
            f"[ -n {img} ] && docker image inspect -f '{{{{.Id}}}}' {img}) 2>/dev/null); "
            "for i in $(docker images -q --no-trunc | sort -u); do echo \"$k\" | grep -q \"$i\" || docker rmi -f $i >/dev/null 2>&1; done; "
            "docker image prune -f >/dev/null 2>&1; fi; true")
     r = host(cmd, 1800)
     if r.returncode:
         log(f"deep clean rc {r.returncode}: {(r.stderr or '').strip()[-200:]}")
+    reset_container()
+
+
+def reset_container() -> None:
+    """The container has no mounts, so everything a job writes (style downloads, stems, caches) stays in its writable
+    layer for good. A deep clean drops that layer by recreating the container from the image (GcpBackend._container
+    runs `docker run` when the container is gone). Only above CONTAINER_RW_GB; the worker is idle during a deep clean."""
+    if not hasattr(BE, "_container") or not getattr(BE, "image", ""):
+        return   # no GCP_IMAGE in this process (e.g. the clean CLI without the unit's env): never remove what we can't recreate
+    try:
+        r = host("docker container inspect -s -f '{{.SizeRw}}' lf-render 2>/dev/null", 60)
+        gb = int(r.stdout.strip() or 0) / 1e9
+    except (ValueError, subprocess.SubprocessError, OSError):
+        return
+    if gb < CONTAINER_RW_GB:
+        return
+    host("docker rm -f lf-render >/dev/null 2>&1; true", 300)
+    BE._container()
+    log(f"deep clean: recreated lf-render, writable layer was {gb:.1f} GB")
 
 
 class DiskFull(RuntimeError):
@@ -822,6 +856,10 @@ def clean_cli(a):
     waits up to --drain-wait minutes for the running job to end, cleans, then clears the flag (also on error)."""
     global BE
     be = BE = GcpBackend(a.config, a.instance, a.zone)
+    if not be.image:   # the worker unit sets GCP_IMAGE; the ops task / a shell does not
+        m = re.search(r"GCP_IMAGE=(\S+)", Path("/etc/systemd/system/render-worker-gcp@.service").read_text()
+                      if Path("/etc/systemd/system/render-worker-gcp@.service").exists() else "")
+        be.image = m.group(1) if m else ""
 
     def busy():
         return [x["id"] for x in rq.load()["jobs"] if x["status"] == "running" and x.get("remote") == be.name]
