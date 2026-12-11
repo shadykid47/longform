@@ -1,3 +1,6 @@
+> Superseded for picking by `catalog.json` (pipeline/music.py, docs/music.md): licence, credit and clearance now live in
+> `sources.yaml` and each catalog entry. This table stays as the record of the original Epidemic downloads.
+
 # Music sources and licenses
 
 Folder = mood (tense, warm, curious, somber, triumphant, ambient). Render picks one track per chapter from the

@@ -45,7 +45,9 @@ A change to the fixed column is a change to the channel and goes through Shubham
 | Music | Slow beds under the voice, ducked. One mood per chapter, changed at the chapter card. Rise chapters: ambient to triumphant. Crack chapters: tense. The fall: somber. Two seconds of silence before the biggest reveal is allowed and strong. |
 | Effects | Parchment at the open and at chapter cards, a low drum on battles, a heavier hit when the empire splits. Nothing else. |
 
-**Music licence (blocker):** the Epidemic plan covers Mark2Market only. Nothing with Epidemic music is uploaded to Fallen Crowns until Shubham confirms the channel is on the safelist (owner-checklist.md).
+**Music licence:** Fallen Crowns is on the Epidemic Sound safelist (Shubham, 11 Dec 2026), so the music catalog may give its films and Shorts Epidemic tracks, as well as Pixabay, the YouTube Audio Library and Incompetech tracks once they are in the library and approved (assets/music/sources.yaml `cleared_channels`).
+
+**Music per scene:** a film's scenes.json and a Short's scenes.json take a `music` field: a need (`{"mood": [...], "energy": "low|mid|high|rising|falling", "feel": "low strings, war drums"}`), a track id, or a cue sheet `[{"at": cue, "need": {...}}, ...]` that changes the track where the story changes. Find what fits with `python tools/music.py find fallen-crowns --mood tense --feel "war drums"`. Taste (allowed moods, words to avoid or prefer, defaults) is the `music:` block in rules.yaml.
 
 ## Preview before render
 

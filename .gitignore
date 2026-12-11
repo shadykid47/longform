@@ -53,3 +53,4 @@ client_secret*
 *.bak
 channels/*/style/scenes/*--direction.json
 channels/*/style/scenes/*--s-*.json
+assets/music/usage.jsonl

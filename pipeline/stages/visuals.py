@@ -94,10 +94,10 @@ def scenes(v: Video):
                                                 wpm=vc["words_per_minute"], moods=", ".join(audio_profile()["moods"]),
                                                 chapter_title=chapter_title(v, f.stem)), max_tokens=16000, video=v))
             sc = plan["scenes"] if isinstance(plan, dict) else plan
-            if isinstance(plan, dict) and plan.get("mood"):  # chapter music mood lives beside the scene plan
+            if isinstance(plan, dict) and (plan.get("music") or plan.get("mood")):  # chapter music need lives beside the scene plan
                 mp = v.path("scenes", "moods.json")
                 moods = json.loads(mp.read_text()) if mp.exists() else {}
-                moods[f.stem] = plan["mood"]
+                moods[f.stem] = plan.get("music") or plan["mood"]   # a need dict or a mood (pipeline/music.py)
                 mp.write_text(json.dumps(moods, indent=2))
         v.write_json(f"scenes/{f.stem}.json", _time_scenes(v, f.stem, sc))
         v.log(f"scenes {f.stem}: {len(sc)} scenes timed")

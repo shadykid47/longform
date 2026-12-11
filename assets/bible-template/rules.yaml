@@ -77,3 +77,18 @@ scorecard:                        # scorecard.md explains each line; the dashboa
   - {key: voice, name: "Voice", five: "Sounds like one person telling it to one person. Pace changes with the story. No word is mispronounced."}
   - {key: truth, name: "Truth", five: "Every claim has a source in factcheck.md. Doubt is said out loud. Nothing is overclaimed for the hook."}
   - {key: shorts, name: "Shorts plan", five: "Each Short stands alone, hooks in 2 s, and ends on a line that loops. None is a trimmed chapter."}
+
+music:                            # background music (pipeline/music.py; search with tools/music.py find <slug>)
+  # libraries this channel may draw from (assets/music/sources.yaml). A library must also clear the channel there:
+  # Epidemic clears only safelisted channels, so listing it here alone does not make it usable.
+  sources: [epidemic, pixabay, youtube-audio-library, incompetech]
+  moods: [tense, curious, somber, warm, triumphant, ambient]
+  avoid: []                 # words: a track whose title, tags or description has one is never picked
+  prefer: []               # words: small bonus when two tracks fit equally
+  repeat_window: 3                # a track sits out the channel's next N videos after use
+  long:
+    default: {mood: [ambient], energy: low}    # used when a film's scenes give no music need
+  short:
+    default: {mood: [tense], energy: high}
+    energy_min: 0.55              # a Short's track starts at a point at least this energetic (the 2 s hook)
+    level_db: -19                 # music level before ducking (narration sits at -14 LUFS)

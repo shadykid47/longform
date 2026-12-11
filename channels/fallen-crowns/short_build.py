@@ -12,7 +12,7 @@ Each step is skipped when its output exists (delete the file to redo it):
   narration.wav (server Kokoro, channel design voice, rules.yaml shorts.speed, pause 0.15 s) -> words.json -> style/scenes/<video>--s-<short-id>.json
   --check   stop after the scenes doc and print the Shorts lint (tools/direction.py lint_short); errors stop a render unless --force
   --stills  contact sheet only: a frame every 3 s -> <short folder>/sheet.jpg
-  default   render the picture, mix narration + SFX (no music), loudnorm -14 LUFS ->
+  default   render the picture, mix narration + SFX + ducked music (pipeline/music.py; none if no track is cleared), loudnorm -14 LUFS ->
             <video>/shorts/<short-id>.mp4 and <short-id>_reel.mp4 (< 10 MB), and register it in shorts/shorts.json (kind "native", never approved here)
 """
 import argparse
@@ -92,9 +92,11 @@ def build_doc(d, sd, key, rules):
     print(f"narration {audio:.1f}s, {matched}/{len(raw)} words matched")
     src = json.loads((sd / "scenes.json").read_text())
     scenes = B.resolve(src["scenes"], B.Cues(raw, times, audio))
+    mus = src.get("music")   # need, track id or cue sheet (pipeline/music.py sheet()); absent = bible music.short.default
+    mus = B.resolve(mus, B.Cues(raw, times, audio), "music") if isinstance(mus, list) else mus
     caps = cards(raw, times, heard, audio, int(rules.get("captions_max_words", 4)))
     doc = {"id": key, "dur": round(audio + .6, 2), "audio": round(audio, 2), "caps": caps, "footnote": src.get("footnote"),
-           "cameraMove": src.get("cameraMove", 2.4), "scenes": scenes}
+           "cameraMove": src.get("cameraMove", 2.4), "scenes": scenes, "music": mus}
     (B.STYLE / "scenes").mkdir(exist_ok=True)
     (B.STYLE / "scenes" / f"{key}.json").write_text(json.dumps(doc, indent=1))
     return doc, audio, text
@@ -110,14 +112,38 @@ def stills(sd, key, dur):
 
 
 def mix_and_encode(raw, wav, doc, out, reel):
+    from pipeline import gates, music
     dur = doc["dur"]
     ev = [(0.0, "paper")] + [(s["at"], "hit") for s in doc["scenes"] if s["type"] == "battle"]
     fr = sorted(s["at"] for s in doc["scenes"] if s["type"] == "frontier")
     ev += [(fr[0], "crack")] if fr else []
-    inputs, fl, mixes = ["-i", str(wav)], [f"[1:a]aresample=48000,pan=stereo|c0=c0|c1=c0,apad=whole_dur={dur}[nar]"], ["[nar]"]
+    inputs, fl = ["-i", str(wav)], [f"[1:a]aresample=48000,pan=stereo|c0=c0|c1=c0,apad=whole_dur={dur}[nar]"]
+    # music bed: the Short's own need (scenes.json/look.json "music"), else the bible's music.short.default; it starts
+    # on a part of the track that already has energy, sits at music.short.level_db and ducks under the voice
+    vid, sid = doc["id"].split("--s-", 1) if "--s-" in doc["id"] else (doc["id"], "")
+    sheet = music.sheet(SLUG, doc.get("music"), dur, video=f"{vid}/{sid}", kind="short", log=not gates.is_test(vid),
+                        out_dir=Path(out).parent / sid if sid else None)
+    print("music:", ", ".join(f"{m['at']:.0f}s {m['id']} from {m['start']:.0f}s" for m in sheet) or f"none cleared for {SLUG}")
+    lvl = float((music.channel_rules(SLUG).get("short") or {}).get("level_db", -19))
+    XF = 1.5
+    for j, m in enumerate(sheet):
+        a = max(0.0, m["at"] - (XF / 2 if j else 0)); b = sheet[j + 1]["at"] + XF / 2 if j + 1 < len(sheet) else dur
+        L, ms = round(b - a, 3), int(a * 1000)
+        inputs += ["-stream_loop", "-1", "-ss", f"{m['start']:.2f}", "-i", str(m["file"])]
+        fo = 1.0 if j == len(sheet) - 1 else XF
+        fl.append(f"[{j + 2}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{L},asetpts=N/SR/TB,"
+                  f"afade=t=in:d={0.05 if j == 0 else XF},afade=t=out:st={max(0, L - fo):.2f}:d={fo},adelay={ms}|{ms}[m{j}]")
+    if sheet:
+        fl.append(f"{''.join(f'[m{j}]' for j in range(len(sheet)))}amix=inputs={len(sheet)}:normalize=0:duration=longest,"
+                  f"apad=whole_dur={dur},atrim=0:{dur},volume={lvl}dB[mus]")
+        fl += ["[nar]asplit=2[n1][n2]", "[mus][n2]sidechaincompress=threshold=0.02:ratio=4:attack=120:release=600[duck]"]
+        mixes = ["[n1]", "[duck]"]
+    else:
+        mixes = ["[nar]"]
+    base = len(sheet) + 2
     for k, (t, kind) in enumerate(sorted(ev)):
         inputs += ["-i", str(B.SFX[kind])]; ms = int(max(t, 0) * 1000)
-        fl.append(f"[{k + 2}:a]aresample=48000,aformat=channel_layouts=stereo,volume={B.SFX_DB[kind]}dB,adelay={ms}|{ms}[s{k}]"); mixes.append(f"[s{k}]")
+        fl.append(f"[{k + base}:a]aresample=48000,aformat=channel_layouts=stereo,volume={B.SFX_DB[kind]}dB,adelay={ms}|{ms}[s{k}]"); mixes.append(f"[s{k}]")
     fl.append(f"{''.join(mixes)}amix=inputs={len(mixes)}:normalize=0:duration=first,loudnorm=I=-14:TP=-1:LRA=11,afade=t=out:st={dur - .5:.2f}:d=0.5[a]")
     venc = os.environ.get("VENC") or ("libx264" if sys.platform.startswith("linux") else "h264_videotoolbox")
     base = ["ffmpeg", "-v", "error", "-y", "-i", str(raw), *inputs, "-filter_complex", ";".join(fl), "-map", "0:v", "-map", "[a]", "-t", f"{dur}",

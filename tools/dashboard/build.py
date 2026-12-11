@@ -516,6 +516,11 @@ def render_block(chs) -> dict:
     return render_data.collect(chs)
 
 
+def music_block(chs) -> dict:
+    import music_page
+    return music_page.collect(chs)
+
+
 def channel_pages(chs, waiting) -> list[dict]:
     import channel_pages as cp
     return cp.collect(chs, waiting, ERRORS)
@@ -576,7 +581,8 @@ def _collect() -> dict:
                     "shorts": "videos/*/shorts/shorts.json", "queue": "social/queue.json", "tasks": "logs/ops/state.json",
                     "radar": "research/radar-*.json",
                     "design": "channels/<slug>/brand/design.json (pipeline/design.py)",
-                    "styles": "channels/_samples/styles/*/status.json (tools/style_samples.py)"},
+                    "styles": "channels/_samples/styles/*/status.json (tools/style_samples.py)",
+                    "music": "assets/music/catalog.json + sources.yaml (pipeline/music.py)"},
         "channels": [], "waiting": [], "output": None, "upcoming": [], "pipeline": [], "tasks": [], "radar": [],
         "top_videos": [],
     }
@@ -596,6 +602,7 @@ def _collect() -> dict:
     data["release_plan"] = section("release plan", None)(release_plan, chs, now)
     data["channel_pages"] = section("channel pages", [])(channel_pages, chs, data["waiting"])
     data["styles"] = section("style samples", None)(style_samples)
+    data["music"] = section("music", None)(music_block, chs)
     data["errors"] = list(ERRORS)
     return data
 

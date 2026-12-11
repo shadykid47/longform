@@ -98,3 +98,24 @@ def last_approved(ch: str, vid: str) -> str | None:
         else:
             break
     return last
+
+
+# ---- Music page (dashboard): the owner approves tracks and edits their words; nothing here is automatic ----
+def music_status(track_id: str, status: str, note: str = "") -> str:
+    from pipeline import music
+    if status not in ("approved", "rejected"):
+        raise ValueError("status must be approved or rejected")
+    t = music.set_status(track_id, status, note)
+    return f"music {t['id']}: {status}"
+
+
+def music_tag(track_id: str, moods, tags, description, credit) -> str:
+    from pipeline import music
+    t = music.set_words(track_id, moods, tags, description, credit)
+    return f"music {t['id']}: words saved"
+
+
+def music_index() -> str:
+    """Scan assets/music/inbox/<source>/ and measure new tracks (~5 s each) through the render queue."""
+    jid = jobs.start("music-index", [jobs.PY, str(ROOT / "tools" / "music.py"), "index"], "re-index music library")
+    return f"music re-index queued ({jid}); new tracks arrive as pending"

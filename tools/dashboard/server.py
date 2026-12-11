@@ -7,11 +7,14 @@ and forwards /api/* here; this listens only on the postiz docker network gateway
   GET  /api/font?slug=&name=     a renderer font file (Channels page design previews)
   GET  /api/voice?slug=&voice=   a voice sample mp3 (tools/voice_samples.py; voice=chatterbox: the Mac's Chatterbox read), for the Design tab's Play buttons
   GET  /api/joblog?id=<job>      the last 400 lines of a render-queue job's log (secrets from .env masked)
+  GET  /api/music?id=<track>     a music track's audio (only files listed in assets/music/catalog.json; Range supported), for the Music page
   POST /api/action               {"act": {...}, "action": "approve"|"changes"|"pick", "note": "...", "option": n}
        act = {"type":"gate","code","video","gate"} | {"type":"short","code","video","index"} | {"type":"post","slug","post_id"}
            | {"type":"video","code","video"} with action pause | resume | go | note (Channels page)
            | {"type":"job","id"} with action cancel | front | hold | release | retry (render queue)
            | {"type":"style","slug"} with action reject (Styles page samples)
+           | {"type":"music"} with action music_status ({"id","status":"approved"|"rejected"}) | music_tag ({"id","moods","tags",
+             "description","credit"}) | music_index (queue `tools/music.py index`)  (Music page, pipeline/music.py)
        Reject (gate, video, Short, post, style): the item is removed and its files deleted for good, with a one-line
        record in channels/<slug>/rejected.jsonl (pipeline/rejects.py). Refused for anything already published.
            | {"type":"design","slug"} with action save ({"design": {...}}, pipeline/design.py) | undo
@@ -553,6 +556,32 @@ def style_action(act: dict, action: str, note: str) -> str:
     raise Refused("unknown action")
 
 
+def music_action(act: dict, action: str, body: dict) -> str:
+    """Music page: approve/reject a track, edit its words, re-index the library. Writes assets/music/catalog.json."""
+    import actions
+    tid = str(act.get("id") or body.get("id") or "")
+    try:
+        if action == "music_index":
+            return actions.music_index()
+        if action == "music_status":
+            return actions.music_status(tid, str(body.get("status") or ""), str(body.get("note") or ""))
+        if action == "music_tag":
+            def words(v):
+                if v is None:
+                    return None
+                if isinstance(v, str):
+                    v = v.split(",")
+                if not isinstance(v, list) or len(v) > 40:
+                    raise ValueError("moods and tags must be short lists")
+                return [str(x).strip()[:60] for x in v if str(x).strip()]
+            return actions.music_tag(tid, words(body.get("moods")), words(body.get("tags")),
+                                     None if body.get("description") is None else str(body["description"]),
+                                     None if body.get("credit") is None else str(body["credit"]))
+    except ValueError as e:
+        raise Refused(str(e))
+    raise Refused("unknown action")
+
+
 def do_action(body: dict) -> str:
     act, action = body.get("act") or {}, body.get("action")
     note = (body.get("note") or "").strip()
@@ -561,6 +590,8 @@ def do_action(body: dict) -> str:
     if len(note) > 8000:
         raise Refused("note too long")
     t = act.get("type")
+    if t == "music":
+        return music_action(act, action, body)
     if t == "gate":
         return gate_action(act, action, note, body.get("option"), body.get("decision"))
     if t == "short":
@@ -642,6 +673,50 @@ class H(BaseHTTPRequestHandler):
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
+            return
+        if u.path == "/api/music":
+            import re
+            from pipeline import music
+            tid = (parse_qs(u.query).get("id") or [""])[0]
+            t = music.by_id().get(tid) if re.fullmatch(r"[A-Za-z0-9_.-]{1,120}", tid) else None
+            f = music.path(t) if t else None
+            ctype = {".mp3": "audio/mpeg", ".wav": "audio/wav", ".flac": "audio/flac", ".ogg": "audio/ogg",
+                     ".m4a": "audio/mp4", ".aac": "audio/aac"}.get(f.suffix.lower()) if f else None
+            if not f or not ctype or not f.is_file() or music.MDIR.resolve() not in f.resolve().parents:
+                return self.send(404, {"ok": False, "error": "not found"})
+            size = f.stat().st_size
+            a, b, code = 0, size - 1, 200
+            m = re.fullmatch(r"bytes=(\d*)-(\d*)", self.headers.get("Range") or "")
+            if m and (m.group(1) or m.group(2)):
+                if m.group(1):
+                    a = int(m.group(1))
+                    b = min(int(m.group(2)), size - 1) if m.group(2) else size - 1
+                else:   # suffix range: the last N bytes
+                    a = max(0, size - int(m.group(2)))
+                if a > b or a >= size:
+                    self.send_response(416)
+                    self.send_header("Content-Range", f"bytes */{size}")
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                    return
+                code = 206
+            self.send_response(code)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Accept-Ranges", "bytes")
+            self.send_header("Cache-Control", "max-age=3600")
+            if code == 206:
+                self.send_header("Content-Range", f"bytes {a}-{b}/{size}")
+            self.send_header("Content-Length", str(b - a + 1))
+            self.end_headers()
+            with open(f, "rb") as fh:
+                fh.seek(a)
+                left = b - a + 1
+                while left > 0:
+                    chunk = fh.read(min(65536, left))
+                    if not chunk:
+                        break
+                    self.wfile.write(chunk)
+                    left -= len(chunk)
             return
         if u.path == "/api/joblog":
             from pipeline import renderq

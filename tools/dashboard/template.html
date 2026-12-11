@@ -595,6 +595,26 @@ dl.detail dd a { display: block; word-break: break-all; }
 .stile { display: flex; flex-direction: column; gap: 8px; }
 .stile > .chip, .stile > .qs { align-self: flex-start; }
 .stile p.hint { margin: 0; }
+.m-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.m-bar select, .m-bar input[type=text], .m-edit input[type=text] { font: 13px var(--mono); padding: 6px 8px; border-radius: 6px; border: 0; box-shadow: inset 0 0 0 1px var(--axis); background: var(--page); color: var(--text-primary); min-height: 32px; }
+.m-bar input[type=text] { flex: 1 1 200px; min-width: 0; }
+.m-bar .count { margin-left: auto; }
+.m-row { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; padding: 12px 0; border-top: 1px solid var(--grid); }
+.m-row:first-child { border-top: 0; padding-top: 0; }
+.m-main { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.m-title { overflow-wrap: anywhere; }
+.m-meta, .m-tags { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+.m-energy { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); }
+svg.spark { display: block; color: var(--text-secondary); }
+.m-tag { font: 500 12px/16px var(--mono); padding: 0 6px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--axis); color: var(--text-secondary); }
+.m-tag.mood { color: var(--text-primary); }
+.m-row .acts { margin-top: 0; align-self: flex-start; }
+.m-edit { display: grid; gap: 8px; margin-top: 8px; max-width: 640px; }
+.m-edit label { display: grid; gap: 2px; }
+.m-edit input[type=text] { width: 100%; }
+.m-h3 { font-size: 14px; margin: 16px 0 6px; }
+table.m-gaps { max-width: 480px; }
+td.gap { color: var(--critical); }
 .vp { padding: 16px 0; border-top: 1px solid var(--grid); }
 .vp:first-of-type { border-top: 0; padding-top: 0; }
 .vp-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between; }
@@ -1096,6 +1116,7 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
   }
   if (R0.page === "channels") { RZ = null; renderChannelsPage(R0); return; }
   if (R0.page === "styles") { RZ = null; renderStylesPage(); return; }
+  if (R0.page === "music") { RZ = null; renderMusicPage(); return; }
   if (R0.page === "queue") { document.title = "Queue · Channel ops"; app.appendChild(buildRenderZone(true)); paintRender(lastRender || D.render, true); return; }
   app.appendChild(buildRenderZone());
   app.appendChild(grid);
@@ -1569,6 +1590,7 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
   var shortFilter = {};   // slug -> state filter
   function route() {
     if (/^#styles/.test(location.hash || "")) return { page: "styles" };
+    if (/^#music/.test(location.hash || "")) return { page: "music" };
     if (/^#queue/.test(location.hash || "")) return { page: "queue" };
     var m = /^#channels(?:\/([a-z0-9-]+))?(?:\/([a-z]+))?/.exec(location.hash || "");
     if (!m) return { page: "overview" };
@@ -1579,7 +1601,7 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
 
   function navBar(r) {
     var nav = h("nav", { class: "pagenav", "aria-label": "Pages" });
-    [["overview", "Overview", "#"], ["channels", "Channels", "#channels"], ["queue", "Queue", "#queue"], ["styles", "Styles", "#styles"]].forEach(function (x) {
+    [["overview", "Overview", "#"], ["channels", "Channels", "#channels"], ["queue", "Queue", "#queue"], ["styles", "Styles", "#styles"], ["music", "Music", "#music"]].forEach(function (x) {
       var a = h("a", { href: x[2], "aria-current": r.page === x[0] ? "page" : null }, h("span", { text: x[1] }));
       if (x[0] === "queue") { NAVQ = h("span", { class: "navq", hidden: "" }); a.appendChild(NAVQ); }
       nav.appendChild(a);
@@ -1673,6 +1695,163 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
       body.appendChild(sec);
     });
     var src = source("styles"); if (src) body.lastChild.appendChild(src);
+  }
+
+  /* ---------- Music page (#music): DATA.music (tools/dashboard/music_page.py, pipeline/music.py) ----------
+     Audio: GET /api/music?id=. Actions: POST /api/action {act: {type: "music", id}, action: "music_status" | "music_tag" | "music_index"}. */
+  var MF = { channel: "", status: null, mood: "", q: "" };   // filters survive re-renders
+  var MEDIT = {};                                                  // track id -> edit form open
+  var MAUDIO = null, MBTN = null;
+  function musicStop() {
+    if (MAUDIO) { MAUDIO.pause(); MAUDIO = null; }
+    if (MBTN) { MBTN.setAttribute("aria-pressed", "false"); MBTN.querySelector(".bl").textContent = "Play"; MBTN = null; }
+  }
+  function musicPlay(id, b) {
+    var same = MBTN === b;
+    musicStop();
+    if (same) return;
+    var a = new Audio(); a.preload = "none"; a.src = "/api/music?id=" + encodeURIComponent(id);
+    MAUDIO = a; MBTN = b; b.setAttribute("aria-pressed", "true"); b.querySelector(".bl").textContent = "Stop";
+    a.addEventListener("ended", musicStop);
+    a.addEventListener("error", function () { musicStop(); toast("critical", "That track would not play."); });
+    a.play().catch(function () { musicStop(); });
+  }
+  function musicSpark(curve) {
+    var c = arr(curve).filter(isNum), W = 80, H = 20, sv = s("svg", { class: "spark", viewBox: "0 0 " + W + " " + H, width: W, height: H, "aria-hidden": "true" });
+    if (c.length < 2) return sv;
+    var pts = c.map(function (v, i) { return (i / (c.length - 1) * W).toFixed(1) + "," + (H - 1 - Math.max(0, Math.min(1, v)) * (H - 2)).toFixed(1); });
+    sv.appendChild(s("polyline", { points: pts.join(" "), fill: "none", stroke: "currentColor", "stroke-width": "1.5", "stroke-linejoin": "round", "vector-effect": "non-scaling-stroke" }));
+    return sv;
+  }
+  function musicDur(sec) { sec = Math.round(+sec || 0); return Math.floor(sec / 60) + ":" + ("0" + (sec % 60)).slice(-2); }
+  var MUSIC_ST = { pending: ["warning", "clock", "waiting for you"], approved: ["good", "check", "approved"], rejected: ["critical", "x", "rejected"] };
+  function musicEditForm(t) {
+    var f = { moods: h("input", { type: "text", value: arr(t.moods).join(", "), "aria-label": "Moods" }),
+      tags: h("input", { type: "text", value: arr(t.tags).join(", "), "aria-label": "Tags" }),
+      description: h("input", { type: "text", value: str(t.description), "aria-label": "Description" }),
+      credit: h("input", { type: "text", value: str(t.credit), "aria-label": "Credit line" }) };
+    var save = btn("Save tags", "check", "primary", function (b) {
+      send({ act: { type: "music", id: t.id }, action: "music_tag", id: t.id, moods: f.moods.value, tags: f.tags.value,
+        description: f.description.value, credit: f.credit.value }, b, "Saving…", function () { delete MEDIT[t.id]; return refresh(); });
+    });
+    var cancel = btn("Cancel", null, "quiet", function () { delete MEDIT[t.id]; renderAll(D); });
+    return h("div", { class: "m-edit" },
+      h("label", null, h("span", { class: "hint", text: "Moods (comma separated)" }), f.moods),
+      h("label", null, h("span", { class: "hint", text: "Tags" }), f.tags),
+      h("label", null, h("span", { class: "hint", text: "Description" }), f.description),
+      h("label", null, h("span", { class: "hint", text: "Credit line" }), f.credit),
+      h("div", { class: "acts" }, save, cancel));
+  }
+  function musicRow(t, ch) {
+    var st = MUSIC_ST[t.status] || ["", "minus", str(t.status)];
+    var play = btn("Play", "play", "", function (b) { musicPlay(t.id, b); }, { "aria-pressed": "false", "aria-label": "Play " + str(t.title) });
+    var acts = h("div", { class: "acts" }, play);
+    if (t.status === "pending") {
+      acts.appendChild(btn("Approve", "check", "primary", function (b) { send({ act: { type: "music", id: t.id }, action: "music_status", id: t.id, status: "approved" }, b, "Approving…"); }));
+      acts.appendChild(btn("Reject", "x", "danger-quiet", function (b) { send({ act: { type: "music", id: t.id }, action: "music_status", id: t.id, status: "rejected" }, b, "Rejecting…"); }));
+    }
+    acts.appendChild(btn("Edit tags", "pencil", "quiet", function () { MEDIT[t.id] = !MEDIT[t.id]; renderAll(D); }));
+    var tagline = arr(t.moods).map(function (m) { return h("span", { class: "m-tag mood", text: m }); })
+      .concat(arr(t.tags).map(function (m) { return h("span", { class: "m-tag", text: m }); }));
+    var clr = arr(t.cleared_for);
+    return h("div", { class: "m-row" },
+      h("div", { class: "m-main" },
+        h("div", { class: "m-title" }, h("strong", { text: str(t.title) || str(t.id) }), str(t.artist) ? " — " + str(t.artist) : "",
+          t.kind === "stinger" ? h("span", { class: "m-tag", text: "stinger" }) : null),
+        h("div", { class: "m-meta" },
+          h("span", { class: "m-tag src", title: str(t.licence), text: str(t.source) + " · " + (str(t.licence) || "licence?") }),
+          st[0] ? chip(st[0], st[1], st[2]) : qs("", st[1], st[2]),
+          ch ? (clr.indexOf(ch) >= 0 ? qs("good", "check", "cleared for " + ch) : qs("critical", "ban", "not cleared for " + ch))
+             : (clr.length ? qs("", "check", "cleared for " + clr.join(", ")) : qs("critical", "ban", "cleared for no live channel")),
+          h("span", { class: "count", text: musicDur(t.duration) + (isNum(t.bpm) && t.bpm ? " · " + Math.round(t.bpm) + " bpm" : "") }),
+          h("span", { class: "m-energy", title: "Energy 0 to 1; line is the energy over the track" },
+            h("span", { class: "count", text: "E " + (isNum(t.energy) ? t.energy.toFixed(2) : "?") }), musicSpark(t.energy_curve)),
+          str(t.shape) ? h("span", { class: "count", text: str(t.shape) }) : null),
+        tagline.length ? h("div", { class: "m-tags" }, tagline) : null,
+        str(t.description) ? h("div", { class: "hint", text: str(t.description) }) : null,
+        MEDIT[t.id] ? musicEditForm(t) : null),
+      acts);
+  }
+  function musicFiltered(M) {
+    var q = MF.q.trim().toLowerCase();
+    return arr(M.tracks).map(obj).filter(function (t) {
+      if (MF.channel && arr(t.cleared_for).indexOf(MF.channel) < 0) return false;
+      if (MF.status && t.status !== MF.status) return false;
+      if (MF.mood && arr(t.moods).indexOf(MF.mood) < 0) return false;
+      if (q && [t.title, t.artist, t.description, t.source, arr(t.moods).join(" "), arr(t.tags).join(" "), arr(t.auto_tags).join(" ")].join(" ").toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+  }
+  function renderMusicPage() {
+    document.title = "Music · Channel ops";
+    var M = obj(D.music), body = h("div", { class: "grid ch-page" }), cnt = obj(M.counts);
+    if (MF.status === null) MF.status = cnt.pending ? "pending" : "approved";   // first visit: what needs you, else what exists
+    app.appendChild(body);
+    if (!arr(M.tracks).length) {
+      var c0 = card("Music", { wide: true }); c0.appendChild(empty("No music catalog data"));
+      body.appendChild(c0); return;
+    }
+    var list = h("div", { class: "m-list" }), shown = h("span", { class: "count" });
+    function paintList() {
+      musicStop();
+      var rows = musicFiltered(M);
+      shown.textContent = rows.length + " of " + arr(M.tracks).length;
+      list.textContent = "";
+      if (!rows.length) list.appendChild(empty("No tracks match these filters"));
+      rows.forEach(function (t) { list.appendChild(musicRow(t, MF.channel)); });
+    }
+    function sel(label, key, opts) {
+      var el = h("select", { "aria-label": label }, opts.map(function (o) { return h("option", { value: o[0], text: o[1], selected: MF[key] === o[0] ? "" : null }); }));
+      el.addEventListener("change", function () { MF[key] = el.value; paintList(); });
+      return el;
+    }
+    var q = h("input", { type: "text", placeholder: "Search title, artist, tags", value: MF.q, "aria-label": "Search tracks" });
+    q.addEventListener("input", function () { MF.q = q.value; paintList(); });
+    var bar = h("div", { class: "m-bar" },
+      sel("Channel", "channel", [["", "Any channel"]].concat(arr(M.channels).map(function (c) { return [str(obj(c).slug), "Usable for " + str(obj(c).name || obj(c).slug)]; }))),
+      sel("Status", "status", [["pending", "Pending (" + (cnt.pending || 0) + ")"], ["approved", "Approved (" + (cnt.approved || 0) + ")"],
+        ["rejected", "Rejected (" + (cnt.rejected || 0) + ")"], ["", "All statuses"]]),
+      sel("Mood", "mood", [["", "Any mood"]].concat(arr(M.moods).map(function (m) { return [str(m), str(m)]; }))),
+      q, shown);
+    var tc = card("Tracks", { wide: true });
+    tc.appendChild(h("div", { class: "hint", style: "margin:-12px 0 8px", text: "Only approved tracks are ever used. Approving a track is your decision; nothing approves one for you." }));
+    tc.appendChild(bar); tc.appendChild(list);
+    body.appendChild(tc);
+    paintList();
+
+    var sc = card("Sources", { wide: true });
+    sc.appendChild(h("p", { class: "hint", style: "margin-top:0" }, "Download tracks into ", h("code", { text: str(M.inbox) }),
+      " (optional sidecar ", h("code", { text: "<file>.json" }), " with title, artist, url, credit, tags), then run ", h("code", { text: "python tools/music.py index" }),
+      " or press the button: about 5 s per new track. They arrive as pending."));
+    var ri = btn("Re-index library", "play", "", function (b) { send({ act: { type: "music" }, action: "music_index" }, b, "Queueing…"); });
+    sc.appendChild(h("div", { class: "acts", style: "margin:0 0 12px" }, ri));
+    var rows = arr(M.sources).map(obj).map(function (x) {
+      var cl = x.cleared_channels === "*" || arr(x.cleared_channels).indexOf("*") >= 0 ? "every channel" : arr(x.cleared_channels).join(", ") || "none";
+      return h("tr", null, h("td", null, str(x.url) ? h("a", { href: str(x.url), target: "_blank", rel: "noopener noreferrer", text: str(x.name) }) : str(x.name)),
+        h("td", { text: str(x.licence) }), h("td", { text: cl }), h("td", { text: x.credit_required ? "yes" : "no" }), h("td", { text: str(x.fetch) }));
+    });
+    sc.appendChild(h("div", { class: "tbl-wrap" }, h("table", null,
+      h("thead", null, h("tr", null, ["Source", "Licence", "Clears", "Credit needed", "How to fetch"].map(function (x) { return h("th", { text: x }); }))),
+      h("tbody", null, rows))));
+    body.appendChild(sc);
+
+    var gc = card("Gaps", { wide: true });
+    gc.appendChild(h("div", { class: "hint", style: "margin:-12px 0 8px", text: "Usable beds per mood and energy band. Cells under 2 are what to source next." }));
+    arr(M.channels).map(obj).forEach(function (c) {
+      var gaps = obj(c.gaps), bands = ["low", "mid", "high"];
+      gc.appendChild(h("h3", { class: "m-h3" }, str(c.name || c.slug), " ", h("span", { class: "count", text: fmtInt(c.usable) + " usable beds" })));
+      gc.appendChild(h("div", { class: "tbl-wrap" }, h("table", { class: "m-gaps" },
+        h("thead", null, h("tr", null, ["Mood"].concat(bands).map(function (x) { return h("th", { text: x }); }))),
+        h("tbody", null, Object.keys(gaps).map(function (m) {
+          return h("tr", null, h("td", { text: m }), bands.map(function (b) {
+            var n = obj(gaps[m])[b] || 0;
+            return h("td", { class: n < 2 ? "gap" : "", text: String(n) + (n < 2 ? "  source" : "") });
+          }));
+        })))));
+    });
+    if (!arr(M.channels).length) gc.appendChild(empty("No live channels"));
+    body.appendChild(gc);
+    var src = source("music"); if (src) body.lastChild.appendChild(src);
   }
 
   /* ---- voice samples (Design tab) ---- */

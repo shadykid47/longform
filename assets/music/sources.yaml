@@ -1,0 +1,57 @@
+# Music libraries the pipeline may draw from (pipeline/music.py). Checked 11 Dec 2026; links are the primary pages.
+# cleared_channels: channel slugs this library's licence covers, or "*" for every channel.
+#   A track can override it with its own cleared_channels in catalog.json.
+# credit_required: a credit line goes in the description (publish adds it from the track's `credit`, or builds one).
+# fetch: how tracks get here. "manual" = download by hand into assets/music/inbox/<source>/, then
+#   `python tools/music.py index`. They come in as pending; the owner approves each one on the dashboard (Music).
+
+epidemic:
+  name: Epidemic Sound
+  url: https://www.epidemicsound.com/our-plans/creator-plan/
+  licence: Epidemic Sound Creator plan
+  credit_required: false
+  # The Creator plan clears ONE channel per platform: Mark2Market is safelisted. Add a slug here only after that
+  # channel is on epidemicsound.com/account/safelist (Pro plan covers 3). Until then the resolver never gives it Epidemic.
+  cleared_channels: [mark2market, fallen-crowns]   # fallen-crowns safelisted by Shubham, 11 Dec 2026
+  content_id: "safelisted channels are not claimed; anything else is"
+  fetch: manual            # REST API exists (developers.epidemicsound.com) but may be partner-only: ask Epidemic support
+  notes: Published videos stay cleared after cancelling; no new videos with these files after cancelling.
+
+pixabay:
+  name: Pixabay Music
+  url: https://pixabay.com/service/license-summary/
+  licence: Pixabay Content License
+  credit_required: false   # optional: "by <artist> via Pixabay"
+  cleared_channels: "*"
+  content_id: "some tracks are registered by their author (shield icon on the site): skip those, or keep the licence certificate (download it while logged in) to clear a claim"
+  fetch: manual            # no music API, and the terms forbid scraping and bulk copying: download one by one
+  notes: Put the track page URL in the sidecar json so a claim can be answered.
+
+youtube-audio-library:
+  name: YouTube Audio Library
+  url: https://support.google.com/youtube/answer/3376882
+  licence: YouTube Audio Library licence (or Creative Commons, per track)
+  credit_required: false   # per track: CC tracks need the credit text Studio shows; put it in the sidecar `credit`
+  cleared_channels: "*"
+  content_id: library tracks are not claimed on YouTube
+  fetch: manual            # YouTube Studio > Audio Library, filter by mood/genre/duration, download MP3
+  notes: Licence speaks only of YouTube. For Instagram/Facebook cuts prefer Epidemic or Pixabay tracks.
+
+incompetech:
+  name: Incompetech (Kevin MacLeod)
+  url: https://incompetech.com/music/royalty-free/faq.html
+  licence: CC BY 4.0
+  credit_required: true    # the site's credit template: title, Kevin MacLeod (incompetech.com), CC BY 4.0, licence URL
+  cleared_channels: "*"
+  content_id: possible on some tracks; the ISRC on the track page helps
+  fetch: manual
+  notes: Large cinematic/orchestral catalogue, a good fit for history films. Paste the site's credit into the sidecar.
+
+freesound:
+  name: Freesound (CC0 / CC BY only)
+  url: https://freesound.org/docs/api/
+  licence: CC0 or CC BY (never NC)
+  credit_required: true    # CC BY needs it; for CC0 set the track's credit to "none"
+  cleared_channels: "*"
+  content_id: low
+  fetch: manual            # has an API (token/OAuth2); better for ambience beds and loops than scored music

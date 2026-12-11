@@ -5,7 +5,7 @@
 
 The folder holds what a person writes:
   narration.txt   the script, paragraphs separated by a blank line; numbers written as spoken ("twelve-oh-six")
-  scenes.json     {"title": ..., "music": <path, optional>, "scenes": [...]}: scene types are listed at the top of style/film.js.
+  scenes.json     {"title": ..., "music": <need, track id or cue sheet, optional: pipeline/music.py sheet()>, "scenes": [...]}: scene types are listed at the top of style/film.js.
                   Any time field (at, arrive, until, captions[].at, events[].at) is seconds or a narration cue:
                   "word" (first time it is spoken), "word#2" (second time), "word+1.2" / "word#2-0.4", "end", "end-5".
 and the build writes, skipping any step whose output exists (delete a file to redo that step):
@@ -27,7 +27,6 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 STYLE = HERE / "style"
 LIB = Path(os.environ.get("LIB", Path.home() / "lemo-opuscar"))
-MUSIC = ROOT / "assets/music/somber/ES_Eyes Forever Closed - Kikoru.mp3"   # Epidemic: cleared for Mark2Market only, so internal tests only
 SFX = {"paper": ROOT / "assets/sfx/paper/paper_1.wav", "hit": ROOT / "assets/sfx/hit/low_hit_1.wav", "crack": ROOT / "assets/sfx/hit/slam.wav"}
 SFX_DB = {"paper": -26, "hit": -22, "crack": -24}
 TIME_KEYS = {"at", "arrive", "until"}
@@ -314,22 +313,28 @@ def main():
     ev += [(s["at"], "hit") for s in scenes if s["type"] == "battle"]
     fr = sorted(s["at"] for s in scenes if s["type"] == "frontier")
     ev += [(fr[0], "crack")] if fr else []
-    # music: one track (doc "music" as a path) or a cue sheet [{"at": cue, "track": path}], crossfaded 4 s, each looped to fill its section
+    # music (pipeline/music.py): doc "music" is a need, a track id, or a cue sheet [{"at": cue, "need"|"track": ...}];
+    # absent = the bible's music.long.default. Only tracks cleared for this channel; none cleared = no music bed.
+    from pipeline import music
     mus = doc.get("music")
-    sheet = [{"at": 0, "track": mus or str(MUSIC)}] if not isinstance(mus, list) else resolve(mus, cue_of, "music")
-    sheet = sorted(sheet, key=lambda m: m["at"])
+    sheet = music.sheet("fallen-crowns", resolve(mus, cue_of, "music") if isinstance(mus, list) else mus, dur,
+                        video=vid, kind="long", log=not gates.is_test(vid), out_dir=d)
+    print("music:", ", ".join(f"{m['at']:.0f}s {m['id']}" for m in sheet) or "none cleared for this channel (tools/music.py gaps fallen-crowns)")
     inputs = ["-i", str(wav)]
     fl = [f"[1:a]aresample=48000,pan=stereo|c0=c0|c1=c0,apad=whole_dur={dur}[nar]"]
     XF = 4.0
     for j, m in enumerate(sheet):
         a = max(0.0, m["at"] - (XF / 2 if j else 0)); b = sheet[j + 1]["at"] + XF / 2 if j + 1 < len(sheet) else dur
         L = round(b - a, 3); ms = int(a * 1000)
-        inputs += ["-stream_loop", "-1", "-i", str((ROOT / m["track"]) if not Path(m["track"]).is_absolute() else m["track"])]
+        inputs += ["-stream_loop", "-1", "-ss", f"{m['start']:.2f}", "-i", str(m["file"])]
         fade_in = "afade=t=in:d=3" if j == 0 else f"afade=t=in:d={XF}"
         fl.append(f"[{j + 2}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{L},asetpts=N/SR/TB,{fade_in},afade=t=out:st={max(0, L - (5 if j == len(sheet) - 1 else XF))}:d={5 if j == len(sheet) - 1 else XF},adelay={ms}|{ms}[m{j}]")
-    fl.append(f"{''.join(f'[m{j}]' for j in range(len(sheet)))}amix=inputs={len(sheet)}:normalize=0:duration=longest,apad=whole_dur={dur},atrim=0:{dur},volume=-21dB[mus]")
-    fl += ["[nar]asplit=2[n1][n2]", "[mus][n2]sidechaincompress=threshold=0.02:ratio=4:attack=250:release=900[duck]"]
-    mixes = ["[n1]", "[duck]"]
+    if sheet:
+        fl.append(f"{''.join(f'[m{j}]' for j in range(len(sheet)))}amix=inputs={len(sheet)}:normalize=0:duration=longest,apad=whole_dur={dur},atrim=0:{dur},volume=-21dB[mus]")
+        fl += ["[nar]asplit=2[n1][n2]", "[mus][n2]sidechaincompress=threshold=0.02:ratio=4:attack=250:release=900[duck]"]
+        mixes = ["[n1]", "[duck]"]
+    else:
+        mixes = ["[nar]"]
     base = len(sheet) + 2
     for k, (t, kind) in enumerate(sorted(ev)):
         inputs += ["-i", str(SFX[kind])]; ms = int(max(t, 0) * 1000)

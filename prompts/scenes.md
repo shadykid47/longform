@@ -9,10 +9,10 @@ Direction (sync rules, checked by tools/qa_sync/report.py before the draft gate)
 - Don't end a scene in the middle of a list of names; keep the list in one scene so each name can land on its word.
 - "stock" is a last resort, never filler: a stock query must depict the sentence literally (not "office team", "stack of coins"). Prefer a direction a hand design can build.
 
-Also pick the chapter's music mood, one of: {moods}. Chapter title: {chapter_title}.
+Also give the chapter's background music need (chapter title: {chapter_title}): "music": {"mood": one or two of {moods}, "energy": "low"|"mid"|"high"|"rising"|"falling", "feel": "a few words: instruments, texture, era"}. The renderer picks a cleared track from the music catalog (pipeline/music.py). If you can run tools, check what fits first with `python tools/music.py find <channel> --mood <m> --energy <e> --feel "<words>"` and you may add "track": "<id>" to name the one you want.
 
-Return ONLY a JSON object: "mood" plus "scenes", an array covering the narration in order with no gaps (concatenating every "text" must reproduce the narration exactly):
-{"mood": str,
+Return ONLY a JSON object: "music" plus "scenes", an array covering the narration in order with no gaps (concatenating every "text" must reproduce the narration exactly):
+{"music": {"mood": str|[str], "energy": str, "feel": str, "track": str (optional)},
  "scenes": [{"text": str,                 // exact narration words this scene covers
   "type": "stock"|"chart"|"stat"|"quote"|"title"|"text_card"|"map",
   "prompt": str,               // stock: 2-4 word search query; text_card/title: <= 8 words; map: "A -> B -> C"

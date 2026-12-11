@@ -154,11 +154,13 @@ def _infer_mood(title: str, k: int, n: int, allowed: list) -> str:
 
 
 def _chapter_moods(v: Video, stems: list) -> dict:
+    """Each chapter's music need: scenes/moods.json gives a mood or a need ({"mood", "energy", "feel", "track"},
+    see pipeline/music.py); a chapter it leaves out gets a mood inferred from its title."""
     allowed = audio_profile()["moods"]
     mp = v.path("scenes", "moods.json")
     planned = json.loads(mp.read_text()) if mp.exists() else {}
-    return {st: planned[st] if planned.get(st) in allowed else _infer_mood(chapter_title(v, st), k, len(stems), allowed)
-            for k, st in enumerate(stems)}
+    return {st: planned[st] if isinstance(planned.get(st), dict) or (planned.get(st) and planned.get(st) in allowed)
+            else _infer_mood(chapter_title(v, st), k, len(stems), allowed) for k, st in enumerate(stems)}
 
 
 def _files(d: Path) -> list:
@@ -166,29 +168,26 @@ def _files(d: Path) -> list:
 
 
 def _pick_tracks(v: Video, moods: dict) -> dict:
-    """One track per chapter from its mood folder, never the same track twice in a video. Kept in state.json
-    so re-renders reuse the same choice."""
-    mdir = audio_profile()["music_dir"]
-    saved = v.state.get("music", {})
-    if set(saved) == set(moods) and all((ROOT / p).exists() for p in saved.values()) \
-            and all(saved[st].split("/")[-2] == moods[st] or not _files(mdir / moods[st]) for st in moods):
+    """One track per chapter from the music catalog (pipeline/music.py): the best fit for the chapter's need among the
+    tracks this channel is cleared for, not reused inside the video. Kept in state.json so re-renders agree."""
+    from pipeline import music
+    saved, needs = v.state.get("music", {}), v.state.get("music_needs")
+    # needs None: picked before the catalog existed: keep that choice
+    if set(saved) == set(moods) and needs in (None, moods) and all((ROOT / p).exists() for p in saved.values()):
         return {st: ROOT / p for st, p in saved.items()}
-    rng, used, out = random.Random(v.id), set(), {}
-    for st, mood in moods.items():
-        pool = [p for p in _files(mdir / mood) if p not in used]
-        rng.shuffle(pool)
-        if not pool:  # mood folder exhausted: borrow an unused track from another mood before repeating
-            pool = [p for m in audio_profile()["moods"] for p in _files(mdir / m) if p not in used]
-            if pool:
-                v.log(f"music: no unused '{mood}' track for {st}, borrowing {pool[0].parent.name}/{pool[0].name}")
-        if not pool:
-            pool = _files(mdir / mood) or [p for m in audio_profile()["moods"] for p in _files(mdir / m)]
-            if pool:
-                v.log(f"music: library too small, repeating a track for {st}")
-        if pool:
-            out[st] = pool[0]; used.add(pool[0])
+    slug = music.slug_of(v.dir)
+    starts = v.state.get("chapter_starts", {})
+    order = sorted(moods, key=lambda st: starts.get(st, 0))
+    secs = {st: (starts[order[k + 1]] - starts[st]) if k + 1 < len(order) and st in starts and order[k + 1] in starts else None
+            for k, st in enumerate(order)}
+    picks = music.pick(slug, [{"key": st, "need": moods[st], "seconds": secs[st]} for st in order], video=v.id, seed=v.id)
+    out = {st: music.path(t) for st, t in picks.items()}
+    if len(out) < len(moods):
+        v.log(f"music: no cleared track for {sorted(set(moods) - set(out))} on {slug} (tools/music.py gaps {slug})")
     v.state["music"] = {st: str(p.relative_to(ROOT)) for st, p in out.items()}
-    v.state["music_moods"] = moods
+    v.state["music_ids"] = {st: t["id"] for st, t in picks.items()}
+    v.state["music_needs"] = moods
+    v.state["music_moods"] = {st: (m if isinstance(m, str) else ",".join(music.norm_need(m).get("mood", []))) for st, m in moods.items()}
     v.save()
     return out
 
@@ -417,15 +416,9 @@ def mix_audio(v: Video, joined: Path, stems: list, final: Path):
 
 
 def music_credits(v: Video) -> str:
-    """Attribution lines for the tracks this video used, read from assets/music/SOURCES.md
-    (table columns: File | Title | Artist | Source | License | Credit). CC-BY tracks need this in the description."""
-    src = audio_profile()["music_dir"] / "SOURCES.md"
-    if not src.exists() or not v.state.get("music"):
-        return ""
-    rows = {}
-    for line in src.read_text().splitlines():
-        cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if len(cells) >= 6 and cells[0].startswith("`") and not cells[5].lower().startswith("none"):
-            rows[cells[0].strip("`")] = cells[5].replace("<br>", "\n")
-    used = dict.fromkeys(str(Path(p).relative_to("assets/music")) for p in v.state["music"].values())
-    return "\n\n".join(rows[f] for f in used if f in rows)
+    """Credit lines for the tracks this video used that need one (pipeline/music.py: track `credit`, or the source's
+    credit_required). Publish appends them to the description."""
+    from pipeline import music
+    ids = list((v.state.get("music_ids") or {}).values()) or \
+        [i for i in (music.id_for_file(p) for p in (v.state.get("music") or {}).values()) if i]
+    return music.credits(ids)
