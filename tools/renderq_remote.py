@@ -738,13 +738,34 @@ def beat(**kv):
         _beat(**kv)
 
 
+def drain_file(name: str) -> Path:
+    return rq.QDIR / f"drain-{name}.json"
+
+
+def draining(name: str) -> dict | None:
+    """The drain record when one is set and not expired: the worker finishes its job but claims no new one."""
+    f = drain_file(name)
+    try:
+        d = json.loads(f.read_text())
+    except (OSError, ValueError):
+        return None
+    if time.time() > d.get("until", 0):
+        f.unlink(missing_ok=True)
+        return None
+    return d
+
+
 def _beat(**kv):
     hb = rq.QDIR / f"worker-{BE.name}.json"
     tmp = hb.with_suffix(".tmp")
     rec = {"pid": os.getpid(), "at": rq.ts(), "remote": BE.name, "instance": getattr(BE, "instance", ""),
            "kind": BE.kind, "caps": sorted(BE.caps), **kv}
-    if DOWN_UNTIL > time.time():
-        rec["down_until"] = rq.ts(rq.datetime.fromtimestamp(DOWN_UNTIL))
+    down = DOWN_UNTIL
+    if (dr := draining(BE.name)) and not kv.get("job"):
+        down = max(down, dr["until"])   # draining and idle: the router treats it as down, so others may take jobs
+        rec["drain"] = dr.get("why", "drain")
+    if down > time.time():
+        rec["down_until"] = rq.ts(rq.datetime.fromtimestamp(down))
     tmp.write_text(json.dumps(rec))
     tmp.replace(hb)
 
@@ -758,6 +779,10 @@ def main(backend, once: bool = False):
     while True:
         job = None
         if DOWN_UNTIL > time.time():
+            beat(idle=True)
+            time.sleep(15)
+            continue
+        if draining(BE.name):   # set by `clean --deep` (tools/renderq_remote.py clean_cli): no new claims
             beat(idle=True)
             time.sleep(15)
             continue
@@ -792,26 +817,44 @@ def main(backend, once: bool = False):
 
 
 def clean_cli(a):
-    """`clean [--deep]`: for ops (weekly) and by hand; without --deep it only records free space. Never starts the
-    VM; never runs while a job is on this worker."""
+    """`clean [--deep] [--drain-wait MIN]`: for ops (weekly) and by hand; without --deep it only records free space.
+    Never starts the VM. With --deep it sets a drain flag (drain-<worker>.json) so the worker claims nothing new,
+    waits up to --drain-wait minutes for the running job to end, cleans, then clears the flag (also on error)."""
     global BE
     be = BE = GcpBackend(a.config, a.instance, a.zone)
-    busy = [x["id"] for x in rq.load()["jobs"] if x["status"] == "running" and x.get("remote") == be.name]
-    if busy:
-        print(f"clean: job {busy[0]} is running on {be.name}; skipped")
-        return 0
+
+    def busy():
+        return [x["id"] for x in rq.load()["jobs"] if x["status"] == "running" and x.get("remote") == be.name]
+
     if be.vm_status() != "RUNNING":
         print("clean: VM is not running; skipped (a stopped VM only costs disk)")
         return 0
-    be.ip = be.gcloud("compute", "instances", "describe", be.instance, f"--zone={be.zone}",
-                      "--format=value(networkInterfaces[0].accessConfigs[0].natIP)")
-    before = free_gb()
+    df = drain_file(be.name)
     if a.deep:
-        deep_clean([])
-    after_gb = free_gb()
-    record_disk(after_gb, alert=False)
-    print(f"clean: free {before} -> {after_gb} GB")
-    return 0
+        df.write_text(json.dumps({"why": "deep clean", "at": rq.ts(), "until": time.time() + (a.drain_wait + 30) * 60}))
+        print(f"clean: drain set on {be.name}; waiting up to {a.drain_wait} min for the running job")
+    try:
+        deadline = time.time() + (a.drain_wait if a.deep else 0) * 60
+        while busy() and time.time() < deadline:
+            time.sleep(30)
+        if a.deep and not busy():
+            time.sleep(20)   # a claim that raced the flag shows up as running within a loop turn
+        if b := busy():
+            print(f"clean: job {b[0]} is running on {be.name}; skipped")
+            return 0
+        be.ip = be.gcloud("compute", "instances", "describe", be.instance, f"--zone={be.zone}",
+                          "--format=value(networkInterfaces[0].accessConfigs[0].natIP)")
+        before = free_gb()
+        if a.deep:
+            deep_clean([])
+        after_gb = free_gb()
+        record_disk(after_gb, alert=False)
+        print(f"clean: free {before} -> {after_gb} GB")
+        return 0
+    finally:
+        if a.deep:
+            df.unlink(missing_ok=True)
+            print(f"clean: drain cleared on {be.name}")
 
 
 if __name__ == "__main__":
@@ -822,6 +865,7 @@ if __name__ == "__main__":
         ap.add_argument("--instance", default="lf-worker-1")
         ap.add_argument("--zone", default="us-central1-a")
         ap.add_argument("--deep", action="store_true")
+        ap.add_argument("--drain-wait", type=int, default=90, help="minutes to wait for the running job (with --deep)")
         sys.exit(clean_cli(ap.parse_args()))
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True, help="gcloud configuration (one per GCP account)")
