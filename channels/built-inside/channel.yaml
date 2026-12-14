@@ -55,8 +55,11 @@ ops:
   emoji: "🔩"
   status: gated                 # 14 Dec 2026: produces up to the final gate, publishes nothing
   video_marker: narration.txt
-  # social: added once Instagram @builtinsideig is a Creator/Business account linked to the "Built Inside" FB Page
-  #   ig_env: BI_IG_ID, page_env: BI_PAGE_ID, token_env: BI_META_TOKEN (token in .env, never here)
+  social:                       # 14 Dec 2026: Page 1447842325089257 <-> @builtinsideig 17841424522829122, "pipeline" assigned; values in the server .env
+    ig_env: BI_IG_ID
+    page_env: BI_PAGE_ID
+    token_env: BI_META_TOKEN
+    tag: "BI social"
   tasks:
     daily:      {at: "02:37", prompt: docs/daily-run-prompt-built-inside.md, heavy: true, lock_wait_h: 4, enabled: false}   # off until the film renderer exists and Shubham picks look + voice
     metrics:    {at: "07:20", cmd: "python tools/research/metrics.py --channel {slug}"}
