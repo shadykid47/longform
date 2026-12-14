@@ -133,3 +133,27 @@ def music_index() -> str:
     """Scan assets/music/inbox/<source>/ and measure new tracks (~5 s each) through the render queue."""
     jid = jobs.start("music-index", [jobs.PY, str(ROOT / "tools" / "music.py"), "index"], "re-index music library")
     return f"music re-index queued ({jid}); new tracks arrive as pending"
+
+
+# ---- owner feedback log and Short looks (13 Dec 2026) ----
+def log_changes(ch: str, vid: str, item: str, note: str, via: str = "dashboard") -> None:
+    """Every "Request changes" the owner sends (a Short, a gate, a post) goes to channels/<slug>/feedback.jsonl
+    (pipeline/feedback.py), which every writing job reads first. Never raises: the request itself is already saved."""
+    try:
+        from pipeline import feedback
+        feedback.request(ch, vid, item, note, via=via)
+    except Exception as e:  # noqa: BLE001
+        print(f"feedback log: {e}", file=sys.stderr)
+
+
+def short_pick_look(ch: str, vid: str, sid: str, look: str) -> str:
+    """Make one look of a Short the Short's own file (pipeline/short_variants.pick). Does not approve it."""
+    from pipeline import channels, short_variants
+    slug = channels.get(ch).slug
+    msg = short_variants.pick(slug, gates.vdir(ch, vid), sid, look, via="dashboard")
+    try:
+        from pipeline import feedback
+        feedback.pick(ch, vid, f"Short ({sid})", look)
+    except Exception as e:  # noqa: BLE001
+        print(f"feedback log: {e}", file=sys.stderr)
+    return msg

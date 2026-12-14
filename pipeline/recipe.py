@@ -52,6 +52,7 @@ class Base:
     """Defaults for every channel. Channel recipes subclass this as `Recipe`."""
     has_recipe = False
     can_direct = False               # True when the recipe implements timeline / render_stills / render_clip
+    can_insert = False               # True when the channel's build cuts insert styles into the film (pipeline/inserts.py)
     direct_hint = ""                 # channel words for the direction job: where scenes are written, how plates are made
     topic_guide = "the channel's channel.yaml (niche, audience, tone)"
     fix_hint = ""                    # how a final-stage fix re-renders only what changed, for the fix prompt
@@ -140,8 +141,14 @@ class Base:
             "stills, the contact sheet and the hook. Fix every error it prints and rerun until the pack is written; "
             "look at `direction/sheet.jpg` yourself and fix what breaks the bible before the owner sees it. 4. Update "
             "STATUS.md if the folder has one. Do not narrate the full film and do not queue any render: both wait "
-            "for the direction gate.",
+            "for the direction gate." + self.insert_hint(),
             f"direction pack for {vid}")
+
+    def insert_hint(self) -> str:
+        """Words for a writing job about the channel's insert styles ('' when the palette is off or the build cannot
+        cut them in)."""
+        from pipeline import inserts
+        return inserts.job_hint(self.dir, ROOT) if self.can_insert else ""
 
     # The renderer side of the direction pack (tools/direction.py pack does everything else: which frames, the
     # sheet, the hook file, the checks). Three small things only the channel's renderer can do, all in minutes on

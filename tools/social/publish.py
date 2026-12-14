@@ -38,6 +38,11 @@ IG_ID = PAGE_ID = None
 TAG = "social"
 MAX_LATE_H = 12          # an approved post more than this late is held and reported, not published
 IG_CAPTION_MAX = 2200
+# Meta "AI info" self-disclosure (IG changelog 22 Jun 2026: is_ai_generated on POST /{ig-user-id}/media; FB Reels finish phase).
+# Off by default; turn on with META_AI_LABEL=1 in .env, or per post with "ai_label": true/false in the queue entry.
+
+def ai_label(p) -> bool:
+    return bool(p.get("ai_label", os.environ.get("META_AI_LABEL", "") == "1"))  # env read late: load_env() runs in main()
 
 
 def load_env():
@@ -201,6 +206,8 @@ def ig_upload_reel(p, token, media_type="REELS"):
     """Create a REELS (or video STORIES) container and upload the bytes. Returns the container id once FINISHED."""
     f = files_of(p)[0]
     extra = {"caption": caption_for(p, "instagram"), "share_to_feed": "true"} if media_type == "REELS" else {}
+    if media_type == "REELS" and ai_label(p):
+        extra["is_ai_generated"] = "true"
     c = call("POST", f"{IG_ID}/media", token, media_type=media_type, upload_type="resumable", **extra)
     size, data = f.stat().st_size, f.read_bytes()
     headers = {"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size),
@@ -334,8 +341,9 @@ def publish_facebook(p, page_token):
                                    "file_size": str(f.stat().st_size)})
         if r.status_code != 200:
             raise GraphError(f"FB upload HTTP {r.status_code}: {r.text[:200]}")
+        fin = {"is_ai_generated": "true"} if ai_label(p) else {}
         call("POST", f"{PAGE_ID}/video_reels", page_token, upload_phase="finish", video_id=vid,
-             video_state="PUBLISHED", description=caption_for(p, "facebook"))
+             video_state="PUBLISHED", description=caption_for(p, "facebook"), **fin)
         link = None
         for _ in range(30):
             d = call("GET", vid, page_token, fields="status,permalink_url")

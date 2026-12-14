@@ -165,7 +165,22 @@ def catalog() -> list[dict]:
     return rows
 
 
-HEAVY_WORKERS = {"map-explainer": 2}   # 3D terrain on SwiftShader: more than 2 browser workers time out page.screenshot
+HEAVY_WORKERS = {"map-explainer": 2, "paper-popup": 2, "briefing-board": 2, "circuit-board": 2}   # map-explainer: 3D terrain on SwiftShader; paper-popup + briefing-board: 6 workers timed out page.screenshot (11 Dec)
+EXTRA_DIRS = {"caption-news": ["raw/report"]}
+# Build-time source fixes for Lemo style bugs: (file under demo/, exact old text, new text). Applied before build.sh and
+# checked out again afterwards, so the library stays untouched. scifi-toon: nz() used int(d*SR) while core t_() rounds,
+# so portal_hum(3.2999..) multiplied 158399 by 158400 samples (ValueError, every run; 11 Dec).
+SOURCE_PATCHES = {"scifi-toon": [("mix.py", "def nz(d): return rng.standard_normal(int(d * SR))",
+                                  "def nz(d): return rng.standard_normal(int(round(d * SR)))")],
+                  # paper-popup render.mjs hardcodes --use-angle=gl (not core/render/browser.mjs), and headless Chrome
+                  # on the RunPod GPU loses the WebGL context with gl: page.screenshot timed out at frame 0 (11 Dec).
+                  # Honour LEMO_ANGLE (RunPod worker forces vulkan, the CPU VM jobs pass swiftshader) like core does.
+                  "paper-popup": [("render.mjs", "const ARGS = ['--use-angle=gl', ",
+                                   "const ARGS = ['--use-angle=' + (process.env.LEMO_ANGLE || 'gl'), ")]}   # output dirs a demo writes into without creating (gitignored in Lemo)
+# gitignored source files a demo needs but Lemo does not ship -> a tracked Lemo file of the same kind used as a stand-in.
+# silent-film frames.redrawSample waits on Image.onload with no onerror, so a 404 hangs still.mjs forever (11 Dec);
+# docs/my-style-before.jpg is a 1280x720 video frame, which is what the redraw sample expects.
+STAND_INS = {"silent-film": {"assets/redraw_src.jpg": "docs/my-style-before.jpg"}}
 
 
 def workers(slug: str = "") -> str:
@@ -173,6 +188,78 @@ def workers(slug: str = "") -> str:
     6 workers on the 4-core server timed out page.screenshot, 10 Dec 2026). Server 2, GCP VM 6."""
     want = int(os.environ.get("WORKERS", "6"))
     return str(max(1, min(want, HEAVY_WORKERS.get(slug, want), (os.cpu_count() or 2) // 2)))
+
+
+def _tree_cpu_s(root: int) -> float:
+    """CPU seconds (user + system) used so far by the live processes under `root`, read from /proc (Linux only)."""
+    kids, cpu = {}, {}
+    tick = os.sysconf("SC_CLK_TCK") if hasattr(os, "sysconf") else 100
+    for p in Path("/proc").glob("[0-9]*"):
+        try:
+            f = (p / "stat").read_text().rsplit(")", 1)[1].split()
+            kids.setdefault(int(f[1]), []).append(int(p.name))
+            cpu[int(p.name)] = (int(f[11]) + int(f[12])) / tick
+        except (OSError, IndexError, ValueError):
+            continue
+    total, todo = 0.0, [root]
+    while todo:
+        pid = todo.pop()
+        total += cpu.get(pid, 0.0)
+        todo += kids.get(pid, [])
+    return total
+
+
+def _call_with_heartbeat(cmd: list[str], every: int = 300, min_cpu: float = 30.0, **kw) -> int:
+    """subprocess.call, plus a log line every `every` s while the build's process tree still burns CPU. Some library
+    steps print nothing for a long time on CPU-only nodes (core/render/readcheck.mjs on SwiftShader ran > 40 min), and
+    the render-queue watchdog kills a job with a silent log. A hung step uses no CPU, so it stays silent and is still
+    caught."""
+    p = subprocess.Popen(cmd, **kw)
+    last = 0.0
+    while True:
+        try:
+            return p.wait(timeout=every)
+        except subprocess.TimeoutExpired:
+            pass
+        if not Path("/proc").is_dir():
+            continue
+        now_cpu = _tree_cpu_s(p.pid)
+        if now_cpu - last >= min_cpu:
+            print(f"[style_samples] still working: {now_cpu - last:.0f} CPU s in the last {every // 60} min", flush=True)
+        last = now_cpu
+
+
+def _ensure_nscd() -> None:
+    """The static ffmpeg 7 (johnvansickle build) has glibc linked in statically, so it cannot load NSS modules and
+    SIGSEGVs resolving a hostname (city-symphony + countdown fetch https sources with ffmpeg, 11 Dec 2026). glibc
+    asks nscd first: with nscd running, the lookup works. Render containers only (GCP lf-render, RunPod pods); best
+    effort, installs nscd when missing. Never touches the host."""
+    if not (Path("/.dockerenv").exists() or os.environ.get("RUNPOD_POD_ID")) or os.geteuid() != 0:
+        return
+    if subprocess.run(["pgrep", "-x", "nscd"], capture_output=True).returncode == 0:
+        return
+    if not shutil.which("nscd") and not Path("/usr/sbin/nscd").exists():
+        print("[style_samples] installing nscd (static ffmpeg needs it for https inputs)", flush=True)
+        subprocess.run("apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq "
+                       "--no-install-recommends nscd", shell=True, capture_output=True, check=False)
+    Path("/var/run/nscd").mkdir(parents=True, exist_ok=True)
+    rc = subprocess.run(["/usr/sbin/nscd"], capture_output=True).returncode
+    print(f"[style_samples] nscd started (rc={rc})", flush=True)
+
+
+def _drop_incomplete_venv(demo: Path) -> None:
+    py, req = demo / ".venv" / "bin" / "python", demo / "requirements.txt"
+    if not (py.exists() and req.exists()):
+        return
+    names = []
+    for line in req.read_text().splitlines():
+        line = line.split("#", 1)[0].strip()
+        if line and not line.startswith("-"):
+            names.append(line.split(";")[0].split("[")[0].split("=")[0].split("<")[0].split(">")[0].split("~")[0].split("!")[0].strip())
+    probe = "import sys, importlib.metadata as m\nfor n in sys.argv[1:]: m.version(n)"
+    if names and subprocess.call([str(py), "-c", probe, *names], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL):
+        print(f"[style_samples] {demo.parent.name}/demo/.venv is missing requirements (an earlier install failed); recreating it", flush=True)
+        shutil.rmtree(demo / ".venv", ignore_errors=True)
 
 
 def build(slug: str) -> int:
@@ -184,6 +271,50 @@ def build(slug: str) -> int:
         print(f"no demo/build.sh in {src}")
         return 2
     set_status(slug, state="rendering", started=now(), ended=None, rc=None)
+    _ensure_nscd()
+    # music/stems/ is gitignored in Lemo and some score.py files (ascii-crt, stained-glass) write into it without
+    # creating it, so a fresh clone fails with LibsndfileError "System error". Create it; the library stays untouched.
+    if (src / "demo" / "music").is_dir():
+        (src / "demo" / "music" / "stems").mkdir(exist_ok=True)
+    # out/ is gitignored and some first steps write into it before anything creates it (impasto dump_timeline.mjs);
+    # caption-news prep.sh runs pdftoppm into raw/report/, which nothing creates. Make both; library untouched.
+    (src / "demo" / "out").mkdir(exist_ok=True)
+    for rel in EXTRA_DIRS.get(slug, ()):
+        (src / "demo" / rel).mkdir(parents=True, exist_ok=True)
+    # A style's own demo/.venv (gitignored) is only installed when it is missing, so a build whose `pip install` failed
+    # leaves an empty venv that every later attempt reuses (oscilloscope-math on RunPod: pycairo failed in attempt 1,
+    # attempt 2 then hit ModuleNotFoundError fontTools; 11 Dec). If any requirement is not installed, drop the venv.
+    _drop_incomplete_venv(src / "demo")
+    patched = []
+    for rel, old, new in SOURCE_PATCHES.get(slug, ()):
+        f = src / "demo" / rel
+        txt = f.read_text() if f.exists() else ""
+        if txt.count(old) == 1:
+            f.write_text(txt.replace(old, new))
+            patched.append(f)
+            print(f"[style_samples] patched demo/{rel} for this build (Lemo bug, restored after)", flush=True)
+        elif new not in txt:
+            print(f"[style_samples] patch for demo/{rel} no longer matches; building unpatched", flush=True)
+    stand_ins = []
+    for rel, lib_rel in STAND_INS.get(slug, {}).items():
+        f = src / "demo" / rel
+        if not f.exists() and (LIB / lib_rel).exists():
+            print(f"[style_samples] demo/{rel} not shipped; using {lib_rel} as a stand-in", flush=True)
+            f.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(LIB / lib_rel, f)
+            stand_ins.append(f)
+    # Same family: chalkboard ships foley/lib/index.json but the .wav grains it lists are gitignored, and build.sh only
+    # cuts the grains when index.json is missing. If any listed grain is absent, drop the index so build.sh rebuilds it.
+    stale_idx = []
+    for idx in (src / "demo").glob("**/lib/index.json"):
+        try:
+            files = [e["file"] for e in json.loads(idx.read_text()) if isinstance(e, dict) and "file" in e]
+        except (ValueError, OSError, TypeError):
+            continue
+        if files and not all((idx.parent / f).exists() for f in files):
+            print(f"[style_samples] {idx.relative_to(src)} lists missing grains; rebuilding it", flush=True)
+            idx.unlink()
+            stale_idx.append(idx)
     # build in place: demo scripts reach the library by relative paths (../../../core, .venv/bin/python from the
     # repo root), so a copy outside LIB breaks them. Then copy the outputs to OUT/<slug>.
     env = os.environ | {"LIB": str(LIB), "WORKERS": workers(slug)}
@@ -192,7 +323,30 @@ def build(slug: str) -> int:
     if env.get("STYLE_TRACE"):   # tools/style_matrix.py: every build command with its start time, for per-stage timings
         cmd = ["bash", "-x", str(src / "demo" / "build.sh")]   # bash: PS4 runs $(date)
         env["PS4"] = "+[$(date +%s)] "
-    rc = subprocess.call(cmd, env=env, cwd=LIB)
+    # whiteboard + living-screencast ship voices/dur.json (+ words.json) but gitignore the voice .wav files, and
+    # build.sh only synthesises them with --vo (11 Dec). If any listed voice is missing, pass --vo; the regenerated
+    # tracked json is checked out again afterwards.
+    vo_json = []
+    dur = src / "demo" / "voices" / "dur.json"
+    if dur.exists() and '"--vo"' in (src / "demo" / "build.sh").read_text():
+        try:
+            ids = list(json.loads(dur.read_text()))
+        except (ValueError, OSError):
+            ids = []
+        if ids and not all((dur.parent / f"{i}.wav").exists() for i in ids):
+            print("[style_samples] demo/voices/*.wav not shipped; building with --vo", flush=True)
+            cmd.append("--vo")
+            vo_json = [p for p in (dur, dur.parent / "words.json") if p.exists()]
+    rc = _call_with_heartbeat(cmd, env=env, cwd=LIB)
+    for idx in stale_idx:   # put the tracked file back if build.sh did not regenerate it (keeps the clone clean)
+        if not idx.exists():
+            subprocess.run(["git", "-C", str(LIB), "checkout", "--", str(idx.relative_to(LIB))], check=False)
+    for p in vo_json:   # --vo rewrote tracked json; restore it (keeps the clone clean)
+        subprocess.run(["git", "-C", str(LIB), "checkout", "--", str(p.relative_to(LIB))], check=False)
+    for f in patched:   # undo the build-time source fixes (keeps the clone clean)
+        subprocess.run(["git", "-C", str(LIB), "checkout", "--", str(f.relative_to(LIB))], check=False)
+    for f in stand_ins:   # remove the stand-ins again (keeps the clone clean)
+        f.unlink(missing_ok=True)
     dst.mkdir(parents=True, exist_ok=True)
     for name in (f"{slug}.mp4", "poster.jpg", f"{slug}.srt"):
         if (src / name).exists():

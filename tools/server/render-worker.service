@@ -5,7 +5,7 @@ Wants=network-online.target
 
 [Service]
 WorkingDirectory=/root/longform
-Environment=VENC=libx264 WORKERS=3
+Environment=VENC=libx264 WORKERS=3 PYTHONUTF8=1 LC_ALL=C.UTF-8
 ExecStart=/root/longform/.venv/bin/python -u tools/renderq_worker.py
 # Stopping the worker must not kill the render it started (own process group); a restart marks it failed and the
 # render's resumable output is kept.

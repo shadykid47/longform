@@ -10,6 +10,9 @@ the render queue. This process only:
   - reports dashboard jobs that ended (tools/jobs.finished).
 No buttons, no commands, no media (videos/photos/files never go to Telegram). Any message sent to the bot gets one
 reply pointing to the dashboard.
+Since 12 Dec 2026 (Shubham: "communicate with me using telegrams for approval and updates") a text message from the
+owner's chat is also kept for the operator (Claude) in logs/telegram-inbox.jsonl, read at its next check-in. A message
+is never an approval: approvals stay on the dashboard.
 Runs on the render server as systemd service m2m-telegram-bot (tools/server/m2m-telegram-bot.service).
 .env: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, optional TELEGRAM_API_BASE.
 """
@@ -48,6 +51,17 @@ SLUG = gates.SLUGS
 SCAN_S = 60
 SAMPLE_PING_H = 6
 ONLY_DASH = f"Telegram only sends notifications now. Approve, comment and start work on the dashboard: {DASH_URL}"
+INBOX = ROOT / "logs" / "telegram-inbox.jsonl"   # owner messages for the operator (Claude), read at its check-ins
+NOTED = f"Noted for Claude: it reads this at its next check-in. Approvals still happen on the dashboard: {DASH_URL}"
+
+
+def keep_for_operator(msg: dict):
+    """Append one owner message to the operator inbox (text or caption only; media is never fetched)."""
+    rec = {"ts": time.strftime("%Y-%m-%d %H:%M:%S"), "message_id": msg.get("message_id"),
+           "text": msg.get("text") or msg.get("caption") or "", "read": False}
+    INBOX.parent.mkdir(parents=True, exist_ok=True)
+    with INBOX.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
 
 # --- Telegram API ---------------------------------------------------------------
@@ -209,7 +223,12 @@ def answer_updates(st):
                 if str(q.get("from", {}).get("id")) == CHAT:
                     send_text(ONLY_DASH)
             elif "message" in u and str(u["message"].get("chat", {}).get("id")) == CHAT:
-                send_text(ONLY_DASH)
+                m = u["message"]
+                if (m.get("text") or m.get("caption") or "").strip():
+                    keep_for_operator(m)
+                    send_text(NOTED)
+                else:
+                    send_text(ONLY_DASH)
         except Exception:
             traceback.print_exc()
 

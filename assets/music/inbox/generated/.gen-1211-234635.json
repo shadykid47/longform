@@ -1,0 +1,26 @@
+{
+ "model": {
+  "dit": "acestep-v15-turbo",
+  "lm": "acestep-5Hz-lm-1.7B",
+  "repo": "https://github.com/ACE-Music/ACE-Step-1.5",
+  "pin": "ca1e85fe9430179831e6bc6be790c332190a3866"
+ },
+ "items": [
+  {
+   "name": "gen-1211-234635-00-ambient-somber-low",
+   "caption": "instrumental documentary underscore, ambient mood, somber mood, low strings, distant choir, sparse, restrained, soft dynamics, orchestral, strings, choir, drums, cinematic, no vocals, background music that sits under a narrator, even level, loopable",
+   "bpm": 70,
+   "duration": 60.0,
+   "n": 2,
+   "need": {
+    "mood": [
+     "ambient",
+     "somber"
+    ],
+    "energy": "low",
+    "feel": "low strings, distant choir"
+   },
+   "channel": "fallen-crowns"
+  }
+ ]
+}

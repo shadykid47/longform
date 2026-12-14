@@ -26,12 +26,24 @@ from pathlib import Path
 BRAIN = Path.home() / ".gemini" / "antigravity-cli" / "brain"
 EXTS = (".png", ".jpg", ".jpeg", ".webp")
 AGY = shutil.which("agy") or str(Path.home() / ".local/bin/agy")
+# 11 Dec: on a failed call agy copies the ref images into brain/<id>/.system_generated/logs/media/; those are inputs,
+# never results. Quota errors must fail loudly instead of falling through to such a copy.
+SYSTEM_DIR = ".system_generated"
+QUOTA_RE = re.compile(r"RESOURCE_EXHAUSTED|quota exceeded|\b429\b", re.I)
+
+
+class AgyQuotaError(RuntimeError):
+    """Antigravity's image quota is used up: retrying now cannot help."""
+
+
+def _is_result(p: Path) -> bool:
+    return SYSTEM_DIR not in p.parts
 
 
 def _new_images(since: float) -> list[Path]:
     if not BRAIN.exists():
         return []
-    return sorted((p for p in BRAIN.rglob("*") if p.suffix.lower() in EXTS and p.stat().st_mtime >= since),
+    return sorted((p for p in BRAIN.rglob("*") if p.suffix.lower() in EXTS and _is_result(p) and p.stat().st_mtime >= since),
                   key=lambda p: p.stat().st_mtime)
 
 
@@ -56,9 +68,15 @@ def generate(out: Path, prompt: str, aspect: str = "1:1", refs: list[Path] | Non
         t0 = time.time() - 1
         r = subprocess.run(argv, capture_output=True, text=True, timeout=timeout)
         named = [Path(m) for m in re.findall(rf"{re.escape(str(BRAIN))}/[^\s\]\)`'\"]+\.(?:png|jpe?g|webp)", r.stdout + r.stderr)]
-        named = [m for m in named if m.exists() and m.stat().st_mtime >= t0]   # the path agy names, made by THIS call
+        named = [m for m in named if m.exists() and _is_result(m) and m.stat().st_mtime >= t0]   # the path agy names, made by THIS call
         # (10 Dec: with refs agy sometimes made nothing and replied with an older image's path; never accept those)
         imgs = named or _new_images(t0)                   # else newest image written during the call
+        ref_bytes = {r.read_bytes() for r in refs if r.exists()}
+        imgs = [i for i in imgs if i.read_bytes() not in ref_bytes]   # a copy of a ref is never a generation
+        out_txt = r.stdout + r.stderr
+        if QUOTA_RE.search(out_txt):
+            fcntl.flock(lock, fcntl.LOCK_UN)
+            raise AgyQuotaError(f"agy image quota exhausted ({out.name}): {out_txt[-300:].strip()}")
         if imgs:
             src = imgs[-1]
             if src.suffix.lower() == out.suffix.lower():

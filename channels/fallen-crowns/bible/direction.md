@@ -86,6 +86,7 @@ Before the gate, only the cold open and the key scenes are directed in `scenes.j
   "spine": [{"at": "0:00", "beat": "what happens", "device": "open loop | reveal | re-hook | payoff | cliffhanger"}],
   "delivery": "two or three sentences for the narrator, and the lines that must land",
   "motifs": ["a picture idea that returns, e.g. the widest map framing at the peak and again at the end"],
+  "look": {"feeling": "what the film should leave the viewer with, in a few words", "inserts": [{"at": "narration cue", "style": "a look from the palette", "why": "the feeling this scene needs and why the channel's own look does not give it"}]},
   "key_scenes": [{"at": "a narration cue, as in scenes.json", "label": "short name", "why": "what must be right"}],
   "experiment": {"variable": "the one thing this film tests", "hypothesis": "...", "measure": "which number, after how long"},
   "shorts": [{"title": "...", "hook": "first line", "kind": "native | cut", "script": "full text for native Shorts", "loop": "last line"}],

@@ -10,18 +10,20 @@ channel:
   tone: "measured, unhurried deep-documentary narrator; causes over battles; dates and places exact; no gore, no glory"
   language: en
 
-video:
-  target_minutes: 45            # format is 40-60 min
+video:                          # not read by the FC build; the real numbers are in bible/rules.yaml (long.target_minutes [20, 30], wpm)
+  target_minutes: 25            # format is 20-30 min (bible/rules.yaml, 12 Dec 2026)
   chapters: 8
   words_per_minute: 135         # slower than Mark2Market (150)
   scene_seconds: [8, 16]        # maps hold longer than charts
 
-tts:
-  provider: kokoro
-  kokoro_voice: bm_george       # PROVISIONAL until Shubham picks from samples/fallen-crowns/voices/
-  kokoro_lang: b                # British English (must match the voice prefix)
-  kokoro_speed: 0.88
-  kokoro_pause: 0.28            # between sentences; 0.75 s between paragraphs
+# NOT USED (12 Dec 2026): nothing reads this block. Narration is Chatterbox through the narration queue
+# (pipeline/macnarr.py); Kokoro only if Shubham switches on the fallback on the dashboard's Queue page.
+# tts:
+#   provider: kokoro
+#   kokoro_voice: bm_george
+#   kokoro_lang: b
+#   kokoro_speed: 0.88
+#   kokoro_pause: 0.28
 
 style:                          # docs/channel-branding.md palette
   paper: "#E8D9B5"
@@ -41,9 +43,7 @@ render:
           transition_on: chapter
           reveal: []
           rehook: [hit]         # low drum on battles only
-        # BLOCKER: the Epidemic Sound Creator plan clears ONE channel per platform (Mark2Market).
-        # 8 Dec 2026: Shubham said he will add Fallen Crowns to Epidemic too (may need a plan that covers more channels).
-        # Until he confirms it is on the safelist, nothing with Epidemic music is uploaded to Fallen Crowns.
+        # Epidemic Sound: Fallen Crowns is on the safelist (Shubham, 11 Dec 2026); assets/music/sources.yaml clears it.
 
 youtube:
   category_id: "27"             # Education
@@ -59,7 +59,7 @@ research:
     - https://www.youtube.com/@TheArmchairHistorian
     - https://www.youtube.com/@HistoryMarche
     - https://www.youtube.com/@historiacivilis
-    - https://www.youtube.com/@FallofCivilizationsPodcast
+    - https://www.youtube.com/channel/UCT6Y5JJPKe_JDMivpKgVXew
     - https://www.youtube.com/@Kraut_the_Parrot
   keywords: [empire, dynasty, kingdom, emperor, king, queen, sultan, khan, collapse, fall, rome, roman, byzantine, ottoman,
              mongol, persian, mughal, aztec, inca, maya, egypt, pharaoh, han, ming, qing, napoleon, crusade, viking, history]
@@ -78,11 +78,20 @@ ops:
   emoji: "👑"
   status: live                  # launch gate lifted by Shubham 9 Dec 2026; every upload/post still needs his approval
   video_marker: narration.txt   # build.py pipeline
+  shorts_per_day: 2             # native Shorts a day; docs/ops/shorts-batch-prompt.md reads it (income plan, 12 Dec 2026)
   social:
     ig_env: FC_IG_ID
     page_env: FC_PAGE_ID
     token_env: FC_META_TOKEN
     tag: "FC social"
+  release:                      # tools/release.py plan/apply/check; rules and reasons: docs/ops/release-policy.md (12 Dec 2026)
+    slots: ["20:00", "+01:30"]  # IST, 2 a day: A 20:00, B 01:30 the next morning (US afternoon); "+" = next calendar day
+    reels_per_day: 1            # income plan: IG/FB get the day's better Short (7 a week) until Reels carry the AI label
+    variety: [hook_shape, look, era]
+    film: {days: [fri], time: "20:30"}   # only when calendar.json has no future slot (release-policy.md suggests Sat 01:30 IST; not agreed)
+    pegs:                       # dated hooks: a Short whose id, title, hook or tags contain a `match` word follows the window
+      - {what: "Terracotta Army show, Canberra (opened 9-11 Dec)", date: 2026-12-11, kind: news, match: [terracotta, qin]}
+      - {what: "Dune: Part Three opens", date: 2026-12-18, kind: scheduled, match: [dune]}
   tasks:
     daily:     {at: "01:07", prompt: docs/daily-run-prompt-fallen-crowns.md, heavy: true, lock_wait_h: 4, enabled: false}   # paused 10 Dec 2026 03:00 (Shubham: samples first); remove enabled: false to resume
     social:    {every: 15m, cmd: "python3 tools/social/publish.py run --channel {slug}"}

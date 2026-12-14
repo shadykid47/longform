@@ -23,5 +23,5 @@ network:
   gcp-clean: {at: "11:30", days: [sun], cmd: "python tools/renderq_remote.py clean --deep"}   # weekly deep clean of the GCP worker disk: sets drain-lf-render-1.json (no new claims), waits up to 90 min for the running job, cleans, clears the flag; skips if the VM is stopped (docs/ops/gcp-burst-workers.md "Storage lifecycle")
   dashboard: {every: 15m, cmd: "python tools/dashboard/build.py"}
   runpod-reaper: {every: 5m, cmd: "python tools/runpod_reaper.py tick"}   # deletes lost/idle/over-cap lf-rp-* pods (docs/ops/runpod-workers.md)
-  style-matrix-check: {every: 30m, prompt: docs/ops/style-matrix-check-prompt.md}   # Phase 6 style matrix watcher (11 Dec); disables itself when done
+  style-matrix-check: {every: 30m, prompt: docs/ops/style-matrix-check-prompt.md, enabled: false}   # Phase 6 style matrix watcher (11 Dec); finished 11 Dec 15:30, disabled
   filler: {every: 5m, cmd: "python tools/filler.py tick"}   # idle-time Shorts/Reels samples + style previews (docs/ops/README.md "Filler")   # https://dash.216-48-183-238.sslip.io (docs/server.md)

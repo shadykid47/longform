@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from datetime import datetime
 from pathlib import Path
 
@@ -29,9 +30,19 @@ def _f(p: Path, label: str | None = None) -> dict | None:
     kind = "video" if ext in VIDEO_EXT else "image" if ext in IMAGE_EXT else "text" if ext in TEXT_EXT else None
     if not kind or p.name.startswith("."):
         return None
-    return {"kind": kind, "label": label or p.name, "url": ("/api/file?path=" if kind == "text" else "/media/") + str(rel),
-            "mb": round(st.st_size / 1e6, 1), "at": datetime.fromtimestamp(st.st_mtime).strftime("%Y-%m-%d %H:%M"),
-            "t": int(st.st_mtime)}
+    out = {"kind": kind, "label": label or p.name, "url": ("/api/file?path=" if kind == "text" else "/media/") + str(rel),
+           "mb": round(st.st_size / 1e6, 1), "at": datetime.fromtimestamp(st.st_mtime).strftime("%Y-%m-%d %H:%M"),
+           "t": int(st.st_mtime)}
+    if kind == "video":
+        try:
+            sys.path.insert(0, str(ROOT / "tools"))
+            import preview_proxy
+            pu = preview_proxy.preview_url(p)
+        except Exception:
+            pu = None
+        if pu:
+            out["preview"] = pu   # light playback copy (tools/preview_proxy.py)
+    return out
 
 
 def _newest(items: list) -> list:
@@ -113,7 +124,7 @@ def _short_state(s: dict, rendered: bool) -> str:
     if s.get("youtube_id"):
         return "uploaded"
     if s.get("approved"):
-        return "scheduled" if s.get("schedule_ist") else "approved"
+        return "scheduled" if s.get("schedule_ist") or s.get("social_ist") else "approved"
     if not rendered:
         return "not_rendered"
     if s.get("changes_requested"):
@@ -121,11 +132,31 @@ def _short_state(s: dict, rendered: bool) -> str:
     return "pending"
 
 
+def variants_of(vdir: Path, s: dict) -> list[dict]:
+    """The looks a Short was made in (pipeline/short_variants.py), for the side-by-side review: poster, light copy, Reel cut."""
+    out = []
+    base = vdir / "shorts" / "variants"
+    for v in s.get("variants") or []:
+        f = _f(base / v.get("file", "-"), "YouTube cut") if (base / v.get("file", "-")).exists() else None
+        if not f:
+            continue
+        rf = _f(base / v["reel_file"], "Reel cut") if v.get("reel_file") and (base / v["reel_file"]).exists() else None
+        pf = _f(base / v["poster"]) if v.get("poster") and (base / v["poster"]).exists() else None
+        out.append({"look": v.get("look"), "label": v.get("label") or v.get("look"), "why": v.get("why") or "", "original": bool(v.get("original")),
+                    "chosen": (s.get("chosen") or "") == v.get("look"), "media": [f] + ([rf] if rf else []), "poster": pf["url"] if pf else "",
+                    "built": v.get("built") or ""})
+    return out
+
+
 def shorts_of(c) -> list[dict]:
-    from pipeline import shorts
+    from pipeline import review_marks, shorts
     out = []
     if not c.videos_dir.is_dir():
         return out
+    try:   # Reel entries of the social queue, for what has been posted to Instagram/Facebook
+        posts = {p.get("id"): p for p in json.loads((c.dir / "social" / "queue.json").read_text()).get("posts", [])}
+    except (OSError, ValueError):
+        posts = {}
     for vdir in sorted(p for p in c.videos_dir.iterdir() if p.is_dir()):
         from pipeline import gates
         if gates.is_test(vdir.name):
@@ -141,7 +172,12 @@ def shorts_of(c) -> list[dict]:
             if rf and (vdir / "shorts" / rf).exists():
                 media.append(_f(vdir / "shorts" / rf, "Reel cut"))
             state = _short_state(s, f.exists())
+            mark = None
+            if state in ("pending", "changes"):   # the owner's change request and whether it was rebuilt since (pipeline/review_marks.py)
+                mark = review_marks.for_short(vdir, s.get("id"), [f] + ([vdir / "shorts" / rf] if rf else []))
+                state = mark["state"] if mark else "pending"   # changes | updated | pending
             out.append({
+                "mark": mark,
                 "video": vdir.name, "index": i, "id": s.get("id"), "title": s.get("title") or s.get("id"),
                 "lane": s.get("lane"), "state": state, "schedule_ist": s.get("schedule_ist") or "",
                 "youtube_id": s.get("youtube_id") or "", "at": media[0]["at"] if media else None,
@@ -151,11 +187,19 @@ def shorts_of(c) -> list[dict]:
                            "schedule_ist": s.get("schedule_ist", ""), "platforms": s.get("platforms", []),
                            "sources": s.get("sources", []), "approved_via": s.get("approved_via", "")},
                 "act": {"type": "short", "code": c.code, "video": vdir.name, "index": i}
-                if state in ("pending", "changes") else None,
+                if state in ("pending", "changes", "updated") else None,
                 # reject (deletes it): any Short not on YouTube
                 "manage": {"type": "short", "code": c.code, "video": vdir.name, "index": i}
                 if not s.get("youtube_id") and not s.get("deleted") else None,
+                # where and when it goes out (pipeline/short_schedule.py); the Schedule sheet edits it
+                "plan": {"platforms": s.get("platforms", []), "youtube_public": s.get("schedule_ist", ""),
+                         "youtube_upload": s.get("upload_ist", ""), "public_now": bool(s.get("public_now")),
+                         "social_at": s.get("social_ist", ""), "youtube_id": s.get("youtube_id") or "",
+                         "posted": sorted(t for t, r in ((posts.get(f"{vdir.name}-reel-{s.get('id')}") or {}).get("result") or {}).items() if r)},
+                "sched_act": {"type": "short", "code": c.code, "video": vdir.name, "index": i}
+                if s.get("approved") and s.get("status") != "withdrawn" and f.exists() else None,
                 "deleted": bool(s.get("deleted")),
+                "variants": variants_of(vdir, s) if not s.get("approved") else [],
                 "media": media})
     out.sort(key=lambda x: (x["schedule_ist"] or "9999", -x["t"]), reverse=False)
     return out
@@ -196,6 +240,17 @@ BIBLE_PAGES = [("channel.md", "The channel"), ("long-story.md", "Long videos: st
                ("owner-checklist.md", "Owner checklist")]
 
 
+def _inserts(c) -> dict:
+    """The channel's insert palette (pipeline/inserts.py), for the Settings form and the direction review."""
+    try:
+        from pipeline import inserts, recipe
+        S = inserts.settings_of(c.dir)
+        return {"enabled": bool(S["enabled"]), "styles": S["styles"], "max_per_film": S["max_per_film"], "seconds": S["seconds"],
+                "can_insert": bool(recipe.get(c.slug).can_insert)}
+    except Exception:
+        return {"enabled": False, "styles": {}}
+
+
 def bible_of(c) -> dict:
     """The channel's creative bible (channels/<slug>/bible): the Playbook tab. Text is fetched by the page on demand."""
     import sys
@@ -217,11 +272,16 @@ def bible_of(c) -> dict:
         can = bool(recipe.get(c.slug).can_direct)
     except Exception:
         can = False
-    return {**direction.bible_status(c.slug), "pages": pages, "scorecard": card, "act": {"type": "channel", "code": c.code, "slug": c.slug},
+    try:
+        changes = direction.bible_changes(c.slug)
+    except Exception as e:
+        changes = {"mode": "none", "changes": [], "note": f"changes unavailable: {type(e).__name__}"}
+    return {**direction.bible_status(c.slug), "changes": changes, "pages": pages, "scorecard": card, "act": {"type": "channel", "code": c.code, "slug": c.slug},
             "fields": direction.rule_fields(c.slug),          # the simple settings of rules.yaml, as a form
             "editable": [p for p in direction.PAGES],            # pages the dashboard may write (action bible_save)
             "can_start": direction.TEMPLATE.is_dir(),            # a template exists to start missing pages from
-            "can_direct": can}                                   # the renderer can draw a direction pack (gate switch works)
+            "can_direct": can,                                   # the renderer can draw a direction pack (gate switch works)
+            "inserts": _inserts(c)}                              # the palette of looks a scene or a Short may be drawn in
 
 
 def videos_of(c, waiting_by_key: dict) -> list[dict]:
@@ -240,7 +300,18 @@ def videos_of(c, waiting_by_key: dict) -> list[dict]:
             out.append({"video": vid, "title": vid, "error": str(e)[:200]})
             continue
         g = {name: (data["gates"].get(name) or {}) for name in gates.GATES}
+        mark = None
+        ng = gates.next_gate(c.code, vid)
+        if ng in g and g[ng].get("status") in ("pending", "changes"):   # the owner's change request on the open gate
+            from pipeline import review_marks
+            try:
+                mark = review_marks.for_gate(d, ng, [Path(x) for x in (gates.artifact(c.code, vid, ng) or [])])
+            except Exception:
+                mark = None
+            if g[ng].get("status") == "changes" and not mark:
+                mark = {"state": "changes", "at": str(g[ng].get("at") or "")[:16], "note": ""}
         out.append({
+            "mark": mark,
             "video": vid, "title": data.get("topic") or data.get("topic_hint") or vid, "paused": bool(data.get("paused")),
             "gates": {k: {"status": v.get("status", "none") or "none", "at": v.get("at"), "via": v.get("via")} for k, v in g.items()},
             "next_gate": gates.next_gate(c.code, vid), "stage": col, "stage_label": labels.get(col, col),

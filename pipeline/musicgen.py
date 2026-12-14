@@ -62,6 +62,9 @@ def request(slug: str, needs: list, seconds: float = 90, n: int = 3, title: str 
     from pipeline import renderq as rq
     OUT.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now().strftime("%m%d-%H%M%S")
+    dup = 1
+    while (OUT / f".gen-{stamp}.json").exists():   # 12 Dec 2026: requests in the same second shared one spec file and one job
+        stamp, dup = f"{datetime.now():%m%d-%H%M%S}-{dup}", dup + 1
     items = []
     for k, need in enumerate(needs):
         cap, bpm = caption(need, slug)
@@ -71,7 +74,7 @@ def request(slug: str, needs: list, seconds: float = 90, n: int = 3, title: str 
                       "duration": float(max(30, min(240, seconds))), "n": int(max(1, min(4, n))), "need": nn,
                       "channel": slug})
     spec = OUT / f".gen-{stamp}.json"
-    spec.write_text(json.dumps({"model": MODEL, "items": items}, indent=1))
+    spec.write_text(json.dumps({"model": MODEL, "items": items}, indent=1), encoding="utf-8")
     rel = str(spec.relative_to(music.ROOT))
     what = "; ".join(i["caption"].split(", ")[1] if ", " in i["caption"] else i["caption"] for i in items)[:80]
     return rq.submit(channel=slug, video=f"music-{stamp}", kind=KIND, level=3,

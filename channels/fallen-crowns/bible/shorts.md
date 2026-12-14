@@ -77,6 +77,8 @@ Vertical direction notes (renderer `v=1`, 1080x1920, done by the build):
 - Year cartouche sits top left, compass top right; they fade in at 0.2 s.
 - Do not load the same moving plate under two names (memory); reuse one name in two scenes.
 
+A Short in another look: when the fact lands better in a look from the channel's palette (animation.md, Insert styles), write `look.json` (`{"style": "<look>", "changes": [narration cues where a new picture appears]}`) and the Short's own page `page/index.html` instead of `scenes.json`. The same command checks, draws stills and renders it. Choose by the feeling the Short should leave, one look per Short; Shorts from the same film may differ.
+
 ## What we learned so far
 
 The 9 Dec Königgrätz Short was sent back: it read as a slow mini-documentary on a static map. The Mongol film's first Shorts were centre crops of the wide film on a parchment card. Both are the same mistake: a long film made smaller. Shubham's rule from 10 Dec stands: Shorts are written for Shorts.

@@ -15,9 +15,11 @@ channel:
 style:
   renderer: channels/mark2market/dossier   # Halftone Dossier + Data Storytelling
 
-tts:
-  provider: kokoro
-  kokoro_voice: am_adam
+# NOT USED (12 Dec 2026): nothing reads this block (run.py reads config.yaml `tts`, and narration goes through
+# the Chatterbox queue, pipeline/macnarr.py). Kokoro only if Shubham switches on the fallback on the Queue page.
+# tts:
+#   provider: kokoro
+#   kokoro_voice: am_adam
 
 
 # Trend radar inputs (tools/research/radar.py). Public channel pages only.
@@ -46,12 +48,19 @@ ops:
   emoji: "🎬"
   status: live                  # live | gated | upcoming | paused
   video_marker: state.json      # file that marks a video folder (run.py pipeline)
+  shorts_per_day: 1             # Shorts a day; docs/ops/shorts-batch-prompt.md reads it (income plan, 12 Dec 2026)
   youtube_token: token.json     # OAuth token file at the repo root (other channels: token-<slug>.json)
   social:                       # Instagram + Facebook Page, used by tools/social/publish.py
     ig: "17841480337401136"
     page: "1426808203856624"
     token_env: META_SYSTEM_TOKEN
     tag: "M2M social"
+  release:                      # tools/release.py plan/apply/check; rules and reasons: docs/ops/release-policy.md (12 Dec 2026)
+    slots: {weekday: ["19:00"], weekend: ["+01:30"]}   # IST: weekdays 19:00 (08:30 ET), weekends 01:30 the next morning (15:00 ET)
+    ab: {until: "2027-01-09", slots: {odd: ["19:00"], even: ["+01:30"]}}   # first 4 weeks: 19:00 on odd days, 01:30 on even days
+    film: {days: [thu], time: "20:30"}   # only when calendar.json has no future slot (release-policy.md suggests 19:00 IST; not agreed)
+    pegs:                       # dated hooks: a Short whose id, title, hook or tags contain a `match` word follows the window
+      - {what: "DeepSeek IPO news (Reuters, 10 Dec)", date: 2026-12-10, kind: news, match: [deepseek]}
   tasks:
     daily:     {at: "21:07", prompt: docs/daily-run-prompt.md, heavy: true, lock_wait_h: 2, enabled: false}   # paused 10 Dec 2026 03:00 (Shubham: samples first); remove enabled: false to resume
     social:    {every: 15m, cmd: "python3 tools/social/publish.py run --channel {slug}"}

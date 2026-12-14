@@ -1,0 +1,544 @@
+{
+ "channel": "mark2market",
+ "date": "2026-12-14",
+ "quick": true,
+ "wiki": [
+  {
+   "title": "Inc.",
+   "yesterday": 19,
+   "base": 21,
+   "ratio": 0.9
+  },
+  {
+   "title": "OpenAI",
+   "yesterday": 6048,
+   "base": 7569,
+   "ratio": 0.8
+  },
+  {
+   "title": "Sam Altman",
+   "yesterday": 10462,
+   "base": 15411,
+   "ratio": 0.7
+  },
+  {
+   "title": "SoftBank Group",
+   "yesterday": 563,
+   "base": 832,
+   "ratio": 0.7
+  },
+  {
+   "title": "Tesla",
+   "yesterday": 139,
+   "base": 202,
+   "ratio": 0.7
+  },
+  {
+   "title": "Intel",
+   "yesterday": 882,
+   "base": 1464,
+   "ratio": 0.6
+  },
+  {
+   "title": "AI bubble",
+   "yesterday": 850,
+   "base": 2477,
+   "ratio": 0.3
+  },
+  {
+   "title": "Jensen Huang",
+   "yesterday": 12914,
+   "base": 48938,
+   "ratio": 0.3
+  },
+  {
+   "title": "Nvidia",
+   "yesterday": 4920,
+   "base": 15932,
+   "ratio": 0.3
+  }
+ ],
+ "headlines": [
+  {
+   "keyword": "nvidia",
+   "headlines": [
+    "Could Nvidia Really Go to $0? My Honest Answer. - The Motley Fool",
+    "Nvidia Saga Is a ‘Game Changer’ for Europe’s Ties to the U.S. and China - The New York Times",
+    "The One-Millisecond Test Designed to Keep Nvidia AI Chips Out of China - WSJ",
+    "Nvidia investors may be walking into a dangerous trap - Yahoo Finance"
+   ]
+  },
+  {
+   "keyword": "openai",
+   "headlines": [
+    "Introducing GPT-6 Sol and Luna - OpenAI",
+    "Math professor calls OpenAI's new extended Riemann hypothesis proof \"a psychedelic dream conjured up by a superhuman AI\" - The Decoder",
+    "What OpenAI's Revenue Shortfall Means for Amazon and Alphabet - The Motley Fool",
+    "OpenAI reportedly sees major revenue slowdown - TechCrunch"
+   ]
+  },
+  {
+   "keyword": "ai",
+   "headlines": [
+    "Anthropic CEO Dario Amodei says AI extinction risk is \"much lower\" than 10% - CBS News",
+    "Billionaire Meta AI Chief Taunts Mercor As Google Pauses Work - Forbes",
+    "What is neuralese? Why Microsoft is worried about how AI agents communicate - CNBC",
+    "AI Crash Risk Gets Xi’s Attention as China Faces Off With US - Bloomberg.com"
+   ]
+  },
+  {
+   "keyword": "artificial intelligence",
+   "headlines": [
+    "Opinion | Can Artificial Intelligence Write Good Novels? - WSJ",
+    "Want to Make a Fortune in Artificial Intelligence? Start With These 3 Stocks. - The Motley Fool",
+    "California’s Catholics ponder the pope’s manifesto on artificial intelligence - Los Angeles Times",
+    "How is artificial intelligence affecting the Tennessee economy? - WBIR"
+   ]
+  },
+  {
+   "keyword": "chatgpt",
+   "headlines": [
+    "Breaking world records with ChatGPT - OpenAI",
+    "I was happy paying for ChatGPT until one change made me switch to Gemini - Android Police",
+    "American Express® Launches Amex Offers® Plugin in ChatGPT - American Express",
+    "Pinterest Slides After Wells Fargo Downgrade as ChatGPT Ads Double to $2 Billion - TIKR.com"
+   ]
+  },
+  {
+   "keyword": "anthropic",
+   "headlines": [
+    "9 takeaways from Anthropic CEO Dario Amodei's 60 Minutes interview: AI promise, risk, and what some tech firms get wrong - CBS News",
+    "Anthropic CEO Amodei says AI technology is 'unpredictable' and industry leaders need to be deeply concerned - CNBC",
+    "The AI race's ultimate endgame: One company - Axios",
+    "Updating the alignment and AI R&D risk assessments from our August Risk Report - Anthropic"
+   ]
+  },
+  {
+   "keyword": "google",
+   "headlines": [
+    "Cerebras Systems Inc (CBRS: NASDAQ) Stock Price & News - Google",
+    "Billionaire Meta AI Chief Taunts Mercor As Google Pauses Work - Forbes",
+    "5 Downsides Of Switching From Google To Microsoft - Engadget",
+    "This Google update means I'll never need Chrome again - Android Police"
+   ]
+  },
+  {
+   "keyword": "microsoft",
+   "headlines": [
+    "What is neuralese? Why Microsoft is worried about how AI agents communicate - CNBC",
+    "Microsoft has broken its own cloud again – this time Azure storage, and a dozen downstream services - The Register",
+    "Microsoft Azure outage disrupts cloud services across six continents - Beinsure",
+    "Microsoft flags outage in Azure services - Investing.com"
+   ]
+  },
+  {
+   "keyword": "apple",
+   "headlines": [
+    "Apple Plans Its Biggest Product Frenzy Ever for the iPhone’s 20th Birthday - Bloomberg.com",
+    "Apple Watch May Receive 'Full Redesign' Alongside 'Major Changes' to watchOS 28 Next Year - MacRumors",
+    "In 2027, Apple could launch smart glasses and so many iPhones - TechCrunch",
+    "iOS 27.3 Brings Four Handy New Features To Apple's iPhone Duo - SlashGear"
+   ]
+  },
+  {
+   "keyword": "meta",
+   "headlines": [
+    "Billionaire Meta AI Chief Taunts Mercor As Google Pauses Work - Forbes",
+    "Meta Stock Is Back in Positive Territory for 2026. Here's Why I'm Not Buying. - The Motley Fool",
+    "Meta Platforms Futures - CME Group",
+    "I spent 4 days in rural Louisiana to see what the AI boom means for small-town America - Business Insider"
+   ]
+  },
+  {
+   "keyword": "tesla",
+   "headlines": [
+    "Should You Buy Tesla Stock After the Failed Merger With SpaceX? - Yahoo Finance",
+    "Tesla Was Supposed To Be Losing Europe. The Data Says Otherwise - InsideEVs",
+    "Tesla Model 3 Reliability: What Six Years of Owner Data Reveal - Autoblog",
+    "The New Tesla Roadster Has A Slick Retro-Futuristic User Interface - Motor1.com"
+   ]
+  },
+  {
+   "keyword": "elon musk",
+   "headlines": [
+    "Can Europe create a rival to Elon Musk’s Starlink? - The Guardian",
+    "Tesla Cybercab held hostage in Miami by a cat, and Elon Musk is laughing - Teslarati",
+    "'More fake news': Elon Musk rips Miami Cybercab crash coverage, defends Tesla - WPEC",
+    "Elon Musk wanted an investment from Warren Buffett for years, but never got one. This is why. - Business Insider"
+   ]
+  },
+  {
+   "keyword": "intel",
+   "headlines": [
+    "GeForce RTX 5060 Ti gaming PC deal with Intel Core i5-14400F is just $1,299.99 plus comes with 2 free games! - PC Guide",
+    "AMD CPUs Have An Edge Over Intel, And It Has Nothing To Do With Performance - BGR",
+    "Apple vs. Intel: Here's What Revenue Trends Tell Investors About These Tech Giants - The Motley Fool",
+    "Incoming House Intel chair vows to seek Rubio memo that kicked off Nvidia scrutiny - Politico"
+   ]
+  },
+  {
+   "keyword": "amd",
+   "headlines": [
+    "AMD CPUs Have An Edge Over Intel, And It Has Nothing To Do With Performance - BGR",
+    "Prediction: This Will Be AMD's Stock Price by the End of 2027 - Yahoo Finance",
+    "Advanced Micro Devices (AMD) Stock Price and Data - Business Insider",
+    "AMD's FastFlowLM 1.0.16 Brings OGA-HIPEP To Linux For GPU Acceleration - Phoronix"
+   ]
+  },
+  {
+   "keyword": "softbank",
+   "headlines": [
+    "SoftBank Sold Data-Center Startup Over Possible Alice Huang Link - WSJ",
+    "SoftBank sold data center startup SkyVault over possible Alice Huang link, WSJ reports - Reuters",
+    "SoftBank Sells SkyVault Stake Over Potential Links to Former Megaspeed Executive - marketscreener.com",
+    "Partnership Ensures Affordable Energy, Powers AI Future at Portsmouth Site - Department of Energy (.gov)"
+   ]
+  },
+  {
+   "keyword": "bubble",
+   "headlines": [
+    "Fears of an AI bubble have waned, but not gone away, as 2027 nears - Al Jazeera",
+    "Opinion: “We’re in a Bubble and We’re Going to Have a Bigger Bubble,” per Mike Novogratz. Then a Nasdaq Plunge - Yahoo Finance",
+    "Fed's Kashkari says he is not seeing signs AI industry is a bubble - Reuters",
+    "“We Are Currently in a Bubble,” Says Former SEC Chair Gary Gensler. Microsoft’s Stock Is More at Risk Than Its Business - TIKR.com"
+   ]
+  },
+  {
+   "keyword": "stock",
+   "headlines": [
+    "Stock Futures Are Rising Ahead of Oracle, Micron Earnings - Barron's",
+    "This Will Be Apple's Stock Price by the End of 2027, According to Wall Street (Hint: It May Shock You) - Yahoo Finance",
+    "Futures Rise: Two AI Giants Loom - Investor's Business Daily",
+    "What Does 23/5 Stock Trading Mean for Your Investments? Not Much -- Unless You're Using This Risky Strategy - Nasdaq"
+   ]
+  },
+  {
+   "keyword": "stocks",
+   "headlines": [
+    "Consumer Defensive Stocks Are Soaring. Is It Time to Invest? - Nasdaq",
+    "The 5 Best Stocks to Buy for 2027 - The Motley Fool",
+    "Consumer Defensive Stocks Are Soaring. Is It Time to Invest? - Yahoo Finance",
+    "Asia Stocks Set for Tight Range as AI Fears Linger: Markets Wrap - Bloomberg.com"
+   ]
+  },
+  {
+   "keyword": "market",
+   "headlines": [
+    "Futures Rise: Two AI Giants Loom - Investor's Business Daily",
+    "Best prediction market apps 2026: Reviews of Kalshi, Polymarket, other popular trading sites - CBS Sports",
+    "Tech, Media & Telecom Roundup: Market Talk - WSJ",
+    "Unlocking agricultural market opportunities in Cox’s Bazar: Insights for inclusive and sustainable farm enterprises - International Labour Organization"
+   ]
+  },
+  {
+   "keyword": "ipo",
+   "headlines": [
+    "The Average IPO Trails the Market for Years – Wait Before You Buy - Money Crashers",
+    "Exclusive | Fintech Company Plaid Plans Long-Awaited IPO Next Year - WSJ",
+    "Anthropic announces price of $83 per share for IPO - ABC News - Breaking News, Latest News and Videos",
+    "Indian FinTech Navi Aims to Rise $323 Million With IPO - PYMNTS.com"
+   ]
+  },
+  {
+   "keyword": "bankruptcy",
+   "headlines": [
+    "Major children’s clothing retailer to close all 495 stores after bankruptcy - The Independent",
+    "LIV Golf Bankruptcy Claims: Dustin Johnson Seeks $42.8 Million, Talor Gooch $25 Million - ziregolf.com",
+    "Rashee Rice: 'Won't be able to afford' to pay debts from lawsuits - ESPN",
+    "Chiefs star testifies at bankruptcy hearing he is so broke he's using his Super Bowl ring to pay his lawyer | OutKick - Fox News"
+   ]
+  },
+  {
+   "keyword": "layoffs",
+   "headlines": [
+    "Exclusive: At Least 3,000 Take Skydance Buyouts Before Layoffs Begin - The Ankler",
+    "Lee County employees face layoff fears as commissioner warns of $130M in cuts tied to Amendment 3 - Gulf Coast News and Weather",
+    "Bennington College preparing layoffs amid financial hardships - NEWS10 ABC",
+    "Layoffs and closures are piling up among Michigan’s auto sup... - New Hampshire Union Leader"
+   ]
+  },
+  {
+   "keyword": "earnings",
+   "headlines": [
+    "Earnings Calendar for: - Yahoo Finance",
+    "Quick-cash firms given keys to N.C. hospital’s earnings - North Carolina Health News",
+    "Stock Futures Are Rising Ahead of Oracle, Micron Earnings - Barron's",
+    "Futures Rise: Two AI Giants Loom - Investor's Business Daily"
+   ]
+  },
+  {
+   "keyword": "billion",
+   "headlines": [
+    "After a $1 Billion Gamble in the Gulf, the Guggenheim Is Struggling at Home - The New York Times",
+    "AstraZeneca Nears Rhythm Deal That Could Top $10.5 Billion - WSJ",
+    "Universal Film Surpasses $2 Billion at the Domestic Box Office, Becoming First Studio to Reach Milestone in 2026 - nbcuniversal media",
+    "Visa Raised Its Dividend 16% After Buying Back $20.5 Billion of Stock - Nasdaq"
+   ]
+  },
+  {
+   "keyword": "trillion",
+   "headlines": [
+    "China spent as much as $5 trillion in recent years to give its companies a competitive edge - Fortune",
+    "Prediction: These 5 Stocks Will Join the $2 Trillion Club in 2027 - Nasdaq",
+    "Hyperscalers “Are Going to Spend $1.2 Trillion” Next Year, per a CNBC Guest. JPMorgan Says $1.7 Trillion. Who’s Right? - TIKR.com",
+    "Pete Hegseth is just a small part of why Trump’s $1.5 trillion pentagon request is ridiculous - Mother Jones"
+   ]
+  },
+  {
+   "keyword": "fed",
+   "headlines": [
+    "Fed's Warsh may not be able to avoid the Cook case much longer - CNBC",
+    "Fed's Kashkari says he is not seeing signs AI industry is a bubble - Reuters",
+    "Kashkari Says Fed Is Committed to Addressing ‘Way Too High’ Inflation - Barron's",
+    "Transcript: Neel Kashkari, Minneapolis Fed president and CEO, on \"Face the Nation with Margaret Brennan,\" Dec. 13, 2026 - CBS News"
+   ]
+  },
+  {
+   "keyword": "interest rates",
+   "headlines": [
+    "Capping Credit-Card Interest Rates Will Hurt the Poor Most - Cato Institute",
+    "What new interest rates mean for buying and selling homes - WFAA",
+    "How will Asia-Pacific Reits fare next year? - South China Morning Post",
+    "Today’s Refinance Mortgage Rates | Rates Chart - NerdWallet"
+   ]
+  },
+  {
+   "keyword": "crypto",
+   "headlines": [
+    "Hit By Harsh Winds in Crypto and Politics, Trumps Pivot to Hot New Market - WSJ",
+    "DW News. . A warning that AI could crack crypto security sent markets into a tailspin. But the bigger threat to digital assets may already be here: hacks, falling prices and a growing crisis of confidence. \n\n#dwbusiness - Facebook",
+    "Kevin O’Leary Predicts Quantum Computing Will Become ‘Major Part’ of Crypto Conversation in 2027: ‘I’d Suggest Finding a Way to Own Some’ - Yahoo Finance",
+    "Crypto and private equity could come to your 401(k) under new Labor Department rule - NPR"
+   ]
+  },
+  {
+   "keyword": "bitcoin",
+   "headlines": [
+    "Prediction: What Could $2,000 in Bitcoin Be Worth by 2030? - 24/7 Wall St.",
+    "Trump Media faces $25 million margin call after Bitcoin drop, report says - Mashable",
+    "Bitcoin forecast: quantum computing fears drag BTC to $50,000 - www.stonex.com",
+    "Bitcoin Cash Price (BCH - USD) price chart - Business Insider"
+   ]
+  },
+  {
+   "keyword": "data center",
+   "headlines": [
+    "Unions warn Dems weighing 2028 campaigns: Don't ban data centers - Axios",
+    "Where are data centers being built across Oklahoma? - News 9",
+    "Bracing for the data center boom: State, western Mass. communities weigh new restrictions - Greenfield Recorder",
+    "Data center burdens disproportionately fall on communities of color - Phys.org"
+   ]
+  },
+  {
+   "keyword": "semiconductor",
+   "headlines": [
+    "Tesla’s Semiconductor Ambitions Could Undermine Samsung’s $16.5 Billion Chip Deal - 24/7 Wall St.",
+    "3 Semiconductor Stocks Retail Investors Are Watching For AI Infrastructure Exposure - Yahoo Finance",
+    "Rapidus at SEMICON Japan 2026: Building Japan’s Next-Generation Semiconductor Ecosystem - semivision",
+    "Lam Research, UC Berkeley Engineering expand partnership to support semiconductor innovation and develop future workforce - University of California, Berkeley"
+   ]
+  },
+  {
+   "keyword": "tsmc",
+   "headlines": [
+    "Co-founder of China's leading chipmaker says country is now five or six years behind TSMC, collapsing from one year at its best — SMIC blames US restrictions on chipmaking equipment - Tom's Hardware",
+    "What happens next for TSMC’s proposed Brazos County chip plant? - KBTX News 3",
+    "TSMC market share rises to 74% - Taipei Times",
+    "College Station ISD approves two measures tied to proposed TSMC chip facility - kcentv.com"
+   ]
+  },
+  {
+   "keyword": "venture capital",
+   "headlines": [
+    "Q&A with Joe Montana about his venture capital business - Axios",
+    "Enterprise value to EBIT forward of Oxford Technology 2 Venture Capital Trust PLC – LSE:OXH - TradingView",
+    "Two FSU technologies selected for Crucible Ignitor venture investment program - Florida State University News",
+    "Is AI Sucking the Air out of the VC World? Not Exactly - The Daily Upside"
+   ]
+  }
+ ],
+ "autocomplete": {
+  "nvidia": [
+   "nvidia",
+   "nvidia ceo",
+   "nvidia news",
+   "nvidia stock",
+   "nvidia ceo affair hindi",
+   "nvidia company",
+   "nvidia rtx spark",
+   "nvidia cloud gaming",
+   "nvidia laptop",
+   "nvidia robot"
+  ],
+  "openai": [
+   "openai",
+   "openai dev day",
+   "openai astra",
+   "openai bots",
+   "openai api key free",
+   "openai hugging face incident",
+   "openai student collective",
+   "openai astra 6.3",
+   "openai fm",
+   "openai hugging face"
+  ],
+  "ai bubble": [
+   "ai bubble",
+   "ai bubble burst",
+   "ai bubble explained",
+   "ai bubble burst china",
+   "ai bubble burst in hindi",
+   "ai bubble crash",
+   "ai bubble hindi",
+   "ai bubble news",
+   "ai bubble pop",
+   "ai bubble tamil"
+  ],
+  "ai startups": [
+   "ai startups",
+   "ai startups india",
+   "ai startups in shark tank",
+   "ai startups in bangalore",
+   "ai startups podcast",
+   "ai startups 2026",
+   "ai startups in silicon valley",
+   "ai startup ideas",
+   "ai startups in usa",
+   "ai startups in dubai"
+  ],
+  "why is": [
+   "why is kolaveri song",
+   "why is",
+   "why is sonam wangchuk on hunger strike",
+   "why is gamora",
+   "why is the sky blue",
+   "why is india great 2 reaction",
+   "why is diwali celebrated",
+   "why is gold price falling",
+   "why is sonam wangchuk protesting",
+   "why is it blue"
+  ],
+  "how did": [
+   "how did they catch the tiger",
+   "how did michael jackson died",
+   "how did punch die",
+   "how did",
+   "how did punch monkey died",
+   "how did nepal flood happen",
+   "how did princess diana die",
+   "how did bruce lee die",
+   "how did dinosaurs die",
+   "how did they catch the tiger in chennai"
+  ],
+  "the fall of": [
+   "the fall of troy part 2 english workshop",
+   "the fall of troy",
+   "the fall of the house of usher",
+   "the fall of troy part 1 english workshop",
+   "the fall of troy chit chat",
+   "the fall of lucifer full movie telugu",
+   "the fall off j cole reaction",
+   "the fall of lucifer",
+   "the fall of the house of usher trailer",
+   "the fall of rome"
+  ],
+  "the rise of": [
+   "the rise of marathas class 8",
+   "the rise of ashoka",
+   "the rise of the lycan queen",
+   "the rise of empires class 7",
+   "the rise of anshaks",
+   "the rise of marathas",
+   "the rise of the lycan queen full movie hindi dubbed",
+   "the rise of kingdom movie",
+   "the rise of ashoka trailer hindi",
+   "the rise of empire"
+  ],
+  "billion dollar": [
+   "billion dollar bhai",
+   "billion dollar king",
+   "billion dollar",
+   "billion dollar bhai full episode",
+   "billion dollar sindoor",
+   "billion dollar scam the heiress comeback",
+   "billion dollar king episode",
+   "million dollar bed addicted to him",
+   "billion dollar bhai full episode story tv",
+   "billion dollar delivery boy"
+  ],
+  "bankrupt": [
+   "bankrupt my cheating husband",
+   "bankrupt",
+   "bankrupted the airline",
+   "bankruptcy",
+   "bankrupt my cheating husband full episode",
+   "bankrupt guitarist",
+   "bankrupt meaning",
+   "bankrupt kya hota hai",
+   "bankruptcy and insolvency code 2016",
+   "bankrupt heiress chloe"
+  ],
+  "stock market crash": [
+   "stock market crash",
+   "stock market crash course",
+   "stock market crash today",
+   "stock market crash 2026",
+   "stock market crash news",
+   "stock market crash today news",
+   "stock market crash prediction",
+   "stock market crash india",
+   "stock market crash coming",
+   "stock market crash astrology"
+  ]
+ },
+ "timely": [
+  {
+   "source": "hacker-news",
+   "title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
+   "demand": 426,
+   "detail": "426 points, 143 comments",
+   "fit": [
+    "ai"
+   ],
+   "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/",
+   "score": 4.63
+  },
+  {
+   "source": "hacker-news",
+   "title": "AI is writing the equivalent of the public internet every 15 days",
+   "demand": 352,
+   "detail": "352 points, 234 comments",
+   "fit": [
+    "ai"
+   ],
+   "url": "https://www.sid.ai/research/llm-output-vs-human-text",
+   "score": 4.55
+  },
+  {
+   "source": "hacker-news",
+   "title": "Google Fi adds Verizon as a second 5G network",
+   "demand": 185,
+   "detail": "185 points, 129 comments",
+   "fit": [
+    "google"
+   ],
+   "url": "https://blog.google/products-and-platforms/products/google-fi-wireless/super-network/",
+   "score": 4.27
+  },
+  {
+   "source": "hacker-news",
+   "title": "Bild AI (YC W25) Is a Founding Product Engineer",
+   "demand": 0,
+   "detail": "0 points, 0 comments",
+   "fit": [
+    "ai"
+   ],
+   "url": "https://jobs.ashbyhq.com/bild-ai/f147abf8-7548-46e4-bf0f-5873fdf16036",
+   "score": 2.0
+  }
+ ],
+ "errors": [
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia/all-access/2026/12/13: 404 Client Error: Not Found for url: https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia/all-access/2026/12/13",
+  "https://news.google.com/rss/search: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=startup+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen"
+ ]
+}

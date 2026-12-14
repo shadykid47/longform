@@ -252,3 +252,16 @@ def test_runpod_parts_and_style_filter(monkeypatch):
     assert b.argv(narr, ["/root/longform/.venv/bin/python", "-m", "x"])[0].endswith(".venv/bin/python")
     rp.save({"payload_ver": ""})          # full image: nothing narrowed, nothing rewritten
     assert b.lemo_filter(style) == [] and b.argv(style, ["/root/longform/.venv/bin/python"])[0].endswith("python")
+
+
+def test_runpod_accepts_only_production_kinds():
+    """Income plan: style samples, filler and previews must never claim the paid RunPod worker (tools/renderq_runpod.py)."""
+    import sys
+    sys.path.insert(0, "tools")
+    import renderq_runpod as rr
+    be = rr.RunpodBackend.__new__(rr.RunpodBackend)
+    for k in ("narrate:mac", "music:gen"):
+        assert be.accepts({"kind": k})
+    for k in ("style-sample", "render:smoke", "render:still", "job:vertical-style", "filler:short"):
+        assert not be.accepts({"kind": k})
+    assert rr.RunpodBackend.force_env["PYTHONUTF8"] == "1"

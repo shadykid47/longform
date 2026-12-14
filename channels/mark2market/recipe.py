@@ -539,6 +539,11 @@ class Recipe(Base):
         look = self.look(d)
         return cmd(["sh", f"{REL}/{look}/build.sh", vid], f"{look} build of {vid}", remote_ok=True)
 
+    def short_job(self, vid: str, d: Path, short_id: str) -> dict:
+        # native vertical Short (short_build.py, iso/vertical.js): on the server it queues the Chatterbox narration, then
+        # lints and queues its own render:short job for the GCP / RunPod worker; the entry it registers is never approved
+        return cmd([PY, f"{REL}/short_build.py", str(d.relative_to(ROOT)), short_id], f"native Short {short_id} of {vid}")
+
     def rerender_job(self, vid: str, d: Path, chapters: list[str]) -> tuple[dict, str]:
         chs = [c.lower() for c in chapters if c.lower().startswith("ch") and c[2:].isdigit()]
         if not chs:

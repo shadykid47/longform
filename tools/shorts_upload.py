@@ -4,10 +4,12 @@
 Runs as the ops task `shorts-upload` (every 15 min, per live channel). A Short is uploaded when:
 - `approved` is true in its videos/<id>/shorts/shorts.json entry (Shubham approved it in Telegram or on the dashboard),
 - it is not `withdrawn` and has no `youtube_id` yet,
-- its `schedule_ist` slot is between 20 minutes and 24 hours away,
+- its `schedule_ist` slot is between 20 minutes and 24 hours away, or, when the owner set the schedule on the dashboard
+  (`upload_ist`, pipeline/short_schedule.py), its upload time has come; a public time under 20 minutes away (or "now")
+  is uploaded public at once,
 - a Short cut from a long video has that video's link (state.json youtube_id or the manifest's related_video), which is
   added to the description. Without it the Short waits; Shubham gets one Telegram line if its slot is under 3 h away.
-Radar Shorts (videos/_radar) need no long-video link. Nothing is uploaded public directly: YouTube publishes at the slot.
+Radar Shorts (videos/_radar) need no long-video link. Otherwise nothing is uploaded public directly: YouTube publishes at the slot.
 
   python tools/shorts_upload.py <slug> [--dry-run]
 """
@@ -23,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 
-from pipeline import channels, shorts as manifest  # noqa: E402
+from pipeline import channels, short_schedule, shorts as manifest  # noqa: E402
 from pipeline.core import CONFIG  # noqa: E402
 
 IST = ZoneInfo("Asia/Kolkata")
@@ -67,7 +69,10 @@ def due(slug: str) -> list[tuple[Path, int, dict, datetime]]:
                 at = datetime.fromisoformat(s["schedule_ist"]).replace(tzinfo=IST)
             except ValueError:
                 continue
-            if AHEAD_MIN <= at - now <= AHEAD_MAX:
+            if s.get("upload_ist"):          # set on the dashboard (pipeline/short_schedule.py): upload time is the owner's
+                if short_schedule.due_youtube(s, now)[0]:
+                    out.append((vdir, i, s, at))
+            elif AHEAD_MIN <= at - now <= AHEAD_MAX:
                 out.append((vdir, i, s, at))
     return out
 
@@ -105,10 +110,12 @@ def main(argv: list[str]) -> int:
         if not f.exists():
             print(f"{s['id']}: missing {f}")
             continue
+        public = s.get("upload_ist") and short_schedule.due_youtube(s, datetime.now(IST))[1]
+        status = ({"privacyStatus": "public"} if public else
+                  {"privacyStatus": "private", "publishAt": at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")})
         body = {"snippet": {"title": s["title"][:100], "description": with_link(s.get("description", ""), link)[:5000],
                             "tags": s.get("tags", []), "categoryId": str(CONFIG["youtube"]["category_id"])},
-                "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True,
-                           "publishAt": at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}}
+                "status": {**status, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}
         if dry:
             print(f"would upload {f.name} for {s['schedule_ist']} IST: {body['snippet']['title']}")
             continue
@@ -128,9 +135,9 @@ def main(argv: list[str]) -> int:
                                   media_body=MediaFileUpload(str(f), resumable=True)).execute()
         data = manifest.load(vdir)  # re-read: the bot or dashboard may have changed it meanwhile
         data["shorts"][i].update(youtube_id=resp["id"], uploaded=f"{datetime.now(IST):%Y-%m-%d %H:%M}",
-                                 publish_at_utc=body["status"]["publishAt"])
+                                 publish_at_utc=body["status"].get("publishAt") or "public at upload")
         manifest.save(vdir, data)
-        print(f"uploaded {s['id']}: https://youtu.be/{resp['id']} (publishes {s['schedule_ist']} IST)")
+        print(f"uploaded {s['id']}: https://youtu.be/{resp['id']} " + ("(public now)" if public else f"(publishes {s['schedule_ist']} IST)"))
     return 0
 
 

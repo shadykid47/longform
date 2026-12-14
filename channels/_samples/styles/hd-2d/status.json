@@ -1,9 +1,9 @@
 {
-  "state": "rendering",
+  "state": "ready",
   "job": "q-1210-030610-bd2a",
   "queued": "2026-12-10 03:06:10",
   "tries": 0,
-  "started": "2026-12-10 08:10:26",
-  "ended": null,
-  "rc": null
+  "started": "2026-12-11 05:23:02",
+  "ended": "2026-12-11 05:32:27",
+  "rc": 0
 }

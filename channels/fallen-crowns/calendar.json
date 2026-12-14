@@ -1,5 +1,68 @@
 {
-  "note": "Release calendar (IST dates) read by tools/schedule.py and the Telegram /schedule command. Fallen Crowns is behind the launch gate: no release dates until Shubham opens it.",
-  "releases": [],
-  "reminders": []
+  "note": "Release calendar (IST dates, 20:30) read by tools/schedule.py, tools/distribution.py and the dashboard. Weeks 1-3 of docs/income-plan.md. A film with `video` set also fixes its release slot for tools/distribution.py. Keep in step with docs/week-plan.md (the daily run does). Tue films only if film 1 earns the second slot.",
+  "releases": [
+    {
+      "date": "2026-12-18",
+      "time": "20:30",
+      "kind": "long",
+      "title": "FC film 1: The King Who Left Babylon: Cyrus Takes the City, 539 BC",
+      "video": "1212-assyria"
+    },
+    {
+      "date": "2026-12-22",
+      "time": "20:30",
+      "kind": "long",
+      "title": "FC film 2 (only if film 1 earns the second slot, D1): Why China's First Empire Lasted 15 Years (Qin, 206 BC)",
+      "video": "1212-an-lushan"
+    },
+    {
+      "date": "2026-12-25",
+      "time": "20:30",
+      "kind": "long",
+      "title": "FC film 3: Dahomey's Last War: Women Soldiers Against France, 1892",
+      "video": "1212-angkor"
+    },
+    {
+      "date": "2026-12-29",
+      "time": "20:30",
+      "kind": "long",
+      "title": "FC film (if the second slot is open): The War That Ended Two Empires (Rome and Persia, 602-628)"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "20:30",
+      "kind": "long",
+      "title": "FC film: a lesser-known decisive battle (from the radar)"
+    }
+  ],
+  "reminders": [
+    {
+      "date": "2026-12-14",
+      "title": "FC film 1 script gate; check Ugarit Short views at 72 h"
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Decision day: Shorts check, unlocks 8-11"
+    },
+    {
+      "date": "2026-12-27",
+      "title": "First weekly scorecard; film 2 slot decision"
+    },
+    {
+      "date": "2027-01-03",
+      "title": "AdSense and India tax details"
+    },
+    {
+      "date": "2027-01-10",
+      "title": "Decision day: compilation Golden Ages That Broke From Within, 8 Jan checkpoint"
+    },
+    {
+      "date": "2027-01-17",
+      "title": "Decision day: M2M checkpoint (7-day median 250+)"
+    },
+    {
+      "date": "2027-01-25",
+      "title": "Go/no-go: 3,000+ hours and 750+ subscribers?"
+    }
+  ]
 }

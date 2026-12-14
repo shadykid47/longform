@@ -1,0 +1,128 @@
+# Mark2Market: the numbers. tools/direction.py checks every script and scene file against this file.
+# Words explain the rules in the other pages of the bible; this file is what the machine enforces.
+# Change a number only together with the page that explains it, and only with evidence (learnings.md).
+# 12 Dec 2026: the income plan's recommended defaults are written in. A comment marked OPEN DECISION is a default that
+# holds until Shubham changes it; approving the playbook accepts it (bible/proposals/2026-12-12-changes.md).
+
+gates:
+  direction: false                # creative review before any long render (dashboard: Playbook, Settings)
+
+long:
+  target_minutes: [18, 26]        # thesis film: one claim argued in 18 to 26 min (income plan D2). OPEN DECISION 2b, default; the other option is 27 to 40 (long-story.md)
+  wpm: [170, 200]                 # pace over the whole film, pauses included. Benchmark 168 to 204 (8 of 8), median about 190 (narration.md)
+  wpm_now: 185                    # what the voice really reads at; the length check uses it until a film is narrated. Estimate for the Chatterbox stock voice: replace with film 1's measured pace. OPEN DECISION 2, default
+  hook:
+    max_s: 75                     # cold open, first word to title card (long-hooks.md)
+    first_sentence_max_words: 16  # benchmark: 5 of 8 first sentences are 15 words or fewer (Nvidia: 4 words, "Almost half a trillion dollars.")
+    stakes_within_words: 40       # a question, a contrast, a superlative or a big number inside the first 40 words (about 14 s). Benchmark: thesis within 40 s in 5 of 8
+    stakes_markers:
+      - '\?'
+      - '\b(but|yet|until|only|never|no one|nobody|largest|richest|greatest|last|within|should(n''t| not| never) have|and then)\b'
+      - '\b(billion|trillion|bankrupt\w*|collaps\w*|los(e|es|ing|t)|burn(s|ed|ing)?|crumbl\w+|disappear\w*)\b'   # money stakes: the benchmark films open on a size or a loss
+    promise_markers:              # the cold open ends by saying what the viewer will understand
+      - '\bthis is (the story|how|why)\b'
+      - '\b(how|why) (a|an|the|one|it|did|they)\b'
+      - '\bby the end,? you.?ll (know|understand|see)\b'
+    banned_openings:              # tested on the first sentence only. Benchmark: no greeting, no "in this video", no "have you ever wondered" in 8 of 8
+                                  # A date is allowed when the same sentence carries the stakes; the stakes check covers that
+      - '^(welcome|hello|hi\b|hey|today|in this (video|film|episode)|let''?s|have you ever)'
+      - '^(throughout history|since the dawn|for (centuries|thousands of years|millennia)|history is full)'
+    picture_change_max_s: 4       # in the cold open something new appears at least this often (direction.md)
+    still_step_s: 3               # the contact sheet samples the cold open at this step
+  sentence_max_words: 28          # about 9 s of speech at 175 wpm; the ear loses a longer sentence (narration.md)
+  long_sentence_share_max: 0.12   # at most 12% of sentences may be longer than that
+  paragraph_max_words: 110        # a paragraph is a pause; 110 words is about 36 s at 185 wpm
+  chapter_minutes: [2, 5]         # a thesis film has 6 to 7 chapters; aim for 3 to 4 min (benchmark averages 2.9 to 4.5). A break is a re-hook and a place for a mid-roll
+  static_max_s: 20                # body of the film: longest stretch with no new element on screen
+  key_scenes: [12, 20]            # frames the direction gate reviews besides the cold open
+  require_factcheck: true         # the claims ledger, videos/<id>/factcheck.md: every number, date and name with its source and date; [VERIFY] where Shubham checks
+  ending_pointer_markers:
+    - '\b(next|another|the story of|that story|we (tell|told|follow)|is told in|watch)\b'
+  banned_phrases:
+    filler:
+      - 'little did (he|she|they) know'
+      - 'the rest( , as they say,|,? as they say,)? is history'
+      - 'in this (video|episode)'
+      - 'by the end of this (video|film|episode)'
+      - 'buckle up'
+      - 'let''?s dive'
+      - 'it(''s| is) (important|worth) (to note|noting)'
+      - 'needless to say'
+      - 'make no mistake'
+    overclaim:
+      - 'all because'
+      - 'single-?handedly'
+      - 'the real reason'
+      - 'what (they|nobody|no one) (don''t|doesn''t|won''t|will not) tell you'
+      - '(?-i:\bsecret(ly)?\b)'       # lower case only; quote a source's own words in a quote card
+    advice:                       # SEBI and finance guardrail: analysis only, never advice (channel.md, What we never do)
+      - '\byou should (buy|sell|invest|short|hold|avoid)\b'
+      - '\b(buy|sell|short) (the )?(stock|shares|dip)\b'
+      - '\b(guaranteed|risk-free) (returns?|profits?)\b'
+      - '\bto the moon\b'
+      - 'put your money (in|into)'
+      - '\b(price|share|stock) targets?\b|\btarget price\b'
+      - '\b(buy|sell|hold|strong buy) (rating|signal|recommendation)s?\b|\b(buy|sell) calls?\b'
+      - '\bmulti-?baggers?\b'
+      - '\b(open|opening) (a|an|your) (demat|trading|brokerage) account\b'
+    distress:                     # no distress bait or fear for clicks
+      - 'before it.?s too late'
+      - 'your (savings|retirement|pension) (is|are) (at risk|in danger|gone|doomed)'
+      - 'wipe out your'
+      - '\b(crash|collapse) is coming\b'
+
+shorts:
+  seconds: [40, 60]               # income plan D6. Benchmark: 8 of 12 run 50 to 60 s, none over 60. OPEN DECISION 2c, default
+  words: [150, 185]               # benchmark: 10 of 12 are 150 to 185 words (median 168). OPEN DECISION 2c, default; the other option is 120 to 140
+  hook_max_s: 2                   # Shubham, 10 Dec: the claim lands in the first 2 s. Benchmark: 0 of 12 open with a greeting, a question or a channel name
+  hook_max_words: 12              # the first sentence is a full claim with a number, 12 words or fewer (shorts.md). OPEN DECISION 2d, default; the benchmark runs 11 to 24
+  picture_change_max_s: 3         # Shubham, 10 Dec: cuts every 3 to 5 s, a new element at least every 3 s
+  rehook_at: [0.4, 0.6]           # share of the runtime where the turn lands
+  speed: 1.0                      # Kokoro fallback only: Chatterbox has no speed control (narration.md)
+  captions_max_words: 4           # words per caption card, burned in, centre of frame
+  per_long_video: [4, 6]          # Shorts planned in a film's brief. Output is 1 Short a day from Wed 16 Dec (income plan section 4)
+
+packaging:
+  title_max_chars: 60            # benchmark long titles run 28 to 50 characters; the hook sits in the first 40
+  title_front_load_chars: 40      # the part a phone shows: the hook of the title sits here
+  thumb_text_max_words: 4         # benchmark: 7 of 8 thumbnails have text, all 4 words or fewer; 0 of 7 repeat the title
+  thumb_elements_max: 3           # subject, one sign of the story, the words
+  options: 3                      # three title and thumbnail pairs from three formulas at the direction gate
+
+scorecard:                        # scorecard.md explains each line; the dashboard shows these at the direction gate
+  - {key: hook, name: "Hook", five: "The first frame and first sentence make a stranger stop. The claim is spoken by 20 s, the promise before the title."}
+  - {key: title_thumb, name: "Title and thumbnail", five: "Readable on a phone in one second. Title and thumbnail say different halves of one idea. I would click."}
+  - {key: question, name: "One claim", five: "One claim a viewer can repeat in three sentences. The title carries it; the money proves it, doubt included."}
+  - {key: story, name: "Story spine", five: "Every chapter ends on an open question. No chapter could be removed without the ending making less sense."}
+  - {key: picture, name: "Picture", five: "Every key frame is clear with the sound off. No frame is empty. Text can be read in the time it is up."}
+  - {key: voice, name: "Voice", five: "Sounds like one person telling it to one person. Pace changes with the story. No word is mispronounced."}
+  - {key: truth, name: "Truth", five: "Every claim is in the claims ledger (factcheck.md) with its source and date. Doubt is said out loud. Nothing is overclaimed for the hook."}
+  - {key: data, name: "Data", five: "Every number on screen is in the claims ledger, with its source pill and the right stamp (REPORTED, ESTIMATE, ILLUSTRATIVE). Each chart reads in 2 s. No advice, no buy or sell call, no price target, no Indian share data newer than 3 months."}
+  - {key: shorts, name: "Shorts plan", five: "Each Short stands alone, hooks in 2 s, and ends on a line that loops. None is a trimmed chapter."}
+
+music:                            # background music (pipeline/music.py; search with tools/music.py find <slug>)
+  # libraries this channel may draw from (assets/music/sources.yaml). A library must also clear the channel there:
+  # Epidemic clears only safelisted channels, so listing it here alone does not make it usable.
+  sources: [epidemic, pixabay, youtube-audio-library, generated]   # generated: our own ACE-Step tracks, each approved by Shubham on the Music page
+  moods: [tense, curious, somber, warm, triumphant, ambient]
+  avoid: []                 # words: a track whose title, tags or description has one is never picked
+  prefer: []               # words: small bonus when two tracks fit equally
+  repeat_window: 3                # a track sits out the channel's next N videos after use
+  long:
+    default: {mood: [curious], energy: low}    # used when a film's scenes give no music need
+  short:
+    default: {mood: [tense], energy: high}
+    energy_min: 0.55              # a Short's track starts at a point at least this energetic (the 2 s hook)
+    level_db: -11                 # music level before ducking (narration sits at -14 LUFS); -19 until 12 Dec 2026, inaudible on a phone
+    duck_db: 4                    # how far the music dips while the voice speaks (pipeline/music.py short_bed)
+
+inserts:                          # set pieces drawn in another look than the channel's own (animation.md, Insert styles)
+  enabled: false                  # off: every scene uses the channel's own look
+  max_per_film: 5
+  seconds: [20, 60]               # length of one insert
+  min_gap_s: 180                  # seconds of the channel's own look between two inserts
+  in_hook: true                   # an insert may sit in the cold open
+  styles:                         # the palette: look -> when to use it (add and remove looks on the dashboard)
+    midcentury-toon: "Short looks: flat retro cartoon, code-drawn characters act out each line"
+    pixel-rpg: "Short looks: game-style pixel sprites, health bars and menus for numbers"
+    pop-art: "Short looks: bold comic panels, halftone, bursts and shakes on key numbers"

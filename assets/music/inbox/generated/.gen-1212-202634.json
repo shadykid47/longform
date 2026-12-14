@@ -1,0 +1,25 @@
+{
+ "model": {
+  "dit": "acestep-v15-turbo",
+  "lm": "acestep-5Hz-lm-1.7B",
+  "repo": "https://github.com/ACE-Music/ACE-Step-1.5",
+  "pin": "ca1e85fe9430179831e6bc6be790c332190a3866"
+ },
+ "items": [
+  {
+   "name": "gen-1212-202634-00-ambient-low",
+   "caption": "instrumental documentary underscore, ambient mood, quiet drone, soft pads, calm, administrative stillness, sparse, restrained, soft dynamics, orchestral, strings, choir, drums, cinematic, no vocals, background music that sits under a narrator, even level, loopable",
+   "bpm": 70,
+   "duration": 120.0,
+   "n": 3,
+   "need": {
+    "mood": [
+     "ambient"
+    ],
+    "energy": "low",
+    "feel": "quiet drone, soft pads, calm, administrative stillness"
+   },
+   "channel": "fallen-crowns"
+  }
+ ]
+}

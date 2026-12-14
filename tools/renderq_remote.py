@@ -40,12 +40,14 @@ from pipeline import renderq as rq  # noqa: E402
 LIB = Path(os.environ.get("LEMO_LIB", "/root/lemo-opuscar"))
 MAX_TRIES = 3
 SETUP_MAX = 12    # remote setup failures (not the job's fault, not counted in MAX_TRIES) before the job is failed
-BASE_ENV = {"VENC": "libx264", "LIB": str(LIB), "LEMO_LIB": str(LIB), "HOME": "/root",
+BASE_ENV = {"PYTHONUTF8": "1", "LC_ALL": "C.UTF-8", "LANG": "C.UTF-8", "VENC": "libx264", "LIB": str(LIB), "LEMO_LIB": str(LIB), "HOME": "/root",
             "PATH": "/root/.local/bin:/usr/local/bin:/usr/bin:/bin"}
 # never leaves the render server: secrets, other videos, logs, big local-only folders
 CODE_EXCLUDES = [".git/", ".venv/", "__pycache__/", "logs/", ".env", ".env.*", "client_secret*.json", "token*.json",
                  "token*.bak", "*-auth.json", "channels/*/videos/", "channels/_samples/", "graphify-out/", "handoff/",
                  "samples/", "reports/", "exports/", "*.pyc", "voices/", ".DS_Store",
+                 "channels/_preview/",   # dashboard playback copies (tools/preview_proxy.py, ~0.7 GB): never code (12 Dec 2026)
+                 "channels/_upcoming/*/videos/",   # "channels/*/videos/" matches one level only: pilot channels' renders are not code
                  # big and only used by some jobs: test renders never; FC plates go with Fallen Crowns jobs (push())
                  "channels/mark2market/style-tests/", "channels/fallen-crowns/style/plates/"]
 CHANNEL_EXTRA = {"fallen-crowns": ["channels/fallen-crowns/style/plates/"]}   # pushed only for that channel's jobs
@@ -115,6 +117,7 @@ class GcpBackend:
         self.ip = self.gcloud("compute", "instances", "describe", self.instance, f"--zone={self.zone}",
                               "--format=value(networkInterfaces[0].accessConfigs[0].natIP)")
         for _ in range(40):
+            check_setup("waiting for the VM")
             if subprocess.run(self.host_ssh(self.ip) + ["true"], capture_output=True, timeout=60).returncode == 0:
                 break
             time.sleep(6)
@@ -161,15 +164,92 @@ class GcpBackend:
 
 
 # --- generic transfer helpers ----------------------------------------------------------------------------------------
+# 12 Dec 2026: q-1212-024633-9c6f sat 5.5 h in the code-push rsync (a stalled transfer), the RunPod pod idle and billed,
+# because nothing in setup looked at cancel_requested or a clock. Setup now has a wall-clock cap (SETUP_MAX_MIN), every
+# transfer is run through run_polled() (it kills the process group when the job is cancelled or the cap is hit), and
+# rsync/ssh carry I/O timeouts.
+SETUP_MAX_MIN = float(os.environ.get("RENDERQ_SETUP_MAX_MIN", "90"))   # pushes + payload once the machine is up
+# (operator, 12 Dec 2026: the clock restarts after ensure_up, which has its own limit, READY_MIN; 90 not 45 min so a
+# first push of a big film folder is not failed for being slow. A stalled transfer is still caught by rsync --timeout.)
+SETUP_TIMEOUT_MAX = 3      # setups that hit the cap before the job is failed (so it cannot loop forever)
+RSYNC_IO_TIMEOUT = int(os.environ.get("RENDERQ_RSYNC_IO_TIMEOUT", "300"))   # rsync --timeout: seconds with no data
+POLL_S = 2.0               # how often a running transfer looks at cancel_requested and the clock
+
+
+class SetupCancelled(RuntimeError):
+    """The job was cancelled while the machine was being set up."""
+
+
+class SetupTimeout(RuntimeError):
+    """Setup took longer than SETUP_MAX_MIN."""
+
+
+_SETUP = {"job": None, "deadline": 0.0, "max_min": SETUP_MAX_MIN}   # set by setup_begin() for the job being set up
+
+
+def setup_begin(j: dict):
+    mx = float(os.environ.get("RENDERQ_SETUP_MAX_MIN") or getattr(BE, "setup_max_min", None) or SETUP_MAX_MIN)
+    _SETUP.update(job=j["id"], deadline=time.time() + mx * 60, max_min=mx)
+
+
+def setup_end():
+    _SETUP.update(job=None, deadline=0.0)
+
+
+def check_setup(where: str = ""):
+    """Between setup steps and inside long waits: raise SetupCancelled when the job has cancel_requested, SetupTimeout
+    when the setup clock ran out. No-op outside setup (pull, cleanup)."""
+    jid = _SETUP["job"]
+    if not jid:
+        return
+    if (rq.get(jid) or {}).get("cancel_requested"):
+        raise SetupCancelled(f"cancelled during setup{' (' + where + ')' if where else ''}")
+    if time.time() > _SETUP["deadline"]:
+        raise SetupTimeout(f"setup took longer than {_SETUP['max_min']:g} min{' (' + where + ')' if where else ''}")
+
+
+def run_polled(cmd: list[str], timeout: float, what: str = "") -> subprocess.CompletedProcess:
+    """subprocess.run(capture_output, text) that polls check_setup() every POLL_S and kills the whole process group on
+    cancel or on the setup cap. Raises subprocess.TimeoutExpired after `timeout` s like subprocess.run."""
+    p = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                         start_new_session=True)
+
+    def kill():
+        try:
+            os.killpg(p.pid, 9)
+        except OSError:
+            p.kill()
+        try:
+            p.communicate(timeout=10)
+        except Exception:
+            pass
+    t0 = time.time()
+    while True:
+        try:
+            out, err = p.communicate(timeout=POLL_S)
+            return subprocess.CompletedProcess(cmd, p.returncode, out, err)
+        except subprocess.TimeoutExpired:
+            pass
+        try:
+            check_setup(what)
+        except BaseException:
+            kill()
+            raise
+        if time.time() - t0 > timeout:
+            kill()
+            raise subprocess.TimeoutExpired(cmd, timeout)
+
+
 def rsync(src: str, dst: str, extra: list[str] | None = None, timeout: int = 7200, tries: int = 3) -> int:
     """rsync over the backend's ssh; retried (it resumes: --partial, unchanged files skipped). The error goes to the
-    worker log."""
+    worker log. During setup it raises SetupCancelled / SetupTimeout (see check_setup)."""
     e = " ".join(shlex.quote(x) for x in BE.ssh_base()[:-1])
-    cmd = ["rsync", "-az", "--partial", "--timeout=300", "-e", e, *(extra or []), src, dst]
+    cmd = ["rsync", "-az", "--partial", f"--timeout={RSYNC_IO_TIMEOUT}", "-e", e, *(extra or []), src, dst]
     rc = 1
     for t in range(tries):
+        check_setup(f"rsync {src}")
         try:
-            r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+            r = run_polled(cmd, timeout, f"rsync {src}")
         except subprocess.TimeoutExpired:
             log(f"rsync {src} -> {dst}: timed out after {timeout} s (try {t + 1})")
             continue
@@ -188,7 +268,9 @@ def remote(path: str) -> str:
 
 
 def ssh(cmd: str, timeout: int = 60, **kw) -> subprocess.CompletedProcess:
-    return subprocess.run(BE.ssh_base() + [cmd], capture_output=True, text=True, timeout=timeout, **kw)
+    if kw:
+        return subprocess.run(BE.ssh_base() + [cmd], capture_output=True, text=True, timeout=timeout, **kw)
+    return run_polled(BE.ssh_base() + [cmd], timeout, "ssh")
 
 
 # outputs every build rebuilds from scratch: never uploaded (saves ~7 GB per Fallen Crowns job). picture.mp4 is FC's
@@ -240,28 +322,39 @@ def narration_spec(j: dict) -> tuple[str, list[str]]:
 
 def push(j: dict):
     ex = [x for p in CODE_EXCLUDES for x in ("--exclude", p)]
+    check_setup("before the code push")
     if rsync(f"{ROOT}/", remote("/root/longform/"), ["--delete", *ex]):
         raise RuntimeError("rsync of the code failed")
     # backend step between code and library (RunPod: pull the payload parts this job needs onto the slim pod)
+    check_setup("after the code push")
     if hasattr(BE, "after_code"):
         BE.after_code(j)
+    check_setup("before the library push")
     # the library: the image (or the lemo-core part) carries a snapshot; this sends only what changed on the server.
     # A backend may narrow it (RunPod: core + the job's own style, not all 100 styles).
+    # Narration and generated music never read it (12 Dec 2026, operator): on a fresh RunPod pod, which pulls no
+    # lemo-core part for them, the 1.8 GB push added about 10 minutes before every hook or film narration.
+    needs_lib = not (is_narration(j) or j["kind"].startswith("music:"))
     lib_filter = BE.lemo_filter(j) if hasattr(BE, "lemo_filter") else []
-    if rsync(f"{LIB}/", remote(f"{LIB}/"), [*lib_filter, "--exclude", ".git/", "--exclude", "node_modules/",
-                                            "--exclude", ".venv/", "--exclude", "out/", "--exclude", "/styles/*/*.mp4"]):
+    if needs_lib and rsync(f"{LIB}/", remote(f"{LIB}/"), [*lib_filter, "--exclude", ".git/", "--exclude", "node_modules/",
+                                                          "--exclude", ".venv/", "--exclude", "out/", "--exclude", "/styles/*/*.mp4"]):
         raise RuntimeError("rsync of Lemo-Opuscar failed")
     if not BE.uses_image() and Path("/opt/ffmpeg7").is_dir():   # native VM: static ffmpeg 7 for the library's mux.sh
         if rsync("/opt/ffmpeg7/", remote("/opt/ffmpeg7/")):
             raise RuntimeError("rsync of /opt/ffmpeg7 failed")
+    check_setup("before the job folders")
     for d in CHANNEL_EXTRA.get(j.get("channel"), []):
         if (ROOT / d).exists() and rsync(f"{ROOT / d}/", remote(f"/root/longform/{d}/"), ["--delete", "--exclude", "_tests/"]):
             raise RuntimeError(f"rsync of {d} failed")
     for d in job_dirs(j):
+        check_setup(f"before {d}")
         if j.get("video") and not j["kind"].startswith("style-sample"):   # archived video: fetch from Drive before pushing
             sys.path.insert(0, str(ROOT / "tools"))
             import archive
-            archive.ensure_local(j["channel"], j["video"], ["."])
+            try:
+                archive.ensure_local(j["channel"], j["video"], ["."])
+            except KeyError:   # not a registered channel (_network, _upcoming/* pilots): nothing of it is archived
+                pass
         if (ROOT / d).exists():
             ssh(f"mkdir -p /root/longform/{shlex.quote(d)}")
             ex = ["--delete", "--exclude", ".progress.json", *[x for p in PUSH_EXCLUDES for x in ("--exclude", p)]]
@@ -360,7 +453,7 @@ def host(cmd: str, timeout: int = 60) -> subprocess.CompletedProcess:
     """Run on the VM itself (not in the lf-render container): docker, apt, journald and the disk are host things."""
     if not hasattr(BE, "host_ssh"):     # RunPod: the pod is the machine, there is no host behind a container
         return ssh(cmd, timeout=timeout)
-    return subprocess.run(BE.host_ssh(BE.ip) + [cmd], capture_output=True, text=True, timeout=timeout)
+    return run_polled(BE.host_ssh(BE.ip) + [cmd], timeout, "host command")
 
 
 def free_gb() -> float | None:
@@ -527,6 +620,7 @@ def run(j: dict):
     try:
         return _run(j)
     finally:
+        setup_end()
         stop.set()
 
 
@@ -539,8 +633,12 @@ def _run(j: dict):
         out.write(f"=== {rq.ts()} remote ({BE.name}): {' '.join(argv)[:300] if argv else j['kind']}\n")
         out.flush()
         try:
+            setup_begin(j)      # 12 Dec 2026: cancel and the wall-clock cap are checked all through setup
+            check_setup("before the machine start")
             t0 = time.time()
             BE.ensure_up()
+            check_setup("after the machine start")
+            setup_begin(j)      # restart the clock now the machine is up: boot time does not count against the cap
             rq.update(j["id"], machine_ready_s=round(time.time() - t0, 1), machine=getattr(BE, "label", BE.name))
             disk_guard(j)
             if narr:
@@ -555,7 +653,18 @@ def _run(j: dict):
                     for sp in f.glob(".narrate-*.json"):
                         sp.unlink(missing_ok=True)   # the copy went up with the folder
             rq.update(j["id"], sync_up_s=round(time.time() - t0, 1))
+            check_setup("before starting the remote command")
+            setup_end()
+        except SetupCancelled as e:
+            setup_end()
+            out.write(f"=== {rq.ts()} {e}\n")
+            log(f"{j['id']}: {e}")
+            done = finish(j, "cancelled", -1, "cancelled during remote setup")
+            BE.job_done(done)
+            after(done)
+            return
         except DiskFull as e:
+            setup_end()
             out.write(f"=== {rq.ts()} {e}\n")
             done = finish(j, "failed", 1, str(e))
             mark_down(str(e), 60)
@@ -568,9 +677,20 @@ def _run(j: dict):
             out.write(f"=== {rq.ts()} remote setup failed: {e}\n")
             # a deterministic failure (e.g. rsync of the code) would loop forever: count setup failures apart from the
             # job's tries and close it after SETUP_MAX
+            setup_end()
             meta = dict((rq.get(j["id"]) or {}).get("meta") or {})
             n = meta.get("setup_tries", 0) + 1
-            rq.update(j["id"], meta={**meta, "setup_tries": n})
+            meta["setup_tries"] = n
+            if isinstance(e, SetupTimeout):     # 12 Dec 2026: a stalled setup is retried a few times, then the job fails
+                meta["setup_timeouts"] = meta.get("setup_timeouts", 0) + 1
+            rq.update(j["id"], meta=meta)
+            if isinstance(e, SetupTimeout) and meta["setup_timeouts"] >= SETUP_TIMEOUT_MAX:
+                done = finish(j, "failed", 1, f"remote setup stalled {meta['setup_timeouts']} times: {str(e)[:200]}")
+                log(f"{j['id']}: failed, remote setup stalled {meta['setup_timeouts']} times: {e}")
+                mark_down(str(e))
+                BE.job_done(done)
+                after(done)
+                return
             if n >= SETUP_MAX:
                 done = finish(j, "failed", 1, f"remote setup failed {n} times: {str(e)[:200]}")
                 log(f"{j['id']}: failed, remote setup failed {n} times: {e}")
@@ -578,7 +698,12 @@ def _run(j: dict):
                 BE.job_done(done)
                 after(done)
                 return
-            rq.requeue(j["id"], note=f"remote setup failed: {str(e)[:200]}", count=False)
+            r = rq.requeue(j["id"], note=f"remote setup failed: {str(e)[:200]}", count=False)
+            if r.get("status") == "cancelled":
+                log(f"{j['id']}: cancelled (setup failed after cancel was requested)")
+                BE.job_done(r)
+                after(r)
+                return
             mark_down(str(e))
             return
         env = {**BASE_ENV, **BE.env, **(j.get("env") or {}), **BE.force_env}
@@ -696,7 +821,12 @@ def requeue_or_fail(j: dict, why: str):
         BE.job_done(done)
         after(done)
     else:
-        rq.requeue(j["id"], note=f"remote: {why}")
+        r = rq.requeue(j["id"], note=f"remote: {why}")
+        if r.get("status") == "cancelled":      # 12 Dec 2026: cancel_requested wins over a retry
+            log(f"{j['id']}: cancelled, not requeued ({why})")
+            BE.job_done(r)
+            after(r)
+            return
         log(f"{j['id']}: back in the queue: {why}")
         BE.job_done(j)
 
@@ -747,8 +877,12 @@ def recover():
             except Exception as e:
                 log(f"{j['id']}: recover: machine not reachable, nothing killed: {e}")
             try:
-                rq.requeue(j["id"], note="remote worker restarted", count=False)
-                log(f"{j['id']}: back in the queue (worker restarted)")
+                # 12 Dec 2026: requeue() ends a job with cancel_requested as cancelled (never claimed again)
+                r = rq.requeue(j["id"], note="remote worker restarted", count=False)
+                if r.get("status") == "cancelled":
+                    log(f"{j['id']}: cancelled (cancel was requested; worker restarted)")
+                else:
+                    log(f"{j['id']}: back in the queue (worker restarted)")
             except Exception as e:
                 log(f"{j['id']}: recover requeue failed: {e}")
 
@@ -806,6 +940,25 @@ def _beat(**kv):
     tmp.replace(hb)
 
 
+def claim_job() -> dict | None:
+    """rq.claim_remote, plus the backend's own filter: a backend with accepts(job) (tools/renderq_runpod.py: paid
+    credit, production kinds only) never claims other jobs. Same selection as renderq.claim_remote otherwise."""
+    if not hasattr(BE, "accepts"):
+        return rq.claim_remote(BE.name, BE.caps)
+    with rq._locked() as d:
+        rq.settle_cancelled(d)      # 12 Dec 2026: ordered() skips cancel_requested; this closes them
+        busy = rq._busy(d)
+        q = [x for x in rq.ordered(d) if (x["channel"], x["video"]) not in busy
+             and rq.remote_ok_for(x, BE.name, BE.caps) and BE.accepts(x)]
+        if not q:
+            return None
+        j = next(x for x in d["jobs"] if x["id"] == q[0]["id"])
+        j.update(status="running", started=rq.ts(), front=None, remote=BE.name, pid=None, worker_pid=None)
+        if not j["kind"].startswith(rq.MAC_KINDS):
+            d["last_channel"] = j["channel"]
+        return dict(j)
+
+
 def main(backend, once: bool = False):
     global BE
     BE = backend
@@ -816,6 +969,14 @@ def main(backend, once: bool = False):
         job = None
         if DOWN_UNTIL > time.time():
             beat(idle=True)
+            # 12 Dec 2026: marked down after a failed setup, the machine still goes idle: a RunPod pod nobody uses
+            # must be deleted, not billed until the down period ends
+            if idle_since and time.time() - idle_since > BE.idle_min * 60:
+                try:
+                    BE.idle()
+                except Exception as e:
+                    log(f"idle stop failed: {e}")
+                idle_since = 0
             time.sleep(15)
             continue
         if draining(BE.name):   # set by `clean --deep` (tools/renderq_remote.py clean_cli): no new claims
@@ -827,7 +988,7 @@ def main(backend, once: bool = False):
             mark_down(str(why), 10)
             continue
         try:
-            job = rq.claim_remote(BE.name, BE.caps)
+            job = claim_job()
         except Exception:
             traceback.print_exc()
         if job:

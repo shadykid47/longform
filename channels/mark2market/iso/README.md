@@ -51,6 +51,7 @@ sh channels/mark2market/iso/build.sh ai-startups                                
 | `mix.py` | soundtrack |
 | `sfxbank.py` | procedural foley bank in `sfx/` |
 | `build.sh` | gate → prep → render → events → mix → concat → mux |
+| `short.html`, `vertical.js` | native vertical Shorts at 1080x1920 (`makeShort(doc)`); see "Vertical Shorts" below. Staged per Short by `../short_build.py`, never opened from `iso/` |
 | `fonts/` | Oswald-Bold, Manrope Semi/Bold/ExtraBold (static instances of the OFL variable fonts), IBM Plex Mono Medium/SemiBold/Bold, Caveat; OFL texts beside them. Alfa Slab/Bagel/Archivo/JetBrains/Jost files are no longer loaded |
 
 Per-video overrides go in `videos/<id>/iso.json`, e.g. `{"hero": "#f4b626", "file": "CASE FILE: AI'S MONEY PROBLEM"}`.
@@ -160,3 +161,89 @@ Rules applied everywhere:
   - the procedural bank for coin, clink, tile, wooden block, tick, plink, slide, cut, servo, marimba, rattle and hum
 - Mastering is two-pass loudnorm to −14 LUFS / TP −1.5 on the WAV alone, then a length check (ffmpeg 6.1), then AAC 192k at mux. The result reads ≤ −1 dBTP.
 - `--only chNN…` mixes a subset for previews.
+
+## Vertical Shorts (native, 1080x1920)
+
+A Mark2Market Short is a film of its own in this look, laid out for a phone: `vertical.js` (`makeShort(doc)`) behind
+`short.html`, built by `channels/mark2market/short_build.py` (same contract as Fallen Crowns' builder). The long-form files
+(`index.html`, `film.js`) are not touched, so a Short can render while a long film renders.
+
+Run it (news Shorts live in `videos/_radar/shorts/<id>/`; a Short cut from a film lives in `videos/<film>/shorts/<id>/`):
+
+```
+.venv/bin/python channels/mark2market/short_build.py channels/mark2market/videos/_radar <id> --check   # narration (queue), words, lint
+.venv/bin/python channels/mark2market/short_build.py channels/mark2market/videos/_radar <id> --stills  # on the server: queues a contact sheet
+.venv/bin/python channels/mark2market/short_build.py channels/mark2market/videos/_radar <id>           # on the server: queues the film
+```
+
+On the render server the builder never renders inline: without `--check` it queues itself as a `render:short` job (GCP or
+RunPod worker; the queued command carries `--here`, which renders in place). By hand the same job is
+`.venv/bin/python -m pipeline.renderq submit --channel mark2market --video _radar --kind render:short --title "M2M native Short: <id>" -- .venv/bin/python channels/mark2market/short_build.py channels/mark2market/videos/_radar <id> --here`.
+The CLI keeps one active `render:short` job per channel and folder (a second submit returns the first job's id); the builder
+queues one job per Short. `picture.key` records what the picture was made from: after a change to the doc or the iso code
+the next run makes the picture, events and mix again.
+The worker sends back only the `--video` folder, so every output lives in it. Narration is Chatterbox through the narration
+queue; the command stops with exit 3 and is queued again when the voice is back. Outputs: `shorts/<id>.mp4`, `shorts/<id>_reel.mp4`
+(< 10 MB) and an unapproved entry (kind and lane `native`) in `shorts/shorts.json`; the owner approves on the dashboard.
+
+Input folder `shorts/<id>/`:
+
+| file | what |
+|---|---|
+| `narration.txt` | bible/rules.yaml `shorts` numbers (read at run time) and bible/shorts.md: hook first (at most `hook_max_words`), a turn word at `rehook_at`, the last line leads back into the first. Numbers as spoken ("two hundred fifty billion dollars"); captions show them as figures ("$250 billion"), one to nine stay words. `#` lines are notes |
+| `scenes.json` | `{"file": "CASE FILE: …", "tag": "REPORTED", "footnote": "…", "keywords": […], "music": need or track id, "scenes": […]}` |
+| `package.json` | optional `title`, `description`, `tags`, `ig_caption`, `sources`, copied into the manifest entry |
+| `sources.md` | where every figure comes from |
+
+The builder writes `narration.wav`, `words.json`, `lint.json`, `page/` (links to `iso/` + the resolved `short.json`; rebuilt every
+run), `sheet.jpg` (`--stills`), `picture.mp4`, `events.json`, `music.json`, `mix/`.
+
+Every `at` (and `arrive`) is a narration cue: `"word"`, `"word#2"` (second time it is spoken), `"two words"`, `"word+0.4"`,
+`"end"`, or seconds. A scene runs from its `at` to the next scene's; items arrive on their own `at`. The lint wants a new picture
+(a scene or an item) at least every `picture_change_max_s` seconds. The first scene is fully drawn at 0 s (the hook frame);
+end on the same exhibit for the loop.
+
+Phone layout (px): HUD y 112–215 (case-file chip, the `tag` stamp, MARK TO MARKET + REC) · content band y 262–1196 · caption
+pill centred at y 1330 (2–4 words, navy, yellow numbers and names) · footnote y 1452 · nothing important below y 1536 (the bottom
+fifth) or right of x 980 (the app's buttons). Text is at least 30 px, except the footnote.
+
+Scene types:
+
+- `exhibit`: a flat paper sheet filling the frame. `kicker` (yellow chip), `title` (Oswald caps), `value` (big halftone number,
+  fitted to 900 px; `tone: "loss"` prints it red on a red-dot ground), `label` (card chips), `source` (navy pill), `arrive`
+  (when the number lands; default just after the wipe).
+- `headline`: a pinned paper slip with `text` in Oswald caps (or `lines: [...]` to break it by hand; the last line gets the
+  underline), a red `kicker` chip and a red pencil underline at `arrive`.
+- `board`: an iso board (12 x 12, `size` to change) cropped to a tall column: the camera is pushed in so the sides fall off the
+  frame, board centre at about (520, 810), `cam: {k, sx, sy}` to change (k = px per unit, default 52). `title` (yellow chip at
+  the top of the band), `source` (pill at the bottom), `hue` (board strata). Board scenes glide into each other with a log zoom;
+  a flat scene comes and goes behind a dot wipe.
+
+Board items (positions: `pos: [h, v]` in board units from the board centre, h to the right and v down the screen, so one unit
+of h is about 1.22 k px and one unit of v about 0.71 k px; or `x`/`y` board coordinates). Keep tall things out of the back rows:
+a prop's top must stay below y ~ 330 with its label.
+
+- `{"prop": name, "pos", "s", "rot", "hue", "o": {prop options}, "grow": true|seconds, "label", "num", "note", "dir": ±1, "up": px, "lw": px}`:
+  any prop of `props.js`, dropped in on its cue, with a label pin from its top. `grow` animates the props that build up (books,
+  coinStack, neural, hourglass).
+- `{"figures": n, "pos", "hue", "h", "label"}`: a row of faceless figures.
+- `{"route": [[h, v], …], "label", "coin": false}`: a dashed route drawn along the ground, a coin riding its tip.
+- `{"stack": n, "pos", "cols", "deep", "size", "hue", "d": seconds, "label"}`: Isotype cubes piling up (one cube: a big hero cube).
+
+Labels (props, figures, routes, stacks): a pin from the item's top, then Oswald caps (36 px, down to 30 px and up to 3 lines to
+fit), an optional big halftone `num` under it ("$1B") and a Caveat `note` under that. They take .6 s from the cue (a stack's:
+from its last cube). `dir` 1 puts the text right of the pin, −1 left; default: toward the centre of the frame. Side and line
+breaks come from where the item stands on the board, never from the drifting camera, so a label does not jump mid-scene.
+`up` is the pin height (default 110 px), `lw` a wrap width. Two items on opposite sides: send both labels outward (`dir` −1 on
+the left one, 1 on the right one); labels pointing inward collide in the middle. The side margins are about 230 px wide, so keep
+outward labels short ("Shanghai" + `note` "STAR Market", not "Shanghai · STAR Market").
+- `{"bars": [{"label", "value", "at", "hero"}], "unit": "$B", "pos", "spacing", "maxH", "style": "pillar"|"block"}`: iso pillars
+  growing on their own cues, the value above each (heights from zero, proportional to the values), labels below.
+
+Screen items, on any scene (px): `{"chip": text, "x", "y", "fill": yellow|card|red|navy|green, "size"}`, `{"note": text, "x", "y",
+"size", "color": "red"}` (Caveat pencil handwriting), `{"stamp": text, "x", "y", "size", "rot"}`, `{"number": "250×", "x", "y",
+"size"}` (big halftone figure). Every number on screen comes from the narration or `sources.md`.
+
+Sound: the page's `window.EV` (whoosh on glides and wipes, thud/block on props, pop, pen, tile, servo, tick + hit on numbers,
+stamp, pencil) is mixed with `mix.py`'s levels and banks; music comes from the catalog (`pipeline/music.py`, the bible's
+`music.short`), ducked under the voice; two-pass loudnorm to −14 LUFS / −2 dBTP on the WAV (the AAC files read about −1.7).

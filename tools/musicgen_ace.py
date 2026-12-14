@@ -26,7 +26,7 @@ def sidecar(item, k, seed, out_caption=""):
 
 def main(spec_path, ace):
     spec_path = Path(spec_path)
-    spec = json.loads(spec_path.read_text())
+    spec = json.loads(spec_path.read_text(encoding="utf-8"))
     out_dir, m = spec_path.parent, spec["model"]
     todo = [(it, k) for it in spec["items"] for k in range(it["n"]) if not (out_dir / f"{it['name']}-{k + 1}.mp3").exists()]
     if not todo:
@@ -64,7 +64,7 @@ def main(spec_path, ace):
             p = a.get("params") or {}
             sc = sidecar(it, k, p.get("seed"), p.get("cot_caption") or "")
             sc["model"] = f"{m['dit']} + {m['lm']} @ {m['pin'][:8]}"
-            mp3.with_suffix(".json").write_text(json.dumps(sc, indent=1))
+            mp3.with_suffix(".json").write_text(json.dumps(sc, indent=1), encoding="utf-8")
             print(f"wrote {mp3.name} (seed {p.get('seed')})")
         print(f"{it['name']}: {len(missing)} takes in {time.time() - t1:.0f} s")
     return 1 if failed else 0   # non-zero so the queue marks the job failed instead of "ok" with no takes

@@ -1,0 +1,485 @@
+{
+ "channel": "fallen-crowns",
+ "date": "2026-12-11",
+ "quick": false,
+ "outliers": [
+  {
+   "title": "How One Rifle Destroyed the Austrian Empire: Battle of Königgrätz, 1866",
+   "views": 2500000,
+   "duration": 1958,
+   "url": "https://www.youtube.com/watch?v=2iY1DrjsdEk",
+   "pos": 5,
+   "channel": "HistoryMarche",
+   "median": 303000,
+   "multiple": 8.3,
+   "fresh": true
+  },
+  {
+   "title": "Alexander’s Speech That Crushed a Mutiny",
+   "views": 4700000,
+   "duration": 534,
+   "url": "https://www.youtube.com/watch?v=2Ih1ffiuwj0",
+   "pos": 7,
+   "channel": "Epic History",
+   "median": 807000,
+   "multiple": 5.8,
+   "fresh": true
+  },
+  {
+   "title": "The First Crusade",
+   "views": 2200000,
+   "duration": 1757,
+   "url": "https://www.youtube.com/watch?v=JhVc-bbn2p0",
+   "pos": 3,
+   "channel": "Epic History",
+   "median": 807000,
+   "multiple": 2.7,
+   "fresh": true
+  },
+  {
+   "title": "Korea Under Japanese Rule",
+   "views": 822000,
+   "duration": 886,
+   "url": "https://www.youtube.com/watch?v=EtGLIBsJuec",
+   "pos": 2,
+   "channel": "The Armchair Historian",
+   "median": 386000,
+   "multiple": 2.1,
+   "fresh": true
+  },
+  {
+   "title": "Boer Wars (Full Documentary)",
+   "views": 809000,
+   "duration": 3132,
+   "url": "https://www.youtube.com/watch?v=J9H_BOe5suY",
+   "pos": 6,
+   "channel": "The Armchair Historian",
+   "median": 386000,
+   "multiple": 2.1,
+   "fresh": true
+  },
+  {
+   "title": "The Desperate Stand That Saved Europe: Siege of Vienna 1683",
+   "views": 1400000,
+   "duration": 2036,
+   "url": "https://www.youtube.com/watch?v=1c5UV3EsQmk",
+   "pos": 26,
+   "channel": "HistoryMarche",
+   "median": 303000,
+   "multiple": 4.6,
+   "fresh": false
+  },
+  {
+   "title": "A Critique of Realism",
+   "views": 1400000,
+   "duration": 5429,
+   "url": "https://www.youtube.com/watch?v=XXmwyyKcBLk",
+   "pos": 26,
+   "channel": "Kraut",
+   "median": 330500,
+   "multiple": 4.2,
+   "fresh": false
+  },
+  {
+   "title": "The Longest Year in Human History (46 B.C.E.)",
+   "views": 7300000,
+   "duration": 1633,
+   "url": "https://www.youtube.com/watch?v=fD-R35DSSZY",
+   "pos": 24,
+   "channel": "Historia Civilis",
+   "median": 1950000,
+   "multiple": 3.7,
+   "fresh": false
+  },
+  {
+   "title": "Neutrality in Europe after 2022",
+   "views": 1000000,
+   "duration": 1824,
+   "url": "https://www.youtube.com/watch?v=Iqe6VVdK4c8",
+   "pos": 25,
+   "channel": "Kraut",
+   "median": 330500,
+   "multiple": 3.0,
+   "fresh": false
+  },
+  {
+   "title": "Sulla the Dictator: The Man Who Taught Caesar How to Rule: Sulla's Civil War (ALL PARTS)",
+   "views": 890000,
+   "duration": 4929,
+   "url": "https://www.youtube.com/watch?v=PQjHFE4uiMU",
+   "pos": 27,
+   "channel": "HistoryMarche",
+   "median": 303000,
+   "multiple": 2.9,
+   "fresh": false
+  },
+  {
+   "title": "Bloodiest Battle You’ve Never Heard Of: Kars 1745 - Master of Iran",
+   "views": 855000,
+   "duration": 1369,
+   "url": "https://www.youtube.com/watch?v=Odwggqr67QA",
+   "pos": 13,
+   "channel": "HistoryMarche",
+   "median": 303000,
+   "multiple": 2.8,
+   "fresh": false
+  },
+  {
+   "title": "The Bronze Age Collapse (approximately 1200 B.C.E.)",
+   "views": 5500000,
+   "duration": 1432,
+   "url": "https://www.youtube.com/watch?v=aq4G-7v-_xI",
+   "pos": 14,
+   "channel": "Historia Civilis",
+   "median": 1950000,
+   "multiple": 2.8,
+   "fresh": false
+  },
+  {
+   "title": "American Revolution: Road to Independence",
+   "views": 2200000,
+   "duration": 7776,
+   "url": "https://www.youtube.com/watch?v=Wyip07JxiT4",
+   "pos": 11,
+   "channel": "Epic History",
+   "median": 807000,
+   "multiple": 2.7,
+   "fresh": false
+  },
+  {
+   "title": "Rise of China - All Parts",
+   "views": 2100000,
+   "duration": 10762,
+   "url": "https://www.youtube.com/watch?v=TysBhkK525c",
+   "pos": 15,
+   "channel": "Epic History",
+   "median": 807000,
+   "multiple": 2.6,
+   "fresh": false
+  },
+  {
+   "title": "How did Christianity become the most popular religion on Earth?",
+   "views": 2100000,
+   "duration": 1552,
+   "url": "https://www.youtube.com/watch?v=6xbvCJcjzFY",
+   "pos": 29,
+   "channel": "Epic History",
+   "median": 807000,
+   "multiple": 2.6,
+   "fresh": false
+  },
+  {
+   "title": "Forget Vienna: The Battle That ACTUALLY Broke the Ottomans - Párkány, 1683",
+   "views": 720000,
+   "duration": 1455,
+   "url": "https://www.youtube.com/watch?v=i4fg9guwEvo",
+   "pos": 17,
+   "channel": "HistoryMarche",
+   "median": 303000,
+   "multiple": 2.4,
+   "fresh": false
+  },
+  {
+   "title": "The Assassination of Julius Caesar (The Ides of March, 44 B.C.E.)",
+   "views": 4700000,
+   "duration": 1961,
+   "url": "https://www.youtube.com/watch?v=9XBxMk_plhA",
+   "pos": 20,
+   "channel": "Historia Civilis",
+   "median": 1950000,
+   "multiple": 2.4,
+   "fresh": false
+  },
+  {
+   "title": "What even is Europe?",
+   "views": 775000,
+   "duration": 1116,
+   "url": "https://www.youtube.com/watch?v=vtymaSR3T48",
+   "pos": 28,
+   "channel": "Kraut",
+   "median": 330500,
+   "multiple": 2.3,
+   "fresh": false
+  },
+  {
+   "title": "Europe's Cataclysm: Thirty Years' War",
+   "views": 1800000,
+   "duration": 1963,
+   "url": "https://www.youtube.com/watch?v=fs3bDGwTAtY",
+   "pos": 24,
+   "channel": "Epic History",
+   "median": 807000,
+   "multiple": 2.2,
+   "fresh": false
+  },
+  {
+   "title": "How the Leper King Outmaneuvered Saladin: Battle of Belvoir Castle, 1182 AD",
+   "views": 660000,
+   "duration": 1639,
+   "url": "https://www.youtube.com/watch?v=3l0Qgp7VctE",
+   "pos": 20,
+   "channel": "HistoryMarche",
+   "median": 303000,
+   "multiple": 2.2,
+   "fresh": false
+  },
+  {
+   "title": "Wittstock 1636 - Battle that is Still Studied in Military Academies",
+   "views": 622000,
+   "duration": 1535,
+   "url": "https://www.youtube.com/watch?v=HISafQRj01o",
+   "pos": 14,
+   "channel": "HistoryMarche",
+   "median": 303000,
+   "multiple": 2.1,
+   "fresh": false
+  },
+  {
+   "title": "Masterclass That Still Shocks Military Academies - Battle of Fraustadt 1706 AD",
+   "views": 650000,
+   "duration": 1597,
+   "url": "https://www.youtube.com/watch?v=_TzIoIZAK50",
+   "pos": 23,
+   "channel": "HistoryMarche",
+   "median": 303000,
+   "multiple": 2.1,
+   "fresh": false
+  },
+  {
+   "title": "The Seven Years' War",
+   "views": 786000,
+   "duration": 4218,
+   "url": "https://www.youtube.com/watch?v=1o36oKrXLsc",
+   "pos": 24,
+   "channel": "The Armchair Historian",
+   "median": 386000,
+   "multiple": 2.0,
+   "fresh": false
+  }
+ ],
+ "outlier_notes": [
+  "https://www.youtube.com/@FallofCivilizationsPodcast: only 0 long videos readable; skipped"
+ ],
+ "wiki": [
+  {
+   "title": "Ibrahim Ali Khan (actor)",
+   "yesterday": 36329,
+   "base": 920,
+   "ratio": 39.5
+  },
+  {
+   "title": "Nancy Grace Roman Space Telescope",
+   "yesterday": 14600,
+   "base": 625,
+   "ratio": 23.4
+  },
+  {
+   "title": "King (2026 film)",
+   "yesterday": 13967,
+   "base": 11932,
+   "ratio": 1.2
+  },
+  {
+   "title": "Byzantine Empire",
+   "yesterday": 4311,
+   "base": 4246,
+   "ratio": 1.0
+  },
+  {
+   "title": "Fall of the Western Roman Empire",
+   "yesterday": 1655,
+   "base": 1714,
+   "ratio": 1.0
+  },
+  {
+   "title": "Mongol Empire",
+   "yesterday": 3163,
+   "base": 3023,
+   "ratio": 1.0
+  },
+  {
+   "title": "Opinion polling for the next United Kingdom general election",
+   "yesterday": 14925,
+   "base": 15656,
+   "ratio": 1.0
+  },
+  {
+   "title": "Roman Empire",
+   "yesterday": 5729,
+   "base": 5967,
+   "ratio": 1.0
+  },
+  {
+   "title": "Mughal Empire",
+   "yesterday": 2720,
+   "base": 2975,
+   "ratio": 0.9
+  },
+  {
+   "title": "Ottoman Empire",
+   "yesterday": 6540,
+   "base": 7450,
+   "ratio": 0.9
+  }
+ ],
+ "headlines": [],
+ "autocomplete": {
+  "fall of the": [
+   "fall of the house of usher",
+   "fall of the world",
+   "fall of the roman empire",
+   "fall of the berlin wall",
+   "fall of the soviet union",
+   "fall of the british empire",
+   "fall of the crystal empire",
+   "fall of the ottoman empire",
+   "fall of the house of usher review",
+   "fall of the white huns"
+  ],
+  "rise of the": [
+   "rise of the legend",
+   "rise of the planet of the apes",
+   "rise of the sun god a father's vengeance",
+   "rise of the tomb raider gameplay",
+   "rise of the tomb raider",
+   "rise of the legend full movie",
+   "rise of the legend movie",
+   "rise of the war god",
+   "rise of the guardians",
+   "rise of the east"
+  ],
+  "empire": [
+   "empire of hidden king",
+   "empire",
+   "empire of hidden king full episode",
+   "empire song",
+   "empire state of mind",
+   "empire state building",
+   "empire phonk",
+   "empire of the sun",
+   "empire empire",
+   "empires and kingdoms 6th to 10th century"
+  ],
+  "dynasty": [
+   "dynasty",
+   "dynasty miia",
+   "dynasty song",
+   "dynasty lyrics",
+   "dynasty slowed",
+   "dynasty warriors origins",
+   "dynasty edit audio",
+   "dynasty edit",
+   "dynasty slowed reverb",
+   "dynasty warriors"
+  ],
+  "why did rome": [
+   "why did rome fall",
+   "why did rome not conquer germania",
+   "why did rome fell",
+   "why did rome split",
+   "why did rome actually fall",
+   "why did rome destroy carthage",
+   "why did rome adopt christianity",
+   "why did rome move to constantinople",
+   "why did rome destroy jerusalem",
+   "why did rome convert to christianity"
+  ],
+  "history of the": [
+   "history of the world",
+   "history of the universe",
+   "history of the earth",
+   "history of the pencil",
+   "history of the marathas",
+   "history of the world part i",
+   "history of the india",
+   "history of the entire world i guess reaction",
+   "history of the entire world",
+   "history of the world in hindi"
+  ],
+  "ancient": [
+   "ancient history",
+   "ancient history for upsc",
+   "ancient history by naveen sir",
+   "ancient history one shot",
+   "ancient indian history",
+   "ancient history playlist",
+   "ancient history for ssc cgl",
+   "ancient",
+   "ancient history marathon class",
+   "ancient history by parmar sir"
+  ],
+  "medieval": [
+   "medieval history",
+   "medieval indian history",
+   "medieval history one shot",
+   "medieval history for upsc",
+   "medieval history playlist",
+   "medieval indian history playlist",
+   "medieval history marathon",
+   "medieval dynasty gameplay",
+   "medieval indian history one shot",
+   "medieval india"
+  ]
+ },
+ "timely": [
+  {
+   "source": "wikipedia",
+   "title": "Ibrahim Ali Khan (actor)",
+   "demand": 36329,
+   "detail": "36,329 views yesterday, 39.5× its 6-week median",
+   "fit": [
+    "khan"
+   ],
+   "ratio": 39.5,
+   "score": 11.06
+  }
+ ],
+ "supply": {
+  "Ibrahim Ali Khan (actor)": {
+   "results": 10,
+   "big_long_videos": 1,
+   "top_views": 56780317,
+   "top": [
+    "Orry Crosses All Limits With His Remarks on Ibrahim's Disability! Sara (86,560)",
+    "The Koffee is about to get hotter! (258,500)",
+    "Ibrahim Ali Khan BREAKS SILENCE On Dating Palak Tiwari? Sara Ali Khan  (63,402)"
+   ]
+  },
+  "How One Rifle Destroyed the Austrian Empire: Battle of Königgrätz, 1866": {
+   "results": 10,
+   "big_long_videos": 1,
+   "top_views": 2562057,
+   "top": [
+    "How One Rifle Destroyed the Austrian Empire: Battle of Königgrätz, 186 (2,562,057)",
+    "US Marine Officer How One Rifle Destroyed the Austrian Empire: Battle  (2,954)",
+    "How One Rifle Destroyed an Empire | Battle of Königgrätz (1866) | 2D  (2)"
+   ]
+  },
+  "Alexander’s Speech That Crushed a Mutiny": {
+   "results": 10,
+   "big_long_videos": 1,
+   "top_views": 16191083,
+   "top": [
+    "Alexander’s Speech That Crushed a Mutiny (4,770,994)",
+    "The Greatest Speech in History? Alexander the Great and the Opis Mutin (16,191,083)",
+    "Alexander’s Speech That Crushed a Mutiny | History Teacher Reacts | Ep (36,622)"
+   ]
+  },
+  "The First Crusade": {
+   "results": 10,
+   "big_long_videos": 7,
+   "top_views": 5376617,
+   "top": [
+    "The First Crusade (2,231,917)",
+    "The First Crusade (All Parts) (5,376,617)",
+    "Every Battle of the First Crusade in One Epic Story (3,103,784)"
+   ]
+  }
+ },
+ "errors": [
+  "yt-dlp https://www.youtube.com/@FallofCivilizationsPodcast: ERROR: [youtube:tab] @FallofCivilizationsPodcast/videos: Unable to download API page: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Saif_Ali_Khan/daily/20261027/20261210: 429 Client Error: Too Many Requests for url: https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Saif_Ali_Khan/daily/20261027/20261210",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Sara_Ali_Khan/daily/20261027/20261210: 429 Client Error: Too Many Requests for url: https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Sara_Ali_Khan/daily/20261027/20261210",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/United_Kingdom/daily/20261027/20261210: 429 Client Error: Too Many Requests for url: https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/United_Kingdom/daily/20261027/20261210"
+ ]
+}

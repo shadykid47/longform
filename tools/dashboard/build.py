@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pipeline import review_marks  # noqa: E402  (the owner's change requests; derived from review-notes.md)
 
 IST = ZoneInfo("Asia/Kolkata")
 TEMPLATE = Path(__file__).resolve().parent / "template.html"
@@ -156,6 +157,15 @@ def _archived(rel: Path) -> bool:
     return "/".join(parts[3:]) in rec.get("deleted", [])
 
 
+def _preview_url(f):
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        import preview_proxy
+        return preview_proxy.preview_url(f)
+    except Exception:
+        return None
+
+
 def media(files) -> list[dict]:
     """Preview links for the dashboard. Videos/images: /media/<path under channels/> (Caddy file_server, Range support).
     Text: /api/file?path=<path under channels/> (tools/dashboard/server.py, text types only)."""
@@ -176,7 +186,10 @@ def media(files) -> list[dict]:
         if archived and kind != "text":
             out.append({"kind": kind, "label": f.name, "url": "/archive/" + str(rel)})
         elif kind and not archived:
-            out.append({"kind": kind, "label": f.name, "url": ("/media/" if kind != "text" else "/api/file?path=") + str(rel)})
+            m = {"kind": kind, "label": f.name, "url": ("/media/" if kind != "text" else "/api/file?path=") + str(rel)}
+            if kind == "video" and _preview_url(f):
+                m["preview"] = _preview_url(f)   # light playback copy (tools/preview_proxy.py); "url" stays the original
+            out.append(m)
     return out
 
 
@@ -202,7 +215,9 @@ def waiting_gates(chs) -> list[dict]:
                     item = {"channel": c.slug, "emoji": c.emoji, "kind": "gate", "text": f"{vid}: {g} gate",
                             "since": (rec.get("at") or None) and str(rec["at"])[:16], "due": None, "late": False,
                             "act": {"type": "gate", "code": code, "video": vid, "gate": g},
-                            "media": section(f"gate media {vid}", [])(lambda: media(gates.artifact(code, vid, g)))}
+                            "media": section(f"gate media {vid}", [])(lambda: media(gates.artifact(code, vid, g))),
+                            "mark": section(f"gate mark {vid}", None)(lambda: review_marks.for_gate(
+                                gates.vdir(code, vid), g, [Path(x) for x in (gates.artifact(code, vid, g) or [])]))}
                     if g == "topic":
                         try:        # a missing or half-written file must not empty the whole "Waiting on you" list
                             tp = read_json(gates.vdir(code, vid) / "topic-proposals.json") or {}
@@ -236,6 +251,7 @@ def video_dirs(ch) -> list[Path]:
 
 def waiting_shorts(chs, now: datetime) -> list[dict]:
     from pipeline import shorts
+    import channel_pages as cp
     out = []
     for c in chs:
         if not c.active:
@@ -258,7 +274,9 @@ def waiting_shorts(chs, now: datetime) -> list[dict]:
                             "detail": {"hook": s.get("hook", ""), "description": s.get("description", ""),
                                        "ig_caption": s.get("ig_caption", ""), "schedule_ist": s.get("schedule_ist", ""),
                                        "platforms": s.get("platforms", []), "sources": s.get("sources", [])},
-                            "media": media([f])})
+                            "media": media([f]),
+                            "variants": cp.variants_of(vdir, s),
+                            "mark": review_marks.for_short(vdir, s.get("id"), [f] + ([vdir / "shorts" / s["reel_file"]] if s.get("reel_file") else []))})
     return out
 
 
@@ -290,7 +308,8 @@ def waiting_posts(chs, now: datetime) -> list[dict]:
                         "due": q.get("publish_at"), "late": at < now,
                         "act": {"type": "post", "slug": c.slug, "post_id": q.get("id")},
                         "detail": {"caption": q.get("caption", ""), "targets": q.get("targets", []), "kind": q.get("kind")},
-                        "media": media([c.dir / f for f in q.get("files", [])])})
+                        "media": media([c.dir / f for f in q.get("files", [])]),
+                        "mark": review_marks.for_post(q, [c.dir / f for f in q.get("files", [])])})
     return out
 
 

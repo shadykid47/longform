@@ -34,7 +34,7 @@ Mark2Market's halftone dossier shares none of this: no halftone, no slab type, n
 - Write numbers the way they are spoken ("twelve forty-one"), because Kokoro reads "1241" as a cardinal number.
 
 ## Sound
-- Music: slow somber/ambient beds under the narration. **Needs its own licence.** The Epidemic Creator plan only clears Mark2Market.
+- Music: slow somber/ambient beds under the narration. Epidemic Sound is cleared for this channel (safelisted 11 Dec 2026).
 - SFX: parchment rustle at the open and on chapter cards, a low drum hit on battles, a heavier hit when an empire splits. Nothing else.
 
 ## Files

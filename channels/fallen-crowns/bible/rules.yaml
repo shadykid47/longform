@@ -6,7 +6,7 @@ gates:
   direction: true                 # creative review before any long render (dashboard: Playbook, Settings)
 
 long:
-  target_minutes: [40, 60]
+  target_minutes: [20, 30]
   wpm: [135, 150]                 # narration pace over the whole film, pauses included (narration.md)
   wpm_now: 120                    # what the current voice setting really reads at (mongol-empire: 4,925 words in 41:17)
   hook:
@@ -54,7 +54,7 @@ long:
 shorts:
   seconds: [28, 58]
   words: [75, 140]
-  hook_max_s: 2
+  hook_max_s: 3
   hook_max_words: 9
   picture_change_max_s: 3
   rehook_at: [0.4, 0.6]           # share of the runtime where the turn lands
@@ -68,6 +68,24 @@ packaging:
   thumb_text_max_words: 4
   thumb_elements_max: 3           # subject, one sign of the fall, the words
   options: 3
+inserts:                          # set pieces drawn in another look than the campaign map (animation.md, Insert styles)
+  enabled: true                   # off: every scene and every Short uses the channel's own look
+  max_per_film: 5                 # most films need two or three
+  seconds: [20, 60]               # length of one insert
+  min_gap_s: 180                  # seconds of the campaign map between two inserts
+  in_hook: true                   # an insert may sit in the cold open
+  styles:                         # the palette: look -> the story and the feeling it is for (add and remove looks on the dashboard)
+    engraving: "battles, sieges, plague: dread, weight, the period's own record"
+    woodcut: "massacre, famine, a fall: shock and grief, stark"
+    gilded-illumination: "courts, coronations, faith: awe and splendour before the fall"
+    archive-lighttable: "letters, treaties, chronicles: closeness to the evidence"
+    ink-wash: "East Asian chapters, exile, aftermath: quiet, loss"
+    ukiyoe: "Japan and the sea: spectacle, a storm, an invasion fleet"
+    shadow-puppet: "legends, omens, origin stories: wonder, unease"
+    stained-glass: "saints, martyrs, a sacred city: reverence"
+    newsreel: "anything after 1900: the shock of the modern"
+    comic-history: "wars and rivalries as paper-puppet characters; Shorts with people"
+    midcentury-toon: "how a state or law worked, told with 1950s cartoon characters"
 
 scorecard:                        # scorecard.md explains each line; the dashboard shows these at the direction gate
   - {key: hook, name: "Hook", five: "The first frame and first sentence make a stranger stop. Stakes inside 15 s, promise before the title."}
@@ -92,4 +110,5 @@ music:                            # background music (pipeline/music.py; search 
   short:
     default: {mood: [tense, epic], energy: high}
     energy_min: 0.55              # a Short's track starts at a point at least this energetic (the 2 s hook)
-    level_db: -19                 # music level before ducking (narration sits at -14 LUFS)
+    level_db: -11                 # music level before ducking (narration sits at -14 LUFS); -19 until 12 Dec 2026, inaudible on a phone
+    duck_db: 4                    # how far the music dips while the voice speaks (pipeline/music.py short_bed)

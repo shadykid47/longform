@@ -1,0 +1,148 @@
+# Fallen Crowns pronunciation lexicon (pipeline/narrate.py; the shared one is assets/lexicon.yaml).
+# Chatterbox reads only `say:` respellings: plain syllables, hyphenated, no stress capitals (same style as assets/lexicon.yaml).
+# Matching is whole-word and case-sensitive, the longest key wins, and a possessive ("Qin's", "Cyrus's") matches its base key.
+# Standing policy (bible/narration.md, "Words the voice gets wrong"): every name that is not plain English goes in here
+# the first time it appears in a script. Added 12 Dec 2026 from the three films' proposals plus a scan of each narration.txt.
+# Watch (operator, 12 Dec 2026): Sin, Ur, Mobile and Cana are capitalised whole-word keys that are also English words.
+# A later script that starts a sentence with one of those words would be respelled: rephrase it or narrow the key.
+words:
+  # --- all films
+  BC: {say: "B C"}
+
+  # --- 1212-an-lushan (Qin, Hanyu Pinyin)
+  Qin: {say: "Chin"}
+  Xi'an: {say: "Shee-ahn"}
+  Xi: {say: "Shee"}
+  Xianyang: {say: "Shyen-yahng"}
+  Shuihudi: {say: "Shway-hoo-dee"}
+  Heifu: {say: "Hay-foo"}
+  Jing: {say: "Jing"}
+  Li Si: {say: "Lee Suh"}
+  Mount Li: {say: "Mount Lee"}
+  huangdi: {say: "hwahng-dee"}
+  Meng Tian: {say: "Mung Tyen"}
+  Sima Qian: {say: "Suh-mah Chyen"}
+  Fusu: {say: "Foo-soo"}
+  Xu Fu: {say: "Shoo Foo"}
+  Huhai: {say: "Hoo-high"}
+  Shaqiu: {say: "Shah-chyoh"}
+  Zhao Gao: {say: "Jow Gow"}
+  Zhao Zheng: {say: "Jow Jung"}
+  Zhao: {say: "Jow"}
+  Daze: {say: "Dah-dzuh"}
+  Yuyang: {say: "Yoo-yahng"}
+  Chen Sheng: {say: "Chun Shung"}
+  Chen: {say: "Chun"}
+  Wu Guang: {say: "Woo Gwahng"}
+  Xiang Yan: {say: "Shyahng Yen"}
+  Xiang Liang: {say: "Shyahng Lyahng"}
+  Xiang Yu: {say: "Shyahng Yoo"}
+  Zhang Chu: {say: "Jahng Choo"}
+  Chu: {say: "Choo"}
+  Qi: {say: "Chee"}
+  Wei: {say: "Way"}
+  Yan: {say: "Yen"}
+  Pei: {say: "Pay"}
+  Liu Bang: {say: "Lyoh Bahng"}
+  Zhang Han: {say: "Jahng Hahn"}
+  Han: {say: "Hahn"}
+  Julu: {say: "Jyoo-loo"}
+  Ziying: {say: "Dzuh-ying"}
+  Xiao He: {say: "Shyow Huh"}
+  Qianling: {say: "Chyen-ling"}
+  Jia Yi: {say: "Jyah Yee"}
+  An Lushan: {say: "Ahn Loo-shahn"}
+  Tang: {say: "Tahng"}
+  Canberra: {say: "Can-bruh"}
+
+  # --- 1212-assyria (Cyrus and Babylon; usual English scholarly forms)
+  Nabonidus: {say: "Nab-oh-nye-dus"}
+  Nebuchadnezzar: {say: "Neb-yoo-kud-nez-er"}
+  Nabopolassar: {say: "Nab-oh-poh-lass-er"}
+  Neriglissar: {say: "Neh-rig-liss-er"}
+  Labashi-Marduk: {say: "Lah-bah-shee Mar-dook"}
+  Marduk: {say: "Mar-dook"}
+  Esagila: {say: "Eh-sah-gee-lah"}
+  Nabu: {say: "Nah-boo"}
+  Borsippa: {say: "Bor-sip-ah"}
+  Adad-guppi: {say: "Ah-dad Goo-pee"}
+  Harran: {say: "Hah-rahn"}
+  Sin: {say: "Seen"}
+  Cilicia: {say: "Sih-lish-ee-ah"}
+  Naram-Sin: {say: "Nah-rahm Seen"}
+  Sippar: {say: "Sip-ar"}
+  Ur: {say: "Oor"}
+  Tayma: {say: "Tay-mah"}
+  Edom: {say: "Ee-dum"}
+  Yathrib: {say: "Yath-rib"}
+  Belshazzar: {say: "Bel-shaz-er"}
+  Anshan: {say: "An-shan"}
+  Astyages: {say: "As-ty-uh-jeez"}
+  Ecbatana: {say: "Ek-bat-uh-nuh"}
+  Arbela: {say: "Ar-bee-lah"}
+  Urartu: {say: "Oo-rar-too"}
+  Croesus: {say: "Kree-sus"}
+  Herodotus: {say: "Heh-rod-uh-tus"}
+  Marad: {say: "Mah-rad"}
+  Kutha: {say: "Koo-thah"}
+  Opis: {say: "Oh-pis"}
+  Ugbaru: {say: "Oog-bah-roo"}
+  Enlil: {say: "En-lil"}
+  Uruk: {say: "Oo-rook"}
+  Bel-uballit: {say: "Bel oo-bal-it"}
+  Kiribtu: {say: "Kih-rib-too"}
+  Ashurbanipal: {say: "Ah-shoor-bah-nih-pahl"}
+  Xenophon: {say: "Zen-uh-fun"}
+  "Mene, mene, tekel, upharsin": {say: "Mee-nee, mee-nee, tek-el, yoo-far-sin"}
+  Berossus: {say: "Beh-ross-us"}
+  Carmania: {say: "Kar-may-nee-ah"}
+  Darius: {say: "Duh-rye-us"}
+  Macedon: {say: "Mass-ih-don"}
+  Nineveh: {say: "Nin-uh-veh"}
+  Medes: {say: "Meedz"}
+
+  # --- 1212-angkor (Dahomey; French and Fon as English speakers say them)
+  Dahomey: {say: "Duh-hoh-mee"}
+  Dahomean: {say: "Duh-hoh-mee-an"}
+  Abomey: {say: "Ah-boh-may"}
+  Ouidah: {say: "Wee-dah"}
+  Bantè: {say: "Bahn-tay"}
+  Kossola: {say: "Koh-soh-lah"}
+  Clotilda: {say: "Kloh-til-dah"}
+  Mobile: {say: "Moh-beel"}
+  Gezo: {say: "Gay-zoh"}
+  Glele: {say: "Gleh-leh"}
+  Francisco Félix de Souza: {say: "Fran-sees-koh Fay-leeks deh Soo-zah"}
+  Souza: {say: "Soo-zah"}
+  Oyo: {say: "Oh-yoh"}
+  Abeokuta: {say: "Ah-bay-oh-koo-tah"}
+  ahosi: {say: "ah-hoh-see"}
+  Agojie: {say: "Ah-goh-jee"}
+  Alpern: {say: "Al-purn"}
+  Béhanzin: {say: "Beh-hahn-zeen"}
+  Kondo: {say: "Kon-doh"}
+  Cotonou: {say: "Koh-toh-noo"}
+  Porto-Novo: {say: "Por-toh Noh-voh"}
+  Toffa: {say: "Toh-fah"}
+  Jean-Marie Bayol: {say: "Zhahn Mah-ree Bah-yol"}
+  Bayol: {say: "Bah-yol"}
+  Atchoukpa: {say: "Ah-chook-pah"}
+  Ouémé: {say: "Weh-may"}
+  Alfred-Amédée Dodds: {say: "Al-fred Ah-may-day Dodds"}
+  Saint-Louis: {say: "San Lwee"}
+  Saint-Cyr: {say: "San Seer"}
+  Lebel: {say: "Leh-bel"}
+  Dogba: {say: "Dog-bah"}
+  Poguessa: {say: "Poh-gess-ah"}
+  Adégon: {say: "Ah-day-gon"}
+  Cotopa: {say: "Koh-toh-pah"}
+  Cana: {say: "Kah-nah"}
+  Trocadéro: {say: "Troh-kah-day-roh"}
+  Agoli-agbo: {say: "Ah-goh-lee Ahg-boh"}
+  Martinique: {say: "Mar-tih-neek"}
+  Gabon: {say: "Gah-bohn"}
+  Benin: {say: "Beh-neen"}
+  Quai Branly: {say: "Kay Brahn-lee"}
+  São Tomé: {say: "Sow Toh-may"}
+  Luanda: {say: "Loo-ahn-dah"}
+  Seine: {say: "Sen"}

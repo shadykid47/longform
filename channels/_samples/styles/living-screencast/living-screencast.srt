@@ -19,7 +19,7 @@ Just say what you want, in plain words.
 Point at a file with the @ sign,
 
 6
-00:00:16,050 --> 00:00:19,400
+00:00:16,050 --> 00:00:19,410
 and Claude reads your project before it touches a thing.
 
 7

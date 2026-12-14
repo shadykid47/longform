@@ -1,67 +1,57 @@
-# Upload plan — week of Tue 8 – Mon 14 Dec 2026
+# Week plan: weeks 1-3 of the income plan (Mon 14 Dec 2026 - Sun 3 Jan 2027)
 
-**Growth sprint from 9 Dec (docs/growth-playbook.md):** 3 Shorts a day (19:00 batch → dashboard approval, Telegram ping), each long video also on the Facebook Page the same day, a carousel per long video. Shorts slots: 08:30, 14:30 (radar Short), 20:30 IST.
+Source: docs/income-plan.md sections 4, 5, 7, 9 and 12 (12 Dec 2026). Working titles; final titles are picked at the gates. Times are IST. Everything below needs Shubham's approval on the dashboard before it goes public. Claude re-writes this file every Sunday for the next 3 weeks.
 
-Inputs: under 5 hours/week of Shubham's time; brand-new channel with no analytics. Default upload day is Thursday until analytics say otherwise; revisit after 4 uploads.
+How a film moves: topic approved (the daily run then writes the script) -> script gate -> direction pack (FC only) -> draft gate -> final gate -> release 20:30. Approving a topic starts nothing by itself.
 
-Packaging decision (7 Dec): title "Jensen Huang: The 12 Days That Nearly Broke NVIDIA", thumbnail text "-$900 BILLION" (changed 8 Dec: the original "-$1.16 TRILLION" had no source; $900B is Euronews's figure for the drop around the resignation, matching Act 5. See reports/nvidia-factcheck.md).
+Shorts: FC 2 a day from Mon 14 Dec (native, 18:30 and 23:30). M2M 1 a day from Wed 16 Dec (21:30). Shubham approves and schedules each on the dashboard; the daily 08:30 batch of approvals takes 10-15 minutes. Reels follow when a Short is scheduled.
 
-| Day | Format | Working title | Promise | What exists |
-|---|---|---|---|---|
-| Tue 8 | prep | — | Re-check NVIDIA facts (investigation status, stock price), update Act 6 + ending, approve thumbnail | Script, metadata, packaging |
-| Thu 10 | Anchor (36 min) | Jensen Huang: The 12 Days That Nearly Broke NVIDIA | How Wall Street put a ~$1T price on one man, and what it says about NVIDIA's risk | Script, titles, description, chapters, tags |
-| Sat 12 | Short (Act 2) | NVIDIA had 30 days of cash left | The one honest conversation that saved NVIDIA in 1996 | Hook in metadata |
-| Sun 13 | Short (Act 4) | NVIDIA keeps 56 cents of every dollar | How the CUDA moat turns into a 56% net margin | Hook in metadata |
-| Mon 14 | Short (Act 5) | Record quarter, stock at a yearly low | Why the best quarter in NVIDIA's history couldn't stop the fall | Hook in metadata |
-| (parallel) | Next anchor script | Why every AI startup is losing money | Where the money in AI actually goes | channels/mark2market/scripts/ai-startups-losing-money.md, review this week, publish Thu 17 Dec |
+## Week 1: Mon 14 - Sun 20 Dec
 
-## Hours (Shubham's time)
-- NVIDIA fact re-check + script edits: ~1.5 h
-- Approve render, thumbnail, upload settings: ~1 h
-- Approve 3 Shorts: ~0.5 h
-- Review next week's script: ~1.5 h
-- Total ≈ 4.5 h
+| Day | What | Who |
+|---|---|---|
+| Mon 14 | FC film 1 (Cyrus takes Babylon, 539 BC; owner's pick of 12 Dec): script gate (script ready 12 Dec 13:20). Check the Ugarit Short at 72 h (20:41): flag if about 0 views | Shubham approves; Claude flags |
+| Tue 15 | FC direction pack approved. M2M playbook approved (with the thesis-film edits). Then switch on M2M shorts-batch and daily | Shubham |
+| Wed 16 | FC draft gate. M2M Shorts start | Shubham |
+| Thu 17 | FC final gate (3 title-and-thumbnail pairs) | Shubham |
+| **Fri 18, 20:30** | **FC film 1 goes out** (Sun 20 if a gate slips) | Claude publishes after approval |
+| Fri-Sun | M2M film 1 script written (topic approved by Wed 16) | Claude |
+| Sun 20 | Decision day (30 min): Shorts check (FC median 300+ views at 72 h; under 100 means upload 2 by hand in Studio and try new hooks). Unlocks 8-11 due (Facebook, bios, API audit, Amazon) | Shubham |
 
-## If the week goes wrong, drop in this order
-1. The Mon 14 Short
-2. The script review (push the 17 Dec anchor to 24 Dec)
-3. Never the NVIDIA fact re-check.
+Owner time, my estimate: about 5 h. That is the weekly routine for one film (about 2.5 h: one script fact-check, one direction pack, one draft, final package, daily Shorts approvals) plus the rest of the one-time unlocks (income plan section 7 items 7-11 are about 2 h 15 min). This week is the heaviest. If it overflows, drop unlocks 9-11 to the week after, never the fact-check.
 
-## Production schedule (set 8 Dec, evening)
-New-channel account setup is paused until the week of 14 Dec (see docs/channel-branding.md, "Account setup progress").
+## Week 2: Mon 21 - Sun 27 Dec
 
-| When | Video | Step | Who |
-|---|---|---|---|
-| Tue 8 (tonight) | ai-startups (17 Dec anchor) | Draft render: TTS → align → scenes → assets → render → package, running now | Claude |
-| Wed 9, after US close | nvidia-doc | Fill `[UPDATE SLOT]` (10-Q / auditor), replace $129.10 and derived numbers; re-import; re-run TTS + align + render for ch01, ch07–ch09 | Claude (one-off server job: transient systemd timer `nvidia-update-once`, Thu 10 03:00 IST, runs tools/server/nvidia-update.sh with docs/nvidia-update-prompt.md; log logs/nvidia-update-2026-12-10.log), then Shubham checks numbers |
-| Thu 10 morning | nvidia-doc | Shubham watches final render and approves thumbnail ("-$900 BILLION") and metadata; then `python run.py approve nvidia-doc` | Shubham |
-| Thu 10 | nvidia-doc | Upload via YouTube Studio in the browser, signed in to Mark2Market's Google account (API uploads stay locked private until the compliance audit) | Claude, after approval |
-| Fri 11 | Shorts ×7 | Cut 7 Shorts from the new final.mp4 (Acts 2, 4, 5 hooks in metadata plus 4 more, one per remaining act); schedule one a day Fri 11 – Thu 17 after approval | Claude, then Shubham approves |
-| Sat 12–Sun 13 | ai-startups | Shubham reviews script (4 [VERIFY] lines) + draft render; fixes re-run only the changed chapters | Shubham ~1.5 h |
+| Day | What | Who |
+|---|---|---|
+| Mon 21 | FC film 2 script gate | Shubham |
+| Tue 22, 20:30 | FC film 2 (Qin, 206 BC; folder 1212-an-lushan; script approved 12 Dec) **only if film 1 earned the second slot** (D1 okay, 12 Dec) (all gates within 7 days, 4 of 5 on every scorecard line, 75 minutes or less of your time, images covered). Otherwise it moves to Fri 25 and Dahomey shifts back | Shubham and Claude |
+| Wed 23 | M2M film 1 final gate | Shubham |
+| **Thu 24, 20:30** | **M2M film 1** (why DeepSeek gave its AI away, and now eyes $250B; Shubham's topic pick of 12 Dec) | Claude publishes after approval |
+| Fri 25, 20:30 | FC film 3 (Dahomey, 1892; folder 1212-angkor) or the shifted film 2 | Claude publishes after approval |
+| Sun 27 | First scorecard and weekly report. Pick the week's test (10 min) | Shubham |
 
-## Cadence change (decided 8 Dec): 2 long videos a week + 1 Short every day
-Long videos go out Mon + Thu; Shorts go out daily. See docs/multi-channel-sop.md, "Cadence".
+Owner time, my estimate: about 4.5 h with two FC films and one M2M film (income plan section 9: Sunday session 80 min, Wednesday session 60 min, publish-day Studio steps 3 x 10 min, daily approvals about 70 min). About 3.5 h if FC stays at 1 film. Christmas week: approve Shorts 3-4 days ahead in one sitting.
 
-| Date | Long video | Shorts that day | Script status |
-|---|---|---|---|
-| Fri 11 – Wed 16 | — | NVIDIA Shorts, one a day | — |
-| Thu 17 | ai-startups ("Why AI Startups Lose Money on You") | NVIDIA Short #7 | Drafted, review Sat 12–Sun 13 |
-| Fri 18 – Sun 20 | — | ai-startups Shorts #1–3 | — |
-| Mon 21 | Anchor #3 (pick from topic-log runners-up) | ai-startups Short #4 | Not written: daily run drafts it by Tue 15; Shubham reviews by Fri 18 |
-| Tue 22 – Wed 23 | — | Anchor #3 Shorts #1–2 | — |
-| Thu 24 | Anchor #4 | Anchor #3 Short #3 | Not written: draft by Fri 18; review weekend 19–20 |
+Targets (income plan section 12): film 1 with 500+ views at 7 days, click-through 4%+, 65%+ still watching at 30 s; 100+ subscribers. Under 150 views: new title and thumbnail test before film 3.
 
-Shubham's time from next week: ~8–9 h/week (2 × ~2.5 h per long video, ~1 h for 7 Shorts, plus script reviews).
+## Week 3: Mon 28 Dec - Sun 3 Jan
 
-## Mark2Market Instagram + Facebook (queued 8 Dec, nothing approved yet)
-Times are US Eastern (IST = ET + 10:30). Queue: `channels/mark2market/social/queue.json`; approve each with `python3 tools/social/publish.py approve <id>`.
+| Day | What | Who |
+|---|---|---|
+| Mon 28 | FC script gates for Tue 29 and Fri 1 films | Shubham |
+| Tue 29, 20:30 | FC film (Rome vs Persia, 602-628), if the second slot is open | Claude publishes after approval |
+| Thu 31, 20:30 | M2M film 2 (can India's IT giants survive AI agents? English) | Claude publishes after approval |
+| Fri 1 Jan, 20:30 | FC film (a lesser-known decisive battle, picked from the radar) | Claude publishes after approval |
+| Sun 3 Jan | AdSense account and India tax details (unlock 12, 30 min). Weekly report | Shubham |
 
-| When (ET) | Queue id | Kind | Type |
-|---|---|---|---|
-| Thu 10, 7:30pm | nvidia-s1-30days | Reel | Story |
-| Fri 11 | (manual in the app) | Stories: "34-min doc is out" + link sticker | Offer |
-| Sat 12, 7:30pm | nvidia-s2-56cents | Reel | Proof |
-| Sun 13, 6:00pm | nvidia-carousel-material-weakness | Carousel, 6 slides | Teach |
-| Mon 14, 7:30pm | nvidia-s3-record-low | Reel | Opinion |
+Owner time, my estimate: about 4.5 h at full pace (same shape as week 2). Targets: FC 300+ hours and 200+ subscribers by 3 Jan; one FC film at 1,500+ views. If every FC film is under 300 views at 7 days, Claude reworks packaging before writing more.
 
-The Thu 10 Reel depends on the YouTube upload going out that day. AI startups Reels are cut after its render is approved, for the week of 17 Dec.
+## Next
+Week 4 (4-10 Jan): FC Dahomey (Tue 5) and the Fourth Crusade (Fri 8), M2M Nvidia and China's chips (Thu 7), the compilation "Golden Ages That Broke From Within" on Sun 10 Jan and the checkpoint that day. Decision days: Sun 20 Dec, Sun 10 Jan, Sun 17 Jan, Mon 25 Jan, Sun 14 Feb, Sun 14 Mar.
+
+## If the week goes wrong, drop in this order (income plan section 9)
+1. M2M Shorts to 4 a week.
+2. M2M films to every other week.
+3. FC's Tuesday film.
+4. Never the fact-check.

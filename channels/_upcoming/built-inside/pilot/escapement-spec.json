@@ -1,0 +1,1588 @@
+{
+  "spec_id": "bi-pilot-escapement-v1",
+  "title": "Swiss lever escapement of a typical 11½''' 28,800 vph automatic movement: parts, motion, hero shot list, Short outline",
+  "status": "DRAFT for the second-model check (lock, impulse, drop sequence against the sources). Not approved. Nothing rendered, queued or published.",
+  "created": "2026-12-12",
+  "channel": "built-inside (channels/_upcoming/built-inside, ops status upcoming)",
+  "reference_class": "Modelled on the published figures of the open 11½''' 4 Hz class (ETA 2824-2 technical documents, S01-S02) plus patents and horological references. Shown as a generic model: no brand name, logo or engraving on screen.",
+  "units": {
+    "length": "mm",
+    "angle": "deg",
+    "time": "ms unless marked s",
+    "inertia": "kg m^2"
+  },
+  "frame": "Origin on the movement axis at the top face of the main plate (bridge side). +z toward the caseback (viewer of the back). +y from the escape wheel toward the balance along the inline escapement. Balance angle theta and lever angle psi positive counter-clockwise seen from +z; lever 0 = on the line of centres; balance 0 = rest (impulse jewel on the line of centres). Escape wheel angle phi positive in its driving direction (clockwise seen from +z in this layout).",
+  "confidence_key": {
+    "sourced": "a cited public source states it",
+    "derived": "computed from cited values; formula given",
+    "estimate": "no public source found; chosen inside physical limits; say 'model' on screen and never show the number"
+  },
+  "sources": {
+    "S01": {
+      "title": "ETA SA, Technical Communication 11 1/2''' ETA 2824-2 (CT 2824-2 ESI 481825 25, 06.10.2022)",
+      "type": "manufacturer technical document",
+      "url": "https://portal.eta.ch/technicaldocuments/index/pdf/id/1884",
+      "quotes": [
+        "11 1/2''' Ø 25,60 mm",
+        "Overall height 4,60 mm",
+        "Typical angle lift of balance 50°",
+        "Frequency 28'800 alt/h",
+        "Number of jewels 25",
+        "Minimum power reserve 38 h / Typical power reserve 42 h",
+        "Spare parts: Escape wheel; Second wheel; Pallet fork; Pallet bridge, jewelled; Train wheel bridge, jewelled; Timed balance regulated, with stud; Stud support; Jewelled shock-absorber, for balance"
+      ]
+    },
+    "S02": {
+      "title": "ETA SA, product page 2824-2",
+      "type": "manufacturer page",
+      "url": "https://portal.eta.ch/en/2824-2-2824-2-5.html",
+      "quotes": [
+        "Hours, minutes, central second",
+        "Frequency: 28'800 vibrations per hour; 4 Hz",
+        "Diameter 25,60 mm",
+        "Height 4,60 mm"
+      ]
+    },
+    "S03": {
+      "title": "Witschi Electronic AG, Testing methods for mechanical watches (EN, 17 Jul 2025)",
+      "type": "manufacturer technical document (timing-machine maker)",
+      "url": "https://www.witschi.com/wp-content/uploads/firmwares/o0kUcAHH/20250717_witschi_testing-methods-for-mechanical-watches_en.pdf",
+      "quotes": [
+        "In most modern mechanical movements, the amplitude typically ranges between 270° and 310° when fully wound.",
+        "In most modern movements, the lift angle is approximately 51°.",
+        "The beat noise of the Swiss lever escapement consists primarily of three characteristic pulses.",
+        "The first sound ... corresponds to the unlocking of the escapement.",
+        "The second sound occurs when a tooth of the escape wheel strikes the impulse face of the pallet ... known as the impulse",
+        "The third and loudest sound occurs when a tooth of the escape wheel drops onto the locking face of the pallet ... corresponds to the drop of the escapement.",
+        "The time between unlocking and drop approximately corresponds to the period during which the impulse pin (ellipse) is in contact with the pallet fork - the so-called lift time of the balance.",
+        "A small deviation arises due to the brief interval between the escape wheel leaving the pallet fork and striking the banking pin; this is known as lost motion.",
+        "A = λ / (2 sin(πft))",
+        "Beat number table: 28,800 A/h = 4 Hz; f = S / (2·3600)",
+        "Example DVH table: vertical mean amplitude 284° (0 h) and 272° (24 h); horizontal 296° and 292°"
+      ]
+    },
+    "S04": {
+      "title": "Wikipedia, Lever escapement",
+      "type": "encyclopedia",
+      "url": "https://en.wikipedia.org/wiki/Lever_escapement",
+      "quotes": [
+        "The escape wheel, except in unusual cases, has 15 teeth and is made of steel.",
+        "At rest one of the escape wheel teeth will be locked against a pallet.",
+        "the entrance tooth slides across the sloping impulse plane of the entrance pallet",
+        "the wheel is able to turn a small amount (called the drop)",
+        "the escape wheel will have turned through exactly one half of the 24-degree angle between two teeth",
+        "The lever moves until it rests against the right banking pin",
+        "it is held in this position by the force of the exit tooth against the exit pallet jewel (called the draw)",
+        "Draw angle is typically about 11-15 degrees to the radial.",
+        "The lever is mounted on a shaft and is free to rotate between two fixed banking pins.",
+        "the ruby impulse pin of the balance roller"
+      ]
+    },
+    "S05": {
+      "title": "Wikipedia, Balance wheel",
+      "type": "encyclopedia",
+      "url": "https://en.wikipedia.org/wiki/Balance_wheel",
+      "quotes": [
+        "Balance wheels rotate about 1+1/2 turns with each swing, that is, about 270° to each side",
+        "Current watches have rates of 6 (21,600 BPH), 8 (28,800 BPH) and a few have 10 beats per second (36,000 BPH).",
+        "Modern (2007) watch balance wheels are usually made of Glucydur",
+        "springs of a low thermal coefficient of elasticity alloy such as Nivarox"
+      ]
+    },
+    "S06": {
+      "title": "Wikipedia, Escapement (lever section)",
+      "type": "encyclopedia",
+      "url": "https://en.wikipedia.org/wiki/Escapement",
+      "quotes": [
+        "the balance wheel is only in contact with the lever during the short impulse period when it swings through its centre position",
+        "Swiss/inline lever: the lever is positioned inline between the balance wheel and the escape wheel (form used in modern watches)"
+      ]
+    },
+    "S07": {
+      "title": "Wikipedia, Wheel train",
+      "type": "encyclopedia",
+      "url": "https://en.wikipedia.org/wiki/Wheel_train",
+      "quotes": [
+        "[fourth wheel] turns once per minute and the arbor projects through the face and holds the second hand.",
+        "The fourth wheel also turns the escape wheel pinion."
+      ]
+    },
+    "S08": {
+      "title": "Wikipedia, Balance spring",
+      "type": "encyclopedia",
+      "url": "https://en.wikipedia.org/wiki/Balance_spring",
+      "quotes": [
+        "The end of the outer turn of the balance spring is fixed in a stud which is secured to the balance cock.",
+        "Modern balance springs are made of special low temperature coefficient alloys like nivarox"
+      ]
+    },
+    "S09": {
+      "title": "Wikipedia, Mechanical watch",
+      "type": "encyclopedia",
+      "url": "https://en.wikipedia.org/wiki/Mechanical_watch",
+      "quotes": [
+        "Jewels in modern watches are all synthetic sapphire or (usually) ruby.",
+        "The periodic stopping of the gear train by the escapement makes the 'ticking' sound of the mechanical watch.",
+        "The fourth wheel also drives the escape wheel of the lever escapement."
+      ]
+    },
+    "S10": {
+      "title": "Anon. (The Keystone), Watch and Clock Escapements (1904), Project Gutenberg #17021",
+      "type": "horological reference (public domain)",
+      "url": "https://www.gutenberg.org/ebooks/17021",
+      "quotes": [
+        "With a fifteen-tooth escape wheel each tooth occupies twenty-four degrees, and from the point f to e would be two and one-half tooth-spaces.",
+        "after the escape wheel has moved through ten and one-half degrees of angular motion, the tooth drops from the impulse face of the pallet and falls through one and one-half degrees of arc",
+        "Setting the locking face of the pallet at twelve degrees has been found in practice to give a safe 'draw' to the pallet and keep the lever secure against the bank.",
+        "This form of tooth [club tooth] has in the United States and in Switzerland almost entirely superceded the ratchet tooth.",
+        "five and one-half degrees are utilized by the driving planes on the teeth and five by the impulse face of the pallet. Of the ten degrees of fork action, four and a half degrees relate to the impulse face of the teeth, one and a half degrees to lock, and four degrees to the driving plane of the pallets.",
+        "with a club-tooth escape wheel ... the drop can be cut down to three-quarters of a degree",
+        "it will be found that the drop is seldom less than two, or even three degrees.",
+        "If we measure the angular movement of the fork while locked, it will seldom be found less than two or three degrees."
+      ]
+    },
+    "S11": {
+      "title": "H. R. Playtner, An Analysis of the Lever Escapement (1910), Project Gutenberg #21978",
+      "type": "horological reference (public domain)",
+      "url": "https://www.gutenberg.org/ebooks/21978",
+      "quotes": [
+        "Drop equals the amount of freedom which is allowed for the action of pallets and wheel.",
+        "Lock equals the depth of locking, measured from the locking corner of the pallet at the moment the drop has occurred.",
+        "Run equals the amount of angular motion of pallets and fork to the bankings after the drop has taken place.",
+        "Total Lock equals lock plus run.",
+        "The lock is to be 1 1/2deg., the run 1/4deg., making a total lock of 1 3/4deg.; the movement of pallets from drop to drop is to be 10deg., while the fork is to move through 10 1/4deg. from bank to bank; the lift on the wheel teeth is to be 3deg. ... 5 1/2deg. for lift of pallets.",
+        "The wheel is to have 15 teeth, with pallets spanning 3 teeth or 2 1/2 spaces, making the angle from lock to lock = 360 / 15 x 2 1/2 = 60deg.",
+        "24 / 2 = 12deg. for width of tooth, pallet and drop; drop is to be 1 1/2deg., ... a tooth of a width of 4 1/2deg. and a pallet of 6deg.",
+        "The draw is to be 12deg. on each pallet, while the locking faces of the teeth are to incline 24deg. The acting length of fork is to be equal to the distance of centers of scape wheel and pallets; the impulse angle is to be 28deg.",
+        "shake of ruby pin in slot = 1/4deg., leaving 5 1/8 - 1/4 = 4 7/8deg. for width of ruby pin.",
+        "Radius of safety roller to be 4/7 of the theoretical impulse radius. ... 2/3 is often used.",
+        "(75 x 16 x 2)/8 = 300 beats per minute",
+        "While nearly all have 15 teeth",
+        "3 to 1 is a good proportion for an ordinary well-made watch ... some might use a proportion of 3.5, 4 or even 5 to 1"
+      ]
+    },
+    "S12": {
+      "title": "Horopedia, Swiss lever escapement (machine-translated from French)",
+      "type": "horological encyclopedia",
+      "url": "https://horopedia.org/swiss-lever-escapement/",
+      "quotes": [
+        "[rest] the entire finishing train (wheel train) is stopped, blocked by the escapement.",
+        "[unlocking] the escape wheel and the finishing train move very slightly backward.",
+        "[total lift angle, the travel between the two banking pins] its value is generally between 12° and 20°",
+        "[draw angle, steel wheel and ruby pallet stones] generally between 13° and 16°",
+        "geometric recoil, approx. 0.15-0.25°",
+        "five sounds resulting from five impacts"
+      ]
+    },
+    "S13": {
+      "title": "Horopedia, Escape wheel",
+      "type": "horological encyclopedia",
+      "url": "https://horopedia.org/escape-wheel/",
+      "quotes": [
+        "escape wheels generally have only four spokes",
+        "Generally made of steel",
+        "nickel-phosphorus (NiP)",
+        "silicon",
+        "[pinions] generally six to twelve for the finishing train"
+      ]
+    },
+    "S14": {
+      "title": "Horopedia, Double roller",
+      "type": "horological encyclopedia",
+      "url": "https://horopedia.org/double-roller/",
+      "quotes": [
+        "The large roller which carries the impulse pin (roller jewel) (or ellipse).",
+        "The small roller is located beneath the large roller to which it is connected by a pipe.",
+        "An elliptical notch appears on its circumference, aligned with the impulse pin (roller jewel).",
+        "The impulse pin (roller jewel) is, for its part, made of synthetic ruby/jewel.",
+        "fixed there with shellac or glue"
+      ]
+    },
+    "S15": {
+      "title": "Horopedia, Impulse pin (roller jewel)",
+      "type": "horological encyclopedia",
+      "url": "https://horopedia.org/impulse-pin-roller-jewel/",
+      "quotes": [
+        "made of ruby / jewel (synthetic corundum)",
+        "an elliptical cross-section",
+        "fixed (shellacked or glued) into the large roller",
+        "[the large roller] is pressed onto the balance staff"
+      ]
+    },
+    "S16": {
+      "title": "Horopedia, Balance",
+      "type": "horological encyclopedia",
+      "url": "https://horopedia.org/balance",
+      "quotes": [
+        "They are generally made of copper-beryllium, bronze-beryllium or Glucydur (same types of alloys).",
+        "Annular balances can have two or three arms"
+      ]
+    },
+    "S17": {
+      "title": "Horopedia, Collet",
+      "type": "horological encyclopedia",
+      "url": "https://horopedia.org/collet-2/",
+      "quotes": [
+        "the collet is the connecting element between the hairspring and the balance staff",
+        "pressed onto the upper part of the staff"
+      ]
+    },
+    "S18": {
+      "title": "Horopedia, Second wheel (fourth wheel)",
+      "type": "horological encyclopedia",
+      "url": "https://horopedia.org/second-wheel/",
+      "quotes": [
+        "the Fourth wheel (seconds wheel) is generally made of Brass gilded",
+        "The pinion, made of hardened Steel and polished, forms the Axis of the wheel set."
+      ]
+    },
+    "S19": {
+      "title": "Rolex SA, US 8,529,122 B2, Swiss lever escapement (2013)",
+      "type": "patent",
+      "url": "https://patents.google.com/patent/US8529122B2/en",
+      "quotes": [
+        "the ratio of the lift angle of the balance wheel to that of the escape wheel (the angle formed by the lever stem between the two stable positions of the lever) ... which in the Swiss lever escapement is typically 3.6:1",
+        "Table 1: control (standard Swiss lever, Ni wheel) amplitude 275°"
+      ]
+    },
+    "S20": {
+      "title": "Rolex SA, US 9,016,933 B2, Balance wheel assembly with optimized pivoting (2015)",
+      "type": "patent",
+      "url": "https://patents.google.com/patent/US9016933B2/en",
+      "quotes": [
+        "the balance wheel may have a diameter of between 7 and 10 mm",
+        "a moment of inertia greater than or equal to 12·10^-10 kg·m2 [movements over 20 mm, 4 Hz]",
+        "a balance wheel with I=10·10^-10 kg·m2, D=9.5 mm and f=4 Hz [conventional example cited from 'Construction horlogère']"
+      ]
+    },
+    "S21": {
+      "title": "Seiko Epson Corp., US 11,829,108 B2, Timepiece part and timepiece",
+      "type": "patent",
+      "url": "https://patents.google.com/patent/US11829108B2/en",
+      "quotes": [
+        "The diameter of the addendum circle of the escape wheel 23 is not specifically limited, but in this embodiment is approximately 5 mm.",
+        "the escape wheel 23 is flat, and has a uniform thickness throughout.",
+        "in this embodiment there are seven teeth 47 [on the pinion]",
+        "The second shaft 45 also meshes with the gear teeth of the fourth wheel 15.",
+        "The first pallet stone 36 and second pallet stone 37 are rubies shaped as rectangular columns",
+        "The fork lever 33 has three lever beams 34 joined in a T shape."
+      ]
+    },
+    "S22": {
+      "title": "Citizen Watch Co., US 10,534,319 B2, Escapement for timepiece",
+      "type": "patent",
+      "url": "https://patents.google.com/patent/US10534319B2/en",
+      "quotes": [
+        "a length C1C2 between the shaft center C1 of the escape wheel 10 and the shaft center C2 of the pallet 50 is 2800 [µm]",
+        "[embodiment for] a portable timepiece (a wristwatch, for example)"
+      ]
+    },
+    "S23": {
+      "title": "Seiko Epson Corp., US 11,480,924 B2, Escape lever, movement, and timepiece",
+      "type": "patent",
+      "url": "https://patents.google.com/patent/US11480924B2/en",
+      "quotes": [
+        "draw angles α1 and α2 are preferably set to approximately 10.0° to 15.0°",
+        "when the draw angle is set to 12.5°"
+      ]
+    },
+    "S24": {
+      "title": "Seiko Instruments Inc. (now Seiko Watch Corp.), US 8,591,101 B2, Escapement governor ... pallet fork ... roller",
+      "type": "patent",
+      "url": "https://patents.google.com/patent/US8591101B2/en",
+      "quotes": [
+        "the thickness 106 of the pallet fork (complete) 2 to range from 120 µm to 300 µm",
+        "the thickness 108 of the pair of entry horn and exit horn 26, 28 to range, for example, from 40 µm to 100 µm",
+        "the thickness of the roller table 8 to range, for example, from 100 µm to 200 µm",
+        "the length 104 of the safety pin 10 to range from 50 µm to 100 µm"
+      ]
+    },
+    "S25": {
+      "title": "Nivarox-FAR SA, US 12,461,489 B2, Wheel for a reduced-inertia escapement system",
+      "type": "patent",
+      "url": "https://patents.google.com/patent/US12461489B2/en",
+      "quotes": [
+        "The escape wheel has a thickness of at least 0.10 mm",
+        "made of a material selected from steel, silicon or a metal alloy"
+      ]
+    },
+    "S26": {
+      "title": "CSEM SA, US 7,077,562 B2, Watch hairspring and method for making same",
+      "type": "patent",
+      "url": "https://patents.google.com/patent/US7077562B2/en",
+      "quotes": [
+        "an elastic metal blade of rectangular cross section wound around itself as an Archimedean spiral and comprising 12 to 15 turns"
+      ]
+    },
+    "S27": {
+      "title": "H.S. Walsh, Bergeon Seitz 30716 entry pallet jewels (supplier listing)",
+      "type": "supplier listing (weak source: sizes only)",
+      "url": "https://www.hswalsh.com/watch-parts-straps-batteries/jewel-holes-endstones-roller-pins-pallet-stones/pallet-stones/entry-pallet-jewel",
+      "quotes": [
+        "Bergeon Seitz 30716 Entry Pallet Jewel 0.24mm ... 0.60mm (12 sizes)"
+      ]
+    },
+    "S28": {
+      "title": "H.S. Walsh, Bergeon Seitz 30715 roller pin jewels (supplier listing)",
+      "type": "supplier listing (weak source: sizes only)",
+      "url": "https://www.hswalsh.com/watch-parts-straps-batteries/jewel-holes-endstones-roller-pins-pallet-stones/roller-pins",
+      "quotes": [
+        "Bergeon Seitz 30715 Roller Pin Jewel 0.18mm ... 0.58mm (11 sizes)"
+      ]
+    }
+  },
+  "movement": {
+    "diameter": {
+      "value": 25.6,
+      "src": [
+        "S01",
+        "S02"
+      ]
+    },
+    "height": {
+      "value": 4.6,
+      "src": [
+        "S01",
+        "S02"
+      ]
+    },
+    "beat_rate_vph": {
+      "value": 28800,
+      "src": [
+        "S01",
+        "S02",
+        "S05"
+      ]
+    },
+    "frequency_hz": {
+      "value": 4.0,
+      "src": [
+        "S02",
+        "S03"
+      ]
+    },
+    "beats_per_second": {
+      "value": 8.0,
+      "src": [
+        "S05"
+      ]
+    },
+    "beat_ms": {
+      "value": 125.0,
+      "derived": "1000 / (2 f)"
+    },
+    "period_ms": {
+      "value": 250.0,
+      "derived": "1000 / f"
+    },
+    "beats_per_day": {
+      "value": 691200,
+      "derived": "28,800 x 24"
+    },
+    "jewels": {
+      "value": 25,
+      "src": [
+        "S01"
+      ]
+    },
+    "power_reserve_h": {
+      "value": [
+        38,
+        42
+      ],
+      "src": [
+        "S01"
+      ]
+    },
+    "lift_angle_deg": {
+      "value": 50.0,
+      "range": [
+        50,
+        51
+      ],
+      "src": [
+        "S01",
+        "S03"
+      ]
+    },
+    "amplitude_deg": {
+      "value": 300.0,
+      "range": [
+        270,
+        310
+      ],
+      "src": [
+        "S03",
+        "S05",
+        "S19"
+      ]
+    },
+    "escape_wheel_rpm": {
+      "value": 16.0,
+      "derived": "vph / (2 x teeth x 60), S11 formula"
+    },
+    "train_ratio_fourth_to_escape": {
+      "value": 16,
+      "derived": "beats per minute = 4th teeth x escape teeth x 2 / pinion leaves (S11): 480 = z4 x 15 x 2 / zp -> z4/zp = 16"
+    },
+    "balance_inertia": {
+      "value": 1e-09,
+      "src": [
+        "S20"
+      ]
+    },
+    "hairspring_stiffness_Nm_per_rad": {
+      "value": 6.317e-07,
+      "derived": "I (2 pi f)^2"
+    }
+  },
+  "parts": [
+    {
+      "id": "fourth_wheel",
+      "label_no": "01",
+      "name": "Fourth wheel (seconds wheel)",
+      "system": "transmission",
+      "shape": "Flat gear wheel, 112 teeth (model), 4 crossed arms (spokes) and a hub on a steel arbor; its own pinion (driven by the third wheel) sits on the same arbor below the wheel. Centre-seconds layout: the arbor is on the movement axis.",
+      "size_mm": {
+        "outside_d": 6.87,
+        "pitch_d": 6.72,
+        "thickness": 0.15,
+        "teeth": 112,
+        "module": 0.06
+      },
+      "size_confidence": "teeth: derived (ratio 16 from S11 formula + S07 + S01, times the 7-leaf pinion of S21). Diameter, thickness and module: ESTIMATE, no public source found for a production 4 Hz calibre; defensible range outside_d 6.0-7.5 mm.",
+      "material": "Gilded brass wheel, hardened polished steel pinion and arbor (S18).",
+      "colour": {
+        "real": "warm gold (gilt brass) #C9A14A suggested; steel arbor #9AA3AD",
+        "built_inside": "steel grey #8A99A8 when not explained; callout orange #FF7A1A when explained"
+      },
+      "position": {
+        "centre_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          0.35,
+          0.5
+        ],
+        "relation": "On the movement axis (central seconds, S02). Driven through its pinion by the third wheel; its teeth drive the escape pinion (S07, S09, S21). Pivots between main plate and train wheel bridge (bridge named in S01 parts list)."
+      },
+      "exploded_offset": {
+        "dx": 0.6,
+        "dy": -0.6,
+        "dz": 1.2,
+        "order": 9
+      },
+      "motion": "Turns once per minute (S07): 6 deg/s mean. It only moves when the escape wheel moves: 0.75 deg per beat (12 deg / 16), during impulse and drop; still the rest of the beat. Sense of rotation opposite to the escape wheel.",
+      "label": {
+        "name": "FOURTH WHEEL",
+        "spec": "1 turn per minute",
+        "anchor_local_mm": [
+          3.0,
+          -1.5,
+          0.15
+        ]
+      },
+      "sources": [
+        "S07",
+        "S02",
+        "S18",
+        "S21",
+        "S11",
+        "S01"
+      ]
+    },
+    {
+      "id": "escape_pinion",
+      "label_no": null,
+      "name": "Escape pinion",
+      "system": "transmission",
+      "shape": "7-leaf steel pinion cut on the escape wheel arbor, below the escape wheel; meshes with the fourth wheel.",
+      "size_mm": {
+        "outside_d": 0.5,
+        "pitch_d": 0.42,
+        "leaves": 7,
+        "length": 0.3
+      },
+      "size_confidence": "leaves: S21 embodiment (S13: pinions generally 6-12 leaves). Diameter: ESTIMATE from the assumed module 0.06 mm.",
+      "material": "Hardened, polished steel (by analogy with S18; not separately sourced).",
+      "colour": {
+        "real": "polished steel #B8C0C8 suggested",
+        "built_inside": "same as escape wheel"
+      },
+      "position": {
+        "centre_xy": [
+          -3.57,
+          0.0
+        ],
+        "z_range": [
+          0.3,
+          0.6
+        ],
+        "relation": "On the escape wheel arbor; centre distance to the fourth wheel = (112 + 7) x module / 2 = 3.57 mm (model)."
+      },
+      "exploded_offset": {
+        "dx": -0.6,
+        "dy": -0.6,
+        "dz": 3.5,
+        "order": 8,
+        "note": "moves with the escape wheel"
+      },
+      "motion": "Rigid with the escape wheel: 16 rpm mean, stepped 12 deg per beat.",
+      "label": null,
+      "sources": [
+        "S21",
+        "S13",
+        "S11"
+      ]
+    },
+    {
+      "id": "escape_wheel",
+      "label_no": "02",
+      "name": "Escape wheel",
+      "system": "escapement",
+      "shape": "Flat steel wheel, 15 club teeth, thin rim, 4 spokes, small hub. Each tooth: a locking face inclined 24 deg to the radius (S11) ending in a corner, then a short sloped impulse plane (the 'club') at the tooth tip; tooth tip width about 4.5 deg of wheel angle (S11). Pitch 24 deg (S10).",
+      "size_mm": {
+        "outside_d": 5.0,
+        "locking_circle_d": 4.85,
+        "thickness": 0.12,
+        "teeth": 15,
+        "tooth_pitch_arc_at_locking_circle": 1.02,
+        "rim_width": 0.25,
+        "spoke_width": 0.2,
+        "hub_d": 0.8
+      },
+      "size_confidence": "outside_d: S21 embodiment (~5 mm). locking_circle_d: derived from S22 (2.8 mm centre distance) with the tangent layout of S10/S11 (d = R / cos 30 deg) -> 4.85 mm, consistent with S21. thickness: S25 says at least 0.10 mm; 0.12 is the model value. Rim, spokes, hub: ESTIMATE.",
+      "material": "Steel (S04, S13); nickel-phosphorus or silicon in newer calibres (S13, S25).",
+      "colour": {
+        "real": "bright polished steel #C3CAD2 suggested (blue-grey highlights)",
+        "built_inside": "steel grey #8A99A8; callout orange #FF7A1A on the acting tooth during the macro"
+      },
+      "position": {
+        "centre_xy": [
+          -3.57,
+          0.0
+        ],
+        "z_range": [
+          0.8,
+          0.92
+        ],
+        "relation": "Inline escapement (S06): escape wheel, pallet arbor and balance staff on one straight line (also S11's design spec). Pivots in jewels between main plate and a bridge (train wheel or pallet bridge; S01 lists both as jewelled)."
+      },
+      "exploded_offset": {
+        "dx": -0.6,
+        "dy": -0.6,
+        "dz": 3.5,
+        "order": 8
+      },
+      "motion": "Mean 16 rpm (= 28,800 / (2 x 15 x 60)), but stepped: locked about 95% of each beat, then per beat -0.2 deg recoil during unlocking (S12), +10.7 deg during impulse (10.5 deg net, S10/S11), +1.5 deg free drop (S10/S11); net 12.0 deg = half a tooth per beat (S04).",
+      "label": {
+        "name": "ESCAPE WHEEL",
+        "spec": "15 teeth · Ø ≈ 5 mm",
+        "anchor_local_mm": [
+          0.0,
+          2.5,
+          0.12
+        ]
+      },
+      "sources": [
+        "S04",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S21",
+        "S22",
+        "S25"
+      ]
+    },
+    {
+      "id": "pallet_fork",
+      "label_no": "03",
+      "name": "Pallet fork (lever) with entry and exit jewels",
+      "system": "escapement",
+      "shape": "Flat steel lever in a T (S21: three beams joined in a T): two short pallet arms each holding a ruby stone in a slot, and a lever stem running toward the balance that ends in a fork (slot between two horns) with a guard pin (dart) under the slot. Pivots on its own arbor (pallet staff) at the junction.",
+      "size_mm": {
+        "pallet_arm_reach_to_locking_corner": 1.4,
+        "fork_acting_length": 2.8,
+        "overall_length_arbor_to_horn_tips": 3.2,
+        "stem_width": 0.25,
+        "thickness": 0.2,
+        "horn_thickness": 0.07,
+        "guard_pin_length": 0.08,
+        "slot_width": 0.33
+      },
+      "size_confidence": "arm reach 1.40 = 2.8 x sin 30 deg (tangent layout, S10/S11, from S22). fork_acting_length = escape-to-pallet distance (S11 design rule) = 2.8 mm. thickness 0.20 within S24 0.12-0.30; horns 0.07 within S24 0.04-0.10; guard pin 0.08 within S24 0.05-0.10. overall length, stem width, slot width: ESTIMATE (slot = pin width + shake).",
+      "material": "Steel lever and arbor (Seiko patents also show electroformed metal or silicon, S24); stones synthetic ruby (S04, S09, S21).",
+      "colour": {
+        "real": "steel #A9B2BC; stones deep translucent red #9E1B2B suggested (render opaque: the styles forbid transparency)",
+        "built_inside": "steel grey #8A99A8; the acting stone in callout orange #FF7A1A"
+      },
+      "position": {
+        "centre_xy": [
+          -3.57,
+          2.8
+        ],
+        "z_range": [
+          0.72,
+          0.92
+        ],
+        "relation": "Arbor 2.8 mm from the escape wheel centre on the line towards the balance (S22, S06). Pivots between main plate and pallet bridge (S01). Stones span 2.5 tooth spaces = 60 deg of the wheel (S10, S11): entry locking corner at (-4.782, 2.100), exit at (-2.358, 2.100). Two banking pins limit the stem to +/-7 deg (model)."
+      },
+      "exploded_offset": {
+        "dx": 0.0,
+        "dy": 0.6,
+        "dz": 6.5,
+        "order": 7,
+        "note": "during label 03 the two stones may slide 0.6 mm out of their slots, then return"
+      },
+      "motion": "Swings 14.0 deg bank to bank per beat (model): total lock 2.0 (lock 1.5 + run 0.5), impulse 11.5. Rests against a banking pin, held there by draw, for about 95% of each beat.",
+      "label": {
+        "name": "PALLET FORK",
+        "spec": "entry + exit ruby jewels",
+        "anchor_local_mm": [
+          -1.21,
+          -0.7,
+          0.2
+        ]
+      },
+      "sources": [
+        "S04",
+        "S06",
+        "S10",
+        "S11",
+        "S12",
+        "S19",
+        "S21",
+        "S22",
+        "S23",
+        "S24"
+      ]
+    },
+    {
+      "id": "entry_jewel",
+      "label_no": null,
+      "name": "Entry (entrance) pallet jewel",
+      "system": "escapement",
+      "shape": "Rectangular ruby column (S21). Its tip has two faces: the locking face, set at the draw angle (model 12.5 deg) so the tooth pulls the lever toward the bank, and the impulse face, a slope ending at the inner corner.",
+      "size_mm": {
+        "width": 0.28,
+        "length": 1.1,
+        "height": 0.25
+      },
+      "size_confidence": "width: S11 rule (pallet 6 deg of wheel angle) gives 0.25 mm at the 2.42 mm locking radius; supplier sizes 0.24-0.60 mm (S27); model 0.28. length and height: ESTIMATE (height must cover the 0.12 mm wheel with clearance).",
+      "material": "Synthetic ruby (S04, S09, S21).",
+      "colour": {
+        "real": "deep red #9E1B2B suggested",
+        "built_inside": "orange #FF7A1A when it is the acting stone"
+      },
+      "position": {
+        "centre_xy": [
+          -4.782,
+          2.1
+        ],
+        "z_range": [
+          0.7,
+          0.95
+        ],
+        "relation": "Set in the left arm of the pallet fork; meets a tooth that is entering the span of the pallets (S04, S11)."
+      },
+      "exploded_offset": {
+        "dx": 0.0,
+        "dy": 0.6,
+        "dz": 6.5,
+        "order": 7,
+        "note": "rides with the fork"
+      },
+      "motion": "Rigid with the fork.",
+      "label": null,
+      "sources": [
+        "S04",
+        "S11",
+        "S21",
+        "S23",
+        "S27"
+      ]
+    },
+    {
+      "id": "exit_jewel",
+      "label_no": null,
+      "name": "Exit pallet jewel",
+      "system": "escapement",
+      "shape": "Mirror of the entry jewel; its locking face inclines the other way (S11: away from the wheel centre) so draw still pulls the lever to its bank.",
+      "size_mm": {
+        "width": 0.28,
+        "length": 1.1,
+        "height": 0.25
+      },
+      "size_confidence": "as entry jewel",
+      "material": "Synthetic ruby.",
+      "colour": {
+        "real": "deep red #9E1B2B suggested",
+        "built_inside": "orange #FF7A1A when it is the acting stone"
+      },
+      "position": {
+        "centre_xy": [
+          -2.358,
+          2.1
+        ],
+        "z_range": [
+          0.7,
+          0.95
+        ],
+        "relation": "Set in the right arm; the tooth that has passed the span locks on it."
+      },
+      "exploded_offset": {
+        "dx": 0.0,
+        "dy": 0.6,
+        "dz": 6.5,
+        "order": 7
+      },
+      "motion": "Rigid with the fork.",
+      "label": null,
+      "sources": [
+        "S11",
+        "S21"
+      ]
+    },
+    {
+      "id": "roller",
+      "label_no": "04",
+      "name": "Double roller with impulse jewel",
+      "system": "oscillator",
+      "shape": "Two coaxial discs on the balance staff joined by a pipe (S14): the large (impulse) roller carries the impulse jewel near its edge; the small (safety) roller beneath it has a crescent notch (passing hollow) aligned with the jewel (S14). The guard pin of the fork rides against the small roller's edge during the free swing and passes through the notch only while the jewel is in the slot.",
+      "size_mm": {
+        "impulse_radius": 0.756,
+        "large_roller_d": 1.75,
+        "large_roller_thickness": 0.15,
+        "safety_roller_d": 0.86,
+        "safety_roller_thickness": 0.12,
+        "pipe_d": 0.45
+      },
+      "size_confidence": "impulse_radius DERIVED: fork acting length 2.8 mm (S11 rule on S22) divided by the balance/lever ratio 3.70 (S19 ~3.6, fitted to S01's 50 deg). safety roller = 4/7 of impulse radius (S11; 2/3 also used). table thickness 0.15 inside S24 0.10-0.20. large roller diameter and pipe: ESTIMATE.",
+      "material": "Steel rollers (model; nickel or silicon in some calibres), synthetic ruby jewel (S14, S15).",
+      "colour": {
+        "real": "steel #A9B2BC",
+        "built_inside": "steel grey #8A99A8"
+      },
+      "position": {
+        "centre_xy": [
+          -3.57,
+          6.356
+        ],
+        "z_range": [
+          0.75,
+          1.2
+        ],
+        "relation": "Pressed on the lower part of the balance staff (S15), level with the fork: large roller just above the fork plane, small roller at the guard-pin level (S14)."
+      },
+      "exploded_offset": {
+        "dx": -1.2,
+        "dy": 1.8,
+        "dz": 10.5,
+        "order": 6,
+        "note": "stays coaxial with the balance; draw the staff axis as a thin dashed line"
+      },
+      "motion": "Rigid with the balance (same angle).",
+      "label": {
+        "name": "ROLLER + IMPULSE JEWEL",
+        "spec": "ruby pin, flicks the fork",
+        "anchor_local_mm": [
+          0.0,
+          -0.756,
+          -0.2
+        ]
+      },
+      "sources": [
+        "S11",
+        "S14",
+        "S15",
+        "S19",
+        "S22",
+        "S24"
+      ]
+    },
+    {
+      "id": "impulse_jewel",
+      "label_no": null,
+      "name": "Impulse jewel (roller jewel, 'ellipse')",
+      "system": "oscillator",
+      "shape": "Short ruby pin of elliptical (D-like) section hanging down from the large roller into the fork's slot (S14, S15).",
+      "size_mm": {
+        "width": 0.3,
+        "length": 0.45
+      },
+      "size_confidence": "width DERIVED from S11's rule (pin width = half the bank-to-bank angle minus 0.25 deg shake, at the fork acting length): 0.24 mm for S11's 10.25 deg lever, 0.33 mm for this model's 14 deg; supplier sizes 0.18-0.58 mm (S28). length: ESTIMATE.",
+      "material": "Synthetic ruby (corundum), shellacked or glued (S14, S15).",
+      "colour": {
+        "real": "deep red #9E1B2B suggested",
+        "built_inside": "callout orange #FF7A1A during unlock/impulse"
+      },
+      "position": {
+        "centre_xy": [
+          -3.57,
+          5.6
+        ],
+        "z_range": [
+          0.7,
+          1.15
+        ],
+        "relation": "At the impulse radius on the side facing the fork when the balance is at rest (balance rest = jewel on the line of centres, S03 beat-error definition)."
+      },
+      "exploded_offset": {
+        "dx": -1.2,
+        "dy": 1.8,
+        "dz": 10.5,
+        "order": 6
+      },
+      "motion": "Rigid with the balance.",
+      "label": null,
+      "sources": [
+        "S11",
+        "S14",
+        "S15",
+        "S28"
+      ]
+    },
+    {
+      "id": "balance_wheel",
+      "label_no": "05",
+      "name": "Balance wheel",
+      "system": "oscillator",
+      "shape": "Smooth annular rim (ring) with 2 straight arms and a hub on the balance staff (S16: two or three arms). No screws (a variable-inertia balance would have them; this model is a smooth ring). Staff with pivots in shock-protected jewels (S01).",
+      "size_mm": {
+        "outside_d": 9.5,
+        "rim_radial_width": 0.4,
+        "rim_height": 0.5,
+        "arm_width": 0.45,
+        "arm_thickness": 0.2,
+        "staff_length": 3.2
+      },
+      "size_confidence": "outside_d: S20 conventional 4 Hz example D = 9.5 mm (S20 range 7-10 mm). Rim section: ESTIMATE chosen so that a beryllium-bronze ring (density about 8.3 g/cm3, not sourced) gives I ~ 9.8 mg cm2, close to S20's 10 mg cm2. Staff: ESTIMATE.",
+      "material": "Glucydur / beryllium bronze (S05, S16).",
+      "colour": {
+        "real": "warm bronze-gold #B9935A suggested",
+        "built_inside": "steel grey #8A99A8; orange #FF7A1A on the rim when it is explained"
+      },
+      "position": {
+        "centre_xy": [
+          -3.57,
+          6.356
+        ],
+        "z_range": [
+          1.5,
+          2.0
+        ],
+        "relation": "Staff pivots between the main plate and the balance bridge (both shock-protected, S01), above the fork; centre 3.556 mm from the pallet arbor (fork acting length + impulse radius). Rim stays inside the 25.6 mm plate: 7.29 + 4.75 = 12.04 mm < 12.80 mm."
+      },
+      "exploded_offset": {
+        "dx": -1.2,
+        "dy": 1.8,
+        "dz": 14.5,
+        "order": 5
+      },
+      "motion": "theta(t) = A sin(2 pi f t), A = 300 deg (S03 range 270-310 fully wound dial up; lower in vertical positions and as the spring runs down, S03 example table), f = 4 Hz; peak speed 7540 deg/s. In contact with the fork only within +/-25 deg of centre (lift angle 50 deg, S01).",
+      "label": {
+        "name": "BALANCE WHEEL",
+        "spec": "Ø ≈ 9.5 mm · 4 Hz",
+        "anchor_local_mm": [
+          3.36,
+          3.36,
+          0.5
+        ]
+      },
+      "sources": [
+        "S01",
+        "S03",
+        "S05",
+        "S16",
+        "S20"
+      ]
+    },
+    {
+      "id": "hairspring",
+      "label_no": "06",
+      "name": "Hairspring (balance spring)",
+      "system": "oscillator",
+      "shape": "Flat Archimedean spiral of a thin rectangular blade, 13 turns (model; S26 says 12-15 for metal springs). Inner end pinned in a collet on the balance staff (S17); outer end held in a stud fixed to the balance bridge (S08, S01 'stud support').",
+      "size_mm": {
+        "turns": 13,
+        "inner_radius": 0.45,
+        "outer_radius": 3.0,
+        "blade_thickness": 0.033,
+        "blade_height": 0.15,
+        "active_length": 141.0,
+        "collet_d": 0.9
+      },
+      "size_confidence": "turns: S26 range. Radii, blade section and length: ESTIMATE. The section is chosen so that stiffness k = E h t^3 / (12 L) matches the k = I (2 pi f)^2 = 6.32e-07 N m/rad implied by S20's I and S01's f, assuming E about 195 GPa (not sourced).",
+      "material": "Nivarox-type low temperature-coefficient alloy (S05, S08); silicon in some modern calibres.",
+      "colour": {
+        "real": "silvery white #D9DEE3 suggested",
+        "built_inside": "grid white #DCE8F5 line or steel grey; orange when explained"
+      },
+      "position": {
+        "centre_xy": [
+          -3.57,
+          6.356
+        ],
+        "z_range": [
+          2.2,
+          2.35
+        ],
+        "relation": "Above the balance arms, coaxial with the staff; stud at radius 3.0 mm, at 30 deg from +x around the balance axis (model)."
+      },
+      "exploded_offset": {
+        "dx": -1.2,
+        "dy": 1.8,
+        "dz": 19.0,
+        "order": 4
+      },
+      "motion": "Inner end turns with the balance; outer end fixed. Render as a spiral whose local rotation falls linearly from theta at the collet to 0 at the stud, so the coils visibly open and close each beat.",
+      "label": {
+        "name": "HAIRSPRING",
+        "spec": "flat spiral · 12–15 turns",
+        "anchor_local_mm": [
+          2.9,
+          0.0,
+          0.15
+        ]
+      },
+      "sources": [
+        "S01",
+        "S05",
+        "S08",
+        "S17",
+        "S20",
+        "S26"
+      ]
+    },
+    {
+      "id": "frame_parts",
+      "label_no": null,
+      "name": "Main plate and bridges (context only)",
+      "system": "frame",
+      "shape": "Main plate: disc 25.60 mm diameter (S01, S02), plain, no engraving, no logo, no text. Bridges (balance bridge with stud support, pallet bridge, train wheel bridge; S01 names them): plain slabs with rounded ends and jewel settings, no decoration.",
+      "size_mm": {
+        "plate_d": 25.6,
+        "movement_height": 4.6,
+        "plate_thickness_shown": 1.2
+      },
+      "size_confidence": "diameter and overall height: S01, S02 (the 4.60 mm includes the automatic module, not shown). Plate thickness and bridge shapes: ESTIMATE.",
+      "material": "Brass or nickel-silver plates are usual; not sourced here, shown in the neutral.",
+      "colour": {
+        "real": "matte rhodium grey #8F969D suggested",
+        "built_inside": "steel grey #8A99A8 at low contrast"
+      },
+      "position": {
+        "centre_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -1.2,
+          3.2
+        ],
+        "relation": "Plate at z <= 0; bridges between z 1.0 and 3.2."
+      },
+      "exploded_offset": {
+        "dx": 0.0,
+        "dy": 0.0,
+        "dz": 45.0,
+        "order": 1,
+        "note": "bridges lift out of frame first; the plate stays"
+      },
+      "motion": "Static.",
+      "label": null,
+      "sources": [
+        "S01",
+        "S02"
+      ]
+    }
+  ],
+  "motion": {
+    "master_clock": "tau in ms within one beat, tau = 0 when the balance passes its rest point. One beat spans tau = -62.5 .. +62.5 ms; the next beat mirrors it: exit jewel unlocks, lever -7 -> +7 deg, balance clockwise. Sign check: in this beat the balance turns counter-clockwise (theta rising), the lever clockwise (psi falling, like a meshing pair) and the escape wheel clockwise, as S04 describes (anticlockwise balance unlocks the entrance pallet; wheel turns clockwise).",
+    "balance": {
+      "formula": "theta(tau) = A sin(2 pi f tau)",
+      "A_deg": 300.0,
+      "f_hz": 4.0,
+      "assumption": "sinusoidal through the lift, as Witschi's amplitude formula assumes (S03)",
+      "peak_deg_per_s": 7540.0
+    },
+    "lever": {
+      "bank_to_bank_deg": 14.0,
+      "banking_deg": [
+        -7.0,
+        7.0
+      ],
+      "total_lock_deg": 2.0,
+      "lock_deg": 1.5,
+      "run_deg": 0.5,
+      "impulse_deg": 11.5,
+      "balance_per_lever_deg_in_contact": 3.704,
+      "ratio_lift_to_bank_to_bank": 3.57,
+      "draw_deg": 12.5
+    },
+    "escape_wheel": {
+      "per_beat_deg": 12.0,
+      "recoil_deg": -0.2,
+      "impulse_deg": 10.5,
+      "drop_deg": 1.5,
+      "mean_rpm": 16.0
+    },
+    "fourth_wheel": {
+      "per_beat_deg": 0.75,
+      "rpm": 1.0
+    },
+    "timing_ms": {
+      "unlock": 0.985,
+      "impulse": 5.654,
+      "lift_total": 6.639,
+      "drop_estimate": 0.5,
+      "run_estimate": 0.2,
+      "free": 118.36,
+      "contact_fraction": 0.0531
+    },
+    "lift_time_table_ms": {
+      "formula": "t = asin(lambda / (2 A)) / (pi f)  (S03 rearranged)",
+      "lambda_50": {
+        "250": 7.97,
+        "270": 7.38,
+        "300": 6.64,
+        "310": 6.42
+      },
+      "lambda_51": {
+        "250": 8.13,
+        "270": 7.53,
+        "300": 6.77,
+        "310": 6.55
+      }
+    },
+    "sequence": [
+      {
+        "phase": "rest (locked, entry side)",
+        "t_ms": [
+          -62.5,
+          -3.32
+        ],
+        "balance_deg": [
+          -300.0,
+          -25.0
+        ],
+        "lever_deg": [
+          7.0,
+          7.0
+        ],
+        "escape_wheel_deg": [
+          0.0,
+          0.0
+        ],
+        "what": "A tooth rests on the locking face of the entry jewel. Draw (locking face at 12.5 deg) holds the lever against the left banking pin. The whole train is still (S12). The balance swings freely toward centre; guard pin clear of the safety roller.",
+        "sources": [
+          "S04",
+          "S11",
+          "S12",
+          "S23"
+        ],
+        "confidence": "sourced sequence; angles model"
+      },
+      {
+        "phase": "unlock",
+        "t_ms": [
+          -3.32,
+          -2.335
+        ],
+        "balance_deg": [
+          -25.0,
+          -17.59
+        ],
+        "lever_deg": [
+          7.0,
+          5.0
+        ],
+        "escape_wheel_deg": [
+          0.0,
+          -0.2
+        ],
+        "what": "The impulse jewel enters the fork slot and pushes the lever 2.0 deg (run 0.5 + lock 1.5). The jewel corner slides off the tooth tip; because of draw the wheel is pushed back slightly (recoil). Sound 1 (S03).",
+        "sources": [
+          "S03",
+          "S04",
+          "S11",
+          "S12"
+        ],
+        "confidence": "sequence sourced; timing derived from S01+S03 with model split"
+      },
+      {
+        "phase": "impulse",
+        "t_ms": [
+          -2.335,
+          3.32
+        ],
+        "balance_deg": [
+          -17.59,
+          25.0
+        ],
+        "lever_deg": [
+          5.0,
+          -6.5
+        ],
+        "escape_wheel_deg": [
+          -0.2,
+          10.5
+        ],
+        "what": "The tooth tip slides across the impulse face of the entry jewel, then the jewel's corner slides along the tooth's own impulse plane (club tooth, S10). The lever turns 11.5 deg and pushes the impulse jewel: the balance gains the energy it lost. Balance passes its centre at t = 0. Sound 2 (S03). Meanwhile the exit jewel moves into the wheel's path.",
+        "sources": [
+          "S03",
+          "S04",
+          "S10",
+          "S11"
+        ],
+        "confidence": "sequence sourced; timing derived"
+      },
+      {
+        "phase": "drop",
+        "t_ms": [
+          3.32,
+          3.82
+        ],
+        "balance_deg": [
+          25.0,
+          28.75
+        ],
+        "lever_deg": [
+          -6.5,
+          -6.5
+        ],
+        "escape_wheel_deg": [
+          10.5,
+          12.0
+        ],
+        "what": "The tooth leaves the entry jewel. The wheel turns free through the drop (1.5 deg) until another tooth lands on the locking face of the exit jewel, 1.5 deg deep. Sound 3, the loudest (S03).",
+        "sources": [
+          "S03",
+          "S04",
+          "S10",
+          "S11"
+        ],
+        "confidence": "angle sourced; duration ESTIMATE (no public measurement found; 0.3-0.8 ms)"
+      },
+      {
+        "phase": "lock + draw (run to banking)",
+        "t_ms": [
+          3.82,
+          4.02
+        ],
+        "balance_deg": [
+          28.75,
+          30.26
+        ],
+        "lever_deg": [
+          -6.5,
+          -7.0
+        ],
+        "escape_wheel_deg": [
+          12.0,
+          12.0
+        ],
+        "what": "Draw pulls the exit jewel deeper and the lever runs 0.5 deg to the right banking pin, where it stays (S04, S11). The impulse jewel has already left the slot; the balance is free.",
+        "sources": [
+          "S03",
+          "S04",
+          "S11"
+        ],
+        "confidence": "angle model (S11 0.25 deg); duration ESTIMATE"
+      },
+      {
+        "phase": "free swing (supplementary arc)",
+        "t_ms": [
+          4.02,
+          62.5
+        ],
+        "balance_deg": [
+          30.26,
+          300.0
+        ],
+        "lever_deg": [
+          -7.0,
+          -7.0
+        ],
+        "escape_wheel_deg": [
+          12.0,
+          12.0
+        ],
+        "what": "Nothing touches the balance; the hairspring slows it to a stop at 300 deg and sends it back. On the return the same events happen on the exit jewel, mirrored (lever -7 -> +7 deg, balance turning clockwise, wheel again clockwise).",
+        "sources": [
+          "S06",
+          "S04"
+        ],
+        "confidence": "sourced"
+      }
+    ],
+    "keyframes_one_beat": [
+      {
+        "tau_ms": -62.5,
+        "theta": -300.0,
+        "psi": 7.0,
+        "phi": 0.0
+      },
+      {
+        "tau_ms": -3.32,
+        "theta": -25.0,
+        "psi": 7.0,
+        "phi": 0.0
+      },
+      {
+        "tau_ms": -2.335,
+        "theta": -17.593,
+        "psi": 5.0,
+        "phi": -0.2
+      },
+      {
+        "tau_ms": 0.0,
+        "theta": 0.0,
+        "psi": 0.25,
+        "phi": 4.22
+      },
+      {
+        "tau_ms": 3.32,
+        "theta": 25.0,
+        "psi": -6.5,
+        "phi": 10.5
+      },
+      {
+        "tau_ms": 3.82,
+        "theta": 28.755,
+        "psi": -6.5,
+        "phi": 12.0
+      },
+      {
+        "tau_ms": 4.02,
+        "theta": 30.255,
+        "psi": -7.0,
+        "phi": 12.0
+      },
+      {
+        "tau_ms": 62.5,
+        "theta": 300.0,
+        "psi": -7.0,
+        "phi": 12.0
+      }
+    ],
+    "keyframe_note": "During unlock and impulse psi follows theta linearly (psi = 7 - (theta + 25) / 3.7037); phi follows psi linearly inside each phase. Outside contact, theta follows the sine and psi, phi hold.",
+    "sound": "Three micro-clicks per beat at unlock, impulse start and drop (S03), drop the loudest; S12 counts five impacts if a fuller foley is wanted."
+  },
+  "disagreements": [
+    {
+      "item": "Lift angle of the balance",
+      "values": "ETA 2824-2: 50 deg (S01); Witschi: about 51 deg in most modern movements (S03); Playtner 1910 design: impulse angle 28 deg (S11, pocket-watch practice)",
+      "model": "50 deg",
+      "why": "manufacturer figure for the reference calibre class"
+    },
+    {
+      "item": "Lever travel bank to bank",
+      "values": "10 deg (S10) and 10.25 deg (S11), early-1900s American practice; 12-20 deg (S12); about 13.9 deg implied by S19's typical 3.6:1 ratio with S01's 50 deg",
+      "model": "14 deg",
+      "why": "modern Swiss wristwatch practice per S12/S19; the old 10 deg figures belong to pocket watches with 28-31 deg impulse angles"
+    },
+    {
+      "item": "Total lock (lock + run)",
+      "values": "1.75 deg design (S11); 'seldom less than two or three degrees' measured in 1904 watches (S10)",
+      "model": "2.0 deg (lock 1.5 + run 0.5)",
+      "why": "between design and measured values"
+    },
+    {
+      "item": "Drop",
+      "values": "1.5 deg (S10, S11); club tooth can reach 0.75 deg (S10); 'seldom less than two, or even three' measured in 1904 (S10)",
+      "model": "1.5 deg",
+      "why": "the design value both texts give"
+    },
+    {
+      "item": "Draw angle",
+      "values": "12 deg (S10, S11); 11-15 deg (S04); 10-15 deg, example 12.5 (S23); 13-16 deg for steel wheel + ruby (S12, which also says 'ideally 9 deg' in a garbled translated line)",
+      "model": "12.5 deg",
+      "why": "inside every range except the garbled 9 deg"
+    },
+    {
+      "item": "Impulse split between tooth and pallet",
+      "values": "tooth 4.5 / pallet 4 of a 10 deg fork action (S10); tooth 3 / pallet 5.5 (S11)",
+      "model": "of the 11.5 deg impulse: tooth plane 5.0, pallet face 6.5",
+      "why": "designs vary; visual difference is small"
+    },
+    {
+      "item": "Amplitude",
+      "values": "270-310 deg fully wound (S03); about 270 deg each side (S05); 275 deg control watch (S19); about 12 deg lower vertical than horizontal in S03's example",
+      "model": "300 deg",
+      "why": "healthy dial-up full-wind value"
+    },
+    {
+      "item": "Escape wheel diameter",
+      "values": "about 5 mm addendum (S21 embodiment); 4.85 mm locking circle implied by S22's 2.8 mm centre distance and the 60 deg tangent layout (S10, S11)",
+      "model": "5.0 outside / 4.85 locking",
+      "why": "two independent patents agree; no manufacturer drawing found"
+    },
+    {
+      "item": "Fourth wheel teeth / escape pinion leaves",
+      "values": "ratio fixed at 16 by 28,800 vph, 15 teeth and 1 rpm (S01, S04, S07, S11 formula); pinion 7 leaves in S21; pinions 6-12 leaves generally (S13); production counts for the reference calibre not public",
+      "model": "112 / 7",
+      "why": "only published leaf count found; 96/6 is the alternative if fewer teeth read better on screen"
+    },
+    {
+      "item": "Fork acting length and roller impulse radius",
+      "values": "fork acting length = escape-to-pallet distance (S11 rule, 1910); modern designs may differ; no modern public figure found",
+      "model": "2.8 mm and 0.756 mm",
+      "why": "derived; the ratio must give the 50 deg lift angle"
+    },
+    {
+      "item": "Drop and run durations",
+      "values": "no public measurement found; S03 only calls the gap between leaving the fork and hitting the banking 'brief' (lost motion)",
+      "model": "0.5 ms and 0.2 ms",
+      "why": "estimate from wheel speed during impulse (10.7 deg in 5.65 ms, ~1.9 deg/ms): 1.5 deg takes 0.3-0.8 ms"
+    },
+    {
+      "item": "Hairspring section and length; balance rim section; plate and bridge shapes; z-levels",
+      "values": "no public source found for a 4 Hz production calibre",
+      "model": "see parts",
+      "why": "estimates constrained by the cited stiffness, inertia, diameter and the 4.60 mm height"
+    }
+  ],
+  "hero_scene": {
+    "size": [
+      1920,
+      1080
+    ],
+    "fps": 24,
+    "duration_s": 45.0,
+    "frames": 1080,
+    "on_screen_disclaimer": "MODEL · typical 11½''' 4 Hz movement · not a specific brand (bottom-left, mono, 13-15 px, grey; H1-H3)",
+    "shots": [
+      {
+        "id": "H1",
+        "t": [
+          0.0,
+          5.0
+        ],
+        "frames": [
+          0,
+          119
+        ],
+        "name": "Assembled",
+        "camera": "3/4 high view of the bridge side (elevation 35 deg, azimuth -30 deg), slow push-in; whole 25.6 mm movement fills about 60% of frame width.",
+        "action": "Movement assembled with plain bridges, running at 1/8 speed (one tick per second on screen; balance peak 39 deg/frame, under the aliasing limit). Tag 'SPEED 1/8' top-left. Three micro-clicks per tick (unlock, impulse, drop).",
+        "check": "no logo, no engraving, no text on parts"
+      },
+      {
+        "id": "H2",
+        "t": [
+          5.0,
+          12.0
+        ],
+        "frames": [
+          120,
+          287
+        ],
+        "name": "Explode",
+        "camera": "Pull back and rise (elevation 35 -> 22 deg) so the 21 mm stack stays at about 60% frame height.",
+        "action": "Speed curve eases to 0 by 5.5 s, stopping with the balance at its extreme (all parts locked). 5.5-7.0 s: bridges lift +45 mm out of frame (staggered 0.15 s). 7.0-11.5 s: parts lift in disassembly order to their exploded offsets (hairspring, balance, roller as one coaxial group; then fork; then escape wheel; then fourth wheel), each lift 1.5 s, eased, no overshoot. Hold 11.5-12.0."
+      },
+      {
+        "id": "H3",
+        "t": [
+          12.0,
+          27.0
+        ],
+        "frames": [
+          288,
+          647
+        ],
+        "name": "Orbit + 6 labels",
+        "camera": "Orbit 150 deg around the movement axis at a constant 10 deg/s (azimuth -30 -> +120 deg), elevation 22 -> 28 deg, monotone interpolation.",
+        "action": "Labels appear one by one at 13.0, 15.0, 17.0, 19.0, 21.0, 23.0 s in index order 01-06, which follows the force from the train to the oscillator (fourth wheel, escape wheel, pallet fork, roller, balance, hairspring) and climbs the exploded stack bottom to top. Each new label is primary (orange two-digit index, name, one spec line); earlier labels drop to secondary (grey, smaller) and stay until 27.0 s, so every label is in frame at least 4 s. Leader lines from a dot on the part, re-projected every frame, labels pinned in clear space. Parts static.",
+        "labels": [
+          {
+            "no": "01",
+            "name": "FOURTH WHEEL",
+            "spec": "1 turn per minute",
+            "part": "fourth_wheel",
+            "appears_s": 13.0
+          },
+          {
+            "no": "02",
+            "name": "ESCAPE WHEEL",
+            "spec": "15 teeth · Ø ≈ 5 mm",
+            "part": "escape_wheel",
+            "appears_s": 15.0
+          },
+          {
+            "no": "03",
+            "name": "PALLET FORK",
+            "spec": "entry + exit ruby jewels",
+            "part": "pallet_fork",
+            "appears_s": 17.0
+          },
+          {
+            "no": "04",
+            "name": "ROLLER + IMPULSE JEWEL",
+            "spec": "ruby pin, flicks the fork",
+            "part": "roller",
+            "appears_s": 19.0
+          },
+          {
+            "no": "05",
+            "name": "BALANCE WHEEL",
+            "spec": "Ø ≈ 9.5 mm · 4 Hz",
+            "part": "balance_wheel",
+            "appears_s": 21.0
+          },
+          {
+            "no": "06",
+            "name": "HAIRSPRING",
+            "spec": "flat spiral · 12–15 turns",
+            "part": "hairspring",
+            "appears_s": 23.0
+          }
+        ]
+      },
+      {
+        "id": "H4",
+        "t": [
+          27.0,
+          30.0
+        ],
+        "frames": [
+          648,
+          719
+        ],
+        "name": "Re-assemble the escapement",
+        "camera": "Crane down and push in to a macro framing of the escape wheel, fork and roller (field width about 8 mm, about 240 px/mm).",
+        "action": "Labels fade out first (27.0-27.4). Parts descend back into place in reverse order (fourth wheel, escape wheel, fork, balance group), 2.0 s, staggered. Bridges stay off."
+      },
+      {
+        "id": "H5",
+        "t": [
+          30.0,
+          42.0
+        ],
+        "frames": [
+          720,
+          1007
+        ],
+        "name": "Macro: one beat slowed down",
+        "camera": "Locked overhead with a 10 deg tilt; escape wheel lower-left, fork centre, roller upper-right, balance rim cutting the top edge.",
+        "action": "30.0-31.0 lead-in: speed ramps 1/60 -> 1/1000 while the impulse jewel swings toward the slot. 31.0-38.4 contact window at a constant 1/1000 (tag 'SPEED 1/1000'): UNLOCK 0.98 s, IMPULSE 5.65 s, DROP 0.50 s, LOCK 0.20 s, exactly the model durations x 1000. A phase strip 'UNLOCK · IMPULSE · DROP · LOCK' sits top-left; the active word turns orange (one primary at a time, no pop-up labels to time). A mono counter shows t in ms from unlock (0.0 -> 7.3). The acting tooth, the acting jewel and the impulse jewel take the orange accent; the force path dyes orange from tooth to fork to jewel during IMPULSE. Silence before DROP; the drop click is the loudest sound. 38.4-42.0: speed ramps 1/1000 -> 1/30 as the balance swings out to its extreme; caption 'free swing: ~95% of every tick'."
+      },
+      {
+        "id": "H6",
+        "t": [
+          42.0,
+          45.0
+        ],
+        "frames": [
+          1008,
+          1079
+        ],
+        "name": "Pull-out",
+        "camera": "Pull back to the whole movement (bridges still off), ending in the H1 angle.",
+        "action": "Speed ramps 1/30 -> 1/8 (tag returns to 'SPEED 1/8'); title block bottom-left 'FIG. 1 · SWISS LEVER ESCAPEMENT · 28,800 vph'. Hold the last 0.5 s."
+      }
+    ],
+    "render_notes": [
+      "Fourth wheel tooth pitch is about 0.19 mm: about 8.5 px at 45 px/mm in H1-H3, under the precise-mechanism rule of >= 12 px. Render at 2x, keep it slow (it is), or accept softened teeth in wide shots; it is fine in H4-H5.",
+      "Escape wheel tooth pitch about 1.0 mm (about 45 px wide, about 240 px macro): safe.",
+      "Real-time balance (7,540 deg/s peak) aliases at 24 fps; never show it unslowed. 1/8 is the fastest speed used.",
+      "Same 8 s for the side-by-side test: use 31.0-39.0 s (the contact window) in both looks.",
+      "At 1/8 speed (and at real speed in the Short's first shot) the escape wheel's 12 deg step is exactly half its 24 deg tooth pitch and lands in 1-2 frames, so a plain wheel can read as a flicker or even backward. Keep one tooth orange and the 4 spokes visible (both break the 24 deg symmetry) so the step reads forward; add motion blur on the wheel only."
+    ]
+  },
+  "short": {
+    "size": [
+      1080,
+      1920
+    ],
+    "fps": 24,
+    "target_s": [
+      34,
+      37
+    ],
+    "voice": "Chatterbox via pipeline/macnarr.py only, 2-3 candidate voices, speed 1.0 (bible shorts.speed); never Kokoro",
+    "rules_applied": "bible/shorts.md + rules.yaml shorts: hook <= 9 words in 0-2 s, turn at 40-60%, picture change <= 3 s, captions centre 2-4 words, bottom fifth and right edge clear, loop ending, no call to action",
+    "narration_lines": [
+      {
+        "no": 1,
+        "text": "Eight times a second, this wheel stops.",
+        "role": "hook"
+      },
+      {
+        "no": 2,
+        "text": "That's not a fault. It's the clock.",
+        "role": "open question"
+      },
+      {
+        "no": 3,
+        "text": "A spring drives it. Two ruby jewels on a fork lock it.",
+        "role": "build"
+      },
+      {
+        "no": 4,
+        "text": "The whole gear train freezes.",
+        "role": "build"
+      },
+      {
+        "no": 5,
+        "text": "So what lets it go?",
+        "role": "turn"
+      },
+      {
+        "no": 6,
+        "text": "Not a gear. A swing.",
+        "role": "turn lands (~42%)"
+      },
+      {
+        "no": 7,
+        "text": "This balance wheel swings most of a turn each way.",
+        "role": "payoff"
+      },
+      {
+        "no": 8,
+        "text": "Passing the middle, its ruby pin flicks the fork.",
+        "role": "payoff"
+      },
+      {
+        "no": 9,
+        "text": "A tooth slides across a jewel, and the fork kicks the balance.",
+        "role": "payoff"
+      },
+      {
+        "no": 10,
+        "text": "The wheel moves half a tooth. Then the next tooth hits the other jewel.",
+        "role": "payoff"
+      },
+      {
+        "no": 11,
+        "text": "All of it in about seven thousandths of a second.",
+        "role": "number worth repeating"
+      },
+      {
+        "no": 12,
+        "text": "Locked.",
+        "role": "loop line (leads into line 1)"
+      }
+    ],
+    "word_count": 97
+  },
+  "second_model_check": [
+    "Order of events per beat: rest/lock -> unlock -> impulse -> drop -> lock with draw (run to banking) -> free swing (S04, S03, S11).",
+    "Unlock moves the lever through the total lock (lock + run) and recoils the wheel slightly backward (S11, S12).",
+    "Impulse: tooth slides along the pallet's impulse face, then the pallet corner along the tooth's impulse plane (club tooth, S10).",
+    "Drop happens after impulse ends, before the next tooth locks on the other jewel; drop is the loudest sound (S03, S04).",
+    "Escape wheel advances half a tooth (12 deg) per beat: 10.5 impulse + 1.5 drop (S04, S10, S11).",
+    "Lift time 6.64 ms at A = 300 deg, lambda = 50 deg, f = 4 Hz (S03 formula); contact about 5.3% of each 125 ms beat.",
+    "Entry jewel is the one a tooth reaches as it enters the span of the pallets; in this layout (wheel clockwise seen from +z) it is the left one.",
+    "Signs: with the entry jewel locked the lever is at +7 deg (stem against the left banking pin, entry stone deep in the wheel); the balance turns counter-clockwise and the lever clockwise while in contact; the wheel turns clockwise (S04).",
+    "Lever 14 deg bank to bank, balance 50 deg in contact: ratio 3.57, close to S19's typical 3.6."
+  ],
+  "effort_log": {
+    "session": "one Claude Code subagent session (Opus), 12 Dec 2026, about 01:55-02:40 IST (about 45 minutes)",
+    "tool_calls": "about 30 web searches and fetches, plus 4 documents read in full text (ETA technical communication, Witschi manual, two Gutenberg books)",
+    "notes": "Sequence and angles were quick (two public-domain books, Wikipedia, Witschi). Part sizes were the slow part: no manufacturer publishes escapement part drawings, so sizes come from patents, supplier listings and classic proportions."
+  }
+}

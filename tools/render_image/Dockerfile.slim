@@ -53,7 +53,7 @@ RUN curl -fsSL https://download.blender.org/release/Blender${BLENDER_VER%.*}/ble
 # HyperFrames and OpenFilm
 ARG HYPERFRAMES_VER=0.9.34
 ARG OPENFILM_VER=latest
-RUN apt-get update && apt-get install -y --no-install-recommends zstd poppler-utils && rm -rf /var/lib/apt/lists/* \
+RUN apt-get update && apt-get install -y --no-install-recommends zstd poppler-utils nscd zsh libcairo2-dev libpango1.0-dev && rm -rf /var/lib/apt/lists/* \
     && npx -y playwright-core@1.63.0 install-deps chromium-headless-shell && rm -rf /var/lib/apt/lists/* /root/.npm \
     && npm install -g --no-audit --no-fund hyperframes@${HYPERFRAMES_VER} openfilm@${OPENFILM_VER} && npm ls -g --depth=0
 

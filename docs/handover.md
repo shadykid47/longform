@@ -64,3 +64,14 @@ What stays in code, per channel, is only what its renderer does: `channels/<slug
 After switching the gate on for a channel with videos in progress, run `python -m pipeline.gates migrate-direction` once so videos already past the draft keep their place.
 
 Native Shorts: `recipe.short_job` builds one vertical Short from its own narration and scenes (Fallen Crowns: `short_build.py`); `python tools/direction.py lint-short <slug> <narration.txt>` checks it against the channel's Shorts numbers.
+
+## Insert styles: another look for one scene, one film or one Short (11 Dec 2026)
+
+Shubham, 11 Dec 2026: the look may differ per scene, per long video and per Short, chosen by the story and the feeling it should leave.
+
+- **Palette, per channel, on the dashboard.** Channels, Playbook, Settings, Insert styles: switch, limits (how many per film, how long, how far apart) and the looks with the story and feeling each is for. "Add a look" offers every style of the Styles page. Stored in `bible/rules.yaml` (`inserts:`); explained in `bible/animation.md` (Insert styles). Nothing is particular to one channel: the template has the block switched off.
+- **Per film.** The brief names the film's feeling and each planned insert with its reason (`look` in `brief.json`). An insert is `inserts.json` (`id`, `style`, `at`, `until`, `label`) plus its page `inserts/<id>/index.html` in the video folder, written to the library style's `STYLE.md`. Code: `pipeline/inserts.py`.
+- **Review before any render.** `tools/direction.py pack` draws two stills of every insert among the key scenes and cuts inserts into the hook clip; the checks hold them to the palette and limits. On the review screen each key still has "Redo in <look>": the picks go to the writer with Ask for changes. `tools/direction.py inserts <slug> <video>` checks and draws stills of the inserts alone.
+- **Render.** A recipe with `can_insert = True` cuts them in. Fallen Crowns: `build.py render_chunks` renders the map around each insert and the insert's page in its slot, frame for frame; narration and music run on underneath. Mark2Market's renderer does not cut inserts in yet.
+- **Shorts.** A native Short may be drawn whole in a palette look: `look.json` + `page/index.html` instead of `scenes.json` (Fallen Crowns `short_build.py`; `bible/shorts.md`).
+- **Not done:** a whole long film in a library look (one page for 40 minutes has no chunk cache yet); sound effects inside inserts; the library's style guides are CC BY-NC 4.0 and its code MIT, so read `/root/lemo-opuscar/LICENSE` before the first monetised film that uses an insert.

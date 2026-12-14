@@ -140,10 +140,10 @@ function wobble(poly) { // subdivide every edge (~0.4°) and push it sideways wi
   WOB.set(key, out); return out;
 }
 const TONES = { ox: [122, 31, 31], ink: [43, 33, 24], gold: [150, 112, 40], teal: [44, 92, 96], green: [70, 92, 48] };
-export function territory(g, poly0, p, origin, { alpha = 1, edge = true, hatch = true, tone = 'ox' } = {}) {
+export function territory(g, poly0, p, origin, { alpha = 1, edge = true, hatch = true, tone = 'ox', exact = false } = {}) {
   const [tr, tg, tb] = TONES[tone] || TONES.ox, TA = a => `rgba(${tr},${tg},${tb},${a})`;
   if (p <= 0 || alpha <= 0) return;
-  const poly = wobble(poly0);
+  const poly = exact ? poly0 : wobble(poly0);   // exact: real survey geometry (OpenHistoricalMap, Natural Earth), no hand-drawn wobble
   const path = () => { g.beginPath(); poly.forEach(([lo, la], i) => { const [x, y] = LL(lo, la); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); };
   const blot = () => { // irregular spreading ink blot
     const [ox, oy] = LL(...origin), R = p * 2600 * Math.max(.6, cam.z); g.beginPath();
@@ -264,13 +264,16 @@ export function cartouche(g, years, t, alpha = 1) {
   g.fillStyle = 'rgba(234,219,184,.92)'; g.fillRect(x, y, w, h);
   g.strokeStyle = C.ink; g.lineWidth = 2.5; g.strokeRect(x, y, w, h); g.lineWidth = 1; g.strokeRect(x + 7, y + 7, w - 14, h - 14);
   for (const [cx, cy] of [[x + 7, y + 7], [x + w - 7, y + 7], [x + 7, y + h - 7], [x + w - 7, y + h - 7]]) { g.fillStyle = C.gold; g.beginPath(); g.moveTo(cx, cy - 6); g.lineTo(cx + 6, cy); g.lineTo(cx, cy + 6); g.lineTo(cx - 6, cy); g.closePath(); g.fill(); }
-  label(g, 'ANNO DOMINI', x + w / 2, y + 42, { size: 17, align: 'center', ls: 5, fill: C.ox, weight: 700, fixed: true });
+  // 12 Dec 2026 (operator): a BC year ('221 BC', '334 – 326 BC', 'c. 1190 BC') gets BEFORE CHRIST over the number; it was
+  // ANNO DOMINI over every year, wrong for BC films and Shorts (the Qin Short showed 'ANNO DOMINI / 221 BC').
+  const BCRE = /\s*(BCE?|B\.C\.(E\.)?)\s*$/i, isBC = s => BCRE.test(String(s)), yr = s => String(s).replace(BCRE, '');
+  label(g, i >= 0 && isBC(years[i][1]) ? 'BEFORE CHRIST' : 'ANNO DOMINI', x + w / 2, y + 42, { size: 17, align: 'center', ls: 5, fill: C.ox, weight: 700, fixed: true });
   g.beginPath(); g.rect(x + 10, y + 50, w - 20, h - 58); g.clip();
   if (i >= 0) {
     const u = eo(seg(t, years[i][0], years[i][0] + .7));
     const fit = str => { g.save(); g.font = `400 72px ${F.fell}`; const m = g.measureText(str).width; g.restore(); return Math.min(72, 72 * (w - 40) / m); };   // long texts ("1180s – 1200s") shrink to fit
-    label(g, years[i][1], x + w / 2, y + 128 + (1 - u) * 60, { size: fit(years[i][1]), family: F.fell, align: 'center', alpha: u, fixed: true });
-    if (i > 0) label(g, years[i - 1][1], x + w / 2, y + 128 - u * 60, { size: fit(years[i - 1][1]), family: F.fell, align: 'center', alpha: 1 - u, fixed: true });
+    label(g, yr(years[i][1]), x + w / 2, y + 128 + (1 - u) * 60, { size: fit(yr(years[i][1])), family: F.fell, align: 'center', alpha: u, fixed: true });
+    if (i > 0) label(g, yr(years[i - 1][1]), x + w / 2, y + 128 - u * 60, { size: fit(yr(years[i - 1][1])), family: F.fell, align: 'center', alpha: 1 - u, fixed: true });
   }
   g.restore();
 }
@@ -368,8 +371,29 @@ function horseArcher(g, s, ph) {
   g.lineWidth = s * .035; g.strokeStyle = C.ox; g.beginPath(); g.arc(s * .3, -s * .9, s * .2, -1.2, 1.2); g.stroke();
   g.restore();
 }
+// opt-in foot soldier (arm: "foot"), facing +x, ground at y=0, height ~1.1 s; ph = march phase; women = Agojie variant
+// (oxblood wrap and skirt, white cap) so it reads as a woman soldier among the musket-men
+function footSoldier(g, s, ph, women) {
+  const bob = Math.abs(Math.sin(ph)) * .03 * s, sw = Math.sin(ph) * .16 * s;
+  g.save(); g.translate(0, -bob);
+  g.fillStyle = C.ink; g.strokeStyle = C.ink; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.lineWidth = s * .09;
+  g.beginPath(); g.moveTo(0, -s * .5); g.lineTo(sw, 0); g.moveTo(0, -s * .5); g.lineTo(-sw, 0); g.stroke();
+  if (women) { g.fillStyle = C.ox; g.beginPath(); g.moveTo(-s * .12, -s * .86); g.lineTo(s * .12, -s * .86); g.lineTo(s * .2, -s * .42); g.lineTo(-s * .2, -s * .42); g.closePath(); g.fill(); g.fillStyle = C.ink; }
+  else { g.beginPath(); g.moveTo(-s * .1, -s * .88); g.lineTo(s * .1, -s * .88); g.lineTo(s * .13, -s * .46); g.lineTo(-s * .13, -s * .46); g.closePath(); g.fill(); }
+  g.beginPath(); g.arc(s * .02, -s * .98, s * .1, 0, TAU); g.fill();
+  if (women) { g.fillStyle = C.paper || '#efe3c4'; g.beginPath(); g.arc(s * .02, -s * 1.02, s * .085, Math.PI, TAU); g.fill(); g.fillStyle = C.ink; }
+  else { g.beginPath(); g.ellipse(s * .02, -s * 1.07, s * .12, s * .035, 0, 0, TAU); g.fill(); }
+  // musket carried at the slope, butt behind the hip, barrel above the head
+  g.lineWidth = s * .05; g.beginPath(); g.moveTo(-s * .14, -s * .56); g.lineTo(s * .36, -s * 1.22); g.stroke();
+  g.lineWidth = s * .07; g.beginPath(); g.moveTo(-s * .08, -s * .8); g.lineTo(s * .1, -s * .68); g.stroke();
+  g.restore();
+}
 // riders follow the first p of `route` behind its head: n riders in `files` files, spaced along the route
-export function riders(g, route, p, t, { n = 6, files = 2, size = 32, gap = 44, alpha = 1, speed = 11 } = {}) {
+// arm: 'horse' (default, unchanged) | 'foot' (musket infantry marching in a column; `women` = share drawn as Agojie, 0..1)
+export function riders(g, route, p, t, { n = 6, files = 2, size = 32, gap = 44, alpha = 1, speed = 11, arm = 'horse', women = 0 } = {}) {
+  const foot = arm === 'foot';
+  if (foot) { n = n === 6 ? 12 : n; files = files === 2 ? 3 : files; size = size === 32 ? 30 : size; gap = gap === 44 ? 30 : gap; speed = speed === 11 ? 6 : speed; }
   if (p <= 0 || alpha <= 0) return;
   const pts = partial(catmull(route.map(([lo, la]) => LL(lo, la))), clamp(p));
   if (pts.length < 2) return;
@@ -388,7 +412,7 @@ export function riders(g, route, p, t, { n = 6, files = 2, size = 32, gap = 44, 
     const [x, y, ang] = q, nx = -Math.sin(ang), ny = Math.cos(ang), off = file * s * 1.25 + s * .2;
     g.save(); g.translate(x + nx * off, y + ny * off);
     if (Math.cos(ang) < 0) g.scale(-1, 1);       // face the direction of travel; riders stay upright on the map
-    horseArcher(g, s, t * speed + hash(k, 9) * TAU);
+    if (foot) footSoldier(g, s, t * speed + hash(k, 9) * TAU, hash(k, 5) < women); else horseArcher(g, s, t * speed + hash(k, 9) * TAU);
     g.restore();
   }
   g.restore();

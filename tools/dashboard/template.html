@@ -268,6 +268,19 @@ details.more > summary { cursor: pointer; color: var(--text-secondary); width: m
 .pb-bar .acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
 textarea.pb-edit { display: block; width: 100%; min-height: 60vh; resize: vertical; padding: 12px; border-radius: 8px; border: 0; box-shadow: inset 0 0 0 1px var(--axis); background: var(--page); color: var(--text-primary); font: 13px/1.5 var(--mono); tab-size: 2; }
 .pb-preview { min-height: 60vh; padding: 4px 16px 12px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--border); }
+.pb-changes { margin: 12px 0 0; padding: 12px 16px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--border); }
+.pb-changes > h3 { font-size: 15px; line-height: 24px; margin: 0 0 4px; font-weight: 500; }
+.pb-changes details { border-top: 1px solid var(--grid); }
+.pb-changes summary { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; min-height: 44px; cursor: pointer; }
+.pb-changes .cn { font-weight: 500; word-break: break-word; }
+.pb-changes .ca { color: var(--good); font: 13px var(--mono); } .pb-changes .cr { color: var(--critical); font: 13px var(--mono); }
+.pb-diff { margin: 0 0 8px; overflow-x: auto; font: 12.5px/1.5 var(--mono); border-radius: 6px; box-shadow: inset 0 0 0 1px var(--grid); }
+.pb-diff div { padding: 0 8px; white-space: pre-wrap; word-break: break-word; min-height: 1.5em; }
+.pb-diff .dh { color: var(--text-secondary); background: color-mix(in srgb, var(--text-primary) 5%, transparent); }
+.pb-diff .da { background: color-mix(in srgb, var(--good) 16%, transparent); }
+.pb-diff .dr { background: color-mix(in srgb, var(--critical) 16%, transparent); }
+.pb-diff .dc { color: var(--text-secondary); }
+.pb-mark { color: var(--serious, var(--critical)); font-weight: 500; }
 .st-form { margin-top: 12px; }
 .st-group { margin: 0 0 20px; }
 .st-group > h3 { font-size: 15px; line-height: 24px; margin: 0 0 4px; font-weight: 500; }
@@ -321,10 +334,18 @@ dialog.sheet.wide { width: min(1040px, calc(100vw - 32px)); }
 .dtn { display: block; width: 100%; max-width: 280px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
 .dstills { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
 .dstills.strip { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+.dstill-w { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.dlook { font-size: 12px; width: 100%; min-width: 0; }
+.st-row.st-look { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); }
+.st-lookc { display: flex; gap: 8px; align-items: center; }
+.st-lookc input[type=text] { flex: 1; min-width: 0; }
+@media (max-width: 600px) { .st-row.st-look { grid-template-columns: minmax(0, 1fr); } }
+.ins-add { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
 .dstill { display: flex; flex-direction: column; gap: 2px; color: var(--text-primary); text-decoration: none; min-width: 0; }
 .dstill img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; box-shadow: 0 0 0 1px var(--border); background: var(--grid); }
 .dstill .dl { font-size: 12px; line-height: 16px; color: var(--text-secondary); word-break: break-word; }
 .dshort { margin-top: 8px; }
+.dsheet { display: block; width: 100%; border-radius: 10px; box-shadow: 0 0 0 1px var(--border); }
 .dscore { display: flex; flex-direction: column; gap: 4px; padding: 10px 0; border-top: 1px solid var(--grid); }
 .dscore:first-of-type { border-top: 0; }
 .ds-h { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
@@ -555,9 +576,24 @@ dl.detail dd a { display: block; word-break: break-all; }
   margin: 0; padding: 12px; border-radius: 8px; background: color-mix(in srgb, var(--text-primary) 5%, var(--surface-1));
   font: 13px/1.5 var(--mono); white-space: pre-wrap; word-break: break-word;
 }
+.mark { margin: 6px 0; }
+.mark-note { margin-top: 4px; font-size: 13px; padding: 6px 8px; border-left: 3px solid var(--serious); background: rgba(127,127,127,.12); border-radius: 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.mark-updated .mark-note { border-left-color: var(--good); }
+.mark-count { margin: 4px 0 8px; }
 .media-panel .open { display: inline-block; margin-top: 8px; font-size: 12px; }
+.media-panel button.open { background: none; border: 0; color: var(--accent, inherit); text-decoration: underline; cursor: pointer; padding: 0; margin-right: 14px; font: inherit; font-size: 12px; }
 .media-note { font-size: 13px; color: var(--text-secondary); padding: 8px 0; }
 .sheet label.fl { display: block; font-weight: 500; margin-bottom: 8px; }
+.schd fieldset { border: 0; margin: 0 0 16px; padding: 12px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--axis); }
+.schd fieldset[disabled] { opacity: .55; }
+.schd legend { font-weight: 600; padding: 0 4px; }
+.schd fieldset > label.ch { margin-right: 20px; }
+.schd .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 6px 0; }
+.schd .row > span.k { min-width: 150px; color: var(--text-secondary); }
+.schd label.ch { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; cursor: pointer; }
+.schd input[type=datetime-local] { font: 13px var(--mono); padding: 6px 8px; border-radius: 6px; border: 0; box-shadow: inset 0 0 0 1px var(--axis); background: var(--page); color: var(--text-primary); min-height: 32px; }
+.schd .done { color: var(--text-secondary); font-style: italic; }
+.scard .plan { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
 .sheet label.fl.chk { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; margin-top: 12px; cursor: pointer; }
 .sheet label.fl.chk input { margin-top: 3px; }
 .sheet textarea {
@@ -644,6 +680,15 @@ pre.log { margin: 8px 0 0; padding: 8px 12px; border-radius: 8px; background: co
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .fchip { border: 0; border-radius: 16px; padding: 4px 12px; min-height: 32px; font: inherit; font-size: 13px; background: var(--surface-1); color: var(--text-secondary); box-shadow: inset 0 0 0 1px var(--axis); cursor: pointer; }
 .fchip[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); box-shadow: none; }
+.scard.has-looks { grid-column: 1 / -1; }
+.vlooks { margin: 8px 0; }
+.vlooks .vh { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.vgrid { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px; align-items: flex-start; }
+.vtile { flex: 0 0 200px; display: flex; flex-direction: column; gap: 6px; border-radius: 10px; box-shadow: 0 0 0 1px var(--border); padding: 8px; background: var(--surface-1); }
+.vtile.chosen { box-shadow: 0 0 0 2px var(--good, #2a7); }
+.vtile video { width: 100%; aspect-ratio: 9 / 16; max-height: 340px; background: #000; border-radius: 6px; object-fit: contain; }
+.vtile .vn { font-size: 13px; font-weight: 600; }
+.vtile .acts { display: flex; flex-wrap: wrap; gap: 6px; }
 .sgrid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
 .scard { display: flex; flex-direction: column; border-radius: 12px; box-shadow: 0 0 0 1px var(--border); overflow: hidden; background: var(--surface-1); }
 .scard.s-pending { box-shadow: 0 0 0 2px var(--warning); }
@@ -811,11 +856,13 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     return u ? h("a", { href: u, target: "_blank", rel: "noopener noreferrer", text: text }) : h("span", { text: text });
   }
   /* same-origin path only ("/media/...", "/api/file?..."); never another host or scheme */
+  function playUrl(m) { m = obj(m); return localUrl(m.preview) || localUrl(m.url); }   // light copy when one exists (tools/preview_proxy.py)
   function localUrl(u) { u = str(u); return /^\/(?![\/\\])/.test(u) ? u : null; }
 
   /* one icon set: 24-unit line paths drawn at 16px, 1.5 stroke, currentColor */
   var ICONS = {
     check: "M20 6 9 17l-5-5",
+    refresh: "M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5",
     x: "M18 6 6 18M6 6l12 12",
     alert: "M12 6v7M12 17.5v.01",
     pencil: "M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z",
@@ -1177,7 +1224,7 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
   safeCard(function () {
     var w = arr(D.waiting).map(obj);
     document.title = (w.length ? "(" + w.length + ") " : "") + "Channel ops";
-    var sec = card("Waiting on you", { id: "waiting", extra: h("span", { class: "count", text: String(w.length), "aria-label": w.length + " items" }) });
+    var sec = card("Waiting on you", { id: "waiting", extra: h("span", { class: "count", text: String(w.length) + (markCount(w) ? " · " + markCount(w) + " with your notes" : ""), "aria-label": w.length + " items, " + markCount(w) + " with your notes" }) });
     sec.querySelector("h2").setAttribute("tabindex", "-1");
     if (!w.length) sec.appendChild(empty("Nothing is waiting on you"));
     var kinds = [["gate", "Gates"], ["short", "Shorts"], ["post", "Posts"]];
@@ -1197,7 +1244,7 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
         sec.appendChild(h("div", { class: "row" + (r.late ? " late" : "") },
           h("span", { class: "ico" }, chMark(r.channel)),
           h("div", { class: "main" }, h("span", { text: gateText(postText(r.text)) || "(no description)" }), meta,
-            actionBar(r))));
+            markBlock(r.mark), actionBar(r))));
       });
     });
     add(sec, source("gates"));
@@ -1613,11 +1660,24 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     changes: ["serious", "pencil", "changes asked", chip], none: ["", "minus", "not yet", qs] };
   var SHORT_ST = {
     pending: ["warning", "clock", "waiting for you", chip], changes: ["serious", "pencil", "changes asked", chip],
+    updated: ["good", "refresh", "updated, review again", chip],
     scheduled: ["good", "check", "approved, scheduled", qs], approved: ["info", "check", "approved, no slot", qs],
     uploaded: ["good", "check", "uploaded", qs], not_rendered: ["", "circle", "not rendered", qs], withdrawn: ["", "ban", "withdrawn", qs]
   };
-  var SHORT_FILTERS = [["all", "All"], ["pending", "Waiting"], ["changes", "Changes asked"], ["scheduled", "Scheduled"],
+  var SHORT_FILTERS = [["all", "All"], ["pending", "Waiting"], ["changes", "Changes asked"], ["updated", "Updated, review again"], ["scheduled", "Scheduled"],
     ["approved", "No slot"], ["uploaded", "Uploaded"], ["not_rendered", "Not rendered"], ["withdrawn", "Withdrawn"]];
+  /* the owner's change request on a review item (pipeline/review_marks.py): "changes" until it is rebuilt, then "updated" */
+  function markBlock(mk) {
+    mk = obj(mk);
+    if (mk.state !== "changes" && mk.state !== "updated") return null;
+    var upd = mk.state === "updated";
+    var head = upd ? chip("good", "refresh", "Updated after your note " + fmtWhen(mk.revised_at) + ": review again")
+                   : chip("serious", "pencil", "Changes requested " + fmtWhen(mk.at));
+    return h("div", { class: "mark mark-" + mk.state },
+      head, upd ? h("span", { class: "hint", text: "your note of " + fmtWhen(mk.at) }) : null,
+      str(mk.note) ? h("div", { class: "mark-note", text: "Your note: " + str(mk.note) }) : null);
+  }
+  function markCount(items) { return items.filter(function (x) { return obj(obj(x).mark).state; }).length; }
   function stateChip(map, st) { var m = map[st] || ["", "minus", str(st) || "unknown", qs]; return m[3](m[0], m[1], m[2]); }
 
   function renderChannelsPage(r) {
@@ -1633,7 +1693,7 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     var chs = h("div", { class: "ch-switch", role: "tablist", "aria-label": "Channel" });
     pages.forEach(function (c) {
       var waitN = arr(c.videos).filter(function (v) { return v.waiting; }).length +
-        arr(c.shorts).filter(function (s) { return s.state === "pending"; }).length;
+        arr(c.shorts).filter(function (s) { return s.state === "pending" || s.state === "updated"; }).length;
       var a = h("a", { href: "#channels/" + c.slug + "/" + (chActive(c) || tab === "playbook" ? tab : "playbook"), role: "tab", "aria-selected": c.slug === cp.slug ? "true" : "false" },
         chMark(c.slug, c.name), h("span", { text: str(c.name || c.slug) }),
         chActive(c) ? null : h("span", { class: "ch-tag", text: str(c.status) || "not live", title: "This channel is not producing yet" }),
@@ -2010,7 +2070,30 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
   }
   window.addEventListener("beforeunload", function (e) { if (pbDirty) { e.preventDefault(); e.returnValue = ""; } });
 
-  var PB_GROUPS = { long: "Long videos", shorts: "Shorts", packaging: "Titles and thumbnails", gates: "Gates" };
+  var PB_GROUPS = { long: "Long videos", shorts: "Shorts", packaging: "Titles and thumbnails", gates: "Gates", inserts: "Insert styles" };
+  /* insert styles (pipeline/inserts.py): a channel's palette of looks a scene, a film or a Short may be drawn in */
+  function styleName(k) {
+    var m = arr(obj(D && D.styles).candidates).map(obj).filter(function (x) { return x.slug === k; })[0];
+    return m && m.name ? str(m.name) : cap(str(k).replace(/-/g, " "));
+  }
+  function pbInsertAdd(c, act) {
+    var have = Object.keys(obj(obj(obj(c.bible).inserts).styles));
+    var all = arr(obj(D.styles).candidates).map(obj).filter(function (x) { return x.slug && have.indexOf(x.slug) < 0; })
+      .sort(function (a, b) { return str(a.name).localeCompare(str(b.name)); });
+    var sel = h("select", { id: "ins-style", "aria-label": "Look to add" },
+      [h("option", { value: "", text: "Choose a look…" })].concat(all.map(function (x) { return h("option", { value: str(x.slug), text: str(x.name) }); })));
+    var use = h("input", { type: "text", id: "ins-use", maxlength: "78", placeholder: "The story and the feeling it is for", "aria-label": "When to use this look" });
+    var add = btn("Add look", "check", "", function (b) {
+      if (!sel.value) { toast("critical", "Choose a look first"); sel.focus(); return; }
+      if (use.value.trim().length < 3) { toast("critical", "Say what story and feeling it is for"); use.focus(); return; }
+      if (!pbLeave()) return;
+      send({ act: act, action: "insert_style", style: sel.value, use: use.value.trim() }, b, "Adding…", function () { pbDirty = false; return refresh(); });
+    });
+    return h("div", { class: "st-row" },
+      h("div", { class: "st-t" }, h("span", { class: "fl", text: "Add a look to the palette" }),
+        h("span", { class: "hint" }, "Any look on the ", h("a", { href: "#styles", text: "Styles page" }), ". A film or a Short may then use it where its story calls for it; nothing changes until one does.")),
+      h("div", { class: "st-c ins-add" }, sel, use, add));
+  }
   var PB_WORDS = { wpm: "words per minute", max: "maximum", min: "minimum", pct: "percent", avg: "average", num: "number" };
   function pbLabel(key) {
     var w = str(key).split("_").filter(Boolean), unit = "";
@@ -2051,11 +2134,12 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
       fields.filter(function (f) { return (str(f.group) || str(str(f.path).split(".")[0])) === g; }).forEach(function (f, i) {
         var id = "st-" + g + "-" + i, segs = str(f.path).split("."), mid = segs.slice(1, -1).join(" / ");
         var special = f.path === "gates.direction", off = special && !bb.can_direct;
-        var label = special ? "Direction review before any long render" : pbLabel(f.key);
-        var help = str(f.help);
+        var isLook = /^inserts\.styles\./.test(str(f.path));
+        var label = special ? "Direction review before any long render" : isLook ? styleName(f.key) : pbLabel(f.key);
+        var help = isLook ? "The story and the feeling this look is for" : str(f.help);
         var row = h("div", { class: "st-row" });
         var txt = h("div", { class: "st-t" }, h("label", { class: "fl", for: id, text: label }),
-          mid ? h("span", { class: "hint", text: mid }) : null,
+          mid && !isLook ? h("span", { class: "hint", text: mid }) : null,
           help ? h("span", { class: "hint", id: id + "-h", text: help }) : null,
           off ? h("span", { class: "hint", text: "This channel's renderer cannot draw a direction pack yet." }) : null);
         var ctl = h("div", { class: "st-c" });
@@ -2085,10 +2169,20 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
           ti.addEventListener("input", function () { track(f, ti.value, true, row); });
           ctl.appendChild(ti);
         }
+        if (isLook) { row.classList.add("st-look"); ctl.classList.add("st-lookc"); }
+        if (isLook) ctl.appendChild(btn("Remove", "x", "", function (b) {
+          if (!pbLeave()) return;
+          send({ act: act, action: "insert_style", style: str(f.key), remove: true }, b, "Removing…", function () { pbDirty = false; return refresh(); });
+        }, { "aria-label": "Remove " + label + " from the palette" }));
         row.appendChild(txt); row.appendChild(ctl); gs.appendChild(row);
       });
+      if (g === "inserts") gs.appendChild(pbInsertAdd(c, act));
       form.appendChild(gs);
     });
+    if (groups.indexOf("inserts") < 0 && fields.length) {
+      var gi = h("section", { class: "st-group" }, h("h3", { text: PB_GROUPS.inserts }));
+      gi.appendChild(pbInsertAdd(c, act)); form.appendChild(gi);
+    }
     view.appendChild(form);
     view.appendChild(h("div", { class: "st-bar" }, count, reset, save));
     paint();
@@ -2126,6 +2220,34 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     view.appendChild(h("p", { class: "hint", text: "Saving a page of an approved playbook keeps it approved: you are the approver." }));
     sync(); ta.focus();
   }
+  function pbChangesPanel(c) {
+    var ch = obj(obj(c.bible).changes), list = arr(ch.changes).map(obj), v = str(obj(c.bible).version), at = obj(c.bible).at ? fmtWhen(obj(c.bible).at) : "";
+    if (ch.mode === "first") return h("p", { class: "hint", text: "Not approved yet: every page is new." });
+    if (!list.length) return ch.mode === "diff" || ch.mode === "mtime" ? h("p", { class: "hint", text: "No changes since you approved version " + v + (at ? " on " + at : "") }) : null;
+    var box = h("section", { class: "pb-changes", "aria-label": "Changed since approval" });
+    box.appendChild(h("h3", { text: "Changed since you approved version " + v + (at ? " on " + at : "") }));
+    if (ch.mode === "mtime") box.appendChild(h("p", { class: "hint", text: str(ch.note) }));
+    var titles = {}; arr(obj(c.bible).pages).forEach(function (p) { titles[str(obj(p).file)] = str(obj(p).title); });
+    list.forEach(function (e) {
+      var sum = h("summary", {}, h("span", { class: "cn", text: (titles[str(e.name)] || str(e.name)) + (titles[str(e.name)] ? " (" + str(e.name) + ")" : "") }),
+        h("span", { class: "hint", text: e.status === "added" ? "new page" : e.status === "removed" ? "removed" : "changed" }));
+      if (e.added_lines != null) { sum.appendChild(h("span", { class: "ca", text: "+" + e.added_lines })); sum.appendChild(h("span", { class: "cr", text: "\u2212" + e.removed_lines })); }
+      var d = h("details", {}, sum);
+      var hunks = arr(e.hunks).map(obj);
+      if (hunks.length) {
+        var pre = h("div", { class: "pb-diff", tabindex: "0", role: "region", "aria-label": "Changes in " + str(e.name) });
+        hunks.forEach(function (hk) {
+          pre.appendChild(h("div", { class: "dh", text: str(hk.header) }));
+          arr(hk.lines).forEach(function (l) {
+            pre.appendChild(h("div", { class: l[0] === "+" ? "da" : l[0] === "-" ? "dr" : "dc", text: (l[0] === " " ? "  " : l[0] + " ") + str(l[1]) }));
+          });
+        });
+        d.appendChild(pre);
+      }
+      box.appendChild(d);
+    });
+    return box;
+  }
   function chPlaybook(c, body) {
     pbDirty = false; pbHash = location.hash;
     var bb = obj(c.bible), pages = arr(bb.pages).map(obj), dir = hasDirection(c), act = obj(bb.act);
@@ -2159,6 +2281,9 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     if (canStart) acts.appendChild(startBtn());
     acts.appendChild(btn("Ask for a change", "pencil", "", function (b) { openBibleNote(c, b); }));
     sec.appendChild(acts);
+    var chp = pbChangesPanel(c);
+    if (chp) sec.appendChild(chp);
+    var chNames = {}; arr(obj(obj(bb).changes).changes).forEach(function (e) { chNames[str(obj(e).name)] = 1; });
 
     var items = (fields.length ? [{ settings: true, file: "__settings", title: "Settings" }] : []).concat(pages);
     var cur = items.filter(function (p) { return p.file === pbSel[c.slug]; })[0] || items[0];
@@ -2168,10 +2293,11 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     var btns = [], shown = cur;
     items.forEach(function (p, i) {
       var b = h("button", { type: "button", class: "pb-item", role: "listitem", "aria-current": "false" },
-        h("span", { class: "pb-t", text: str(p.title) || str(p.file) }), h("span", { class: "hint", text: p.settings ? "numbers and switches" : p.at ? "edited " + fmtWhen(p.at) : "" }));
+        h("span", { class: "pb-t", text: str(p.title) || str(p.file) }), h("span", { class: "hint", text: p.settings ? "numbers and switches" : p.at ? "edited " + fmtWhen(p.at) : "" }),
+        chNames[str(p.file)] ? h("span", { class: "pb-mark", text: "changed since approval" }) : null);
       b.addEventListener("click", function () { show(p); });
       btns.push(b); list.appendChild(b);
-      sel.appendChild(h("option", { value: String(i), text: str(p.title) || str(p.file) }));
+      sel.appendChild(h("option", { value: String(i), text: (str(p.title) || str(p.file)) + (chNames[str(p.file)] ? " (changed)" : "") }));
     });
     sel.addEventListener("change", function () { show(items[+sel.value]); });
     var token = 0;
@@ -2260,6 +2386,13 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     var hooks = arr(brief.hooks).map(obj), titles = arr(brief.titles).map(obj);
     var sc = arr(obj(c.bible).scorecard).map(obj), self = obj(brief.self_score);
     var pick = { hook: null, title: null, scores: {} };
+    var looks = {};   // key scene -> the look the owner asks for (sent with the notes)
+    function lookNote(note) {
+      var ks = Object.keys(looks);
+      if (!ks.length) return note;
+      return (note ? note + "\n\n" : "") + "Looks asked for (insert styles, bible/animation.md):\n" +
+        ks.map(function (k) { return "- Scene at " + k + ": redo as an insert in the `" + looks[k] + "` look."; }).join("\n");
+    }
     hooks.forEach(function (x, i) { if (x.recommended && pick.hook === null) pick.hook = i; });
     openSheet("Direction: " + str(v.title || v.video), opener, false);
     sheet.classList.add("wide");
@@ -2321,7 +2454,7 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
 
     // d. hook
     var hk = h("div", null);
-    var hu = d.hook && localUrl(obj(d.hook).url);
+    var hu = d.hook && playUrl(d.hook);
     if (hu) hk.appendChild(h("video", { class: "dvideo", controls: "", playsinline: "", preload: "metadata", src: hu, "aria-label": "Hook video" }));
     else hk.appendChild(h("p", { class: "hint", text: "No hook video yet." }));
     if (hooks.length) hk.appendChild(choiceGroup("Hook options", hooks, "hook", function (x, i) {
@@ -2352,8 +2485,24 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     var sHook = stills.filter(function (x) { return x.group === "hook"; }).sort(function (a, b) { return (a.sec || 0) - (b.sec || 0); });
     var sKey = stills.filter(function (x) { return x.group !== "hook"; });
     if (sHook.length) sheetBody.appendChild(dSection("Hook stills, in time order", h("div", { class: "dstills strip" }, sHook.map(dStill))));
-    if (sKey.length) sheetBody.appendChild(dSection("Key scenes", h("div", { class: "dstills" }, sKey.map(dStill))));
-    if (d.sheet && localUrl(obj(d.sheet).url)) sheetBody.appendChild(h("p", { class: "hint" }, h("a", { href: localUrl(obj(d.sheet).url), target: "_blank", rel: "noopener", text: "Open the contact sheet of all stills (new tab)" })));
+    var ins = obj(obj(c.bible).inserts), palKeys = ins.enabled ? Object.keys(obj(ins.styles)) : [];
+    var canLook = actionable && palKeys.length > 0;
+    function dStillPick(st) {
+      var a = dStill(st);
+      if (!a || !canLook) return a;
+      var sel = h("select", { class: "dlook", "aria-label": "Ask for " + (str(st.label) || "this scene") + " in another look" },
+        [h("option", { value: "", text: "Look: as shown" })].concat(palKeys.map(function (k) { return h("option", { value: k, text: "Redo in " + styleName(k), title: str(obj(ins.styles)[k]) }); })));
+      sel.addEventListener("change", function () {
+        var k = (isNum(st.sec) ? mmss(st.sec) + " " : "") + str(st.label);
+        if (sel.value) looks[k] = sel.value; else delete looks[k];
+      });
+      return h("div", { class: "dstill-w" }, a, sel);
+    }
+    if (sKey.length) sheetBody.appendChild(dSection("Key scenes", [
+      canLook ? h("p", { class: "hint", text: "A scene that would land harder in another look: choose it under the still, then Ask for changes. The writer redraws it as an insert and the pack comes back with new stills." }) : null,
+      h("div", { class: "dstills" }, sKey.map(dStillPick))]));
+    if (d.sheet && localUrl(obj(d.sheet).url)) sheetBody.appendChild(dSection("Contact sheet of all stills", h("a", { href: localUrl(obj(d.sheet).url), target: "_blank", rel: "noopener", "aria-label": "Open the contact sheet large (new tab)" },
+      h("img", { class: "dsheet", src: localUrl(obj(d.sheet).url), alt: "Contact sheet of all stills", loading: "lazy" }))));
 
     // g. spine, delivery, motifs, risks, experiment, shorts
     var spine = arr(brief.spine).map(obj);
@@ -2362,6 +2511,12 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
       h("tbody", null, spine.map(function (r) { return h("tr", null, h("td", { text: str(r.at) }), h("td", { text: str(r.beat) }), h("td", { text: str(r.device) })); }))))));
     var ks = arr(brief.key_scenes).map(obj);
     if (ks.length) sheetBody.appendChild(dSection("Key scenes planned", dList(ks.map(function (k) { return [k.at, k.label, k.why ? "(" + k.why + ")" : ""].filter(Boolean).join(" ") ; }))));
+    var lk = obj(brief.look), lki = arr(lk.inserts).map(obj), drawn = arr(pack.inserts).map(obj);
+    if (lk.feeling || lki.length || drawn.length) sheetBody.appendChild(dSection("Look of this film", [
+      lk.feeling ? h("p", null, h("strong", { text: "Feeling: " }), str(lk.feeling)) : null,
+      lki.length ? dList(lki.map(function (x) { return [str(x.at), styleName(str(x.style)) + ":", str(x.why)].filter(Boolean).join(" "); })) :
+        h("p", { class: "hint", text: "No scene in another look is planned: the channel's own look carries this film." }),
+      drawn.length ? h("p", { class: "hint", text: "Drawn so far: " + drawn.map(function (x) { return str(x.label) + " (" + styleName(str(x.style)) + ", " + mmss(x.t0) + " to " + mmss(x.t1) + ")"; }).join("; ") + ". Their stills are among the key scenes." }) : null]));
     if (brief.delivery) sheetBody.appendChild(dSection("Narrator delivery", h("p", { text: str(brief.delivery) })));
     if (arr(brief.motifs).length) sheetBody.appendChild(dSection("Motifs", dList(brief.motifs)));
     if (arr(brief.risks).length) sheetBody.appendChild(dSection("Risks", dList(brief.risks)));
@@ -2428,7 +2583,7 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     }
     sheetFoot.appendChild(btn("Cancel", "", "", function () { closeSheet(); }));
     sheetFoot.appendChild(btn("Ask for changes", "pencil", "", function (b) {
-      var note = ta.value.trim();
+      var note = lookNote(ta.value.trim());
       if (note.length < 3) {
         ta.setAttribute("aria-invalid", "true");
         err.textContent = ""; err.appendChild(chip("critical", "alert", "Write what should change (at least 3 characters)")); err.hidden = false;
@@ -2441,7 +2596,7 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
       var decision = { scores: Object.assign({}, pick.scores) };
       if (pick.hook !== null) decision.hook = pick.hook;
       if (pick.title !== null) decision.title = pick.title;
-      send({ act: { type: "gate", code: c.code, video: v.video, gate: "direction", start_next: nx.checked }, action: "approve", note: ta.value.trim(), decision: decision }, b, "Approving…");
+      send({ act: { type: "gate", code: c.code, video: v.video, gate: "direction", start_next: nx.checked }, action: "approve", note: lookNote(ta.value.trim()), decision: decision }, b, "Approving…");
     });
     sheetFoot.appendChild(go);
     updateGo();
@@ -2477,6 +2632,7 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
       }));
       var box = h("div", { class: "vp" }, head, track);
       if (v.error) box.appendChild(chip("critical", "alert", "could not read: " + v.error));
+      add(box, markBlock(v.mark));
       if (v.waiting) {
         box.appendChild(h("div", { class: "group-h" }, h("span", { text: "Waiting on you" })));
         add(box, actionBar(obj(v.waiting)));
@@ -2572,7 +2728,7 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
   function thumbFor(m) {
     var url = localUrl(m.url);
     if (m.kind === "image") return h("img", { src: url, alt: "", loading: "lazy" });
-    if (m.kind === "video") return h("video", { src: url + "#t=1", preload: "metadata", muted: "", playsinline: "", "aria-hidden": "true", tabindex: "-1" });
+    if (m.kind === "video") return h("video", { src: (playUrl(m) || url) + "#t=1", preload: "metadata", muted: "", playsinline: "", "aria-hidden": "true", tabindex: "-1" });
     return h("span", { class: "doc-ic" }, icon("pencil"));
   }
   function fileTile(m, list, title) {
@@ -2611,39 +2767,52 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
   /* ---- shorts tab ---- */
   function chShorts(c, body) {
     var all = arr(c.shorts).map(obj).filter(function (s) { return !s.deleted; });
-    var cur = shortFilter[c.slug] || (all.some(function (s) { return s.state === "pending"; }) ? "pending" : "all");
+    var isIn = function (s, f) { return f === "all" || (f === "pending" ? (s.state === "pending" || s.state === "updated") : s.state === f); };   // Waiting includes the rebuilt ones
+    var cur = shortFilter[c.slug] || (all.some(function (s) { return isIn(s, "pending"); }) ? "pending" : "all");
     var sec = card("Shorts", { wide: true, id: "ch-shorts", extra: h("span", { class: "count", text: String(all.length) }) });
     sec.querySelector("h2").setAttribute("tabindex", "-1");
     var fl = h("div", { class: "filters", role: "group", "aria-label": "Filter by state" });
     SHORT_FILTERS.forEach(function (f) {
-      var n = f[0] === "all" ? all.length : all.filter(function (s) { return s.state === f[0]; }).length;
+      var n = all.filter(function (s) { return isIn(s, f[0]); }).length;
       if (!n && f[0] !== "all" && f[0] !== cur) return;
       var b = h("button", { type: "button", class: "fchip", "aria-pressed": f[0] === cur ? "true" : "false", text: f[1] + " " + n });
       b.addEventListener("click", function () { shortFilter[c.slug] = f[0]; renderAll(D); var x = document.querySelector("#ch-shorts .fchip[aria-pressed=true]"); if (x) x.focus(); });
       fl.appendChild(b);
     });
     sec.appendChild(fl);
-    var list = all.filter(function (s) { return cur === "all" || s.state === cur; });
+    var wn = all.filter(function (s) { return isIn(s, "pending"); }), noted = markCount(wn);
+    sec.appendChild(h("p", { class: "hint mark-count", text: wn.length + " waiting" + (noted ? ", " + noted + " with your notes" : "") }));
+    var list = all.filter(function (s) { return isIn(s, cur); });
     if (!list.length) sec.appendChild(empty("No Shorts in this state"));
     var grid = h("div", { class: "sgrid" });
     list.forEach(function (s) {
       var media = arr(s.media).map(obj).filter(function (m) { return localUrl(m.url); });
-      var player = media.length ? h("video", { src: localUrl(media[0].url) + "#t=0.8", controls: "", preload: "metadata", playsinline: "", "aria-label": str(s.title) })
+      var player = media.length ? h("video", { src: playUrl(media[0]) + "#t=0.8", controls: "", preload: "metadata", playsinline: "", "aria-label": str(s.title) })
         : h("div", { class: "noclip", text: s.state === "not_rendered" ? "Not rendered yet" : "No file" });
       var d = obj(s.detail);
       var meta = h("div", { class: "meta" },
         h("span", { text: vidLabel(s.video) }),
         s.schedule_ist ? h("span", { text: "slot " + fmtWhen(s.schedule_ist) }) : null,
-        s.youtube_id ? link("YouTube", "https://youtube.com/shorts/" + encodeURIComponent(s.youtube_id)) : null);
-      var acts = s.act ? actionBar({ text: s.text, act: s.act, media: media, detail: s.detail }) : null;
-      var mg = validAct(s.manage);
-      if (mg && !s.act) acts = h("div", { class: "acts" }, rdButtons(mg, "the Short “" + (str(s.title) || "untitled") + "”"));
+        s.youtube_id ? link("YouTube", "https://youtube.com/shorts/" + encodeURIComponent(s.youtube_id)) : null,
+        media.length && localUrl(media[0].preview) ? h("a", { href: localUrl(media[0].url), target: "_blank", rel: "noopener", text: "Full quality" }) : null);
+      var acts = s.act ? actionBar({ text: s.text, act: s.act, media: media, detail: s.detail, variants: s.variants }) : null;
+      var mg = validAct(s.manage), sa = validAct(s.sched_act), pl = obj(s.plan);
+      if ((mg || sa) && !s.act) {
+        acts = h("div", { class: "acts" });
+        if (sa) {
+          var sched = !!(pl.youtube_public || pl.social_at);
+          acts.appendChild(btn(sched ? "Change schedule" : "Schedule", "clock", sched ? "" : "primary",
+            function (b) { openSchedule(s, sa, b); }, { "aria-label": "Choose where and when the Short “" + (str(s.title) || "untitled") + "” goes out" }));
+        }
+        if (mg) add(acts, rdButtons(mg, "the Short “" + (str(s.title) || "untitled") + "”"));
+      }
+      var planLine = sa && (pl.youtube_public || pl.social_at) ? h("div", { class: "plan", text: planText(pl) }) : null;
       var more = h("button", { type: "button", class: "linkbtn", text: "Details" });
       more.addEventListener("click", function () { openPreview({ text: s.text, media: media, detail: d, act: s.act }, more); });
-      grid.appendChild(h("div", { class: "scard s-" + s.state },
+      grid.appendChild(h("div", { class: "scard s-" + s.state + (arr(s.variants).length ? " has-looks" : "") },
         h("div", { class: "sclip" }, player),
-        h("div", { class: "sbody" }, h("div", { class: "stitle", text: str(s.title) || "(untitled)" }), stateChip(SHORT_ST, s.state), meta,
-          d.hook ? h("div", { class: "hint", text: "Hook: " + d.hook }) : null, more, acts)));
+        h("div", { class: "sbody" }, h("div", { class: "stitle", text: str(s.title) || "(untitled)" }), stateChip(SHORT_ST, s.state), markBlock(s.mark), meta,
+          d.hook ? h("div", { class: "hint", text: "Hook: " + d.hook }) : null, planLine, more, acts)));
     });
     sec.appendChild(grid);
     sec.appendChild(h("div", { class: "src", text: "Source: videos/*/shorts/shorts.json" }));
@@ -2769,7 +2938,7 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
       cs.addEventListener("change", function () { dr.voice.cb_voice = cs.value; markDirty(); stopVoice(); cbSync(); syncCbUse(); });
       cbSync();
       secV.appendChild(h("div", { class: "frow" }, h("label", { class: "fl", for: "v-cb", text: "Chatterbox voice (Mac)" }),
-        h("span", { class: "hint", text: "Used while Mac narration is on (Queue page). Clones copy a Kokoro voice's sound. Speed below applies only to Kokoro; pauses apply to both." }),
+        h("span", { class: "hint", text: "The voice of every narration: long films, Shorts and hook previews. Clones copy the sound of the named voice. Pauses below apply; speed does not." }),
         h("div", { class: "vpick" }, cs, cbBtn)));
       var cdet = h("details", { class: "vall" }, h("summary", { text: "Hear every Chatterbox voice (" + cbNames.length + ")" }));
       var syncCbUse = function () {
@@ -2923,6 +3092,42 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     }
   }
 
+  /* ---- Short looks (pipeline/short_variants.py): the same Short in several looks, side by side; pick one or leave a note on one ---- */
+  function variantsBlock(r, a) {
+    var vs = arr(r.variants).map(obj).filter(function (v) { return arr(v.media).length; });
+    if (!vs.length) return null;
+    var wrap = h("div", { class: "vlooks", role: "group", "aria-label": "Looks of this Short" },
+      h("div", { class: "vh", text: "Pick a look (" + vs.length + "): same voice and music, different pictures" }));
+    var grid = h("div", { class: "vgrid" });
+    vs.forEach(function (v) {
+      var m = obj(arr(v.media)[0]);
+      var vid = h("video", { src: playUrl(m), poster: localUrl(v.poster) || "", controls: "", preload: "none", playsinline: "", "aria-label": str(v.label) });
+      var nm = (v.original ? "" : "") + (str(v.label) || str(v.look));
+      var acts = h("div", { class: "acts" });
+      if (v.chosen) acts.appendChild(chip("good", "check", "Picked"));
+      else acts.appendChild(btn("Pick this look", "check", "primary", function (b) { send({ act: a, action: "pick_look", look: str(v.look) }, b, "Picking…"); }, { "aria-label": "Use the look " + nm + " for this Short" }));
+      acts.appendChild(btn("Note", "pencil", "", function (b) { openLookNote(r, a, v, b); }, { "aria-label": "Leave a note on the look " + nm }));
+      grid.appendChild(h("div", { class: "vtile" + (v.chosen ? " chosen" : "") }, vid,
+        h("div", { class: "vn", text: nm + (v.original ? " (before the looks)" : "") }),
+        v.why ? h("div", { class: "hint", text: str(v.why) }) : null, acts));
+    });
+    wrap.appendChild(grid);
+    wrap.appendChild(h("div", { class: "hint", text: "Picking a look makes it the Short's file. It is not approved until you approve it." }));
+    return wrap;
+  }
+  function openLookNote(r, a, v, opener) {
+    openSheet("Note on the look “" + (str(v.label) || str(v.look)) + "”", opener, true);
+    if (r.text) sheetBody.appendChild(h("p", { class: "sub", text: str(r.text) }));
+    var ta = h("textarea", { id: "look-note", required: "", minlength: "3", maxlength: "4000", placeholder: "What should change in this look?" });
+    sheetBody.appendChild(h("label", { class: "fl", for: "look-note", text: "What should change in this look?" }));
+    sheetBody.appendChild(ta);
+    sheetFoot.appendChild(btn("Cancel", "", "", function () { closeSheet(); }));
+    sheetFoot.appendChild(btn("Send note", "send", "primary", function (b) {
+      if (ta.value.trim().length < 3) { ta.setAttribute("aria-invalid", "true"); ta.focus(); return; }
+      send({ act: a, action: "changes", look: str(v.look), note: ta.value.trim() }, b, "Sending…");
+    }));
+    ta.focus();
+  }
   function actionBar(r) {
     var a = validAct(r.act);
     if (!a) return null; // read-only item, as before
@@ -2952,8 +3157,10 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
       bar.appendChild(btn("Request changes (new ideas)", "pencil", "", function (b) { openChanges(r, a, b); }, { "aria-label": "Request new topic ideas for " + a.video }));
       add(bar, rdButtons(a, "the video " + a.video));
     } else {
-      bar.appendChild(btn("Preview", "eye", "", function (b) { openPreview(r, b); }, { "aria-label": "Preview " + label }));
+      if (a.type === "short") { var vb = variantsBlock(r, a); if (vb) out.push(vb); }
       var dv = a.type === "gate" && a.gate === "direction" ? findVideo(a.code, a.video) : null;
+      // a direction pack is reviewed as pictures (openDirection), not as a list of its json files
+      if (!(dv && dv.v.direction)) bar.appendChild(btn("Preview", "eye", "", function (b) { openPreview(r, b); }, { "aria-label": "Preview " + label }));
       if (dv && dv.v.direction) bar.appendChild(btn("Review direction", "eye", "primary", function (b) { openDirection(dv.c, dv.v, b); }, { "aria-label": "Review the direction of " + a.video }));
       else bar.appendChild(btn("Approve", "check", "primary", function (b) { openApprove(r, a, b); }, { "aria-label": "Approve " + label }));
       bar.appendChild(btn("Request changes", "pencil", "", function (b) { openChanges(r, a, b); }, { "aria-label": "Request changes to " + label }));
@@ -3055,12 +3262,18 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
   function mediaPanel(m) {
     var p = h("div", { class: "media-panel" }), url = localUrl(m.url);
     if (m.kind === "video") {
-      var v = h("video", { controls: "", playsinline: "", preload: "metadata", src: url, "aria-label": str(m.label) || "video" });
+      var light = localUrl(m.preview), full = false;
+      var v = h("video", { controls: "", playsinline: "", preload: "metadata", src: light || url, "aria-label": str(m.label) || "video" });
       v.addEventListener("error", function () {
         if (!v.getAttribute("src")) return; // we cleared it on close
         p.insertBefore(h("div", { class: "media-note", text: location.protocol === "file:" ? "Video previews need the live dashboard." : "This video could not be played in the page. Try opening it in a new tab." }), v.nextSibling);
       });
       p.appendChild(v);
+      if (light) {
+        var fq = h("button", { type: "button", class: "open", text: "Playing the light copy (720p). Full quality" });
+        fq.addEventListener("click", function () { if (full) return; full = true; var t = v.currentTime; v.src = url; v.addEventListener("loadedmetadata", function once() { v.removeEventListener("loadedmetadata", once); try { v.currentTime = t; } catch (e) {} v.play(); }); fq.textContent = "Playing full quality"; fq.disabled = true; });
+        p.appendChild(fq);
+      }
       p.appendChild(h("a", { class: "open", href: url, target: "_blank", rel: "noopener", text: "Open " + (str(m.label) || "video") + " in a new tab" }));
     } else if (m.kind === "image") {
       var img = h("img", { src: url, alt: str(m.label) || "image", loading: "lazy" });
@@ -3141,13 +3354,110 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     keep.focus();
   }
 
+  /* ---- schedule a Short: where and when it goes out (POST /api/action {act, action: "schedule"|"unschedule", schedule}) ---- */
+  var PLAT = [["youtube", "YouTube Shorts"], ["instagram", "Instagram Reels"], ["facebook", "Facebook Reels"]];
+  function planText(pl) {
+    var out = [], ps = arr(pl.platforms);
+    if (ps.indexOf("youtube") >= 0) {
+      if (pl.youtube_id) out.push("YouTube: uploaded");
+      else if (pl.youtube_public) out.push("YouTube: public " + (pl.public_now ? "now" : fmtWhen(pl.youtube_public)) +
+        (pl.public_now || !pl.youtube_upload ? "" : ", upload " + fmtWhen(pl.youtube_upload)));
+    }
+    var soc = ps.filter(function (p) { return p !== "youtube"; });
+    if (soc.length && pl.social_at) out.push(soc.map(function (p) { return p.charAt(0).toUpperCase() + p.slice(1); }).join(" + ") +
+      ": " + fmtWhen(pl.social_at) + (arr(pl.posted).length ? " (posted: " + arr(pl.posted).join(", ") + ")" : ""));
+    return out.join(" · ");
+  }
+  function localInput(v) { // "YYYY-MM-DD HH:MM" -> "YYYY-MM-DDTHH:MM" for <input type=datetime-local>
+    return /^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}/.test(str(v)) ? str(v).slice(0, 10) + "T" + str(v).slice(11, 16) : "";
+  }
+  function whenPicker(id, label, cur, nowLabel) {
+    // radio "now" / "at" + a datetime-local input; returns {el, value()}
+    var at = localInput(cur), isNow = !at;
+    var rNow = h("input", { type: "radio", name: id, id: id + "-now" }), rAt = h("input", { type: "radio", name: id, id: id + "-at" });
+    rNow.checked = isNow; rAt.checked = !isNow;
+    var inp = h("input", { type: "datetime-local", id: id + "-t", "aria-label": label + ": date and time (IST)" });
+    inp.value = at; inp.disabled = isNow;
+    rNow.addEventListener("change", function () { inp.disabled = true; });
+    rAt.addEventListener("change", function () { inp.disabled = false; inp.focus(); });
+    inp.addEventListener("focus", function () { rAt.checked = true; });
+    var el = h("div", { class: "row", role: "radiogroup", "aria-label": label },
+      h("span", { class: "k", text: label }),
+      h("label", { class: "ch", for: id + "-now" }, rNow, h("span", { text: nowLabel })),
+      h("label", { class: "ch", for: id + "-at" }, rAt, h("span", { text: "At (IST)" })), inp);
+    return { el: el, value: function () { return rNow.checked ? "now" : inp.value; } };
+  }
+  function openSchedule(s, a, opener) {
+    var pl = obj(s.plan), ps = arr(pl.platforms), posted = arr(pl.posted);
+    openSheet("Schedule: " + (str(s.title) || "Short"), opener);
+    var form = h("div", { class: "schd" });
+    sheetBody.appendChild(h("p", { class: "sub", text: "Choose where the Short goes and when. “Now” means the next run of the uploader, within about 15 minutes. Times are IST." }));
+    var boxes = {};
+    var where = h("fieldset", {}, h("legend", { text: "Where" }));
+    PLAT.forEach(function (p) {
+      var cb = h("input", { type: "checkbox", id: "sc-" + p[0] });
+      cb.checked = ps.length ? ps.indexOf(p[0]) >= 0 : true;
+      var lock = (p[0] === "youtube" && pl.youtube_id) || posted.indexOf(p[0]) >= 0;
+      if (lock) { cb.checked = true; cb.disabled = true; }
+      boxes[p[0]] = cb;
+      where.appendChild(h("label", { class: "ch", for: cb.id }, cb, h("span", { text: p[1] + (lock ? " (done)" : "") })));
+    });
+    form.appendChild(where);
+    var yt = h("fieldset", {}, h("legend", { text: "YouTube" }));
+    var pub = whenPicker("sc-pub", "Make public", pl.public_now ? "" : pl.youtube_public, "Now");
+    var up = whenPicker("sc-up", "Upload (private until public)", pl.youtube_upload, "Now");
+    if (pl.youtube_id) yt.appendChild(h("p", { class: "done", text: "Already on YouTube. Change its time in YouTube Studio." }));
+    else { yt.appendChild(pub.el); yt.appendChild(up.el); }
+    form.appendChild(yt);
+    var so = h("fieldset", {}, h("legend", { text: "Instagram and Facebook" }));
+    var soc = whenPicker("sc-soc", "Post the Reel", pl.social_at, "Now");
+    so.appendChild(soc.el);
+    form.appendChild(so);
+    function sync() {
+      yt.disabled = !boxes.youtube.checked || !!pl.youtube_id;
+      so.disabled = !(boxes.instagram.checked || boxes.facebook.checked);
+    }
+    Object.keys(boxes).forEach(function (k) { boxes[k].addEventListener("change", sync); });
+    sync();
+    sheetBody.appendChild(form);
+    var err = h("div", { class: "err", role: "alert" }); err.hidden = true;
+    sheetBody.appendChild(err);
+    var cancel = btn("Cancel", "", "", function () { closeSheet(); });
+    sheetFoot.appendChild(cancel);
+    if (pl.youtube_public || pl.social_at) {
+      sheetFoot.appendChild(btn("Unschedule", "x", "danger-quiet", function (b) {
+        send({ act: a, action: "unschedule" }, b, "Unscheduling…");
+      }));
+    }
+    sheetFoot.appendChild(btn("Save schedule", "check", "primary", function (b) {
+      var plats = PLAT.map(function (p) { return p[0]; }).filter(function (k) { return boxes[k].checked; });
+      var plan = { platforms: plats };
+      var miss = [];
+      if (boxes.youtube.checked && !pl.youtube_id) {
+        plan.youtube_public = pub.value(); plan.youtube_upload = up.value();
+        if (!plan.youtube_public) miss.push("the YouTube public time");
+        if (!plan.youtube_upload) miss.push("the YouTube upload time");
+      }
+      if (boxes.instagram.checked || boxes.facebook.checked) {
+        plan.social_at = soc.value();
+        if (!plan.social_at) miss.push("the Instagram/Facebook time");
+      }
+      if (!plats.length) miss.push("at least one platform");
+      if (miss.length) { err.textContent = ""; err.appendChild(chip("critical", "alert", "Choose " + miss.join(", "))); err.hidden = false; return; }
+      send({ act: a, action: "schedule", schedule: plan }, b, "Saving…");
+    }));
+    var first = sheetBody.querySelector("input:not([disabled])"); if (first) first.focus();
+  }
+
   /* ---- approve / pick / changes ---- */
   function confirmText(r, a) {
     if (a.type === "gate" && a.gate === "final") return ["Approve the final of " + a.video + " for upload?", "Approving the final gate allows the video to be uploaded."];
     if (a.type === "gate") return ["Approve the " + a.gate + " of " + a.video + "?", "The pipeline moves on to the next stage."];
     if (a.type === "short") {
-      var s = obj(r.detail).schedule_ist;
-      return ["Approve " + itemName(a) + "?", s ? "Scheduled for " + str(s) + " IST." : "It joins the publishing queue."];
+      var s = obj(r.detail).schedule_ist, pf = arr(obj(r.detail).platforms).map(str);
+      var where = (pf.length ? pf : ["youtube", "instagram", "facebook"]).map(function (p) { return { youtube: "YouTube", instagram: "Instagram", facebook: "Facebook" }[p] || p; }).join(", ");
+      // D8 (Shubham, 12 Dec 2026): one card per Short approves every platform; Claude picks the times (docs/ops/release-policy.md)
+      return ["Approve " + itemName(a) + "?", "One approval covers " + where + ". " + (s ? "Scheduled for " + str(s) + " IST." : "Claude picks the posting times.")];
     }
     var tg = obj(r.detail).targets;
     return ["Approve " + itemName(a) + "?", tg ? "Targets: " + (Array.isArray(tg) ? tg.map(str).join(", ") : str(tg)) + "." : "It joins the publishing queue."];
@@ -3338,8 +3648,9 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     var secR = card("Recent jobs", { id: "render-recent", wide: !!full });
     var secB = card("Pipeline", { wide: true, id: "render-board" });
     var secM = card("Mac narration", { id: "mac-narration", wide: !!full });
+    var secT = card("Scheduled tasks", { id: "scheduled-tasks", wide: true });
     var secC = card("Compute", { id: "compute", wide: !!full });
-    var secs = full ? [secS, secNow, secQ, secH, secC, secM, secR, secE] : [secS, secNow, secQ, secR, secB, secE];
+    var secs = full ? [secS, secNow, secQ, secH, secC, secM, secT, secR, secE] : [secS, secNow, secQ, secR, secB, secE];
     secs.forEach(function (s0) { s0.querySelector("h2").setAttribute("tabindex", "-1"); });
     RZ = { full: !!full, zone: h("div", { class: "grid rz" + (full ? " full" : ""), hidden: "" }, secs), note: note, qCount: qCount, hCount: hCount,
       secB: secB, secH: secH, now: h("div"), queue: h("div"), held: h("div"), recent: h("div"), board: h("div"), keys: {},
@@ -3354,6 +3665,7 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     try { macDet.open = localStorage.getItem("macnarr-open") === "1"; } catch (e) { /* private mode */ }
     macDet.addEventListener("toggle", function () { try { localStorage.setItem("macnarr-open", macDet.open ? "1" : "0"); } catch (e) { /* ignore */ } });
     secM.appendChild(macDet);
+    if (full) { RZ.tasks = h("div"); secT.appendChild(RZ.tasks); loadTasks(); }
     secNow.appendChild(RZ.now); secQ.appendChild(RZ.queue); secH.appendChild(RZ.held); secR.appendChild(RZ.recent); secB.appendChild(RZ.board);
     if (full) {
       secQ.appendChild(h("div", { class: "hint", style: "margin-top:8px", text: "Run order: moved-to-front jobs, then priority (release, gate work, Shorts, research), channels taking turns, then arrival. One job runs at a time. Start times are estimates from past runs of the same kind." }));
@@ -3496,7 +3808,7 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
   var EV_F = [["all", "Everything"], ["problems", "Problems"], ["decisions", "Gates and your actions"], ["jobs", "Jobs and tasks"]];
   var EV_WORD = { started: "started", ok: "finished", failed: "failed", requeued: "back in the queue", cancelled: "cancelled", expired: "expired",
     ended: "ended, result unknown", held: "held", released: "released", waiting: "waiting for you", approved: "approved", changes: "changes requested",
-    paused: "paused", resumed: "resumed", skipped: "skipped", uploaded: "uploaded" };
+    paused: "paused", resumed: "resumed", skipped: "skipped", uploaded: "uploaded", task_on: "task turned on", task_off: "task turned off" };
   function evTime(ts) {
     ts = str(ts);
     var today = str(D && D.built).slice(0, 10);
@@ -3504,7 +3816,7 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
   }
   function evMatch(e, f) {
     if (f === "problems") return e.level === "error" || e.level === "warn";
-    if (f === "decisions") return e.src === "gate" || e.src === "action";
+    if (f === "decisions") return e.src === "gate" || e.src === "action" || e.src === "dashboard";
     if (f === "jobs") return e.src === "queue" || e.src === "task";
     return true;
   }
@@ -3521,7 +3833,7 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     if (!rows.length) { out.push(empty(evs.length ? "Nothing of this kind in the last 3 days" : "Nothing recorded yet")); return out; }
     var limit = evAll ? 1e9 : (RZ && RZ.full ? 30 : 12);
     out.push(h("div", { role: "list" }, rows.slice(0, limit).map(function (e) {
-      var word = e.src === "action" ? "you" : (EV_WORD[e.event] || str(e.event));
+      var word = e.src === "action" || e.src === "dashboard" ? "you" : (EV_WORD[e.event] || str(e.event));
       var mark = e.level === "error" ? chip("critical", "x", word) : e.level === "warn" ? chip("warning", "alert", word) :
         e.level === "ok" ? qs("good", "check", word) : qs("", "circle", word);
       var mach = e.machine && e.src === "queue" ? { server: "server", gcp: "GCP", runpod: "RunPod", mac: "Mac" }[e.machine] || str(e.machine) : "";
@@ -3570,6 +3882,47 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     }, function () { refreshing = false; });
   }
 
+  /* Scheduled tasks: every task of every channel and the network (channel.yaml ops.tasks, ops.yaml network), with a switch.
+     GET /api/tasks; POST {act: {type: "task", owner, name}, action: "task_on" | "task_off"} (tools/dashboard/server.py
+     tasks_action, pipeline/taskswitch.py: adds or removes `enabled: false` on the task's own line, the note on that line
+     records who and when). A task that is off is skipped by tools/ops.py tick. */
+  function loadTasks() {
+    return fetch("/api/tasks", { credentials: "same-origin", cache: "no-store" }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }).then(function (j) {
+      if (RZ && RZ.tasks) { RZ.tasks.textContent = ""; add(RZ.tasks, tasksBody(arr(j.tasks).map(obj))); }
+    }, function () {
+      if (RZ && RZ.tasks) { RZ.tasks.textContent = ""; add(RZ.tasks, [h("div", { class: "hint", text: "Could not load the task list." })]); }
+    });
+  }
+  function tasksBody(ts) {
+    var out = [h("div", { class: "hint", style: "margin-bottom:8px", text: "Everything the scheduler starts by itself, per channel. Switching a task off or on edits its line in the channel's channel.yaml (ops.yaml for the network); the next 5-minute tick follows it. A running job is not stopped." })];
+    var groups = [], by = {};
+    ts.forEach(function (t) { if (!by[t.owner]) { by[t.owner] = { name: str(t.channel), status: str(t.status), items: [] }; groups.push(by[t.owner]); } by[t.owner].items.push(t); });
+    groups.forEach(function (g) {
+      var off = g.items.filter(function (t) { return !t.enabled; }).length;
+      out.push(h("h3", { style: "margin:14px 0 4px", text: g.name + (g.status ? " (" + g.status + ")" : "") + " · " + g.items.length + " tasks" + (off ? ", " + off + " off" : "") }));
+      g.items.forEach(function (t) {
+        var l = obj(t.last), lastTxt = !t.last ? "never run" : l.skipped ? "last skipped: " + str(l.skipped) :
+          "last run " + fmtWhen(l.at) + (l.ended ? (l.rc === 0 ? ", ok" : l.rc == null ? "" : ", failed (exit " + l.rc + ")") : ", running or interrupted");
+        var b = !t.editable ? h("span", { class: "hint", text: str(t.why) }) : btn(t.enabled ? "Turn off" : "Turn on", null, t.enabled ? "" : "primary", function (bt) {
+          if (!t.enabled && !confirm("Turn on " + g.name + " / " + t.name + "? The scheduler will start it at its next slot.")) return;
+          send({ act: { type: "task", owner: t.owner, name: t.name }, action: t.enabled ? "task_off" : "task_on" }, bt, "Saving…", loadTasks);
+        }, { "data-key": "task-" + t.owner + "-" + t.name });
+        out.push(h("div", { class: "secondary", style: "display:flex;gap:10px;align-items:flex-start;margin:6px 0;opacity:" + (t.enabled ? "1" : "0.85") },
+          h("div", { style: "flex:0 0 auto;min-width:92px" }, b),
+          h("div", { style: "flex:1 1 auto;min-width:0;word-break:break-word" },
+            h("div", null, h("b", { text: t.name }), h("span", { text: "  " + str(t.when) + " · " + (t.enabled ? "on" : "OFF") })),
+            h("div", { class: "hint", text: str(t.what) }),
+            t.note ? h("div", { class: "hint", text: "Note: " + str(t.note) }) : null,
+            h("div", { class: "hint", text: lastTxt }))));
+      });
+    });
+    if (!groups.length) out.push(empty("No tasks configured"));
+    return out;
+  }
+
   /* Mac narration (pipeline/macnarr.py): Chatterbox voice tracks are made on the Mac, which pulls narrate:mac jobs.
      The setting says when the Mac may take one; off = Kokoro on the server. POST {act: {type: "mac"}, action: "save",
      mac: {mode, start, end}}. The form is built once (a 10 s repaint must not undo an unsaved choice); the status
@@ -3589,7 +3942,7 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
     var s0 = obj(m.settings), mode = str(s0.mode) || "always";
     var opts = [["always", "Whenever the Mac is on", "Chatterbox narration runs as soon as a script is approved and the Mac is awake."],
                 ["window", "Only in a time window", "The Mac starts narration only between the two times below (a running job finishes)."],
-                ["off", "Off: use Kokoro on the server", "Faster, lower quality. Nothing waits for the Mac."]];
+                ["off", "Off: RunPod only", "The Mac takes nothing. Narration runs on a RunPod pod, or waits when RunPod is off or over its cap."]];
     var radios = opts.map(function (o) {
       var id = "mac-mode-" + o[0];
       var r = h("input", { type: "radio", name: "mac-mode", id: id, value: o[0] });
@@ -3603,9 +3956,13 @@ footer ul { margin: 4px 0 0; padding-left: 16px; word-break: break-all; }
       h("label", { for: "mac-end", text: " to ", style: "margin-left:6px" }), b);
     var save = btn("Save", null, "primary", function (bt) {
       var sel = RZ.macForm.querySelector('input[name="mac-mode"]:checked');
-      send({ act: { type: "mac" }, action: "save", mac: { mode: sel ? sel.value : "always", start: a.value, end: b.value } }, bt, "Saving…");
+      send({ act: { type: "mac" }, action: "save", mac: { mode: sel ? sel.value : "always", start: a.value, end: b.value, kokoro: ko.checked } }, bt, "Saving…");
     });
-    return [h("fieldset", { style: "border:0;padding:0;margin:8px 0 0" }, h("legend", { class: "hint", text: "When may the Mac narrate?" }), radios, win), save,
+    var ko = h("input", { type: "checkbox", id: "mac-kokoro" });
+    ko.checked = s0.kokoro === true;
+    var koRow = h("div", { style: "margin:10px 0" }, ko, h("label", { for: "mac-kokoro", style: "margin-left:6px" }, h("b", { text: "Allow Kokoro (the server voice) as a fallback" })),
+      h("div", { class: "hint", style: "margin-left:22px", text: "Off: every narration is Chatterbox, and a video waits when no Chatterbox machine is available. On: with the Mac and RunPod both switched off, narration uses Kokoro instead. Lower quality; only you switch this on." }));
+    return [h("fieldset", { style: "border:0;padding:0;margin:8px 0 0" }, h("legend", { class: "hint", text: "When may the Mac narrate?" }), radios, win), koRow, save,
       h("div", { class: "hint", style: "margin-top:8px", text: "Chatterbox reads much better than Kokoro but takes about 7x real time on the Mac (about 4.5 h for a 38-min video). The video waits at narration until the Mac is done, then the build carries on by itself." })];
   }
 

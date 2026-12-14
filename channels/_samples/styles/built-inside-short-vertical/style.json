@@ -1,0 +1,12 @@
+{
+ "slug": "built-inside-short-vertical",
+ "en": "Built Inside pilot Short: the escapement",
+ "based_on": "built-inside look pilot",
+ "borrows": [],
+ "lang": "en",
+ "size": "1080x1920",
+ "created": "2026-12-12",
+ "line": "Pilot Short, blueprint look, voice A (Chatterbox clone of am_michael): \"Eight times a second, it stops.\" Hook in 2 s, re-hook at the slow-motion turn, loops on \"Locked.\" No music (none cleared for built-inside). Not registered, not published.",
+ "dur": 35.27,
+ "pilot": "Built Inside look pilot (TASK C), internal"
+}

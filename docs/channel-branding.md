@@ -292,22 +292,20 @@ India के brands, startups और पैसे का हिसाब
 
 ---
 
-## 7. Built Inside (@BuiltInsideYT, proposed; channel still undecided)
-Engineering "how it's made", 20–30 min.
+## 7. Built Inside (@BuiltInsideYT, proposed; look pilot done 12 Dec 2026, accounts not yet created)
+Engineering explainers: everyday machines and hidden systems, 15–25 min films plus mechanism Shorts.
 
 **Tagline:** What's inside the things we build.
 
-**YouTube description** [794 chars]
+**YouTube description** [833 chars]
 ```
-Ever wondered what is actually inside a jet engine, a smartphone chip, a nuclear reactor or a mechanical watch?
+Ever wondered what is actually inside a mechanical watch, a lithium-ion battery, a tunnel boring machine or the power grid?
 
-Built Inside takes machines and megastructures apart, piece by piece, in 3D. Each 20 to 30 minute video uses exploded views and blueprint animations to show how something is designed, made and assembled, and why the engineers made the choices they did.
+Built Inside takes everyday machines and hidden systems apart, piece by piece, in 3D. Each 15 to 25 minute film uses exploded views and blueprint animations to show how something works, how it is made, and why the engineers made the choices they did.
 
-From the tiny (transistors, ballpoint pens, camera sensors) to the enormous (container ships, dams, particle accelerators).
+From the tiny (the escapement that makes a watch tick, the lock on your door) to the enormous (tunnel boring machines, the grid that keeps the lights on).
 
-A new teardown every week.
-
-Technical details are checked against manufacturer documents, patents and engineering references, listed in each description. 3D models are simplified illustrations, not exact replicas. The narration is synthetic; research and scripts are done by a person.
+Technical details are checked against manufacturer documents, patents and engineering references, listed in each description. 3D models are simplified illustrations, not exact replicas. Narration is AI-generated. Every script is reviewed by a person before release.
 
 Contact: marktomarketyt@gmail.com
 ```

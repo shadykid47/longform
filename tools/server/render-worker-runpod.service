@@ -5,6 +5,7 @@ Wants=network-online.target
 
 [Service]
 WorkingDirectory=/root/longform
+Environment=PYTHONUTF8=1 LC_ALL=C.UTF-8
 ExecStart=/root/longform/.venv/bin/python -u tools/renderq_runpod.py
 Restart=always
 RestartSec=30

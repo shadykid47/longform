@@ -15,7 +15,7 @@ ENV DEBIAN_FRONTEND=noninteractive TZ=Asia/Kolkata LANG=C.UTF-8 LC_ALL=C.UTF-8 \
 RUN apt-get update && apt-get install -y --no-install-recommends \
       ca-certificates curl wget git rsync openssh-server tzdata xz-utils unzip jq procps psmisc bc time \
       python3 python3-venv python3-dev build-essential pkg-config \
-      espeak-ng libsndfile1 sox poppler-utils \
+      espeak-ng libsndfile1 sox poppler-utils nscd zsh libcairo2-dev libpango1.0-dev \
       fontconfig fonts-dejavu fonts-noto-core fonts-noto-cjk fonts-noto-color-emoji \
       libegl1 libgl1 libgles2 libvulkan1 vulkan-tools mesa-vulkan-drivers libglvnd0 \
       libxi6 libxkbcommon0 libxkbcommon-x11-0 libsm6 libice6 libxrender1 libxxf86vm1 libxfixes3 libx11-6 libxext6 \

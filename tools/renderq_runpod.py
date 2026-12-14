@@ -29,13 +29,18 @@ import runpod_api as rp  # noqa: E402
 
 KEY = os.environ.get("RUNPOD_SSH_KEY", "/root/.runpod/ssh/runpodctl-ssh-key")
 PARTS = ["torch-venv", "tts-models", "asr-models", "still-models", "lemo-runtime", "lemo-core"]
+# Income plan (docs/income-plan.md, 12 Dec 2026): the RunPod credit (about $5.84 on 12 Dec; all narration stops at zero)
+# is for production only. Only these job kinds may claim this worker, and so start a pod. Style samples, style-matrix
+# checks, filler, vertical style versions, previews and smoke tests wait for the GCP worker or this server. Widen the
+# list only in logs/queue/runpod.json ("allow_kinds": ["narrate:", "music:", ...]), never by editing code.
+ALLOWED_KINDS = ("narrate:", "music:")   # narrate:mac (pipeline/macnarr.py queue) and music:gen (pipeline/musicgen.py)
 READY_MIN = 35          # a pod must answer on SSH within this (first pull of the image on a new host takes longest)
 
 
 class RunpodBackend:
     kind = "runpod"
     caps = {"cpu", "gpu", "webgl", "blender", "narrate"}
-    force_env = {"LEMO_ANGLE": "vulkan"}     # headless Chrome on the GPU (the default gl backend loses the context)
+    force_env = {"LEMO_ANGLE": "vulkan", "PYTHONUTF8": "1", "LC_ALL": "C.UTF-8", "LANG": "C.UTF-8"}     # headless Chrome on the GPU (the default gl backend loses the context)
 
     def __init__(self):
         self.name = "runpod"
@@ -54,6 +59,11 @@ class RunpodBackend:
             else:
                 self.ip, self.port = ep
                 self.label = f"runpod:{rp.state().get('gpu', '')}"
+
+    def accepts(self, j: dict) -> bool:
+        """Claim filter (tools/renderq_remote.claim_job): production kinds only (see ALLOWED_KINDS)."""
+        allow = tuple(rp.settings().get("allow_kinds") or ALLOWED_KINDS)
+        return j["kind"].startswith(allow)
 
     # --- machine -------------------------------------------------------------------------------------------------
     def ssh_base(self) -> list[str]:
@@ -119,6 +129,7 @@ class RunpodBackend:
     def _wait_ready(self) -> bool:
         t0 = time.time()
         while time.time() - t0 < READY_MIN * 60:
+            base.check_setup("waiting for the pod")      # 12 Dec 2026: a cancelled job stops waiting for its pod
             base.beat(starting=self.pod_id)
             p = self._pod()
             if int(time.time() - t0) % 120 < 10:   # boot trace: image pull vs running vs ssh
@@ -197,6 +208,10 @@ class RunpodBackend:
         fix = "f=$(grep -l /compat /etc/ld.so.conf.d/* 2>/dev/null); [ -z \"$f\" ] || { rm -f $f; ldconfig; }; "
         # system tools the slim-2026.12.10c image lacks (in Dockerfile.slim from the next build)
         fix += "command -v pdftoppm >/dev/null || { apt-get update -qq && apt-get install -y -qq poppler-utils; } >/dev/null 2>&1; "
+        # cairo/pango headers: oscilloscope-math pip-builds pycairo (manim dep) from sdist (11 Dec)
+        fix += "pkg-config --exists cairo pangocairo || { apt-get update -qq && apt-get install -y -qq libcairo2-dev libpango1.0-dev; } >/dev/null 2>&1; "
+        # zsh: paper-popup demo/build.sh + mux.sh run `zsh mux.sh` (11 Dec)
+        fix += "command -v zsh >/dev/null || { apt-get update -qq && apt-get install -y -qq zsh; } >/dev/null 2>&1; "
         cmd = fix + (" ".join(f"{k}={shlex.quote(v)}" for k, v in env.items()) +
                      " bash /root/longform/tools/render_image/fetch-payload.sh " + " ".join(parts) if parts else "true")
         if "lemo-runtime" in parts:
@@ -206,7 +221,7 @@ class RunpodBackend:
             cmd += (f"; rc=$?; ({lv} -c 'import librosa, brotli' 2>/dev/null || "
                     f"uv pip install --python {lv} -q librosa brotli) >/dev/null 2>&1; exit $rc")
         t0 = time.time()
-        r = subprocess.run(self.ssh_base() + [cmd], capture_output=True, text=True, timeout=45 * 60)
+        r = base.run_polled(self.ssh_base() + [cmd], 45 * 60, "payload parts")   # 12 Dec 2026: cancel and setup cap stop it
         for line in (r.stdout + r.stderr).strip().splitlines()[-12:]:
             base.log(f"payload: {line}")
         if r.returncode:

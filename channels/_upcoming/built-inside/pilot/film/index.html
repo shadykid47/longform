@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Built Inside look pilot · Swiss lever escapement</title>
+<!-- Lemo-Opuscar page contract: window.READY, window.render(t), window.DUR, window.TEXTS(t).
+     Query: look=teardown|blueprint, mode=hero|short, cues=<12 line starts and the end, seconds, comma separated> -->
+<style>
+  @font-face{font-family:"Barlow Condensed";src:url(fonts/BarlowCondensed-Bold.ttf) format("truetype");font-weight:700;font-display:block}
+  @font-face{font-family:"JetBrains Mono";src:url(fonts/JetBrainsMono.ttf) format("truetype");font-weight:100 800;font-display:block}
+  html,body{margin:0;width:100vw;height:100vh;overflow:hidden;background:#0E3B66}
+  #bg{position:absolute;inset:0}
+  body.teardown{background:#0d0f12}
+  body.teardown #bg{background:radial-gradient(ellipse at 44% 40%,#2b3038 0%,#171a1f 48%,#0a0b0d 100%)}
+  canvas{position:absolute;left:0;top:0;display:block}
+  #vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(4,16,30,.45) 100%)}
+  body.teardown #vig{background:radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(0,0,0,.55) 100%)}
+  body.blueprint #vig{background:radial-gradient(ellipse at 50% 45%,transparent 62%,rgba(4,16,30,.30) 100%)}
+  #ov{position:absolute;inset:0;pointer-events:none;color:#DCE8F5;font-family:"Barlow Condensed",sans-serif;-webkit-font-smoothing:antialiased}
+  #ov svg{position:absolute;left:0;top:0;overflow:visible}
+  .lab{position:absolute;white-space:nowrap;transform-origin:0 50%;text-shadow:0 0 6px rgba(7,25,45,.9),0 0 2px rgba(7,25,45,.9)}
+  .lab .no{color:#FF7A1A;font-weight:700;margin-right:.32em}
+  .lab .nm{font-weight:700;letter-spacing:.02em}
+  .lab .sp{display:block;font-family:"JetBrains Mono",monospace;font-weight:500;color:#A9BBCC;letter-spacing:0}
+  .lab.sec .no,.lab.sec .nm{color:#8A99A8}
+  .lab.sec .sp{color:#7d8d9c}
+  .mono{font-family:"JetBrains Mono",monospace;font-weight:500}
+  #tag{position:absolute;padding:.18em .6em .18em .55em;border-left:.22em solid #FF7A1A;background:rgba(7,25,45,.55);color:#DCE8F5}
+  #strip{position:absolute;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+  #strip span{color:#6f8193}
+  #strip span.on{color:#FF7A1A}
+  #strip i{font-style:normal;color:#4d6176;margin:0 .35em}
+  #counter{position:absolute;color:#DCE8F5;white-space:nowrap}
+  #caption{position:absolute;left:0;right:0;text-align:center;font-weight:700;letter-spacing:.02em;text-shadow:0 0 8px rgba(7,25,45,.95)}
+  #disc,#src{position:absolute;color:#9fb0c1;white-space:nowrap;padding:.12em .45em;background:rgba(6,14,24,.55);text-shadow:0 0 4px rgba(7,25,45,.9)}
+  #title{position:absolute;font-weight:700;letter-spacing:.04em;padding-top:.3em;border-top:2px solid rgba(220,232,245,.55);white-space:nowrap}
+  #cap{position:absolute;left:0;right:0;text-align:center;font-weight:700;text-transform:uppercase;line-height:1.02;letter-spacing:.01em;text-shadow:0 0 10px rgba(5,20,38,.95),0 0 3px rgba(5,20,38,.95)}
+  #cap b{color:#FF7A1A;font-weight:700}
+  #bar{position:absolute}
+</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<div id="bg"></div>
+<div id="vig"></div>
+<div id="ov">
+  <svg id="svg"></svg>
+  <div id="labels"></div>
+  <div id="tag" class="mono"></div>
+  <div id="strip"></div>
+  <div id="counter" class="mono"></div>
+  <div id="caption"></div>
+  <div id="disc" class="mono"></div>
+  <div id="src" class="mono"></div>
+  <div id="title"></div>
+  <div id="cap"></div>
+  <div id="bar"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body></html>

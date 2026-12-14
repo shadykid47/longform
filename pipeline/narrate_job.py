@@ -32,7 +32,7 @@ def cb_ref(voice: str | None) -> str | None:
 
 
 def main(spec_path: str) -> int:
-    spec = json.loads(Path(spec_path).read_text())
+    spec = json.loads(Path(spec_path).read_text(encoding="utf-8"))
     items = spec["items"]
     vdir = ROOT / Path(items[0]["out"]).parent
     model, n_items = None, len(items)
@@ -59,7 +59,7 @@ def main(spec_path: str) -> int:
         print(f"narrate_job: {out.name} ({k + 1} of {n_items}), voice {it.get('cb_voice') or 'stock'}", flush=True)
         t0 = time.time()
         report = ROOT / it["report"] if it.get("report") else None
-        s = n.chapter((ROOT / it["script"]).read_text(), out, report, log=lambda m: print(m, flush=True))
+        s = n.chapter((ROOT / it["script"]).read_text(encoding="utf-8"), out, report, log=lambda m: print(m, flush=True))
         model = n._pipe
         print(f"narrate_job: {out.name} done in {(time.time() - t0) / 60:.1f} min {json.dumps(s)}", flush=True)
     rq.progress(vdir, "narration done", n_items, n_items, "chapters")

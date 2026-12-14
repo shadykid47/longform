@@ -60,7 +60,7 @@ def lexicon(slug: str | None = None) -> dict:
     out = {}
     for p in [ROOT / "assets/lexicon.yaml"] + ([ROOT / "channels" / slug / "brand/lexicon.yaml"] if slug else []):
         if p.exists():
-            y = yaml.safe_load(p.read_text()) or {}
+            y = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
             out.update(y.get("words") or {})
             out.update({a: {"say": a, "acronym": True} for a in y.get("acronyms") or [] if a not in out})
     return out
@@ -319,7 +319,7 @@ class Narrator:
         sf.write(str(tmp), audio, SR)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp), "-ar", "48000", "-ac", "1", str(out)], check=True)
         tmp.unlink()
-        out.with_suffix(".sentences.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False))
+        out.with_suffix(".sentences.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False), encoding="utf-8")
         bad = [r for r in rows if r["wer"] > self.o["retake_wer"]]
         risky = risky_words(text, self.lex)
         summary = {"sentences": len(rows), "secs": round(t, 1), "retaken": sum(r["takes"] > 1 for r in rows),
@@ -333,7 +333,7 @@ class Narrator:
                 L.append("Names not in the lexicon (listen, then add to assets/lexicon.yaml): " + ", ".join(risky))
             for r in bad:
                 L.append(f"- {r['start']:.1f} s WER {r['wer']:.2f}: \"{r['text']}\" heard as \"{r['heard']}\"")
-            with open(report, "a") as f:
+            with open(report, "a", encoding="utf-8") as f:
                 f.write("\n".join(L) + "\n\n")
         return summary
 
@@ -374,6 +374,6 @@ if __name__ == "__main__":
 
     def prog(done, total):
         if a.progress:
-            Path(a.progress).write_text(json.dumps({"done": done, "total": total}))
+            Path(a.progress).write_text(json.dumps({"done": done, "total": total}), encoding="utf-8")
     n = Narrator(a.voice, a.speed, a.slug, engine=a.engine, progress=prog, **json.loads(a.opts))
-    print(json.dumps(n.chapter(Path(a.script).read_text(), Path(a.out), Path(a.report) if a.report else None)))
+    print(json.dumps(n.chapter(Path(a.script).read_text(encoding="utf-8"), Path(a.out), Path(a.report) if a.report else None)))

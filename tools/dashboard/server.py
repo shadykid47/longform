@@ -8,6 +8,7 @@ and forwards /api/* here; this listens only on the postiz docker network gateway
   GET  /api/voice?slug=&voice=   a voice sample mp3 (tools/voice_samples.py; voice=chatterbox: the Mac's Chatterbox read), for the Design tab's Play buttons
   GET  /api/joblog?id=<job>      the last 400 lines of a render-queue job's log (secrets from .env masked)
   GET  /api/music?id=<track>     a music track's audio (only files listed in assets/music/catalog.json; Range supported), for the Music page
+  GET  /api/tasks                every scheduled task (channel.yaml ops.tasks, ops.yaml network): time, what it runs, on/off, note, last run
   POST /api/action               {"act": {...}, "action": "approve"|"changes"|"pick", "note": "...", "option": n}
        act = {"type":"gate","code","video","gate"} | {"type":"short","code","video","index"} | {"type":"post","slug","post_id"}
            | {"type":"video","code","video"} with action pause | resume | go | note (Channels page)
@@ -19,6 +20,8 @@ and forwards /api/* here; this listens only on the postiz docker network gateway
        Reject (gate, video, Short, post, style): the item is removed and its files deleted for good, with a one-line
        record in channels/<slug>/rejected.jsonl (pipeline/rejects.py). Refused for anything already published.
            | {"type":"design","slug"} with action save ({"design": {...}}, pipeline/design.py) | undo
+           | {"type":"task","owner","name"} with action task_on | task_off (Queue page, Scheduled tasks: adds/removes `enabled: false`
+             on that task's line in channel.yaml / ops.yaml, pipeline/taskswitch.py)
            | {"type":"mac"} with action save ({"mac": {"mode": "always"|"window"|"off", "start", "end"}}, pipeline/macnarr.py)
   POST /api/upload?slug=<s>&kind=brand|font&name=<file>   raw file body: replace or add a brand image / renderer font
 
@@ -71,6 +74,8 @@ def record(body: dict, msg: str):
     try:
         from pipeline import events, gates
         act = body.get("act") or {}
+        if act.get("type") == "task":      # tasks_action() already wrote its own event
+            return
         slug = act.get("channel") or gates.SLUGS.get(act.get("code"), "")
         events.emit("action", str(body.get("action") or act.get("type") or "action"), channel=slug or "",
                     video=str(act.get("video") or ""), ref=str(act.get("id") or ""), title=str(msg)[:300], level="info")
@@ -174,6 +179,7 @@ def gate_action(act: dict, action: str, note: str, option, decision=None) -> str
     if action == "changes":
         import actions
         add_note(gates.vdir(ch, vid), f"{gate} gate", note)
+        actions.log_changes(ch, vid, f"{gate} gate", note)
         if gate != "topic" or cur != "approved":
             gates.request_changes(ch, vid, gate, via="dashboard")
         msg = f"{vid}: changes requested on the {gate} ({len(note)} chars saved to review-notes.md)"
@@ -185,7 +191,7 @@ def gate_action(act: dict, action: str, note: str, option, decision=None) -> str
     raise Refused("unknown action")
 
 
-def short_action(act: dict, action: str, note: str) -> str:
+def short_action(act: dict, action: str, note: str, body: dict | None = None) -> str:
     from pipeline import gates, shorts
     ch, vid = act.get("code"), act.get("video")
     if ch not in gates.CHANNELS or not vid or not VID_RE.fullmatch(vid):
@@ -216,9 +222,31 @@ def short_action(act: dict, action: str, note: str) -> str:
         s["approved"], s["approved_via"] = True, f"dashboard {now()}"
         shorts.save(vdir, data)
         return f"{name} approved"
+    if action in ("schedule", "unschedule"):
+        from pipeline import channels, short_schedule
+        chan = channels.get(_slug(ch)).dir
+        try:
+            if action == "unschedule":
+                return f"{name}: " + short_schedule.unschedule(chan, vdir, i, f"dashboard {now()}")
+            return f"{name}: " + short_schedule.apply(chan, vdir, i, (body or {}).get("schedule") or {}, f"dashboard {now()}")
+        except short_schedule.Invalid as e:
+            raise Refused(str(e))
+    if action == "pick_look":
+        import actions
+        try:
+            return actions.short_pick_look(ch, vid, s["id"], str((body or {}).get("look") or ""))
+        except ValueError as e:
+            raise Refused(str(e))
     if action == "changes":
+        import actions
+        look = str((body or {}).get("look") or "").strip()
+        if look and not any(v.get("look") == look for v in s.get("variants") or []):
+            raise Refused("unknown look")
+        if look:
+            note = f"[look: {look}] {note}"
         add_note(vdir, f"Short {i + 1} ({s['id']})", note)
-        s["changes_requested"] = now()
+        actions.log_changes(ch, vid, f"Short {i + 1} ({s['id']})", note)
+        s["changes_requested"] = {"at": now(), "note": note.strip()}   # the dashboard derives the mark from review-notes.md; this is a convenience copy
         shorts.save(vdir, data)
         return f"{name}: changes requested"
     raise Refused("unknown action")
@@ -244,6 +272,8 @@ def post_action(act: dict, action: str, note: str) -> str:
             msg = f"{pid} approved; it posts at {p.get('publish_at')}"
         elif action == "changes":
             p.setdefault("notes", []).append({"at": now(), "via": "dashboard", "text": note.strip()})
+            import actions
+            actions.log_changes(c.slug, "", f"post {pid}", note)
             msg = f"{pid}: changes requested"
         elif action == "reject":
             res = p.get("result") or {}
@@ -393,7 +423,7 @@ def channel_action(act: dict, action: str, note: str, body: dict | None = None) 
         raise Refused("unknown channel")
     ch = c.code
     # The playbook is data: every channel in the registry has one, producing or not.
-    if action in ("bible_new", "bible_save", "rules_set", "approve_bible", "bible_note"):
+    if action in ("bible_new", "bible_save", "rules_set", "approve_bible", "bible_note", "insert_style"):
         import direction
         body = body or {}
         try:
@@ -409,6 +439,12 @@ def channel_action(act: dict, action: str, note: str, body: dict | None = None) 
                     raise Refused("nothing to change")
                 changed = direction.set_rules(c.slug, vals, via="dashboard")
                 return f"{c.name}: {len(changed)} setting(s) changed" if changed else f"{c.name}: nothing changed"
+            if action == "insert_style":     # the palette of looks a scene or a Short may be drawn in (pipeline/inserts.py)
+                style = str(body.get("style") or "")
+                use = None if body.get("remove") else str(body.get("use") or "").strip()
+                if use is not None and len(use) < 3:
+                    raise Refused("say what story and feeling the look is for")
+                return f"{c.name}: {direction.set_insert_style(c.slug, style, use, via='dashboard')}"
             if action == "approve_bible":
                 rec = direction.approve_bible(c.slug, via="dashboard")
                 return f"{c.name}: playbook approved (version {rec['version']})"
@@ -472,6 +508,20 @@ def mac_action(action: str, body: dict) -> str:
     except ValueError as e:
         raise Refused(str(e))
     return "Mac narration: " + macnarr.describe(s)
+
+
+def tasks_action(act: dict, action: str, body: dict) -> str:
+    """Scheduled tasks (Queue page): switch one task on or off by editing only its line (pipeline/taskswitch.py)."""
+    from pipeline import events, taskswitch
+    if action not in ("task_on", "task_off"):
+        raise Refused("unknown action")
+    owner, name, on = str(act.get("owner") or ""), str(act.get("name") or ""), action == "task_on"
+    try:
+        msg = taskswitch.set_enabled(ROOT, owner, name, on, who="the dashboard")
+    except taskswitch.TaskError as e:
+        raise Refused(str(e))
+    events.emit("dashboard", action, channel=owner, ref=f"{owner}/{name}", title=msg, level="warn" if not on else "info")
+    return msg
 
 
 def runpod_action(action: str, body: dict) -> str:
@@ -593,12 +643,10 @@ def do_action(body: dict) -> str:
     if len(note) > 8000:
         raise Refused("note too long")
     t = act.get("type")
-    if t == "music":
-        return music_action(act, action, body)
     if t == "gate":
         return gate_action(act, action, note, body.get("option"), body.get("decision"))
     if t == "short":
-        return short_action(act, action, note)
+        return short_action(act, action, note, body)
     if t == "post":
         return post_action(act, action, note)
     if t == "job":
@@ -609,12 +657,16 @@ def do_action(body: dict) -> str:
         return video_action(act, action, note)
     if t == "design":
         return design_action(act, action, body)
+    if t == "task":
+        return tasks_action(act, action, body)
     if t == "mac":
         return mac_action(action, body)
     if t == "runpod":
         return runpod_action(action, body)
     if t == "channel":
         return channel_action(act, action, note, body)
+    if t == "music":
+        return music_action(act, action, body)
     raise Refused("unknown item type")
 
 
@@ -640,6 +692,9 @@ class H(BaseHTTPRequestHandler):
         if u.path == "/api/data":
             import build
             return self.send(200, build.collect())
+        if u.path == "/api/tasks":
+            from pipeline import taskswitch
+            return self.send(200, {"tasks": taskswitch.listing(ROOT)})
         if u.path == "/api/render":
             import build
             from pipeline import channels

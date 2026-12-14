@@ -150,6 +150,14 @@ video's YouTube id (state.json or `related_video`) and gets "Full documentary: <
 line warns when a slot is under 3 h away and still waiting. IG/FB Reels with `after_short` in social/queue.json post only
 after their YouTube Short is uploaded (tools/social/publish.py `short_pending`).
 
+**Schedule from the dashboard (since 11 Dec 2026).** An approved Short gets a **Schedule** button on its card (Channels,
+Shorts). The owner picks the platforms (YouTube Shorts, Instagram Reels, Facebook Reels) and, for each, "now" or a time
+in IST: when the YouTube Short is uploaded (private), when it goes public, and when the Reel posts. The server writes it
+through `pipeline/short_schedule.py`: `platforms`, `schedule_ist`, `upload_ist`, `public_now`, `social_ist` in
+shorts.json, and one approved Reel entry `<video>-reel-<short id>` in `social/queue.json`. With `upload_ist` set the
+uploader waits for that time instead of the 24 h window; a public time under 20 min away (or "now") is uploaded public
+directly. **Unschedule** takes it off every platform it has not reached; what is already on YouTube/IG/FB is never changed.
+
 ## Google Drive archive (`archive`, daily 04:00 and 16:00, network tasks)
 
 The server disk is small, so Drive (`gdrive:`, folder `longform/<channel>/videos/<id>/`) is the store and the server keeps work in progress. `tools/archive.py` moves files in two steps:

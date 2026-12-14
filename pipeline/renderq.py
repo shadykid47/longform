@@ -168,7 +168,7 @@ def submit(*, channel: str, kind: str, title: str, argv: list[str], level: int =
 def ordered(d: dict | None = None) -> list[dict]:
     """Queued jobs in the order the worker will run them."""
     d = d or load()
-    q = [j for j in d["jobs"] if j["status"] == "queued"]
+    q = [j for j in d["jobs"] if j["status"] == "queued" and not j.get("cancel_requested")]   # 12 Dec 2026: never start a cancelled job
     fronts = sorted((j for j in q if j.get("front")), key=lambda j: -j["front"])
     rest = [j for j in q if not j.get("front")]
     out, last = list(fronts), d.get("last_channel", "")
@@ -260,12 +260,24 @@ def _busy(d: dict) -> set:
     return {(x["channel"], x["video"]) for x in d["jobs"] if x["status"] == "running" and x.get("video")}
 
 
+def settle_cancelled(d: dict) -> list[dict]:
+    """12 Dec 2026: a queued job that carries cancel_requested (cancelled while it ran, then put back by a requeue or a
+    worker restart) ends as cancelled instead of waiting to be claimed again. Call inside _locked()."""
+    out = []
+    for j in d["jobs"]:
+        if j["status"] == "queued" and j.get("cancel_requested"):
+            j.update(status="cancelled", ended=ts(), started=None, remote=None)
+            out.append(dict(j))
+    return out
+
+
 def claim() -> dict | None:
     """Take the next job and mark it running (the worker holds the render lock).
     While a remote worker is healthy (remote_available()), remote-safe jobs are left to it: the VM is 4x this server.
     The local worker still takes one when it has waited LOCAL_FALLBACK_MIN (the VM is busy with another job), except
     level 3 (style samples, research): those stay VM-only while it is up, so they never delay the nightly runs."""
     with _locked() as d:
+        settle_cancelled(d)
         busy = _busy(d)
         remote, window = remote_available(), local_window_ok()
         q = [x for x in ordered(d) if not (x.get("video") and (x["channel"], x["video"]) in busy)
@@ -415,6 +427,7 @@ def claim_remote(worker: str, caps: set | list | None = None) -> dict | None:
     that carry "remote". caps None = the GCP VM's {"cpu"}."""
     caps = set(caps or {"cpu"})
     with _locked() as d:
+        settle_cancelled(d)
         busy = _busy(d)
         q = [x for x in ordered(d) if (x["channel"], x["video"]) not in busy and remote_ok_for(x, worker, caps)]
         if not q:
@@ -428,9 +441,14 @@ def claim_remote(worker: str, caps: set | list | None = None) -> dict | None:
 
 def requeue(jid: str, note: str = "", count: bool = True) -> dict:
     """Put a running remote job back in the queue (VM preempted, SSH lost). Renders resume from finished outputs.
-    count=False: the VM never started (not the job's fault), so it does not use up one of the job's tries."""
+    count=False: the VM never started (not the job's fault), so it does not use up one of the job's tries.
+    12 Dec 2026: a job with cancel_requested is never put back: it ends as cancelled (the caller sees status)."""
     with _locked() as d:
         j = next(x for x in d["jobs"] if x["id"] == jid)
+        if j.get("cancel_requested"):
+            j.update(status="cancelled", ended=ts(), started=None, remote=None,
+                     note=f"cancelled ({note})" if note else "cancelled")
+            return dict(j)
         meta = j.setdefault("meta", {})
         if count:
             meta["remote_tries"] = meta.get("remote_tries", 0) + 1

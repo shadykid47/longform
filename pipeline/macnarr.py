@@ -17,10 +17,12 @@ Setting (dashboard Queue page, "Mac narration"): logs/queue/mac-narration.json
   always   the Mac takes narration jobs whenever it is on and the worker is running
   window   only starts a job between start and end (a window may cross midnight, e.g. 23:00-07:00); a job that is
            already running finishes
-  off      no Mac: narration is Kokoro on the server, as before
-While the mode is not off and the Mac is asleep or away, a video waits at narration (dashboard and Telegram say so).
-Switching to off later doesn't touch queued narrate:mac jobs: the next run of the stage uses Kokoro and the queued job
-is dropped by claim().
+  off      no Mac: narration runs on RunPod only
+  "kokoro": true | false (default false): the owner's permission to fall back to Kokoro on the server.
+Every narration is Chatterbox (Shubham, 11 Dec 2026: "don't use Kokoro anywhere, only as a fallback if I say so").
+With Chatterbox unavailable (Mac off or asleep, RunPod off or over its cap) a video WAITS at narration (dashboard and
+Telegram say so); nothing switches to Kokoro by itself. Only with "kokoro": true, set by the owner on the Queue page,
+and both the Mac and RunPod switched off, does the next run of a stage use Kokoro and claim() drop the queued job.
 
 Worker heartbeat: logs/queue/mac-worker.json (named so renderq.remote_workers(), which globs worker-*.json, never
 counts the Mac as a GCP worker).
@@ -48,7 +50,7 @@ SETTINGS = rq.QDIR / "mac-narration.json"
 BEAT = rq.QDIR / "mac-worker.json"
 KIND = "narrate:mac"
 MODES = ("always", "window", "off")
-DEFAULT = {"mode": "always", "start": "23:00", "end": "07:00"}
+DEFAULT = {"mode": "always", "start": "23:00", "end": "07:00", "kokoro": False}
 HHMM = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 BEAT_MAX_S = 180
 MAC_AFTER_MIN = 20   # with RunPod up, the Mac takes a narration job only after it has waited this long
@@ -61,7 +63,7 @@ class WaitingForMac(Exception):
 # --- setting ---------------------------------------------------------------------------------
 def settings() -> dict:
     try:
-        s = json.loads(SETTINGS.read_text())
+        s = json.loads(SETTINGS.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         s = {}
     out = {**DEFAULT, **{k: v for k, v in s.items() if v is not None}}
@@ -81,12 +83,16 @@ def save(data: dict, via: str = "dashboard") -> dict:
             if not isinstance(data[k], str) or not HHMM.match(data[k]):
                 raise ValueError(f"{k} must be a time like 23:00")
             s[k] = data[k]
+    if "kokoro" in data:
+        if not isinstance(data["kokoro"], bool):
+            raise ValueError("kokoro must be true or false")
+        s["kokoro"] = data["kokoro"]
     if mode == "window" and s["start"] == s["end"]:
         raise ValueError("the window start and end must differ")
     s.update(updated=rq.ts(), via=via)
     rq.QDIR.mkdir(parents=True, exist_ok=True)
     tmp = SETTINGS.with_suffix(".tmp")
-    tmp.write_text(json.dumps(s, indent=2))
+    tmp.write_text(json.dumps(s, indent=2), encoding="utf-8")
     tmp.replace(SETTINGS)
     return s
 
@@ -97,10 +103,15 @@ def runpod_on() -> bool:
     return bool(p) and p.get("mode", "on") == "on"
 
 
+def kokoro_allowed() -> bool:
+    """The owner has allowed Kokoro on the server as a fallback (Queue page). Off by default."""
+    return settings().get("kokoro") is True
+
+
 def use_mac() -> bool:
-    """Narration of long videos is queued for Chatterbox (RunPod pod first, the Mac as backup) instead of Kokoro
-    on the server. Kokoro only when both are off."""
-    return settings()["mode"] != "off" or runpod_on()
+    """Every narration is queued for Chatterbox (RunPod pod first, the Mac as backup). False, meaning Kokoro on the
+    server, only when the owner has allowed the fallback AND both the Mac and RunPod are switched off."""
+    return not kokoro_allowed() or settings()["mode"] != "off" or runpod_on()
 
 
 def in_window(s: dict | None = None, at: datetime | None = None) -> bool:
@@ -116,14 +127,15 @@ def in_window(s: dict | None = None, at: datetime | None = None) -> bool:
 
 def describe(s: dict | None = None) -> str:
     s = s or settings()
-    return {"always": "whenever the Mac is on", "off": "off (Kokoro on the server)",
+    return {"always": "whenever the Mac is on",
+            "off": "off (Kokoro on the server, allowed by the owner)" if kokoro_allowed() and not runpod_on() else "off (narration runs on RunPod, or waits)",
             "window": f"only {s['start']}-{s['end']}"}[s["mode"]]
 
 
 # --- heartbeat -------------------------------------------------------------------------------
 def heartbeat() -> dict:
     try:
-        hb = json.loads(BEAT.read_text())
+        hb = json.loads(BEAT.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {"alive": False}
     at = rq.parse(hb.get("at"))
@@ -135,7 +147,7 @@ def beat(worker: str, info: dict):
     rq.QDIR.mkdir(parents=True, exist_ok=True)
     rec = {"worker": worker, "at": rq.ts(), **{k: v for k, v in info.items() if k not in ("worker", "at")}}
     tmp = BEAT.with_suffix(".tmp")
-    tmp.write_text(json.dumps(rec))
+    tmp.write_text(json.dumps(rec), encoding="utf-8")
     tmp.replace(BEAT)
 
 
@@ -175,8 +187,9 @@ def claim(worker: str) -> dict:
             if j["kind"] == KIND and j["status"] == "running" and j.get("remote") == worker:
                 j.update(status="queued", started=None, remote=None, note="Mac lost the job; requeued",
                          waiting_since=rq.ts())
-            if j["kind"] == KIND and j["status"] == "queued" and s["mode"] == "off" and not runpod_on():
-                j.update(status="cancelled", ended=rq.ts(), note="Mac narration switched off; the stage uses Kokoro")
+            if j["kind"] == KIND and j["status"] == "queued" and not use_mac():
+                j.update(status="cancelled", ended=rq.ts(), note="Chatterbox is switched off and the owner allowed Kokoro; the stage uses Kokoro")
+        rq.settle_cancelled(d)       # 12 Dec 2026: a cancelled job the Mac lost is not handed out again
         if not in_window(s):
             return {}
         busy = rq._busy(d)
@@ -219,6 +232,7 @@ def reap_lost() -> list[str]:
                     j.update(status="queued", started=None, remote=None, waiting_since=rq.ts(),
                              note=f"the Mac went silent for {MAC_LOST_MIN} min; back in the queue")
                 out.append(j["id"])
+        rq.settle_cancelled(d)       # 12 Dec 2026: cancelled while the Mac held it: ends cancelled, not queued
     return out
 
 
@@ -243,7 +257,7 @@ def done(jid: str, rc: int, note: str = "", notify=None) -> dict:
                                 title=m.get("then_title") or f"carry on {j['video']}", argv=m["then"], level=1,
                                 meta={"via": "macnarr", "after": jid, "quiet": True,
                                       **({"remote_ok": True} if m.get("then_remote_ok") else {})})
-    if notify:
+    if notify and not m.get("quiet"):   # meta quiet=True: test and pilot narration finishes without a Telegram notice
         on = "RunPod" if str(j.get("remote") or "").startswith("runpod") else "the Mac"
         notify(f"🎙 {j['title']}: " + {"ok": f"narration done on {on}; the build carries on",
                                        "failed": f"narration on {on} FAILED (rc {rc}). {note}".strip(),

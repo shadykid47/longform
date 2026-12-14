@@ -1,0 +1,107 @@
+# Built Inside: the numbers. tools/direction.py checks every script and scene file against this file.
+# Words explain the rules in the other pages of the bible; this file is what the machine enforces.
+# Change a number only together with the page that explains it, and only with evidence (learnings.md).
+
+gates:
+  direction: false                # creative review before any long render (dashboard: Playbook, Settings)
+
+long:
+  target_minutes: [15, 25]
+  wpm: [132, 148]   # narration pace over the whole film, pauses included (narration.md)
+  hook:
+    max_s: 75                     # cold open, first word to title card (long-hooks.md)
+    first_sentence_max_words: 16
+    stakes_within_words: 40       # a question, a contrast or a superlative inside the first 40 words (about 15 s)
+    stakes_markers:
+      - '\?'
+      - '\b(but|yet|until|only|never|no one|nobody|largest|richest|greatest|last|within|should(n''t| not| never) have|and then)\b'
+    promise_markers:              # the cold open ends by saying what the viewer will understand
+      - '\bthis is (the story|how|why)\b'
+      - '\b(how|why) (a|an|the|one|it|did|they)\b'
+    banned_openings:              # tested on the first sentence only. A date is allowed when the same sentence
+                                  # carries the stakes; the stakes check below covers that
+      - '^(welcome|hello|hi\b|hey|today|in this (video|film|episode)|let''?s|have you ever)'
+      - '^(throughout history|since the dawn|for (centuries|thousands of years|millennia)|history is full)'
+    picture_change_max_s: 4       # in the cold open something new appears at least this often (direction.md)
+    still_step_s: 3               # the contact sheet samples the cold open at this step
+  sentence_max_words: 28
+  long_sentence_share_max: 0.12   # at most 12% of sentences may be longer than that
+  paragraph_max_words: 110
+  chapter_minutes: [2, 5]         # a chapter break is a re-hook and a place for a mid-roll; set the usual length from this channel's benchmark study
+  static_max_s: 20                # body of the film: longest stretch with no new element on screen
+  key_scenes: [12, 20]            # frames the direction gate reviews besides the cold open
+  require_factcheck: true
+  ending_pointer_markers:
+    - '\b(next|another|the story of|that story|we (tell|told|follow)|is told in|watch)\b'
+  banned_phrases:
+    filler:
+      - 'little did (he|she|they) know'
+      - 'the rest( , as they say,|,? as they say,)? is history'
+      - 'in this (video|episode)'
+      - 'buckle up'
+      - 'let''?s dive'
+      - 'it(''s| is) (important|worth) (to note|noting)'
+      - 'needless to say'
+      - 'make no mistake'
+    overclaim:
+      - 'all because'
+      - 'single-?handedly'
+      - 'the real reason'
+      - 'what (they|nobody|no one) (don''t|doesn''t|won''t|will not) tell you'
+      - '\bsecret(ly)?\b'
+    hype:
+      - 'mind-?blowing'
+      - 'game-?chang(er|ing)'
+      - 'revolutionary'
+      - 'engineering marvel'
+
+shorts:
+  seconds: [28, 58]
+  words: [75, 140]
+  hook_max_s: 2
+  hook_max_words: 9
+  picture_change_max_s: 3
+  rehook_at: [0.4, 0.6]           # share of the runtime where the turn lands
+  speed: 1.0                      # voice speed (the long film uses the design setting)
+  captions_max_words: 4           # words per caption card, burned in, centre of frame
+  per_long_video: [4, 6]
+
+packaging:
+  title_max_chars: 60
+  title_front_load_chars: 40      # the part a phone shows: the hook of the title sits here
+  thumb_text_max_words: 4
+  thumb_elements_max: 3           # subject, one sign of the story, the words
+  options: 3
+inserts:                          # set pieces drawn in another look than the channel's own (animation.md, Insert styles)
+  enabled: false                  # off: every scene and every Short uses the channel's own look
+  max_per_film: 5                 # most films need two or three
+  seconds: [20, 60]               # length of one insert
+  min_gap_s: 180                  # seconds of the channel's own look between two inserts
+  in_hook: true                   # an insert may sit in the cold open
+  styles: {}                      # the palette: look -> the story and the feeling it is for (add and remove looks on the dashboard)
+
+scorecard:                        # scorecard.md explains each line; the dashboard shows these at the direction gate
+  - {key: hook, name: "Hook", five: "The first frame and first sentence make a stranger stop. Stakes inside 15 s, promise before the title."}
+  - {key: title_thumb, name: "Title and thumbnail", five: "Readable on a phone in one second. Title and thumbnail say different halves of one idea. I would click."}
+  - {key: question, name: "One question", five: "The film answers one question a viewer already has, and the answer is a cause, not a date."}
+  - {key: story, name: "Story spine", five: "Every chapter ends on an open question. No chapter could be removed without the ending making less sense."}
+  - {key: picture, name: "Picture", five: "Every key frame is clear with the sound off. No frame is empty. Text can be read in the time it is up."}
+  - {key: voice, name: "Voice", five: "Sounds like one person telling it to one person. Pace changes with the story. No word is mispronounced."}
+  - {key: truth, name: "Truth", five: "Every claim has a source in factcheck.md. Doubt is said out loud. Nothing is overclaimed for the hook."}
+  - {key: accuracy, name: "Accuracy", five: "Every number has a source URL in factcheck.md, the second-model check of part order and flows passed, and the motion matches the cited source."}
+  - {key: shorts, name: "Shorts plan", five: "Each Short stands alone, hooks in 2 s, and ends on a line that loops. None is a trimmed chapter."}
+
+music:                            # background music (pipeline/music.py; search with tools/music.py find <slug>)
+  # libraries this channel may draw from (assets/music/sources.yaml). A library must also clear the channel there:
+  # Epidemic clears only safelisted channels, so listing it here alone does not make it usable.
+  sources: [epidemic, pixabay, youtube-audio-library, incompetech]
+  moods: [curious, ambient, tense, warm]
+  avoid: []                 # words: a track whose title, tags or description has one is never picked
+  prefer: []               # words: small bonus when two tracks fit equally
+  repeat_window: 3                # a track sits out the channel's next N videos after use
+  long:
+    default: {mood: [ambient], energy: low}    # used when a film's scenes give no music need
+  short:
+    default: {mood: [curious], energy: high}
+    energy_min: 0.55              # a Short's track starts at a point at least this energetic (the 2 s hook)
+    level_db: -19                 # music level before ducking (narration sits at -14 LUFS)

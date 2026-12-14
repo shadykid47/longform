@@ -1,0 +1,8 @@
+{
+  "state": "ready",
+  "job": "q-1212-100857-bb45",
+  "started": "2026-12-12 10:09:02",
+  "ended": "2026-12-12 10:10:47",
+  "rc": 0,
+  "note": "Built Inside look pilot (internal): copied from channels/_network/videos/bi-pilot/compose/voices-compare.mp4"
+}

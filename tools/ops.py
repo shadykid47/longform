@@ -363,6 +363,11 @@ def digest(send: bool = True) -> str:
     lines.append("\n📊 Dashboard: https://dash.216-48-183-238.sslip.io")
     lines.append(f"⚙️ Server: {free:.0f} GB free" + (f" · failed in last 24 h: {', '.join(failed)}" if failed else " · all runs OK"))
     lines.append(compute_line())
+    try:
+        import runpod_runway
+        lines.append(runpod_runway.digest_line(dry=not send))
+    except Exception as e:
+        lines.append(f"RunPod runway unavailable: {e}")
     msg = "\n".join(lines)
     print(msg)
     if send:

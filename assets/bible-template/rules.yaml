@@ -67,6 +67,13 @@ packaging:
   thumb_text_max_words: 4
   thumb_elements_max: 3           # subject, one sign of the story, the words
   options: 3
+inserts:                          # set pieces drawn in another look than the channel's own (animation.md, Insert styles)
+  enabled: false                  # off: every scene and every Short uses the channel's own look
+  max_per_film: 5                 # most films need two or three
+  seconds: [20, 60]               # length of one insert
+  min_gap_s: 180                  # seconds of the channel's own look between two inserts
+  in_hook: true                   # an insert may sit in the cold open
+  styles: {}                      # the palette: look -> the story and the feeling it is for (add and remove looks on the dashboard)
 
 scorecard:                        # scorecard.md explains each line; the dashboard shows these at the direction gate
   - {key: hook, name: "Hook", five: "The first frame and first sentence make a stranger stop. Stakes inside 15 s, promise before the title."}

@@ -1,0 +1,894 @@
+{
+ "channel": "mark2market",
+ "date": "2026-12-13",
+ "quick": false,
+ "outliers": [
+  {
+   "title": "AI Is Speedrunning India's Economic Demise",
+   "views": 2300000,
+   "duration": 1056,
+   "url": "https://www.youtube.com/watch?v=4hPRHFTY08I",
+   "pos": 2,
+   "channel": "Economics Explained",
+   "median": 617000,
+   "multiple": 3.7,
+   "fresh": true
+  },
+  {
+   "title": "Why China's AI Bubble Popped... And Ours Hasn't...",
+   "views": 2800000,
+   "duration": 1612,
+   "url": "https://www.youtube.com/watch?v=WXV9emaUeo0",
+   "pos": 4,
+   "channel": "How Money Works",
+   "median": 898000,
+   "multiple": 3.1,
+   "fresh": true
+  },
+  {
+   "title": "The NVIDIA Scandal Goes Deeper than You Think",
+   "views": 2900000,
+   "duration": 1583,
+   "url": "https://www.youtube.com/watch?v=PptRrzYY61w",
+   "pos": 3,
+   "channel": "ColdFusion",
+   "median": 1000000,
+   "multiple": 2.9,
+   "fresh": true
+  },
+  {
+   "title": "Why Buffets Suddenly Disappeared",
+   "views": 856000,
+   "duration": 2314,
+   "url": "https://www.youtube.com/watch?v=PU1zr8ka-0s",
+   "pos": 2,
+   "channel": "Modern MBA",
+   "median": 312000,
+   "multiple": 2.7,
+   "fresh": true
+  },
+  {
+   "title": "The $47 Billion Cult",
+   "views": 2000000,
+   "duration": 7506,
+   "url": "https://www.youtube.com/watch?v=c9Xm1bT50DQ",
+   "pos": 7,
+   "channel": "MagnatesMedia",
+   "median": 822500,
+   "multiple": 2.4,
+   "fresh": true
+  },
+  {
+   "title": "How Microsoft Wasted $113 Billion on Xbox",
+   "views": 654000,
+   "duration": 2751,
+   "url": "https://www.youtube.com/watch?v=BJ3PhlQ609w",
+   "pos": 7,
+   "channel": "Modern MBA",
+   "median": 312000,
+   "multiple": 2.1,
+   "fresh": true
+  },
+  {
+   "title": "How A Single Hedge Fund Killed Chipotle",
+   "views": 638000,
+   "duration": 2783,
+   "url": "https://www.youtube.com/watch?v=2vibT_eZdD4",
+   "pos": 9,
+   "channel": "Modern MBA",
+   "median": 312000,
+   "multiple": 2.0,
+   "fresh": true
+  },
+  {
+   "title": "Rockefeller: The World’s First Billionaire",
+   "views": 7800000,
+   "duration": 2973,
+   "url": "https://www.youtube.com/watch?v=fNh_GyRbJDA",
+   "pos": 23,
+   "channel": "MagnatesMedia",
+   "median": 822500,
+   "multiple": 9.5,
+   "fresh": false
+  },
+  {
+   "title": "The Crumbling Business of Marijuana",
+   "views": 1700000,
+   "duration": 3237,
+   "url": "https://www.youtube.com/watch?v=niQ7mk13xew",
+   "pos": 20,
+   "channel": "Modern MBA",
+   "median": 312000,
+   "multiple": 5.4,
+   "fresh": false
+  },
+  {
+   "title": "Small businesses are obsessed with AI slop...",
+   "views": 726000,
+   "duration": 896,
+   "url": "https://www.youtube.com/watch?v=fYOQ97gyGCA",
+   "pos": 14,
+   "channel": "Logically Answered",
+   "median": 146500,
+   "multiple": 5.0,
+   "fresh": false
+  },
+  {
+   "title": "Why A National Debt Default Now Looks Genuinely Possible... (sort of)",
+   "views": 3100000,
+   "duration": 1118,
+   "url": "https://www.youtube.com/watch?v=QmWyQ-BCD8E",
+   "pos": 11,
+   "channel": "How Money Works",
+   "median": 898000,
+   "multiple": 3.5,
+   "fresh": false
+  },
+  {
+   "title": "The CRAZY Truth About McDonald's",
+   "views": 2900000,
+   "duration": 2721,
+   "url": "https://www.youtube.com/watch?v=MhspjNiER9Q",
+   "pos": 24,
+   "channel": "MagnatesMedia",
+   "median": 822500,
+   "multiple": 3.5,
+   "fresh": false
+  },
+  {
+   "title": "The Fiverr Situation Gets Worse...",
+   "views": 459000,
+   "duration": 839,
+   "url": "https://www.youtube.com/watch?v=g_OahdHNtjM",
+   "pos": 18,
+   "channel": "Logically Answered",
+   "median": 146500,
+   "multiple": 3.1,
+   "fresh": false
+  },
+  {
+   "title": "Australia May Have Just Solved The Housing Crisis",
+   "views": 1800000,
+   "duration": 849,
+   "url": "https://www.youtube.com/watch?v=QtZfbWOkoIY",
+   "pos": 13,
+   "channel": "Economics Explained",
+   "median": 617000,
+   "multiple": 2.9,
+   "fresh": false
+  },
+  {
+   "title": "The INSANE Truth About IKEA",
+   "views": 2300000,
+   "duration": 1863,
+   "url": "https://www.youtube.com/watch?v=8uNgfFwbziU",
+   "pos": 18,
+   "channel": "MagnatesMedia",
+   "median": 822500,
+   "multiple": 2.8,
+   "fresh": false
+  },
+  {
+   "title": "WTF Is Happening To The Car Market?",
+   "views": 2300000,
+   "duration": 1373,
+   "url": "https://www.youtube.com/watch?v=mUBBqAjVuco",
+   "pos": 25,
+   "channel": "How Money Works",
+   "median": 898000,
+   "multiple": 2.6,
+   "fresh": false
+  },
+  {
+   "title": "Why Texas BBQ Joints Rarely Survive",
+   "views": 707000,
+   "duration": 2782,
+   "url": "https://www.youtube.com/watch?v=Gi1GDBEp1yA",
+   "pos": 19,
+   "channel": "Modern MBA",
+   "median": 312000,
+   "multiple": 2.3,
+   "fresh": false
+  },
+  {
+   "title": "Why Self-Checkout Failed to Replace Cashiers",
+   "views": 724000,
+   "duration": 1320,
+   "url": "https://www.youtube.com/watch?v=oPeX6FO2zls",
+   "pos": 27,
+   "channel": "Modern MBA",
+   "median": 312000,
+   "multiple": 2.3,
+   "fresh": false
+  },
+  {
+   "title": "Finally a Country Is Taxing Its Billionaires",
+   "views": 1400000,
+   "duration": 810,
+   "url": "https://www.youtube.com/watch?v=jknb1YE6zdY",
+   "pos": 16,
+   "channel": "Economics Explained",
+   "median": 617000,
+   "multiple": 2.3,
+   "fresh": false
+  },
+  {
+   "title": "How Pizzerias Really Make Money",
+   "views": 687000,
+   "duration": 2979,
+   "url": "https://www.youtube.com/watch?v=knDVq5wSAUk",
+   "pos": 14,
+   "channel": "Modern MBA",
+   "median": 312000,
+   "multiple": 2.2,
+   "fresh": false
+  },
+  {
+   "title": "The Untold TRUTH Of Nintendo",
+   "views": 1800000,
+   "duration": 2548,
+   "url": "https://www.youtube.com/watch?v=DoQnniM4MSg",
+   "pos": 27,
+   "channel": "MagnatesMedia",
+   "median": 822500,
+   "multiple": 2.2,
+   "fresh": false
+  },
+  {
+   "title": "Can Meta Actually Survive This?",
+   "views": 1800000,
+   "duration": 1151,
+   "url": "https://www.youtube.com/watch?v=4rmkiGMknpg",
+   "pos": 12,
+   "channel": "How Money Works",
+   "median": 898000,
+   "multiple": 2.0,
+   "fresh": false
+  },
+  {
+   "title": "Why Smashburgers Are Everywhere",
+   "views": 634000,
+   "duration": 2162,
+   "url": "https://www.youtube.com/watch?v=Ixv2NTMVidU",
+   "pos": 22,
+   "channel": "Modern MBA",
+   "median": 312000,
+   "multiple": 2.0,
+   "fresh": false
+  }
+ ],
+ "outlier_notes": [],
+ "wiki": [
+  {
+   "title": "Inc.",
+   "yesterday": 26,
+   "base": 21,
+   "ratio": 1.2
+  },
+  {
+   "title": "OpenAI",
+   "yesterday": 7600,
+   "base": 7583,
+   "ratio": 1.0
+  },
+  {
+   "title": "Google",
+   "yesterday": 15838,
+   "base": 18369,
+   "ratio": 0.9
+  },
+  {
+   "title": "Sam Altman",
+   "yesterday": 13429,
+   "base": 15411,
+   "ratio": 0.9
+  },
+  {
+   "title": "Tesla",
+   "yesterday": 176,
+   "base": 200,
+   "ratio": 0.9
+  },
+  {
+   "title": "Elon Musk",
+   "yesterday": 15845,
+   "base": 20877,
+   "ratio": 0.8
+  },
+  {
+   "title": "Intel",
+   "yesterday": 1229,
+   "base": 1464,
+   "ratio": 0.8
+  },
+  {
+   "title": "SoftBank Group",
+   "yesterday": 604,
+   "base": 832,
+   "ratio": 0.7
+  },
+  {
+   "title": "AI bubble",
+   "yesterday": 1245,
+   "base": 2732,
+   "ratio": 0.5
+  },
+  {
+   "title": "ChatGPT",
+   "yesterday": 25023,
+   "base": 49005,
+   "ratio": 0.5
+  },
+  {
+   "title": "Jensen Huang",
+   "yesterday": 23118,
+   "base": 48938,
+   "ratio": 0.5
+  },
+  {
+   "title": "Nvidia",
+   "yesterday": 8574,
+   "base": 15932,
+   "ratio": 0.5
+  }
+ ],
+ "headlines": [
+  {
+   "keyword": "nvidia",
+   "headlines": [
+    "Nvidia Shares Extend Losses as Accounts, Huang Future in Focus - WSJ",
+    "Could Nvidia Be the Most Undervalued Stock in AI Right Now and Ready to Surge in 2027? - The Motley Fool",
+    "Prediction: Nvidia Stock Will Be Worth This Much by the End of 2027 - Nasdaq",
+    "Nvidia Chips to China: Timeline of What Trump Administration Officials Knew, and When They Knew It - Just Security"
+   ]
+  },
+  {
+   "keyword": "openai",
+   "headlines": [
+    "Math war erupts as OpenAI undercuts Anthropic proof claims - Scientific American",
+    "OpenAI reportedly sees major revenue slowdown - TechCrunch",
+    "OpenAI Just Released a Bunch of New Math Solutions - Business Insider",
+    "OpenAI Comes Clean About Its Water Usage - Futurism"
+   ]
+  },
+  {
+   "keyword": "ai",
+   "headlines": [
+    "The Warning Signs Flashing Red About America’s Unprecedented Bet on AI - WSJ",
+    "So I Hired an AI Wife - The Atlantic",
+    "Trump wants federal agencies to fight AI hackers with AI - Axios",
+    "When people with eating disorders turn to AI chatbots, 'sick choices' can happen - NPR"
+   ]
+  },
+  {
+   "keyword": "artificial intelligence",
+   "headlines": [
+    "Crypto’s next reckoning: artificial intelligence, quantum computing, and Washington - Fortune",
+    "Trump signs memorandum to bolster cybersecurity with artificial intelligence - SC Media",
+    "NVIDIA vs. Taiwan Semiconductor Manufacturing: Which Artificial Intelligence Stock Is a Better Buy for 2027? - The Motley Fool",
+    "How Russell County search crews use artificial intelligence to locate missing person - FOX 56 News"
+   ]
+  },
+  {
+   "keyword": "chatgpt",
+   "headlines": [
+    "ChatGPT Plus Vs Pro: What Do You Get With These Pricy Subscription Plans? - Engadget",
+    "American Express® Launches Amex Offers® Plugin in ChatGPT - American Express",
+    "I’ve used ChatGPT Dots and Meta Muse, but Hark is the AI assistant I keep coming back to - How-To Geek",
+    "Man Goes to the Hospital After ChatGPT Warns Him That He’s Experiencing Stroke Symptoms - Futurism"
+   ]
+  },
+  {
+   "keyword": "anthropic",
+   "headlines": [
+    "Helpful, Honest, and Harmless Robots - Anthropic Alignment Science Blog",
+    "Math war erupts as OpenAI undercuts Anthropic proof claims - Scientific American",
+    "Anthropic Is Joining the Nasdaq 100—and CoreWeave Is Getting the Boot - Barron's",
+    "Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former employers - TechCrunch"
+   ]
+  },
+  {
+   "keyword": "google",
+   "headlines": [
+    "Google may have paused its work with data labeling startup Mercor - TechCrunch",
+    "No AI, no search: Google’s announcement gives school districts a tough choice - Michigan Advance",
+    "What I learned working at Berkeley County’s Google data center - Post and Courier",
+    "Google may have paused its work with data labeling startup Mercor | TechCrunch - Howl.Link"
+   ]
+  },
+  {
+   "keyword": "microsoft",
+   "headlines": [
+    "Microsoft 365's weekend outage is resolved now - Mashable",
+    "Microsoft Warns That AI Is Poised to Cause a Horrendous Real-World Catastrophe - Futurism",
+    "Microsoft Details ShadowWraith Windows Backdoor That Compiles and Runs C# in Memory - The Hacker News",
+    "Users report Microsoft 365 desktop sign-in issues - Breakingthenews.net"
+   ]
+  },
+  {
+   "keyword": "apple",
+   "headlines": [
+    "Apple HomeView: Where to buy Apple's new smart home and entertainment hub - Mashable",
+    "How to get up to $95 from Apple’s Siri AI settlement – if you file by Dec 21 - ZDNET",
+    "hree new Apple Watch apps to try this December - 9to5Mac",
+    "Top Stories: iOS 27.3 Next Week, Apple's Early 2027 Release Plans, and More - MacRumors"
+   ]
+  },
+  {
+   "keyword": "meta",
+   "headlines": [
+    "Believe the hype: The Meta VR Glasses are the smart glasses I've been waiting for - Mashable",
+    "Meta provides free AI glasses to blind veterans in El Paso - KFOX",
+    "The Meta Executive Who Has to Make Zuckerberg’s Huge AI Bets Add Up - WSJ",
+    "What is Meta's IRL app? A very ironic app to take us offline. - Mashable"
+   ]
+  },
+  {
+   "keyword": "tesla",
+   "headlines": [
+    "Why the SpaceX-Tesla merger fell apart - The Verge",
+    "Tesla driver killed in head-on crash on Old Hickory Boulevard, Nashville police say - WSMV",
+    "The Tesla Model Y's Structural Battery Was Nearly Impossible To Repair. The Cybercab Fixes That - InsideEVs",
+    "Elon Musk debunks Tesla-SpaceX merger rumors: ‘Fake news’ - Teslarati"
+   ]
+  },
+  {
+   "keyword": "elon musk",
+   "headlines": [
+    "Elon Musk debunks Tesla-SpaceX merger rumors: ‘Fake news’ - Teslarati",
+    "You Can See Elon Musk's AI Data Center Pollution From Space - Time Magazine",
+    "Elon Musk and Ashley St. Clair's Bitter Custody War Finally Brings Them Face-to-Face in Court - Complex",
+    "Elon Musk Is Building a 64-Foot Wall Around His Data Center to Stop the Noise - WSJ"
+   ]
+  },
+  {
+   "keyword": "intel",
+   "headlines": [
+    "Jim Cramer Calls Intel His “Biggest Investing Mistake of 2026” - Yahoo Finance",
+    "Intel's first gaming-optimized chip with massive L3 cache breaks cover in early Geekbench results, challenges AMD's X3D — unreleased next-gen Core Ultra 9 4970K BFC CPU chip leads AMD's 9950X3D2 in single-threaded perf but trails in multi-threaded w - Tom's Hardware",
+    "NBA trade intel: What we're hearing on AD, Zion, Herro, more top targets - ESPN",
+    "Intel Stock Has Moved 7% or More in a Day 40 Times in 2026. Here's How Big a Position I Think Makes Sense. - Nasdaq"
+   ]
+  },
+  {
+   "keyword": "amd",
+   "headlines": [
+    "HPE and AMD were the biggest story at Discover Barcelona - SDxCentral",
+    "AMD vs Nvidia Chart: 30% Claim vs 2x MLPerf Gain - shattered.io",
+    "Prediction: This Artificial Intelligence (AI) Stock Will Beat Nvidia and AMD in 2027 - The Motley Fool",
+    "Qblox and AMD Demonstrate Direct-to-Memory Quantum Feedback Loop With Vendor-Neutral Runtime - Quantum Computing Report"
+   ]
+  },
+  {
+   "keyword": "softbank",
+   "headlines": [
+    "SoftBank Sold Data-Center Startup Over Possible Alice Huang Link - WSJ",
+    "SoftBank sold data center startup SkyVault over possible Alice Huang link, WSJ reports - Reuters",
+    "“SoftBank Is Their Own Lehman,” per the RiskReversal Pod. Arm Holders Own the Fallout - TIKR.com",
+    "SoftBank credit protection costs hit highest level since 2009 amid OpenAI ties - Crypto Briefing"
+   ]
+  },
+  {
+   "keyword": "startup",
+   "headlines": [
+    "Google may have paused its work with data labeling startup Mercor - TechCrunch",
+    "Google may have paused its work with data labeling startup Mercor | TechCrunch - Howl.Link",
+    "SoftBank Sold Data-Center Startup Over Possible Alice Huang Link - WSJ",
+    "How to Build a Startup in the Agentic AI Era. My Philosophy for 2027 - Founder Institute"
+   ]
+  },
+  {
+   "keyword": "bubble",
+   "headlines": [
+    "Jumbo Bubble Letters (Miami Edition) (2026) by SEEN - For Sale - Artsy",
+    "The AI Stock Bubble Is Entering A Dangerous New Phase - Forbes",
+    "Article - New Report Highlights the Lurking Economic Fallout from the AI Bubble Burst - Consumer Federation of America",
+    "Farrah Aldjufrie Shares Sweetest New Look Inside Her Newborn “Bubble” With BF Zach & Baby Brooks - Bravo"
+   ]
+  },
+  {
+   "keyword": "stock",
+   "headlines": [
+    "The Stock Market Has Repeated a Pattern Seen Only 6 Times in Nearly a Century. History Says What Tends to Come Next. - The Motley Fool",
+    "The stock market is losing its most important asset. Investors should be worried. - Yahoo Finance",
+    "Who Will Stock the Toothpaste? - Dissent Magazine",
+    "Prediction: Nvidia Stock Will Be Worth This Much by the End of 2027 - Nasdaq"
+   ]
+  },
+  {
+   "keyword": "stocks",
+   "headlines": [
+    "The 5 Best Dividend Stocks to Buy Right Now for 2027 - Nasdaq",
+    "Value Stocks Are Outperforming High-Growth Firms by Widest Margin Since 2000 - WSJ",
+    "Plunging Bank Stocks Are a Dangerous Sign for Market and Economy - Bloomberg",
+    "3 Dividend Stocks Investors Are Watching As The Fed Pushes Money Toward Value - Yahoo Finance"
+   ]
+  },
+  {
+   "keyword": "market",
+   "headlines": [
+    "Futures: After Ugly Week, Oracle And Micron Due - Investor's Business Daily",
+    "Bringing war-torn Gaza’s historic Firas Market back to life - UN News",
+    "'Not crawl under your desk' situation, but Janus Henderson Investors delivers bull market warning as growth scare concerns climb - CNBC",
+    "The Stock Market Has Repeated a Pattern Seen Only 6 Times in Nearly a Century. History Says What Tends to Come Next. - The Motley Fool"
+   ]
+  },
+  {
+   "keyword": "ipo",
+   "headlines": [
+    "OpenAI Could Be the Biggest IPO of 2027. Here's What the Anthropic and SpaceX IPOs Taught Me. - Nasdaq",
+    "OpenAI Reportedly Eyes IPO In First Half Of 2027 - Yahoo Finance",
+    "EXCLUSIVE: DeepSeek weighs $250 billion IPO valuation, filing by early February, sources say - Reuters",
+    "OpenAI Eyes Early 2027 IPO After Anthropic's Successful Debut - Business Insider"
+   ]
+  },
+  {
+   "keyword": "bankruptcy",
+   "headlines": [
+    "Chiefs’ Rashee Rice says he can’t afford to pay debts in bankruptcy case: Reports - The Athletic - The New York Times",
+    "Rashee Rice: 'Won't be able to afford' to pay debts from lawsuits - ESPN",
+    "Shilo Sanders' $12 million debt fight comes down to a missing few seconds - USA Today",
+    "Blake Hill Preserves relocates to Oregon as founders declare bankruptcy - Valley News"
+   ]
+  },
+  {
+   "keyword": "layoffs",
+   "headlines": [
+    "Ohio senator assails Kroger over layoffs - Grocery Dive",
+    "Tech layoffs 2026: Tracking the job losses across Spotify, Amazon, Intel, Disney, Apple, Meta and others - Yahoo Tech",
+    "Lee County employees face possible layoffs before Christmas as county weighs $130M Amendment 3 cuts - Gulf Coast News and Weather",
+    "AI Layoff-Reporting Law Goes Into Effect in California Jan. 1 - Gizmodo"
+   ]
+  },
+  {
+   "keyword": "earnings",
+   "headlines": [
+    "TUI Shares Surge on Higher Earnings Outlook Despite Rising Fuel Costs - WSJ",
+    "DoorDash (DASH) Stock Still Looks Expensive On Current Earnings - Yahoo Finance",
+    "Wall St Week Ahead Investors seek balm in tech earnings after bruising week - Reuters",
+    "Futures: After Ugly Week, Oracle And Micron Due - Investor's Business Daily"
+   ]
+  },
+  {
+   "keyword": "billion",
+   "headlines": [
+    "Nvidia Went From $9.75 Billion in Profits Four Years Ago to About $120 Billion. Can Its Margins Hold? - Yahoo Finance",
+    "IBM Just Put a $30 Billion Number on Quantum Computing. Here’s What It Means for Investors. - Nasdaq",
+    "IBM Sees “$30 Billion in Annual Quantum Revenue” Potential Within a Decade. IonQ’s Lead Faces a Giant - TIKR.com",
+    "Egypt gains access to $2.3 billion after IMF completes final reviews - Reuters"
+   ]
+  },
+  {
+   "keyword": "trillion",
+   "headlines": [
+    "Pete Hegseth is just a small part of why Trump’s $1.5 trillion pentagon request is ridiculous - Mother Jones",
+    "Billionaire Abigail Johnson’s Fidelity Reported a $2.3 Trillion 13F Portfolio, and Nvidia Alone Is 9.2% of It - Yahoo Finance",
+    "“$1.6 Trillion in Hyperscaler Capex” in 2027, Up From About $1 Trillion, per Morgan Stanley’s Mike Gapen - TIKR.com",
+    "Billionaire Abigail Johnson's Fidelity Reported a $2.3 Trillion 13F Portfolio, and Nvidia Alone Is 9.2% of It - 24/7 Wall St."
+   ]
+  },
+  {
+   "keyword": "fed",
+   "headlines": [
+    "U.S. Treasury Yields Choppy After Fed Rate Hike - WSJ",
+    "Commentary: PCSA failure paints larger picture of fed-up fans - Whole Hog Sports",
+    "AI financing fears and a hawkish Fed hammer stocks. Here's what we're buying and selling - CNBC",
+    "The AI boom's debt bonanza is drying up amid Fed rate hikes, raising fears of a credit bust and contagion - Fortune"
+   ]
+  },
+  {
+   "keyword": "interest rates",
+   "headlines": [
+    "U.S. Treasury Yields Choppy After Fed Rate Hike - WSJ",
+    "Standard Chartered says Bank of England to raise interest rates next week - Reuters",
+    "Do High Interest Rates Actually Bring Down Prices? - The New York Times",
+    "Today’s Refinance Mortgage Rates | Rates Chart - NerdWallet"
+   ]
+  },
+  {
+   "keyword": "crypto",
+   "headlines": [
+    "Australian crypto app Bamboo freezes withdrawals, leaving $18.5 million of customer funds in limbo - CoinDesk",
+    "Ledger Urges Affected Users to Move Funds as Signing Flaw Risks Private Keys in 8 Crypto Apps - The Hacker News",
+    "Crypto’s next reckoning: artificial intelligence, quantum computing, and Washington - Fortune",
+    "BTC price range on Dec 12, 2026 at 11pm EST Crypto Prediction Market - Robinhood"
+   ]
+  },
+  {
+   "keyword": "bitcoin",
+   "headlines": [
+    "AI Fears Push Bitcoin’s Rebels Into an Unlikely Alliance With Wall Street - WSJ",
+    "A bitcoin miner scoops up $1.1 million in misplaced BTC after apparent transfer error - CoinDesk",
+    "Bitcoin forecast: quantum computing fears drag BTC to $50,000 - www.stonex.com",
+    "Is the Bitcoin Crash a Buying Opportunity? - Nasdaq"
+   ]
+  },
+  {
+   "keyword": "data center",
+   "headlines": [
+    "Aurora Data Center Slows AI to Keep the Power Grid Stable - IEEE Spectrum",
+    "Data centers are eyesores. Better design could help more than just their looks - NPR",
+    "Spartanburg Co. citizens file appeal for dismissed lawsuit against Valara data center - FOX Carolina News",
+    "Texas Passed Billions in Data Center Incentives. Corporations May Not Even Care. - Truthout"
+   ]
+  },
+  {
+   "keyword": "semiconductor",
+   "headlines": [
+    "6% Undervalued? Lattice Semiconductor (LSCC) After Post Quantum Cryptography Buzz - Yahoo Finance",
+    "NVIDIA vs. Taiwan Semiconductor Manufacturing: Which Artificial Intelligence Stock Is a Better Buy for 2027? - The Motley Fool",
+    "NWO and Holland High Tech Commit Over €15.5 Million ($16.7 Million USD) Across Seven Quantum and Semiconductor Projects - Quantum Computing Report",
+    "SK hynix Wins Major Honor at GSA Awards for Second Consecutive Year - SK hynix"
+   ]
+  },
+  {
+   "keyword": "tsmc",
+   "headlines": [
+    "TSMC’s November sales jump as AI chip demand stays strong - CNBC",
+    "What happens next for TSMC’s proposed Brazos County chip plant? - KBTX News 3",
+    "College Station ISD approves two measures tied to proposed TSMC chip facility - kcentv.com",
+    "A Taiwan Crisis Means “a $10 Trillion GDP Loss,” per a Hard Fork Guest. TSMC Holders Own That Risk - TIKR.com"
+   ]
+  },
+  {
+   "keyword": "venture capital",
+   "headlines": [
+    "Q&A with Joe Montana about his venture capital business - Axios",
+    "Iconiq Pulls in $5.66 Billion for New Venture Fund, Filings Show - Briefs Finance",
+    "Two FSU technologies selected for Crucible Ignitor venture investment program - Florida State University News",
+    "Iconiq Raises $5.66 Billion for Its Next Flagship Venture Fund - Bloomberg"
+   ]
+  }
+ ],
+ "autocomplete": {
+  "nvidia": [
+   "nvidia",
+   "nvidia ceo",
+   "nvidia stock",
+   "nvidia news",
+   "nvidia ceo affair hindi",
+   "nvidia company",
+   "nvidia rtx spark",
+   "nvidia cloud gaming",
+   "nvidia laptop",
+   "nvidia robot"
+  ],
+  "openai": [
+   "openai",
+   "openai dev day",
+   "openai astra",
+   "openai bots",
+   "openai astra 6.3",
+   "openai api key free",
+   "openai hugging face incident",
+   "openai student collective",
+   "openai fm",
+   "openai hugging face"
+  ],
+  "ai bubble": [
+   "ai bubble",
+   "ai bubble burst",
+   "ai bubble explained",
+   "ai bubble burst china",
+   "ai bubble burst in hindi",
+   "ai bubble crash",
+   "ai bubble hindi",
+   "ai bubble pop",
+   "ai bubble tamil",
+   "ai bubble news"
+  ],
+  "ai startups": [
+   "ai startups",
+   "ai startups india",
+   "ai startups in shark tank",
+   "ai startups in bangalore",
+   "ai startups podcast",
+   "ai startups 2026",
+   "ai startups in silicon valley",
+   "ai startup ideas",
+   "ai startups in usa",
+   "ai startups in dubai"
+  ],
+  "why is": [
+   "why is kolaveri song",
+   "why is",
+   "why is sonam wangchuk on hunger strike",
+   "why is gamora",
+   "why is the sky blue",
+   "why is india great 2 reaction",
+   "why is diwali celebrated",
+   "why is gold price falling",
+   "why is sonam wangchuk protesting",
+   "why is it blue"
+  ],
+  "how did": [
+   "how did punch die",
+   "how did michael jackson died",
+   "how did",
+   "how did punch monkey died",
+   "how did nepal flood happen",
+   "how did princess diana die",
+   "how did the tiger escape from the vandalur zoo",
+   "how did bruce lee die",
+   "how did dinosaurs die",
+   "how did diana die"
+  ],
+  "the fall of": [
+   "the fall of troy",
+   "the fall of troy part 2 english workshop",
+   "the fall of troy part 1 english workshop",
+   "the fall of the house of usher",
+   "the fall of troy chit chat",
+   "the fall of lucifer full movie telugu",
+   "the fall of lucifer",
+   "the fall of the house of usher trailer",
+   "the fall of rome",
+   "the fall off"
+  ],
+  "the rise of": [
+   "the rise of nationalism in europe class 10",
+   "the rise of nationalism in europe",
+   "the rise of marathas class 8",
+   "the rise of ashoka",
+   "the rise of the lycan queen",
+   "the rise of empires class 7",
+   "the rise of marathas",
+   "the rise of the lycan queen full movie hindi dubbed",
+   "the rise of kingdom movie",
+   "the rise of ashoka trailer hindi"
+  ],
+  "billion dollar": [
+   "billion dollar bhai",
+   "billion dollar king",
+   "billion dollar",
+   "billion dollar bhai full episode",
+   "billion dollar sindoor",
+   "billion dollar delivery boy",
+   "billion dollar scam the heiress comeback",
+   "billion dollar king episode",
+   "million dollar bed addicted to him",
+   "billion dollar bhai full episode story tv"
+  ],
+  "bankrupt": [
+   "bankrupt my cheating husband",
+   "bankrupt",
+   "bankruptcy",
+   "bankrupt my cheating husband full episode",
+   "bankrupted the airline",
+   "bankrupt guitarist",
+   "bankrupt meaning",
+   "bankrupt kya hota hai",
+   "bankruptcy and insolvency code 2016",
+   "bankrupt heiress chloe"
+  ],
+  "stock market crash": [
+   "stock market crash",
+   "stock market crash course",
+   "stock market crash today",
+   "stock market crash 2026",
+   "stock market crash news",
+   "stock market crash today news",
+   "stock market crash prediction",
+   "stock market crash india",
+   "stock market crash coming",
+   "stock market crash astrology"
+  ]
+ },
+ "timely": [
+  {
+   "source": "google-trends-IN",
+   "title": "stock",
+   "query": "stock",
+   "demand": 200,
+   "detail": "Nvidia stock erases gains sparked by Jensen Huang’s surprise return; Nvidia has lost nearly $1 trillion in market cap since Jensen Huang’s return",
+   "fit": [
+    "nvidia",
+    "ai",
+    "stock",
+    "market",
+    "trillion"
+   ],
+   "score": 10.3
+  },
+  {
+   "source": "hacker-news",
+   "title": "OpenAI's proof of the Extended Riemann Hypothesis passes lean checks",
+   "demand": 207,
+   "detail": "207 points, 124 comments",
+   "fit": [
+    "openai"
+   ],
+   "url": "https://math.mit.edu/~drew/erh/",
+   "score": 4.32
+  },
+  {
+   "source": "hacker-news",
+   "title": "Ptolemy – A 3D-accelerated Mac OS 9 and X emulator for Apple Silicon",
+   "demand": 105,
+   "detail": "105 points, 32 comments",
+   "fit": [
+    "apple"
+   ],
+   "url": "https://github.com/dadanobel/ptolemy",
+   "score": 4.02
+  },
+  {
+   "source": "hacker-news",
+   "title": "The Making of a Market Maker (2025)",
+   "demand": 32,
+   "detail": "32 points, 6 comments",
+   "fit": [
+    "market"
+   ],
+   "url": "https://colossus.com/article/thomas-peterffy-market-maker/",
+   "score": 3.51
+  }
+ ],
+ "supply": {
+  "stock": {
+   "results": 0,
+   "big_long_videos": 0,
+   "top_views": 0,
+   "top": []
+  },
+  "OpenAI's proof of the Extended Riemann Hypothesis passes lean checks": {
+   "results": 10,
+   "big_long_videos": 1,
+   "top_views": 605029,
+   "top": [
+    "The Riemann Hypothesis for Every Number Field? OpenAI's Claimed Proof  (8)",
+    "The plot thickens, OpenAI joins Levent Alpöge with Riemann and ABC (6,571)",
+    "The Riemann Hypothesis Explained: What It Is, Why It Matters and the 2 (36)"
+   ]
+  },
+  "Ptolemy – A 3D-accelerated Mac OS 9 and X emulator for Apple Silicon": {
+   "results": 1,
+   "big_long_videos": 0,
+   "top_views": 69,
+   "top": [
+    "Can a Modern Mac Run Classic 3dfx Games? (69)"
+   ]
+  },
+  "The Making of a Market Maker (2025)": {
+   "results": 10,
+   "big_long_videos": 1,
+   "top_views": 980627,
+   "top": [
+    "Market Makers: The Money Machine Behind the Order Book (11,767)",
+    "ICT Mentorship 2023 - Market Maker Models (980,627)",
+    "The Market Makers Model (13,132)"
+   ]
+  },
+  "AI Is Speedrunning India's Economic Demise": {
+   "results": 10,
+   "big_long_videos": 2,
+   "top_views": 2391756,
+   "top": [
+    "AI Is Speedrunning India's Economic Demise (2,391,756)",
+    "Why Nobel Laureate Economist Joseph Stiglitz Thinks India Should Worry (647,025)",
+    "I Found a Shocking Report on What AI Did to Indian IT (197,621)"
+   ]
+  },
+  "Why China's AI Bubble Popped... And Ours Hasn't...": {
+   "results": 10,
+   "big_long_videos": 3,
+   "top_views": 2809374,
+   "top": [
+    "Why China's AI Bubble Popped... And Ours Hasn't... (2,809,374)",
+    "China's AI Bubble Crisis  | $450 Billion Wiped Out !! (370,792)",
+    "Did the AI bubble just pop? (2,732,389)"
+   ]
+  },
+  "The NVIDIA Scandal Goes Deeper than You Think": {
+   "results": 10,
+   "big_long_videos": 2,
+   "top_views": 2942202,
+   "top": [
+    "The NVIDIA Scandal Goes Deeper than You Think (2,942,202)",
+    "The NVIDIA Scandal Goes Deeper than You Think | The Rise and Fall of J (116)",
+    "NVIDIA Spy Scandal Goes Deeper Than You Thought (1,660,745)"
+   ]
+  }
+ },
+ "errors": []
+}

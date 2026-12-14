@@ -51,7 +51,8 @@ No logos: company names appear as plain text. No prop repeats more than twice pe
 
 - Labels: at most three new ones at a time. More is a diagram.
 - Reading time: 15 characters a second plus 1.5 seconds. The reading check fails text that leaves sooner.
-- Dates and key numbers are on screen, so the voice does not carry them. Every plotted number carries a source pill.
+- Dates and key numbers are on screen, so the voice does not carry them. Every plotted number carries a source pill naming its source.
+- A sources card closes every film, before the end screen: one flat exhibit naming the 4 to 6 main sources from the claims ledger. Named sources on screen are how a viewer can tell this channel checks its facts (income plan section 6).
 - Captions are burned in at the bottom. Nothing important sits under them.
 
 ## Key scenes
@@ -88,6 +89,7 @@ Before the gate, only the cold open and the key scenes are directed in `scenes.j
 ```json
 {
   "question": "Why did the largest firm in its market fail within one year?",
+  "claim": "the one sentence the film argues: carried by the title, spoken by 20 s",
   "promise": "By the end you can explain the failure in three sentences: ...",
   "viewer": "Knows the name. Does not know what went wrong, or when.",
   "hooks": [

@@ -1,5 +1,5 @@
 1
-00:00:05,620 --> 00:00:10,684
+00:00:05,620 --> 00:00:10,680
 Each dot is one summer: the whole planet's average temperature.
 
 2

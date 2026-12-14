@@ -2,28 +2,201 @@
   "note": "Fallen Crowns Instagram + Facebook queue. tools/social/publish.py --channel fallen-crowns publishes a post only when approved is true and publish_at has passed. Credentials: FC_META_TOKEN, FC_IG_ID, FC_PAGE_ID in .env (not set yet). Set approved only on Shubham's word.",
   "posts": [
     {
-      "id": "radar-261209-koniggratz-reel",
+      "id": "_radar-reel-ugarit-last-letter",
       "video": "_radar",
       "kind": "reel",
       "files": [
-        "videos/_radar/shorts/radar-261209-koniggratz_reel.mp4"
+        "videos/_radar/shorts/ugarit-last-letter_reel.mp4"
       ],
       "targets": [
         "instagram",
         "facebook"
       ],
-      "caption": "One afternoon in July 1866 ended four centuries of Habsburg leadership in Germany. At Königgrätz, Prussia's needle gun let its infantry reload lying down; Austria lost about 43,000 men to Prussia's 9,000. Five years later, Germany was united under Prussia's king.\n\n#history #habsburg #prussia #austria #germanhistory\n\nNarration and some visuals are AI-generated.",
-      "publish_at": "2026-12-10T15:30:00+05:30",
-      "approved": false,
-      "after_short": {
+      "caption": "Ugarit's last letter: a king begs for help as his city burns\n\nAround 1190 BC the king of Ugarit wrote to Cyprus: the enemy's ships had come and his cities were burning. His army and fleet were far away. Ugarit was never rebuilt as a city.\n\nNarration and some visuals are AI-generated. Paintings are artistic interpretations, not period portraits.\n\n#history #bronzeagecollapse #ancienthistory #reels",
+      "publish_at": "2026-12-11T20:41:00+05:30",
+      "approved": true,
+      "approved_via": "dashboard 2026-12-11 20:41",
+      "short": {
         "video": "_radar",
-        "id": "radar-261209-koniggratz"
+        "id": "ugarit-last-letter"
       },
-      "held": true,
-      "rejected": {
-        "at": "2026-12-09 22:39",
-        "via": "dashboard",
-        "note": "animation is bad and does not match the intended style"
+      "result": {
+        "instagram": {
+          "media_id": "17909153103673174",
+          "permalink": "https://www.instagram.com/reel/Dg0BwxOscEj/",
+          "at": "2026-12-11T15:16:12+00:00"
+        },
+        "facebook": {
+          "video_id": "2212119493023699",
+          "permalink": "https://www.facebook.com/reel/2212119493023699/",
+          "at": "2026-12-11T15:16:49+00:00"
+        }
+      }
+    },
+    {
+      "id": "_radar-reel-qin-15-years",
+      "video": "_radar",
+      "kind": "reel",
+      "files": [
+        "videos/_radar/shorts/qin-15-years_reel.mp4"
+      ],
+      "targets": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "Clay soldiers guarded an empire that lasted 15 years\n\nThe Qin dynasty united China in 221 BC and was gone by 206 BC. The first emperor was buried with a clay army of about 8,000 soldiers, but his empire barely outlived him. The Terracotta Warriors exhibition is on at the National Museum of Australia in Canberra from December 2026.\n\nNarration and some visuals are AI-generated. Paintings are artistic interpretations, not period portraits.\n\n#history #terracottaarmy #ancientchina #reels",
+      "publish_at": "2026-12-12T20:30:00+05:30",
+      "approved": true,
+      "approved_via": "operator (owner delegated 12 Dec) 2026-12-12 08:47",
+      "short": {
+        "video": "_radar",
+        "id": "qin-15-years"
+      },
+      "ai_label": true,
+      "ai_label_note": "operator 12 Dec: first live test of the Meta AI-info label (docs/ops/meta-ai-label.md); verify is_ai_generated after posting",
+      "result": {
+        "facebook": {
+          "video_id": "1707056790835018",
+          "permalink": "https://www.facebook.com/reel/1707056790835018/",
+          "at": "2026-12-12T15:02:49+00:00"
+        },
+        "instagram": {
+          "media_id": "17964120327011749",
+          "permalink": "https://www.instagram.com/reel/Dg2mjkys5qx/",
+          "at": "2026-12-12T15:15:51+00:00"
+        }
+      }
+    },
+    {
+      "id": "_radar-reel-alexander-hyphasis",
+      "video": "_radar",
+      "kind": "reel",
+      "files": [
+        "videos/_radar/shorts/alexander-hyphasis_reel.mp4"
+      ],
+      "targets": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "The only thing that stopped Alexander the Great: his own army\n\nIn 326 BC, at the Hyphasis river in the Punjab, Alexander's army refused to go any further. After three days in his tent, he built twelve altars to the gods and turned back.\n\nNarration and some visuals are AI-generated. Paintings are artistic interpretations, not period portraits.\n\n#history #alexanderthegreat #ancienthistory #reels",
+      "publish_at": "2026-12-14T02:00:00+05:30",
+      "approved": true,
+      "approved_via": "operator (owner delegated 12 Dec) 2026-12-12 08:47",
+      "short": {
+        "video": "_radar",
+        "id": "alexander-hyphasis"
+      },
+      "result": {
+        "instagram": {
+          "media_id": "18479561212138935",
+          "permalink": "https://www.instagram.com/reel/Dg5vZwpst7u/",
+          "at": "2026-12-13T20:31:58+00:00"
+        },
+        "facebook": {
+          "video_id": "1731817868513551",
+          "permalink": "https://www.facebook.com/reel/1731817868513551/",
+          "at": "2026-12-13T20:32:32+00:00"
+        }
+      }
+    },
+    {
+      "id": "_radar-reel-partition-border-poland",
+      "video": "_radar",
+      "kind": "reel",
+      "files": [
+        "videos/_radar/shorts/partition-border-poland_reel.mp4"
+      ],
+      "targets": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "Three empires died in 1918. Their borders did not.\n\nPoland was split between Russia, Prussia and Austria until 1918. Researchers find that railway density and voting patterns in Poland today still change across the old partition borders, and scholars disagree about why. We show the pattern and take no side. Maps: OpenHistoricalMap (CC0), Natural Earth.\n\nNarration and some visuals are AI-generated. Paintings are artistic interpretations, not period portraits.\n\n#history #poland #maps #reels",
+      "publish_at": "2026-12-14T20:30:00+05:30",
+      "approved": true,
+      "approved_via": "operator (owner delegated 12 Dec) 2026-12-12 08:47",
+      "short": {
+        "video": "_radar",
+        "id": "partition-border-poland"
+      }
+    },
+    {
+      "id": "_radar-reel-dune-mahdi-real",
+      "video": "_radar",
+      "kind": "reel",
+      "files": [
+        "videos/_radar/shorts/dune-mahdi-real_reel.mp4"
+      ],
+      "targets": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "Before Dune, a real Mahdi ruled Sudan\n\nIn 1881 Muhammad Ahmad declared himself the Mahdi in Sudan. His movement took Khartoum in January 1885, and the state he founded lasted until the battle of Omdurman in 1898. Dune: Part Three opens on 18 December 2026; the word Mahdi was real history first.\n\nNarration and some visuals are AI-generated. Paintings are artistic interpretations, not period portraits.\n\n#history #dune #sudan #reels",
+      "publish_at": "2026-12-19T02:00:00+05:30",
+      "approved": true,
+      "approved_via": "operator (owner delegated 12 Dec) 2026-12-12 10:19",
+      "short": {
+        "video": "_radar",
+        "id": "dune-mahdi-real"
+      }
+    },
+    {
+      "id": "_radar-reel-montgisard-boy-king",
+      "video": "_radar",
+      "kind": "reel",
+      "files": [
+        "videos/_radar/shorts/montgisard-boy-king_reel.mp4"
+      ],
+      "targets": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "A teenage king with leprosy beat Saladin\n\nIn November 1177 the sixteen-year-old Baldwin IV of Jerusalem, who had leprosy, caught Saladin's spread-out army near Montgisard with about 375 knights and broke it.\n\nNarration and some visuals are AI-generated. Paintings are artistic interpretations, not period portraits.\n\n#history #crusades #saladin #reels",
+      "publish_at": "2026-12-15T20:30:00+05:30",
+      "approved": true,
+      "approved_via": "operator (owner delegated 12 Dec 03:24): FC Reel, 1 a day per release-policy",
+      "short": {
+        "video": "_radar",
+        "id": "montgisard-boy-king"
+      }
+    },
+    {
+      "id": "_radar-reel-black-week-1899",
+      "video": "_radar",
+      "kind": "reel",
+      "files": [
+        "videos/_radar/shorts/black-week-1899_reel.mp4"
+      ],
+      "targets": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "Three defeats in six days shook the British Empire\n\nIn December 1899, three British defeats in six days (Stormberg, Magersfontein, Colenso) shocked the empire in the Boer War. The war was not over by Christmas; it lasted until 1902.\n\nNarration and some visuals are AI-generated. Paintings are artistic interpretations, not period portraits.\n\n#history #boerwar #britishempire #reels",
+      "publish_at": "2026-12-16T20:30:00+05:30",
+      "approved": true,
+      "approved_via": "operator (owner delegated 12 Dec 03:24): FC Reel, 1 a day per release-policy",
+      "short": {
+        "video": "_radar",
+        "id": "black-week-1899"
+      }
+    },
+    {
+      "id": "_radar-reel-ems-telegram-1870",
+      "video": "_radar",
+      "kind": "reel",
+      "files": [
+        "videos/_radar/shorts/ems-telegram-1870_reel.mp4"
+      ],
+      "targets": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "Bismarck cut a telegram. France declared war\n\nIn July 1870 Bismarck shortened a calm telegram from Ems without adding a word, and gave it to the press. France, already angry, declared war on 19 July; by September Napoleon III was a prisoner at Sedan.\n\nNarration and some visuals are AI-generated. Paintings are artistic interpretations, not period portraits.\n\n#history #bismarck #francoprussianwar #reels",
+      "publish_at": "2026-12-17T02:00:00+05:30",
+      "approved": true,
+      "approved_via": "operator (owner delegated 12 Dec 03:24): FC Reel, 1 a day per release-policy",
+      "short": {
+        "video": "_radar",
+        "id": "ems-telegram-1870"
       }
     }
   ]

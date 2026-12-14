@@ -1,0 +1,25 @@
+{
+ "model": {
+  "dit": "acestep-v15-turbo",
+  "lm": "acestep-5Hz-lm-1.7B",
+  "repo": "https://github.com/ACE-Music/ACE-Step-1.5",
+  "pin": "ca1e85fe9430179831e6bc6be790c332190a3866"
+ },
+ "items": [
+  {
+   "name": "gen-1212-202631-00-mysterious-low",
+   "caption": "instrumental documentary underscore, mysterious mood, sparse drone, low strings, distant choir, cold open, sparse, restrained, soft dynamics, orchestral, strings, choir, drums, cinematic, no vocals, background music that sits under a narrator, even level, loopable",
+   "bpm": 70,
+   "duration": 120.0,
+   "n": 3,
+   "need": {
+    "mood": [
+     "mysterious"
+    ],
+    "energy": "low",
+    "feel": "sparse drone, low strings, distant choir, cold open"
+   },
+   "channel": "fallen-crowns"
+  }
+ ]
+}

@@ -5,7 +5,7 @@ of a job on any worker), the scheduler (tools/ops.py task start/end), the gates 
 actions (tools/dashboard/server.py) and the archive. The dashboard's "What happened" feed and `tools/ops.py events`
 read it with tail(). One line per event:
 
-  {"ts": "2026-12-11 02:10:00", "src": "queue|task|gate|action|archive|system", "event": "started|ok|failed|...",
+  {"ts": "2026-12-11 02:10:00", "src": "queue|task|gate|action|archive|system|operator", "event": "started|ok|failed|...",
    "level": "info|ok|warn|error", "channel": slug, "video": id, "ref": job/task id, "title": text, "why": reason,
    "machine": "server|gcp|runpod|mac", ...}
 

@@ -5,14 +5,14 @@
 // Scene types and their fields (t = seconds; `until` = when it starts to fade; omitted = stays):
 //   camera     at, to:[lon,lat,zoom]                       camera key; eased between keys, small drift so it never stops dead
 //   terrain    at, ranges:[[[lon,lat]..]..], forests:[[lon0,lat0,lon1,lat1,n]..], deserts:[{poly,n}..]
-//   territory  at, poly, origin:[lon,lat], grow(2.4), until, hatch(true), edge(true), tone: ox|ink|gold|teal|green
-//   campaign   at, arrive, route, until, riders(true), retreat(false: dashed ink line)
+//   territory  at, poly, origin:[lon,lat], grow(2.4), until, hatch(true), edge(true), tone: ox|ink|gold|teal|green, exact(false: true draws the polygon as given, no hand-drawn wobble)
+//   campaign   at, arrive, route, until, riders(true), arm("horse"|"foot": musket infantry), women(0..1 share drawn as Agojie, with arm foot), retreat(false: dashed ink line)
 //   frontier   at, line, until, draw(1.7)                  dotted oxblood line splitting an empire
 //   battle     at, lon, lat, caption, until
 //   city       at, lon, lat, name, until, side(1), size(28)
 //   ring       at, lon, lat, until, r(30)                   inked circle round a place
 //   label      at, text, lon, lat, until, kind: power|region|river|note|title  (or screen:[x,y] instead of lon/lat)
-//   year       at, text                                    the ANNO DOMINI cartouche
+//   year       at, text                                    the year cartouche (ANNO DOMINI; BEFORE CHRIST when the text ends in BC)
 //   plate      at, until, name, src, full(true), x, y, w, from, push, fps, loop, bob, glide:[x0,x1], captions:[{text,at,x,y,kind}]
 //   chapter    at, until, number, title, subtitle          chapter card
 //   quote      at, until, text, by                         a sourced quotation on parchment (never invent one)
@@ -83,12 +83,12 @@ export function makeFilm(doc) {
       (s.deserts || []).forEach(d => fc.stipple(g, d.poly, d.n || 2000, a));
       if (s.ranges) fc.mountains(g, s.ranges, a);
     }
-    for (const s of by('territory')) fc.territory(g, s.poly, eo(seg(t, s.at, s.at + (s.grow ?? 2.4))), s.origin || s.poly[0], { alpha: fadeOut(s, t, 1.2), hatch: s.hatch !== false, edge: s.edge !== false, tone: s.tone || 'ox' });
+    for (const s of by('territory')) fc.territory(g, s.poly, eo(seg(t, s.at, s.at + (s.grow ?? 2.4))), s.origin || s.poly[0], { alpha: fadeOut(s, t, 1.2), hatch: s.hatch !== false, edge: s.edge !== false, tone: s.tone || 'ox', exact: !!s.exact });
     for (const s of by('campaign')) {
       const p = eo(seg(t, s.at, s.arrive ?? s.at + (FAST ? 1.8 : 3))), al = fadeOut(s, t);
       if (s.retreat) { fc.dashed(g, s.route, p, { head: true, color: C.inkA(.85 * al) }); continue; }
       const head = fc.arrow(g, s.route, p, { alpha: al });
-      if (head && s.riders !== false) fc.riders(g, s.route, p, t, { alpha: al * (1 - seg(t, (s.arrive ?? s.at + 3) + .4, (s.arrive ?? s.at + 3) + 2.2)) });
+      if (head && s.riders !== false) fc.riders(g, s.route, p, t, { arm: s.arm, women: s.women, alpha: al * (1 - seg(t, (s.arrive ?? s.at + 3) + .4, (s.arrive ?? s.at + 3) + 2.2)) });
     }
     for (const s of by('frontier')) fc.dashed(g, s.line, eo(seg(t, s.at, s.at + (s.draw ?? 1.7))) * fadeOut(s, t) , { color: C.ox, width: 3.2, dash: [3, 7], smooth: false });
     for (const s of by('ring')) fc.ring(g, s.lon, s.lat, seg(t, s.at, s.at + 1.2) * fadeOut(s, t), s.r || 30);
@@ -209,7 +209,8 @@ export function makeFilm(doc) {
     if (VERT) fc.label(g, doc.footnote || 'Boundaries and routes approximate', W / 2, H * .79, { size: 22, family: F.fell, italic: true, align: 'center', alpha: a * .6, fixed: true });   // above the bottom fifth
     else fc.label(g, doc.footnote || 'Boundaries and routes approximate · coastlines: Natural Earth', W - 70, H - 30, { size: 17, family: F.fell, italic: true, align: 'right', alpha: a * .7 });
   }
-  // vertical: 2-4 words, Cinzel capitals, centre of the frame, on a parchment band; two lines when one is too wide
+  // vertical: 2-4 words, Cinzel capitals, low in the frame (band bottom at doc.captionBottom, default y 1490: above the
+  // footnote and clear of the Shorts/Reels buttons and title), on a parchment band; two lines when one is too wide
   function captionsV(g, t, c) {
     const [a, b, s0] = c, s = s0.toUpperCase(), al = Math.min(seg(t, a - .05, a + .08), 1 - seg(t, b - .1, b)), pop = .92 + .08 * eo(seg(t, a, a + .18));
     let size = 96; const font = z => `700 ${z}px "Cinzel"`, ls = 5, MAXW = W - 120;
@@ -217,7 +218,7 @@ export function makeFilm(doc) {
     let lines = [s];
     if (wd(s, size) > MAXW) { const ws = s.split(' '); let best = [s], bd = 1e9; for (let k = 1; k < ws.length; k++) { const L = [ws.slice(0, k).join(' '), ws.slice(k).join(' ')], d = Math.abs(wd(L[0], size) - wd(L[1], size)); if (d < bd) { bd = d; best = L; } } lines = best; }
     while (size > 54 && Math.max(...lines.map(l => wd(l, size))) > MAXW) size -= 4;
-    const lh = size * 1.18, cy = 1010, bw = Math.max(...lines.map(l => wd(l, size))) + 90, bh = lines.length * lh + 50;
+    const lh = size * 1.18, bh = lines.length * lh + 50, cy = (doc.captionBottom ?? 1490) - bh / 2, bw = Math.max(...lines.map(l => wd(l, size))) + 90;
     g.save(); g.globalAlpha = al; g.translate(W / 2, cy); g.scale(pop, pop);
     g.fillStyle = 'rgba(236,222,188,.93)'; g.beginPath(); g.roundRect(-bw / 2, -bh / 2, bw, bh, 10); g.fill();
     g.strokeStyle = C.ink; g.lineWidth = 3; g.stroke(); g.strokeStyle = C.inkA(.5); g.lineWidth = 1; g.beginPath(); g.roundRect(-bw / 2 + 8, -bh / 2 + 8, bw - 16, bh - 16, 6); g.stroke();

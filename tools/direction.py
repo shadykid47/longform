@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os          # 12 Dec 2026: build_pictures reads WORKERS from the environment (a missing import failed every hook render)
 import re
 import subprocess
 import sys
@@ -38,9 +39,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 
-from pipeline import channels, gates, recipe  # noqa: E402
+from pipeline import channels, gates, inserts, recipe  # noqa: E402
 
-LIB = Path("/root/lemo-opuscar")
+LIB = inserts.lib()
 BIBLE_FILES = ["channel.md", "long-story.md", "long-hooks.md", "narration.md", "direction.md", "animation.md",
                "shorts.md", "packaging.md", "rules.yaml"]
 BRIEF_NEEDS = {"question": str, "promise": str, "hooks": list, "titles": list, "spine": list, "delivery": str}
@@ -79,6 +80,92 @@ def bible_status(slug: str) -> dict:
             "version": a.get("version", 0), "at": a.get("at"), "via": a.get("via"), "missing": missing}
 
 
+SNAPSHOT = "approved-snapshot.json"   # next to approved.json; bible_hash reads only BIBLE_FILES, so it never changes the hash
+
+
+def _read_pages(slug: str) -> dict:
+    out = {}
+    for f in BIBLE_FILES:
+        p = bible_dir(slug) / f
+        if p.exists():
+            out[f] = p.read_text(errors="replace")
+    return out
+
+
+def write_snapshot(slug: str, rec: dict | None = None) -> Path:
+    """Keep the approved text of every page bible_hash covers, so the dashboard can show what changed since."""
+    if rec is None:
+        rec = json.loads((bible_dir(slug) / "approved.json").read_text())
+    p = bible_dir(slug) / SNAPSHOT
+    tmp = p.with_suffix(".tmp")
+    tmp.write_text(json.dumps({"version": rec.get("version"), "at": rec.get("at"), "files": _read_pages(slug)}, indent=2))
+    tmp.replace(p)
+    return p
+
+
+def _hunks(old: str, new: str) -> tuple[int, int, list]:
+    """(added, removed, hunks): hunks = [{"header", "lines": [[kind, text]]}], kind in + - space."""
+    import difflib
+    hunks, add, rem, cur = [], 0, 0, None
+    for ln in difflib.unified_diff(old.splitlines(), new.splitlines(), lineterm="", n=2):
+        if ln.startswith(("---", "+++")):
+            continue
+        if ln.startswith("@@"):
+            cur = {"header": ln, "lines": []}
+            hunks.append(cur)
+        elif cur is not None:
+            k = ln[:1] if ln[:1] in "+-" else " "
+            add += k == "+"
+            rem += k == "-"
+            cur["lines"].append([k, ln[1:]])
+    return add, rem, hunks
+
+
+def bible_changes(slug: str) -> dict:
+    """What changed in the playbook since the owner approved it.
+    {"mode": "diff"|"first"|"mtime"|"none", "version", "at", "note", "changes": [{name, status, added_lines, removed_lines, hunks}]}
+    mode first = never approved; mtime = approved before snapshots existed (file times only, no line diff)."""
+    b = bible_dir(slug)
+    try:
+        a = json.loads((b / "approved.json").read_text())
+    except (OSError, ValueError):
+        a = {}
+    cur = _read_pages(slug)
+    base = {"version": a.get("version", 0), "at": a.get("at"), "changes": []}
+    if not a:
+        base.update(mode="first", note="Not approved yet: every page is new.")
+        for n, t in cur.items():
+            base["changes"].append({"name": n, "status": "added", "added_lines": len(t.splitlines()), "removed_lines": 0, "hunks": []})
+        return base
+    try:
+        snap = (json.loads((b / SNAPSHOT).read_text()).get("files") or {})
+    except (OSError, ValueError):
+        snap = None
+    if snap is None:
+        base["mode"] = "mtime"
+        base["note"] = "Approved before change tracking existed: pages edited since are listed without a line diff. The line-by-line view starts from the next approval."
+        try:
+            t0 = datetime.strptime(str(a.get("at")), "%Y-%m-%d %H:%M").timestamp()
+        except ValueError:
+            t0 = 0
+        for n in cur:
+            if (b / n).stat().st_mtime > t0 + 60:
+                base["changes"].append({"name": n, "status": "changed", "added_lines": None, "removed_lines": None, "hunks": []})
+        return base
+    base["mode"] = "diff"
+    for n in BIBLE_FILES:
+        if n in cur and n not in snap:
+            base["changes"].append({"name": n, "status": "added", "added_lines": len(cur[n].splitlines()), "removed_lines": 0,
+                                    "hunks": _hunks("", cur[n])[2]})
+        elif n in snap and n not in cur:
+            base["changes"].append({"name": n, "status": "removed", "added_lines": 0, "removed_lines": len(snap[n].splitlines()),
+                                    "hunks": _hunks(snap[n], "")[2]})
+        elif n in cur and cur[n] != snap[n]:
+            ad, rm, hk = _hunks(snap[n], cur[n])
+            base["changes"].append({"name": n, "status": "changed", "added_lines": ad, "removed_lines": rm, "hunks": hk})
+    return base
+
+
 def approve_bible(slug: str, via: str = "dashboard") -> dict:
     st = bible_status(slug)
     if st["missing"]:
@@ -88,6 +175,7 @@ def approve_bible(slug: str, via: str = "dashboard") -> dict:
     tmp = p.with_suffix(".tmp")
     tmp.write_text(json.dumps(rec, indent=2))
     tmp.replace(p)
+    write_snapshot(slug, rec)
     try:
         from pipeline import events
         events.emit("gate", "approved", channel=slug, title=f"channel bible approved (version {rec['version']})", why=via)
@@ -285,6 +373,49 @@ def set_rules(slug: str, values: dict, via: str = "dashboard", owner: bool = Tru
     return changed
 
 
+def set_insert_style(slug: str, style: str, use: str | None, via: str = "dashboard", owner: bool = True) -> str:
+    """Add a look to the channel's insert palette (`use` = when to use it), or take it out (`use` None), editing
+    rules.yaml in place and keeping every comment. The looks are the folders of the library's styles/."""
+    if not inserts.ID_RE.fullmatch(style or ""):
+        raise ValueError("not a style")
+    p = bible_dir(slug) / "rules.yaml"
+    if not p.exists():
+        raise ValueError("this channel has no playbook yet")
+    text = p.read_text()
+    if not re.search(r"^inserts:", text, re.M):
+        text = text.rstrip("\n") + "\n" + inserts.BLOCK
+    lines = text.splitlines()
+    top = next(i for i, l in enumerate(lines) if l.startswith("inserts:"))
+    end = next((i for i in range(top + 1, len(lines)) if lines[i].strip() and not lines[i][0].isspace() and not lines[i].startswith("#")), len(lines))
+    at = next((i for i in range(top + 1, end) if re.match(r"^\s+styles:", lines[i])), None)
+    if at is None:
+        lines.insert(end, "  styles: {}"); at, end = end, end + 1
+    ind = len(lines[at]) - len(lines[at].lstrip())
+    kids = [i for i in range(at + 1, end) if lines[i].strip() and not lines[i].lstrip().startswith("#")
+            and len(lines[i]) - len(lines[i].lstrip()) > ind]
+    have = {lines[i].split(":", 1)[0].strip(): i for i in kids}
+    if use is None:
+        if style not in have:
+            raise ValueError(f"{style} is not in the palette")
+        del lines[have[style]]
+        if len(kids) == 1:
+            lines[at] = re.sub(r"styles:\s*", "styles: {}".ljust(32 - ind) if "#" in lines[at] else "styles: {}", lines[at], count=1)
+        said = f"{style} taken out of the insert palette"
+    else:
+        if not (LIB / "styles" / style / "STYLE.md").exists():
+            raise ValueError(f"{style} is not a style of the library")
+        use = " ".join(str(use).split())[:78]
+        row = " " * (ind + 2) + f"{style}: {json.dumps(use, ensure_ascii=False)}"
+        if style in have:
+            lines[have[style]] = row
+        else:
+            lines[at] = re.sub(r"styles:\s*\{\s*\}\s*", lambda m: "styles:".ljust(len(m.group(0))), lines[at], count=1).rstrip()
+            lines.insert((kids[-1] + 1) if kids else at + 1, row)
+        said = f"{style} added to the insert palette"
+    save_page(slug, "rules.yaml", "\n".join(lines) + "\n", via=via, owner=owner)
+    return said
+
+
 def bible_block(slug: str) -> str | None:
     """Why a long render may not start, or None. Long renders need an approved bible: the channel's way of making
     videos is decided before money is spent. Channels without the direction gate are not checked."""
@@ -428,6 +559,10 @@ def lint(slug: str, vid: str, scenes_info: dict | None = None) -> dict:
             facts["longest_hold_s"] = round(gap, 1)
             if gap > sm:
                 warn.append(f"picture: a {gap:.0f} s hold at {at / 60:.1f} min (max {sm} s)")
+        err += scenes_info.get("insert_errors") or []
+        warn += scenes_info.get("insert_warnings") or []
+        if scenes_info.get("inserts"):
+            facts["inserts"] = len(scenes_info["inserts"])
         ks = R.get("key_scenes")
         nk = scenes_info.get("key_count")
         if ks and nk is not None and not ks[0] <= nk <= ks[1]:
@@ -622,6 +757,21 @@ def build_pictures(r, d: Path, out: Path, R: dict, hook: bool, log) -> dict:
         if keys:
             notes.append("Key scenes were picked from the scene file (the brief names none).")
     shots += [(round(t, 2), g, lab) for t, g, lab in sorted(k for k in keys if 0 <= k[0] < dur)]
+    # inserts: set pieces in another look from the channel's palette (pipeline/inserts.py). Two stills of each are
+    # always in the pack, and any still or hook frame that falls inside one is drawn by the insert's own page.
+    S, segs, ierr, iwarn = inserts.settings(R), [], [], []
+    try:
+        segs = inserts.plan(d, tl["cue"], dur)
+    except ValueError as e:
+        ierr.append(f"inserts: {e}")
+    if segs:
+        e_, iwarn = inserts.check(segs, S, hook_end, r.can_insert)
+        ierr += e_
+        segs = [s for s in segs if (s["dir"] / "index.html").exists()]      # only what can be drawn
+        for s in segs:
+            inserts.write_slot(s, tl.get("caps"), draft=True)
+            n = s["t1"] - s["t0"]
+            shots += [(round(s["t0"] + n * f, 2), "key", f"insert {s['style']}: {s['label']}") for f in (.35, .75)]
     sd = out / "stills"
     shutil.rmtree(sd, ignore_errors=True)
     sd.mkdir(parents=True)
@@ -629,7 +779,12 @@ def build_pictures(r, d: Path, out: Path, R: dict, hook: bool, log) -> dict:
     if shots:
         times = sorted({t for t, _, _ in shots})
         log(f"rendering {len(times)} stills ({tl['timing']} timing)")
-        made = r.render_stills(d, tl.get("state"), times, sd)
+        own = [t for t in times if not inserts.find(segs, t)]
+        made = r.render_stills(d, tl.get("state"), own, sd) if own else {}
+        for s in segs:
+            mine = [t for t in times if s["t0"] <= t < s["t1"]]
+            if mine:
+                made.update(inserts.stills(s, mine, sd))
         for i, (t, g, lab) in enumerate(shots):
             slug_ = re.sub(r"[^a-z0-9]+", "-", lab.lower()).strip("-")[:28]
             name = f"{i + 1:02d}-{g}-{int(t // 60)}m{int(t % 60):02d}" + (f"-{slug_}" if g == "key" and slug_ else "") + ".jpg"
@@ -639,9 +794,14 @@ def build_pictures(r, d: Path, out: Path, R: dict, hook: bool, log) -> dict:
         for f in set(made.values()):
             Path(f).unlink(missing_ok=True)
     hv = out / "hook.mp4"
-    if hook and hook_end:
+    waiting = tl.get("waiting")       # the recipe queued the cold open's narration (Chatterbox): no hook clip this time
+    if waiting:
+        notes.append(waiting)
+    if hook and hook_end and not waiting:
         full, audio = tl.get("full_video"), tl.get("hook_audio")
+        hook_segs = [s for s in segs if s["t0"] < hook_end]
         src = f"cut:{full.stat().st_mtime_ns}" if full else f"render:{tl.get('key')}:{audio.stat().st_mtime_ns if audio else 0}"
+        src += "".join(f":{s['id']}={inserts.key(s)}" for s in hook_segs) if not full else ""
         kf = out / "hook.mp4.key"
         if not (hv.exists() and kf.exists() and kf.read_text() == src):
             small = ["-vf", "scale=1280:-2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p",
@@ -652,7 +812,8 @@ def build_pictures(r, d: Path, out: Path, R: dict, hook: bool, log) -> dict:
             else:
                 log(f"hook: rendering {hook_end:.0f} s")
                 rawv = out / "hook_raw.mp4"
-                r.render_clip(d, tl.get("state"), 0, hook_end, rawv)
+                inserts.render_range(lambda a, b, f: r.render_clip(d, tl.get("state"), a, b, f), hook_segs, 0, hook_end, rawv,
+                                     os.environ.get("WORKERS", "6"))
                 sound = ["-i", str(audio)] if audio else ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]
                 loud = ["-af", "loudnorm=I=-14:TP=-1:LRA=11"] if audio else []
                 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(rawv), *sound, "-t", str(hook_end), *loud,
@@ -662,8 +823,10 @@ def build_pictures(r, d: Path, out: Path, R: dict, hook: bool, log) -> dict:
         notes.append("hook.mp4 is cut from the existing render, with its music and effects." if full else
                      "hook.mp4 has the narration only: music and effects are added in the draft render." if audio else
                      "hook.mp4 is silent: there is no narration of the cold open yet.")
-    return {"stills": stills, "timing": tl["timing"], "seconds": dur, "notes": notes, "voice": tl.get("voice"),
-            "scenes": {"events": tl.get("events") or [], "hook_end": hook_end, "seconds": dur, "key_count": key_count}}
+    return {"stills": stills, "timing": tl["timing"], "seconds": dur, "notes": notes, "voice": tl.get("voice"), "waiting": waiting,
+            "inserts": [{"id": s["id"], "style": s["style"], "label": s["label"], "t0": s["t0"], "t1": s["t1"]} for s in segs],
+            "scenes": {"events": sorted(set(tl.get("events") or []) | {s["t0"] for s in segs}), "hook_end": hook_end, "seconds": dur,
+                       "key_count": key_count, "inserts": [s["id"] for s in segs], "insert_errors": ierr, "insert_warnings": iwarn}}
 
 
 def pack(slug: str, vid: str, force: bool = False, hook: bool = True) -> int:
@@ -704,6 +867,7 @@ def pack(slug: str, vid: str, force: bool = False, hook: bool = True) -> int:
         "timing": res.get("timing"), "film_seconds": res.get("seconds"), "hook_seconds": (res.get("scenes") or {}).get("hook_end"),
         "voice": res.get("voice"), "notes": res.get("notes") or [],
         "stills": stills, "sheet": "sheet.jpg" if stills else None, "hook": "hook.mp4" if (out / "hook.mp4").exists() else None,
+        "inserts": res.get("inserts") or [],
         "thumbs": "thumbs.jpg" if has_thumbs else None,
         "lint": {"errors": len(rep["errors"]), "warnings": len(rep["warnings"])},
         "bible_version": bible_status(slug).get("version"),
@@ -713,15 +877,58 @@ def pack(slug: str, vid: str, force: bool = False, hook: bool = True) -> int:
         (out / "pack.json").unlink(missing_ok=True)
         print(f"\npack NOT written: {len(rep['errors'])} error(s). Fix them and run again (or --force). Stills are in {out.relative_to(ROOT)}")
         return 2
+    if res.get("waiting"):
+        (out / "pack.json").unlink(missing_ok=True)
+        print(f"\npack NOT written yet: {res['waiting']} The stills and the sheet are in {out.relative_to(ROOT)}: check them now. "
+              "Do not run the pack again for the hook; the queue does it.")
+        return 0
     (out / "pack.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False))
     print(f"\npack ready in {manifest['seconds_to_build']} s: {out.relative_to(ROOT)} "
           f"({len(stills)} stills, hook {'yes' if manifest['hook'] else 'no'}, {len(rep['warnings'])} warnings)")
     return 0
 
 
+def check_inserts(slug: str, vid: str) -> int:
+    """Lint a film's inserts against the channel's palette and draw two stills of each into direction/inserts/:
+    seconds, no narration and no render queue. For the writer while directing an insert."""
+    r = recipe.get(slug)
+    d = gates.vdir(r.code, vid)
+    out = d / "direction"
+    out.mkdir(exist_ok=True)
+    R = rules(slug)
+    tl = r.timeline(d, out, R, hook=False, log=lambda m: print(m, flush=True))
+    try:
+        segs = inserts.plan(d, tl["cue"], tl["seconds"])
+    except ValueError as e:
+        print("ERROR  ", e)
+        return 2
+    if not segs:
+        print("no inserts.json in this video folder")
+        return 0
+    err, warn = inserts.check(segs, inserts.settings(R), tl.get("hook_end") or 0, r.can_insert)
+    sd = out / "inserts"
+    for s in segs:
+        n = s["t1"] - s["t0"]
+        print(f"{s['id']}: {s['style']}, {int(s['t0'] // 60)}:{int(s['t0'] % 60):02d} for {n:.1f} s ({tl['timing']} timing)")
+        if (s["dir"] / "index.html").exists():
+            inserts.write_slot(s, tl.get("caps"), draft=True)
+            for t, f in inserts.stills(s, [round(s["t0"] + n * x, 2) for x in (.35, .75)], sd).items():
+                print("  still", f.relative_to(ROOT))
+    for w in warn:
+        print("warning", w)
+    for e in err:
+        print("ERROR  ", e)
+    return 2 if err else 0
+
+
 def main(a: list[str]) -> int:
     if len(a) >= 3 and a[0] == "pack":
         return pack(a[1], a[2], force="--force" in a, hook="--no-hook" not in a)
+    if len(a) >= 3 and a[0] == "inserts":      # inserts <slug> <video>: lint the film's inserts, two stills of each
+        return check_inserts(a[1], a[2])
+    if len(a) >= 3 and a[0] == "insert-style":  # insert-style <slug> <style> [when to use it | --remove]
+        print(set_insert_style(a[1], a[2], None if "--remove" in a else " ".join(a[3:]), via="cli", owner=False))
+        return 0
     if len(a) >= 3 and a[0] == "lint":
         rep = lint(a[1], a[2])
         d = gates.vdir(recipe.get(a[1]).code, a[2]) / "direction"

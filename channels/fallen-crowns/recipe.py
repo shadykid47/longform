@@ -63,6 +63,7 @@ class Recipe(Base):
     after_final = "recorded; it uploads once the remaining upload.md items are ticked"
     rerender_help = "Re-renders the chunks that changed since the last render."
     can_direct = True
+    can_insert = True          # build.py render_chunks cuts inserts into the chunks
     direct_hint = (f"Scenes go in `scenes.json` (see {REL}/STYLE.md and style/film.js); plates with `plates/gen.sh` and "
                    "`style/plates/ink_alpha.py`.")
 
@@ -159,7 +160,7 @@ class Recipe(Base):
         L = rules.get("long", {})
         wpm = float(L.get("wpm_now") or sum(L.get("wpm", [130, 140])) / 2)
         dv = {**design.voice_default(self.slug), **design.voice(self.slug)}
-        wav, heard, hook_audio = d / "narration.wav", [], None
+        wav, heard, hook_audio, waiting = d / "narration.wav", [], None, None
         if wav.exists() and (d / "words.json").exists():
             heard = json.loads((d / "words.json").read_text())
             audio = b.duration(wav)
@@ -171,13 +172,35 @@ class Recipe(Base):
             if hook and nh:
                 # the cold open is narrated for real: its timing and its sound are what the hook is judged on
                 hw, kf = out / "hook.wav", out / "hook.wav.key"
-                key = hashlib.sha256(json.dumps([secs[0][1], dv["voice"], dv["speed"], dv["pause"]]).encode()).hexdigest()[:16]
+                from pipeline import macnarr
+                cb = macnarr.use_mac()      # Chatterbox for everything (Shubham, 11 Dec 2026); Kokoro only with his permission (Queue page)
+                # the spoken form is in the key (12 Dec 2026, operator): a lexicon entry added after the hook was narrated
+                # (the Qin hook said 'Sima Qian' unrespelled) narrates it again instead of keeping the old audio
+                from pipeline import narrate as _nar
+                said = _nar.apply_lexicon(_nar.normalise(secs[0][1]), _nar.lexicon(self.slug), ipa=not cb)
+                key = hashlib.sha256(json.dumps([secs[0][1], said, dv["voice"], dv["speed"], dv["pause"], dv.get("cb_voice") if cb else None]).encode()).hexdigest()[:16]
                 if not (hw.exists() and kf.exists() and kf.read_text() == key):
                     hw.unlink(missing_ok=True)
                     (out / "hook-words.json").unlink(missing_ok=True)
-                    log(f"narrating the cold open ({nh} words, {dv['voice']})")
-                    b.tts(secs[0][1].strip() + "\n", hw, dv["voice"], dv["speed"], dv["pause"])
+                    if cb:
+                        src = out / "hook.tts.txt"
+                        src.write_text(secs[0][1].strip() + "\n")
+                        item = {"script": macnarr.rel(src), "out": macnarr.rel(hw), "report": macnarr.rel(out / "hook-qa.md"),
+                                "voice": dv["voice"], "speed": dv["speed"], "slug": self.slug,
+                                "opts": {"pause_sentence": dv["pause"], "pause_paragraph": dv["pause"] + .4},
+                                "cb_voice": dv.get("cb_voice") or "stock"}
+                        jid = macnarr.request(channel=self.slug, video=vid, title=f"Hook narration of {vid}", items=[item],
+                                              then=[PY, str(ROOT / "tools" / "direction.py"), "pack", self.slug, vid],
+                                              then_title=f"{vid}: direction pack with the narrated hook")
+                        log(f"the cold open is queued for Chatterbox ({jid}, {nh} words)")
+                        waiting = (f"The cold open is being narrated by Chatterbox (job {jid}). The pack is built again by itself "
+                                   "when the voice is back; until then the hook is not in it.")
+                    else:
+                        log(f"narrating the cold open ({nh} words, {dv['voice']})")
+                        b.tts(secs[0][1].strip() + "\n", hw, dv["voice"], dv["speed"], dv["pause"])
                     kf.write_text(key)
+            if hook and nh and (out / "hook.wav").exists():
+                hw = out / "hook.wav"
                 if not (out / "hook-words.json").exists():
                     b.transcribe(hw, out / "hook-words.json")
                 heard = json.loads((out / "hook-words.json").read_text())
@@ -186,8 +209,9 @@ class Recipe(Base):
                 times = ht + [round(t + shift, 3) for t in times[nh:]]
                 audio += shift
                 timing, hook_audio = "hook real, rest estimated", hw
-                notes.append("The cold open uses the server voice (Kokoro). If the film is narrated with the Chatterbox "
-                             "clone on the Mac, the final voice differs: listen to the voice sample on the Channels page.")
+                from pipeline import macnarr
+                if not macnarr.use_mac():
+                    notes.append("The cold open uses the server voice (Kokoro): the owner allowed the fallback and Chatterbox is switched off (Queue page).")
         cue_of = b.Cues(raw, times, audio)
         scenes = b.resolve(doc["scenes"], cue_of)
         title = next((s for s in scenes if s["type"] == "title"), None)
@@ -206,6 +230,7 @@ class Recipe(Base):
                 "events": sorted({round(s["at"], 2) for s in scenes if isinstance(s.get("at"), (int, float)) and s["type"] != "terrain"}),
                 "cue": lambda v: cue_of(v, "brief.key_scenes"), "auto_keys": ch + rest,
                 "hook_audio": hook_audio, "full_video": final if timing == "real" and final.exists() else None,
+                "caps": sdoc["caps"], "waiting": waiting,
                 "voice": {k: dv.get(k) for k in ("voice", "speed", "cb_voice") if dv.get(k) is not None},
                 "key": b.chunk_key(sdoc, 0, hook_end, True) if hook_end else "", "state": fid}
 
@@ -242,7 +267,8 @@ class Recipe(Base):
             f"scenes.json for the whole film following `{BIBLE}/direction.md` (see STYLE.md and style/film.js), check "
             f"with `{PY} {BUILD} {rel} --check`, "
             f"then queue the draft render: `{PY} -m pipeline.renderq submit --channel {self.slug} --video {vid} "
-            f"--kind render:fc-draft -- {PY} {BUILD} {rel} --draft`. Update STATUS.md. Don't run a full render.",
+            f"--kind render:fc-draft -- {PY} {BUILD} {rel} --draft`. Update STATUS.md. Don't run a full render."
+            + self.insert_hint(),
             f"draft for {vid}")
 
     def final_job(self, vid: str, d: Path) -> dict:

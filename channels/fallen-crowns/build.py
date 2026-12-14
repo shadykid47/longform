@@ -11,6 +11,8 @@ The folder holds what a person writes:
 and the build writes, skipping any step whose output exists (delete a file to redo that step):
   narration.wav  (Kokoro)  ->  words.json (faster-whisper word times)  ->  style/scenes/<id>.json (cues resolved, captions)
   ->  picture.mp4 (Lemo-Opuscar renderer)  ->  final.mp4 (narration + ducked music + SFX, -14 LUFS)  +  captions.srt
+Optional: inserts.json + inserts/<id>/ are set pieces drawn in another look from the channel's palette
+(pipeline/inserts.py); they are cut into the picture between their cues.
 """
 import argparse
 import difflib
@@ -191,36 +193,57 @@ def chunk_key(doc, t0, t1, draft):
     return h.hexdigest()[:16]
 
 
-def render_chunks(d, vid, doc, draft):
-    """render the film in CHUNK-second pieces into d/chunks, each re-encoded at delivery quality right away (keeps disk use small)"""
+def render_chunks(d, vid, doc, draft, segs=()):
+    """render the film in CHUNK-second pieces into d/chunks, each re-encoded at delivery quality right away (keeps disk use small).
+    Inserts (pipeline/inserts.py: set pieces drawn in another look) split the chunk they sit in: the map is rendered
+    around them and the insert's own page fills its slot, frame for frame. Returns (changed, the piece files in film order)."""
+    from pipeline import inserts, renderq  # live progress for the dashboard
     cd = d / "chunks"; cd.mkdir(exist_ok=True)
     n = int(np.ceil(doc["dur"] / CHUNK)); changed = False
-    from pipeline import renderq  # live progress for the dashboard
+    enc = ["-c:v", os.environ.get("VENC", "h264_videotoolbox"), "-b:v", "12M", "-maxrate", "16M", "-bufsize", "24M", "-pix_fmt", "yuv420p"]
+    workers = os.environ.get("WORKERS", "6")
+    pieces = []     # (name, kind, a, b, seg, key)
     for k in range(n):
-        renderq.progress(d, ("draft " if draft else "") + f"chunk {k + 1}", k, n, "chunks")
         t0, t1 = k * CHUNK, min(doc["dur"], (k + 1) * CHUNK)
-        f, kf = cd / f"c{k:03d}.mp4", cd / f"c{k:03d}.key"
-        key = chunk_key(doc, t0, t1, draft)
+        parts = inserts.split(t0, t1, segs)
+        if len(parts) == 1 and parts[0][0] == "base":
+            pieces.append((f"c{k:03d}", "base", t0, t1, None, chunk_key(doc, t0, t1, draft)))   # a whole chunk keeps its old name and key
+            continue
+        for j, (kind, a, b, seg) in enumerate(parts):
+            key = (chunk_key(doc, a, b, draft) + f":{a:.4f}-{b:.4f}") if kind == "base" else f"insert:{inserts.key(seg)}:{draft}:{enc[1]}"
+            pieces.append((f"c{k:03d}_{j:02d}", kind, a, b, seg, key))
+    for i, (name, kind, a, b, seg, key) in enumerate(pieces):
+        what = f"chunk {i + 1}" if kind == "base" else f"insert {seg['id']} ({seg['style']})"
+        renderq.progress(d, ("draft " if draft else "") + what, i, len(pieces), "chunks")
+        f, kf, raw = cd / f"{name}.mp4", cd / f"{name}.key", cd / f"{name}_raw.mp4"
         if f.exists() and kf.exists() and kf.read_text() == key:
             continue
-        raw = cd / f"c{k:03d}_raw.mp4"
-        cmd = ["node", "core/render/video.mjs", str(STYLE), "--fps", "24", "--workers", os.environ.get("WORKERS", "6"),
-               "--q", f"f={vid}&t0={t0}&t1={t1}" + ("&draft=1" if draft else ""), "--out", str(raw)]
-        print("+", " ".join(cmd)[:200])
-        if rc := renderq.watch(cmd, d, cwd=LIB):   # frame counter -> dashboard progress inside the chunk
-            raise subprocess.CalledProcessError(rc, cmd)
-        run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-c:v", os.environ.get("VENC", "h264_videotoolbox"), "-b:v", "12M", "-maxrate", "16M", "-bufsize", "24M",
-             "-pix_fmt", "yuv420p", "-r", "24", "-an", str(f)])
+        if kind == "base":
+            cmd = ["node", "core/render/video.mjs", str(STYLE), "--fps", "24", "--workers", workers,
+                   "--q", f"f={vid}&t0={round(a, 6)}&t1={round(b, 6)}" + ("&draft=1" if draft else ""), "--out", str(raw)]
+            print("+", " ".join(cmd)[:200])
+            if rc := renderq.watch(cmd, d, cwd=LIB):   # frame counter -> dashboard progress inside the chunk
+                raise subprocess.CalledProcessError(rc, cmd)
+            run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), *enc, "-r", "24", "-an", str(f)])
+        else:
+            print(f"+ insert {seg['id']} in the {seg['style']} look, {a:.2f}-{b:.2f} s")
+            inserts.render(seg, raw, workers, run=lambda cmd, cwd: renderq.watch(cmd, d, cwd=cwd))
+            want = inserts.frames(seg)
+            got = inserts.fit(raw, f, want, enc)
+            if abs(got - want) > 2:
+                print(f"  note: the page drew {got} frames for a {want}-frame slot (window.DUR must be slot.json `len`); "
+                      "the last frame is held or the end is cut")
         raw.unlink(); kf.write_text(key); changed = True
-        print(f"chunk {k + 1}/{n} done ({t0:.0f}-{t1:.0f}s)")
-    for old in sorted(cd.glob("c*.mp4"))[n:]:
-        old.unlink()
-    return changed
+        print(f"{what} done ({a:.0f}-{b:.0f}s), {i + 1}/{len(pieces)}")
+    keep = {name for name, *_ in pieces}
+    for old in list(cd.glob("c[0-9][0-9][0-9]*.mp4")) + list(cd.glob("c[0-9][0-9][0-9]*.key")):
+        if old.stem not in keep:
+            old.unlink(); changed = True
+    return changed, [cd / f"{name}.mp4" for name, *_ in pieces]
 
 
-def join_chunks(d, pic):
-    cd = d / "chunks"
-    lst = cd / "list.txt"; lst.write_text("".join(f"file '{f.name}'\n" for f in sorted(cd.glob("c[0-9][0-9][0-9].mp4"))))
+def join_chunks(d, pic, files):
+    lst = d / "chunks" / "list.txt"; lst.write_text("".join(f"file '{f.name}'\n" for f in files))
     run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(pic)])
 
 
@@ -253,7 +276,7 @@ def main():
     doc = json.loads((d / "scenes.json").read_text())
 
     wav = d / "narration.wav"
-    if not wav.exists() and os.environ.get("FC_TTS") != "legacy":
+    if not wav.exists():
         from pipeline import design, macnarr
         if macnarr.use_mac():
             # Chatterbox on the Mac (dashboard Queue page, pipeline/macnarr.py): queue it, stop, and rerun this exact
@@ -275,7 +298,7 @@ def main():
                                   then_title=f"{vid}: build after narration", then_remote_ok=True, notify=_notify)
             print(f"narration queued for Chatterbox on the Mac ({jid}); this build is queued again when it is done")
             sys.exit(3)
-    if not wav.exists():
+    if not wav.exists():      # reached only when the owner allowed Kokoro and Chatterbox is switched off (macnarr.use_mac)
         tts(raw_text, wav, o.voice, o.speed, o.pause)
     words_f = d / "words.json"
     if not words_f.exists():
@@ -297,16 +320,35 @@ def main():
     (d / "captions.srt").write_text("\n".join(f"{i + 1}\n{srt_time(a)} --> {srt_time(b)}\n{t}\n" for i, (a, b, t) in enumerate(caps)))
     print(f"film {dur:.1f}s, {len(scenes)} scenes, {len(caps)} captions")
 
+    # inserts: set pieces drawn in another look (pipeline/inserts.py; the palette is the channel's bible/rules.yaml)
+    from pipeline import inserts
+    try:
+        segs = inserts.plan(d, lambda v: cue_of(v, "inserts.json"), dur)
+    except ValueError as e:
+        sys.exit(str(e))
+    ierr, iwarn = inserts.check(segs, inserts.settings_of(HERE))
+    for s in segs:
+        if (s["dir"] / "index.html").exists():
+            inserts.write_slot(s, caps, o.draft)
+    for m in iwarn:
+        print("warning", m)
+    for m in ierr:
+        print("ERROR  ", m)
+
     if o.check:
         bad = [s for s in scenes for k in ("at", "until") if isinstance(s.get(k), (int, float)) and s[k] > dur + 1]
         missing = sorted({s["src"] for s in scenes if s["type"] == "plate" and isinstance(s["src"], str) and not (STYLE / s["src"]).exists()})
-        print("cues past the end:", len(bad), "| plates missing:", missing or "none")
+        print("cues past the end:", len(bad), "| plates missing:", missing or "none",
+              "| inserts:", ", ".join(f"{s['id']} ({s['style']}, {s['t1'] - s['t0']:.0f} s)" for s in segs) or "none")
         return
+    if ierr:
+        sys.exit("the inserts break the channel's rules (above): fix inserts.json or the palette, then run again")
     pic = d / "picture.mp4"
     sys.path.insert(0, str(ROOT / "tools")); import archive   # pruned to Drive after the final gate: bring chunks/ back before a re-render (no-op otherwise)
     archive.ensure_local("fallen-crowns", vid, ["chunks"])
-    if render_chunks(d, vid, out, o.draft) or not pic.exists():
-        join_chunks(d, pic)
+    changed, files = render_chunks(d, vid, out, o.draft, segs)
+    if changed or not pic.exists():
+        join_chunks(d, pic, files)
 
     # sound: paper at the open, chapter cards and title; a low hit on battles; a heavier hit when an empire splits
     ev = [(0.0, "paper")] + [(s["at"], "paper") for s in scenes if s["type"] in ("chapter", "title")]

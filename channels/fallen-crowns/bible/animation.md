@@ -1,6 +1,6 @@
 # Animation and sound
 
-The look is fixed for the channel and described in full in `../STYLE.md` (the renderer reference). This page is what a director needs to know to use it.
+The channel has one look of its own, described in full in `../STYLE.md` (the renderer reference). This page is what a director needs to know to use it.
 
 ## The look in one paragraph
 
@@ -19,6 +19,18 @@ This look is the channel's signature and part of its protection under YouTube's 
 | Caption style | Number and placement of quote cards and timelines |
 
 A change to the fixed column is a change to the channel and goes through Shubham as a playbook change, with a style sample.
+
+## Insert styles: a different look for one scene, one film or one Short
+
+The campaign map is the channel. It carries every film. But some moments land harder in another look, and which moments depends on the story and on the feeling it should leave: dread, awe, grief, wonder. So each film and each Short chooses its own, at the direction step, from the channel's palette.
+
+- **The palette** is the list of looks the owner allows, each with the kind of story and feeling it is for. It lives in `rules.yaml` (`inserts.styles`) and is edited on the dashboard: Playbook, Settings, Insert styles. Any look on the Styles page can be added.
+- **In a long film** an insert is a set piece of 20 to 60 seconds, cut in at a chapter turn or a key scene. Narration and music run on underneath. At most 5 per film; most films need two or three, and a film may use none. Two films on the same channel should not use the same looks in the same places: the choice follows the story.
+- **A Short** may be drawn whole in one palette look, when that look fits its one fact better than the campaign map does.
+- **Choosing.** Name the feeling the scene must leave, then pick the look whose line in the palette says that feeling. If none does, use the channel's own look. A look chosen because it is new, not because the scene needs it, is cut at the gate.
+- **What stays the same in every look:** the narrator, the captions' wording, the music, the facts, and the rules of this page on people, violence and anachronism.
+- The brief names the film's feeling and every insert with its reason (`look` in `brief.json`, see direction.md). The owner sees two stills of every insert in the direction pack, and can ask for any key scene in another look from the review screen.
+- How to make one: `pipeline/inserts.py` (files and page contract) and `tools/direction.py inserts <channel> <video>` (checks and stills, in seconds).
 
 ## Plates
 

@@ -52,7 +52,7 @@ ENERGY_WORDS = {"low": 0.2, "calm": 0.2, "mid": 0.5, "medium": 0.5, "high": 0.8,
 
 def load() -> dict:
     if CATALOG.exists():
-        return json.loads(CATALOG.read_text())
+        return json.loads(CATALOG.read_text(encoding="utf-8"))
     return {"version": 1, "tracks": []}
 
 
@@ -62,12 +62,12 @@ def save(cat: dict):
     # one track per line: small diffs, and the long measurement arrays do not take a line per number
     body = ",\n".join("  " + json.dumps(t, ensure_ascii=False) for t in cat["tracks"])
     head = {k: v for k, v in cat.items() if k != "tracks"}
-    tmp.write_text(json.dumps(head)[:-1] + (", " if head else "") + '"tracks": [\n' + body + "\n]}\n")
+    tmp.write_text(json.dumps(head)[:-1] + (", " if head else "") + '"tracks": [\n' + body + "\n]}\n", encoding="utf-8")
     tmp.replace(CATALOG)
 
 
 def sources() -> dict:
-    return (yaml.safe_load(SOURCES.read_text()) or {}) if SOURCES.exists() else {}
+    return (yaml.safe_load(SOURCES.read_text(encoding="utf-8")) or {}) if SOURCES.exists() else {}
 
 
 def by_id(cat: dict | None = None) -> dict:
@@ -82,8 +82,25 @@ def channel_rules(slug: str) -> dict:
     """The `music:` block of the channel's bible (empty when the channel has none)."""
     for p in (ROOT / "channels" / slug / "bible" / "rules.yaml", ROOT / "channels" / "_upcoming" / slug / "bible" / "rules.yaml"):
         if p.exists():
-            return (yaml.safe_load(p.read_text()) or {}).get("music") or {}
+            return (yaml.safe_load(p.read_text(encoding="utf-8")) or {}).get("music") or {}
     return {}
+
+
+SHORT_LEVEL_DB = -11.0  # a Short's bed before ducking when rules.yaml music.short.level_db is unset (12 Dec 2026: -19 was inaudible on a phone)
+SHORT_DUCK_DB = 4.0     # target dip of the bed while the voice speaks (rules.yaml music.short.duck_db overrides)
+
+
+def short_bed(slug: str) -> tuple[float, str]:
+    """(bed level in dB before ducking, sidechaincompress filter) for a Short's music under its narration.
+    level_db (the playbook's number, else SHORT_LEVEL_DB; -11 puts the bed about 5 dB under the voice in pauses; no hidden
+    offset, so the playbook says what the mix does); the compressor then dips it by
+    about duck_db (default SHORT_DUCK_DB) while the voice speaks: roughly 9 dB under the voice, 5 dB in pauses.
+    Shorts only; long films keep their own mixing."""
+    sh = channel_rules(slug).get("short") or {}
+    lvl = float(sh.get("level_db", SHORT_LEVEL_DB))
+    duck = max(0.0, float(sh.get("duck_db", SHORT_DUCK_DB)))
+    ratio = 1.0 + duck / 3.0      # calibrated on -14 LUFS narration: ratio 2.3 dips the bed about 4 dB
+    return lvl, f"sidechaincompress=threshold=0.02:ratio={ratio:.2f}:attack=60:release=400"
 
 
 def slug_of(video_dir: Path) -> str:
@@ -160,7 +177,7 @@ def recent_ids(slug: str, videos: int, current: str = "") -> set:
     found = []   # (mtime, video, ids)
     for f in list(vdir.glob("*/state.json")) + list(vdir.glob("*/music.json")) + list(vdir.glob("*/shorts/*/music.json")):
         try:
-            js = json.loads(f.read_text())
+            js = json.loads(f.read_text(encoding="utf-8"))
         except (ValueError, OSError):
             continue
         ids = (js.get("music_ids") or {}).values() if f.name == "state.json" else [m["id"] for m in js.get("picks", [])]
@@ -168,7 +185,7 @@ def recent_ids(slug: str, videos: int, current: str = "") -> set:
         if ids and vid != current:
             found.append((f.stat().st_mtime, vid, set(ids)))
     if USAGE.exists():
-        for line in USAGE.read_text().splitlines()[-2000:]:
+        for line in USAGE.read_text(encoding="utf-8").splitlines()[-2000:]:
             try:
                 u = json.loads(line)
             except ValueError:
@@ -312,13 +329,13 @@ def sheet(slug: str, spec, total: float, video: str = "", kind: str = "long", lo
                     "gain_db": round(REF_LUFS - float(t.get("lufs") if t.get("lufs") not in (None, -70.0) else REF_LUFS), 1)})
     if out_dir is not None and log:   # the record recent_ids() reads (it travels back from the render worker)
         Path(out_dir).mkdir(parents=True, exist_ok=True)
-        (Path(out_dir) / "music.json").write_text(json.dumps({"kind": kind, "picks": [{**m, "file": str(m["file"].relative_to(ROOT))} for m in out]}, indent=1))
+        (Path(out_dir) / "music.json").write_text(json.dumps({"kind": kind, "picks": [{**m, "file": str(m["file"].relative_to(ROOT))} for m in out]}, indent=1), encoding="utf-8")
     return out
 
 
 def record(slug: str, video: str, picks: dict):
     now = _dt.datetime.now().isoformat(timespec="seconds")
-    with USAGE.open("a") as f:
+    with USAGE.open("a", encoding="utf-8") as f:
         for k, tid in picks.items():
             f.write(json.dumps({"at": now, "channel": slug, "video": video, "segment": k, "track": tid}) + "\n")
 
@@ -490,7 +507,7 @@ def index(remeasure: bool = False, verbose: bool = True) -> dict:
             dest.mkdir(exist_ok=True)
             tgt = dest / f.name
             meta = f.with_suffix(".json")       # optional sidecar: {"title", "artist", "url", "licence", "credit", "tags"}
-            extra = json.loads(meta.read_text()) if meta.exists() else {}
+            extra = json.loads(meta.read_text(encoding="utf-8")) if meta.exists() else {}
             f.replace(tgt)
             if meta.exists():
                 meta.unlink()

@@ -9,10 +9,13 @@ The first 30 seconds decide whether the rest gets watched. Most viewers who leav
 | Frame 1 | Something to look at. A full, striking picture. Never an empty frame, never a title. |
 | 5 s | A first sentence that is already the story: stakes or a paradox, in 16 words or fewer. |
 | 15 s | The scale. How big, how fast, how unlikely. One number they can feel. |
+| 20 s | **The claim**, in one plain sentence: the same claim the title carries. From here on the film is evidence. |
 | 30 to 40 s | The turn: "and then it broke". The question of the film is now in their head. |
 | 45 to 75 s | The promise in one sentence ("This is the story of how..."), then the title card. |
 
 Maximum 75 seconds from first word to title card. In the cold open something new appears on screen at least every 4 seconds.
+
+The claim by 20 seconds is this channel's rule (income plan section 6). The benchmark films state their thesis within 40 s in 5 of 8, and the two slowest hold the joint lowest ratio (2 films: a hint, not proof).
 
 ## Never open with
 
@@ -25,7 +28,7 @@ Maximum 75 seconds from first word to title card. In the cold open something new
 
 ## Six hook formulas
 
-Pick one per film and write it down in the brief. The direction gate shows three options; one is recommended. The examples are invented, from other niches, to show the form. Every figure in a real hook still needs its line in `factcheck.md`.
+Pick one per film and write it down in the brief. Never the formula the previous film used: check `ops/variety-log.md` (channel.md, Variety). The direction gate shows three options; one is recommended. The examples are invented, from other niches, to show the form. Every figure in a real hook still needs its line in `factcheck.md`.
 
 **1. The peak and the wreck.** Show the thing at its largest, then one line on how it ended.
 > "It was the biggest retailer in the country. It had four thousand stores. Within a decade of its founder's death, it had none."
@@ -74,8 +77,6 @@ From `benchmarks.md` (8 long films, 4 channels, transcripts read in full; nothin
 
 Treat small samples as starting rules, to be replaced by this channel's own retention data.
 
-Treat small samples as starting rules, to be replaced by this channel's own retention data.
-
 ## The first frame
 
 The first frame is also what autoplay shows on the home page, without sound. It must work as a picture. Burned-in captions carry the first sentence for viewers on mute.
@@ -85,10 +86,11 @@ In the Isometric Dossier look a strong first frame is one of three things, with 
 ## Order of the cold open
 
 1. Hook line (formula above).
-2. Two or three fast beats of scale, each with its own picture.
-3. The turn.
-4. The promise sentence.
-5. Title card.
+2. One or two fast beats of scale, each with its own picture.
+3. The claim, said plainly, by 20 s.
+4. The turn.
+5. The promise sentence.
+6. Title card.
 
 Then chapter 1 starts in a scene, not in background.
 

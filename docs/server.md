@@ -33,7 +33,7 @@ Installed: ffmpeg 6.1 (libx264), Python 3.12, Node 24, Docker 29, `agy` (Antigra
    The app went to Production on 9 Dec and both tokens were re-signed after that, so they no longer expire (Shubham confirmed 9 Dec). Sign in again only if a token is revoked or a scope is added:
    delete `token.json`, run the uploader's `_youtube()` on the server (it listens on port 8765, `YT_OAUTH_PORT`, and prints a Google link),
    forward the port from the Mac with `ssh -N -L 8765:localhost:8765 e2e_vid_gen`, open the link on the Mac and approve with the
-   Mark2Market account (it must be a test user on the consent screen). Until the API audit passes, API uploads are private only.
+   Mark2Market account (it must be a test user on the consent screen). API uploads do go public: the Fallen Crowns Short "Ugarit's last letter" (8l0BFrpw8b4) went public by API on 11 Dec 2026, and scheduled Shorts use publishAt (tools/release.py). The API audit (submitted 9 Dec, reply expected about 6 Jan) is about quota, not visibility; if YouTube ever locks an upload private, the uploader log shows it and `tools/release.py check` flags it.
    Per channel: `_youtube(channel)` reads `token.json` (Mark2Market) or `token-<slug>.json` and refuses (and deletes) a token whose
    channel ID is not the one in `YT_CHANNEL_IDS`. Fallen Crowns: `token-fallen-crowns.json` (9 Dec), signed in as dhabu.shubham@gmail.com
    → brand account "Fallen Crowns" (UCIzVSu6xupXTanDQgyT9AFw). To re-sign: `YT_OAUTH_PORT=8768 python -c 'from pipeline.stages.publish import _youtube; _youtube("fallen-crowns")'`,

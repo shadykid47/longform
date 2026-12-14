@@ -168,7 +168,7 @@ def run_item(job: Job, it: dict, k: int, n: int) -> str:
     job.say(f"{Path(it['out']).name}: narrating ({k + 1} of {n}), voice {it.get('cb_voice') or 'stock'}")
     t0 = time.time()
     env = {**os.environ, "PYTORCH_ENABLE_MPS_FALLBACK": "1", "PYTHONUNBUFFERED": "1"}
-    p = subprocess.Popen(cmd, cwd=WORK, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+    p = subprocess.Popen(cmd, cwd=WORK, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace",
                          start_new_session=True)
     os.set_blocking(p.stdout.fileno(), False)
     last, summary = 0.0, ""
@@ -183,7 +183,7 @@ def run_item(job: Job, it: dict, k: int, n: int) -> str:
         if time.time() - last >= TICK_S:
             last = time.time()
             try:
-                pr = json.loads(prog.read_text())
+                pr = json.loads(prog.read_text(encoding="utf-8"))
                 frac, sub = pr["done"] / max(1, pr["total"]), f"{pr['done']} of {pr['total']} sentences"
             except (OSError, ValueError, KeyError):
                 frac, sub = 0.0, "loading Chatterbox"
@@ -204,7 +204,7 @@ def run_item(job: Job, it: dict, k: int, n: int) -> str:
     for f in (out, out.with_suffix(".sentences.json")):
         rsync(str(f), f"{HOST}:{REMOTE}/{Path(it['out']).parent / f.name}")
     if report.exists() and it.get("report"):
-        ssh(f"cat >> {shlex.quote(REMOTE + '/' + it['report'])}", report.read_text())
+        ssh(f"cat >> {shlex.quote(REMOTE + '/' + it['report'])}", report.read_text(encoding="utf-8"))
     job.say(f"{Path(it['out']).name}: done in {secs / 60:.1f} min {summary}")
     return "ok"
 
