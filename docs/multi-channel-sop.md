@@ -14,7 +14,7 @@ Owner: Shubham Dhabu.
 | 4 | Cosmos & deep science, plus 2–3 hr "fall asleep to" cuts | Slow Cosmos, @SlowCosmosYT  | Accounts being created | 30 min + sleep cuts | Blender 3D space renders | Soft, awe-toned |
 | 5 | Scams, frauds & heists (white-collar crime) | Paper Trail Files, @PaperTrailFiles  | Accounts being created | 30–40 min | Noir comic panels, case-file boards, red string | Dramatic storyteller |
 | 6 | Hindi paisa & business stories (India) | **Dhanda Decoded**, @DhandaDecoded (chosen) | Accounts being created | 15–25 min | Bright flat 2D infographics | Hindi voice (Chatterbox, if it supports Hindi; undecided) |
-| 7? | Engineering "how it's made" | Built Inside, @BuiltInsideYT  | Still to decide: 7th new channel or a swap | 20–30 min | Blender exploded-view / blueprint | Curious explainer |
+| 7 | Engineering: everyday machines and hidden systems | **Built Inside**, @BuiltInsideYT (YouTube UC6UsbGsaqwuBz8HVIby5LDA) | GATED since 14 Dec 2026 (launch steps started by Shubham; `channels/built-inside/`): produces up to the final gate, publishes nothing. YouTube + Instagram created by Shubham; IG ids, Meta token and YouTube token pending. Proposed first public film Thu 4 Feb 2027 (docs/channel-opportunities.md) | 15–25 min | Three.js PBR teardown / blueprint (look pilot 12 Dec; look not yet picked) | Plain, curious explainer (Chatterbox; voice not yet picked) |
 
 Update each "proposed" row with the final name and handle once the accounts exist.
 

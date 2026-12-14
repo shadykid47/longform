@@ -3,7 +3,7 @@
 Modelled on channels/fallen-crowns/short_build.py (--check, --stills, render), for a channel that is still behind the
 launch gate: nothing here registers, uploads, posts or approves anything.
 
-  .venv/bin/python channels/_upcoming/built-inside/short_build.py <short folder> [--voice V ...] [--look blueprint|teardown]
+  .venv/bin/python channels/built-inside/short_build.py <short folder> [--voice V ...] [--look blueprint|teardown]
                                                                   [--check] [--stills] [--queue] [--force]
 
 Input folder (the pilot uses channels/_network/videos/bi-pilot/short/, which the render queue pushes to and pulls from
@@ -41,12 +41,12 @@ import sys
 import tempfile
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent                    # channels/_upcoming/built-inside
+HERE = Path(__file__).resolve().parent                    # channels/built-inside
 ROOT = HERE.parents[2]
 FILM = HERE / "pilot" / "film"
 LIB = Path(os.environ.get("LEMO_LIB", "/root/lemo-opuscar"))
 sys.path.insert(0, str(ROOT))
-SLUG = "_upcoming/built-inside"                           # the narrator reads channels/<slug>/brand/lexicon.yaml if present
+SLUG = "built-inside"                                     # the narrator reads channels/<slug>/brand/lexicon.yaml if present
 VOICES = ["am_michael", "bf_emma", "af_heart"]            # candidates; Fallen Crowns uses bm_daniel, Mark2Market the stock voice
 VW, VH, FPS = 1080, 1920, 30
 MAX_S, LEAD, HOOK_S = 38.6, 0.06, 1.98             # narration end at most (the Short adds a 0.5 s tail), lead-in, hook end

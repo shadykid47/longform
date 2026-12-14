@@ -1,8 +1,8 @@
 # Built Inside: brand notes (draft, 12 Dec 2026)
 
-Source: docs/channel-branding.md section 7 (banner brief, avatar, YouTube and Instagram text). Not final; nothing here is registered or posted.
+Source: docs/channel-branding.md section 7 (banner brief, avatar, YouTube and Instagram text). Accounts exist since 14 Dec 2026; nothing has been posted.
 
-- Handle planned: @BuiltInsideYT (YouTube Brand Account), Instagram `builtinside` (fallback `builtinsideyt`), Facebook Page "Built Inside". None exists yet.
+- YouTube: @BuiltInsideYT, channel id UC6UsbGsaqwuBz8HVIby5LDA (created by Shubham; looked up 14 Dec 2026). Instagram: created by Shubham (handle `builtinside` or fallback `builtinsideyt`, to confirm), Facebook Page "Built Inside" not confirmed yet.
 - Tagline: What's inside the things we build.
 - Palette: blueprint #0E3B66 (ground), grid white #DCE8F5 (line work), callout orange #FF7A1A (the one thing being explained), steel grey #8A99A8 (every other part).
 - Type: wordmark BUILT INSIDE in Barlow Condensed Bold; numbers and part IDs in JetBrains Mono. (Roles differ from Fallen Crowns' Cinzel and Mark2Market's fonts.)
@@ -12,4 +12,5 @@ Source: docs/channel-branding.md section 7 (banner brief, avatar, YouTube and In
 - Disclosure line (every description): "Narration is AI-generated. Every claim is checked by a person." Mark uploads as containing synthetic media. 3D models are simplified illustrations, not exact replicas.
 - Content limits: no weapons or military hardware, no current conflicts, no lock-picking or bypass how-tos, no brand logos on hero objects. Failure films: older cases with public inquiry reports only, no gore, no shock titles.
 - Cadence: 1 film every 2 weeks, never above 2 a week; 3 Shorts a week from launch; a variety log from film 1.
-- Open item for the owner: the section 7 draft description still names jet engines and nuclear reactors, which the launch topic rules avoid ("Not at launch: jet engines head-on, chips, weapons"). Reword before the channel is created.
+- Done 12 Dec 2026: the section 7 description no longer names jet engines or nuclear reactors (launch topic rules: "Not at launch: jet engines head-on, chips, weapons").
+- Still to do on the accounts: banner (2560x1440), avatar and FB cover from the brief; description, keywords, country and "not made for kids" on YouTube; IG bio and name.

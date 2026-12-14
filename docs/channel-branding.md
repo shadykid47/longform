@@ -16,7 +16,7 @@ Use this file when each account exists and Shubham approves its launch (see the 
 ## Before publishing any of these
 1. Fill in `marktomarketyt@gmail.com` and confirm the final handle.
 2. Some descriptions make promises the pipeline must keep: sources listed in every description (all channels), no sudden noises in sleep editions (Slow Cosmos), pinned corrections (Paper Trail Files). Delete a line if we won't keep its promise.
-3. Built Inside (channel 7) is still undecided: 7th channel or a swap. Drafted anyway so it's ready.
+3. Built Inside (channel 7) is confirmed: launch steps started 14 Dec 2026, status gated (`channels/built-inside/`).
 4. Shubham should read the Dhanda Decoded Hindi copy aloud once for natural phrasing.
 5. Map Logic banner and avatar must show **no national borders**. Indian law penalises maps that show India's borders incorrectly, and any drawn border can be read as a political position.
 
@@ -292,7 +292,7 @@ India के brands, startups और पैसे का हिसाब
 
 ---
 
-## 7. Built Inside (@BuiltInsideYT, proposed; look pilot done 12 Dec 2026, accounts not yet created)
+## 7. Built Inside (@BuiltInsideYT, YouTube UC6UsbGsaqwuBz8HVIby5LDA; look pilot done 12 Dec 2026; YouTube and Instagram created by Shubham, gated since 14 Dec 2026)
 Engineering explainers: everyday machines and hidden systems, 15–25 min films plus mechanism Shorts.
 
 **Tagline:** What's inside the things we build.

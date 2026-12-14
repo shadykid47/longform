@@ -1,7 +1,7 @@
 #!/bin/bash
-# Runs on the RunPod pod from the repo root. Eevee Next probe first; Cycles OptiX if it fails. Output: channels/_upcoming/built-inside/videos/blender-smoke
-OUT=channels/_upcoming/built-inside/videos/blender-smoke
-PY=channels/_upcoming/built-inside/pilot/blender_smoke.py
+# Runs on the RunPod pod from the repo root. Eevee Next probe first; Cycles OptiX if it fails. Output: channels/built-inside/videos/blender-smoke
+OUT=channels/built-inside/videos/blender-smoke
+PY=channels/built-inside/pilot/blender_smoke.py
 mkdir -p "$OUT"; exec > >(tee -a "$OUT/smoke.log") 2>&1
 blender -b --version | head -1
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader | tee "$OUT/gpu.txt"

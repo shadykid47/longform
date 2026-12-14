@@ -1,0 +1,63 @@
+# Built Inside (channel 7): overrides on top of the root config.yaml. Pilot set up 12 Dec 2026 under channels/_upcoming/.
+# 14 Dec 2026: Shubham started the launch steps (docs/ops/README.md "Launching a channel"). Moved to channels/built-inside/,
+# status GATED: it may produce up to the final gate and publishes nothing. Set `live` only when Shubham says it may publish
+# (docs/channel-opportunities.md proposes no public film before Thu 4 Feb 2027).
+channel:
+  name: "Built Inside"
+  handle: "@BuiltInsideYT"
+  youtube_channel_id: "UC6UsbGsaqwuBz8HVIby5LDA"   # @BuiltInsideYT (looked up 14 Dec 2026); publish.py refuses tokens for any other channel. Not @builtinside (UCtUOSJ4aCNShoF6UvOhelUw, someone else's).
+  niche: "engineering explainers: the hidden systems and everyday machines around us, taken apart in 3D"
+  audience: "curious adults who use these things daily and have never seen inside; want the mechanism and the numbers, not hype"
+  tone: "plain, curious, slower than most explainers; thinks out loud, leaves room for pauses; exact numbers with their sources; never an infomercial"
+  language: en
+
+video:                          # the real numbers are in bible/rules.yaml
+  target_minutes: 20            # 15-25 min, set by the mechanism and never padded (bible/rules.yaml)
+  chapters: 6
+  words_per_minute: 140
+  scene_seconds: [6, 14]
+
+style:                          # docs/channel-branding.md section 7; look B+ (three.js PBR teardown and blueprint, lemo-opuscar styles)
+  blueprint: "#0E3B66"
+  grid_white: "#DCE8F5"
+  callout_orange: "#FF7A1A"
+  steel_grey: "#8A99A8"
+  renderer: channels/built-inside/pilot/film   # pilot page (escapement); a film renderer for any mechanism is not built yet
+  look: blueprint               # PROVISIONAL: the pilot found blueprint reads better at phone size; Shubham picks A or B
+
+youtube:
+  category_id: "28"             # Science & Technology
+  made_for_kids: false
+  contains_synthetic_media: true
+
+research:                       # tools/research/radar.py; competitors from docs/channel-opportunities.md [BI], handles checked 14 Dec 2026
+  competitors:
+    - https://www.youtube.com/@BranchEducation
+    - https://www.youtube.com/@JaredOwen
+    - https://www.youtube.com/@Animagraffs
+    - https://www.youtube.com/@ExplodedWorks
+    - https://www.youtube.com/@ZevoLab
+    - https://www.youtube.com/@RealEngineering
+  keywords: [how, works, engine, battery, watch, lock, internet, wifi, bluetooth, electricity, grid, chip, motor, pump, valve,
+             gear, turbine, refrigerator, fridge, toilet, vending, atm, escalator, elevator, engineering, mechanism, inside]
+  suggest: [how does a, how does the, what's inside a, how it works 3d, inside a, how is a]
+  wiki_seeds: [Electrical grid, Lever escapement, Lithium-ion battery, Wi-Fi, Refrigerator, Contactless payment]
+  trends_geo: [US, IN, GB]
+  hn: false
+  news: false                   # evergreen niche
+  exclude: [film, movie, season, album, video game, tv series, song, nfl, nba, football, basketball, stock, gun, rifle, weapon, missile]
+  min_outlier: 2.0
+
+# Scheduler + registry (pipeline/channels.py, tools/ops.py). One block per channel; see docs/ops/README.md.
+ops:
+  code: bi
+  cb: b
+  emoji: "🔩"
+  status: gated                 # 14 Dec 2026: produces up to the final gate, publishes nothing
+  video_marker: narration.txt
+  # social: added once Instagram @builtinside(yt) is a Creator/Business account linked to the "Built Inside" FB Page
+  #   ig_env: BI_IG_ID, page_env: BI_PAGE_ID, token_env: BI_META_TOKEN (token in .env, never here)
+  tasks:
+    daily:      {at: "02:37", prompt: docs/daily-run-prompt-built-inside.md, heavy: true, lock_wait_h: 4, enabled: false}   # off until the film renderer exists and Shubham picks look + voice
+    metrics:    {at: "07:20", cmd: "python tools/research/metrics.py --channel {slug}"}
+    radar-deep: {at: "09:40", days: [sun], cmd: "python tools/research/radar.py --channel {slug}"}

@@ -3,7 +3,7 @@
   "title": "Swiss lever escapement of a typical 11½''' 28,800 vph automatic movement: parts, motion, hero shot list, Short outline",
   "status": "DRAFT for the second-model check (lock, impulse, drop sequence against the sources). Not approved. Nothing rendered, queued or published.",
   "created": "2026-12-12",
-  "channel": "built-inside (channels/_upcoming/built-inside, ops status upcoming)",
+  "channel": "built-inside (channels/built-inside; was channels/_upcoming/built-inside until 14 Dec 2026)",
   "reference_class": "Modelled on the published figures of the open 11½''' 4 Hz class (ETA 2824-2 technical documents, S01-S02) plus patents and horological references. Shown as a generic model: no brand name, logo or engraving on screen.",
   "units": {
     "length": "mm",
