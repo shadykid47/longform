@@ -13,4 +13,4 @@ Source: docs/channel-branding.md section 7 (banner brief, avatar, YouTube and In
 - Content limits: no weapons or military hardware, no current conflicts, no lock-picking or bypass how-tos, no brand logos on hero objects. Failure films: older cases with public inquiry reports only, no gore, no shock titles.
 - Cadence: 1 film every 2 weeks, never above 2 a week; 3 Shorts a week from launch; a variety log from film 1.
 - Done 12 Dec 2026: the section 7 description no longer names jet engines or nuclear reactors (launch topic rules: "Not at launch: jet engines head-on, chips, weapons").
-- Still to do on the accounts: banner (2560x1440), avatar and FB cover from the brief; description, keywords, country and "not made for kids" on YouTube; IG bio and name.
+- YouTube set up 14 Dec 2026 (Studio, by Claude in Chrome): banner and avatar from brand/out/ (drawn by brand/index.html), description from docs/channel-branding.md section 7, contact email, keywords, country India, channel "not made for kids". Still to do: FB cover, Instagram bio, name and avatar.
