@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Built Inside: brand art</title>
+<!-- Channel art drawn in code (no AI images of a mechanism: brand/notes.md). ?a=banner (2560x1440) or ?a=avatar (1080x1080).
+     Banner brief: docs/channel-branding.md section 7. Exported by brand/export.mjs to brand/out/.
+     Banner: generic exploded gearbox on a blueprint sheet, orange callouts, wordmark in the safe area (1546x423, centred).
+     Avatar: one gear split into three exploded layers, white on blueprint blue. -->
+<style>
+@font-face { font-family: "Barlow Condensed"; src: url(../pilot/film/fonts/BarlowCondensed-Bold.ttf); font-weight: 700; font-display: block; }
+@font-face { font-family: "JetBrains Mono"; src: url(../pilot/film/fonts/JetBrainsMono.ttf); font-weight: 100 800; font-display: block; }
+html, body { margin: 0; overflow: hidden; background: #0E3B66; }
+canvas { display: block; }
+</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+const P = { ground: '#0E3B66', fill: '#154675', fill2: '#1b5288', ink: '#DCE8F5', accent: '#FF7A1A', grey: '#8A99A8' };
+const mode = new URLSearchParams(location.search).get('a') || 'banner';
+const [W, H] = mode === 'avatar' ? [1080, 1080] : [2560, 1440];
+const cv = document.getElementById('c'); cv.width = W; cv.height = H;
+const g = cv.getContext('2d');
+await Promise.all(['700 100px "Barlow Condensed"', '500 40px "JetBrains Mono"'].map(f => document.fonts.load(f, 'BUILTINSDE0123456789abcdefghijklmnopqrstuvwxyz,·Ø')));
+
+const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+
+function grid(step, major, a1, a2) {
+  g.fillStyle = P.ground; g.fillRect(0, 0, W, H);
+  for (let x = 0; x <= W; x += step) { g.strokeStyle = rgba(P.ink, x % major ? a1 : a2); g.lineWidth = x % major ? 1 : 1.5; g.beginPath(); g.moveTo(x + .5, 0); g.lineTo(x + .5, H); g.stroke(); }
+  for (let y = 0; y <= H; y += step) { g.strokeStyle = rgba(P.ink, y % major ? a1 : a2); g.lineWidth = y % major ? 1 : 1.5; g.beginPath(); g.moveTo(0, y + .5); g.lineTo(W, y + .5); g.stroke(); }
+  const v = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .3, W / 2, H / 2, Math.max(W, H) * .75);
+  v.addColorStop(0, 'rgba(4,16,30,0)'); v.addColorStop(1, 'rgba(4,16,30,.45)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
+}
+
+// ---- parts: outlines in the part's own plane (x, y), drawn squashed (k) and turned (rot) to read as discs on one axis
+function gearPath(r, n, depth) {               // involute-ish trapezoid teeth
+  const pts = [], rr = r - depth;
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2, s = Math.PI * 2 / n;
+    for (const [f, rad] of [[0, rr], [.18, rr], [.32, r], [.56, r], [.7, rr]]) pts.push([Math.cos(a + f * s) * rad, Math.sin(a + f * s) * rad]);
+  }
+  return pts;
+}
+const circ = (r, n = 96) => Array.from({ length: n }, (_, i) => [Math.cos(i / n * Math.PI * 2) * r, Math.sin(i / n * Math.PI * 2) * r]);
+
+function sub(pts) { pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); }
+function poly(pts) { g.beginPath(); sub(pts); }
+
+// one disc-like part: outer outline + holes, extruded by `t` along the axis
+function part(o, ax, s, k, rot, spec, ink = P.ink, lw = 2.2) {
+  const { outer, holes = [], t = 0, fill = P.fill, face = P.fill2 } = spec;
+  const at = d => [o[0] + ax[0] * d, o[1] + ax[1] * d];
+  const draw = (d, f, withHoles) => {
+    const [cx, cy] = at(d);
+    g.save(); g.translate(cx, cy); g.rotate(rot); g.scale(k, 1);
+    poly(outer); if (withHoles) holes.forEach(h => sub(h));
+    g.restore();
+    g.fillStyle = f; g.fill('evenodd');
+    g.strokeStyle = ink; g.lineWidth = lw; g.stroke();
+  };
+  if (t) {                                       // side band: back outline, then the silhouette edges, then the front face
+    draw(s + t, fill, false);
+    const [bx, by] = at(s + t), [fx, fy] = at(s);
+    const R = Math.max(...outer.map(([x, y]) => Math.hypot(x, y)));
+    const c = Math.cos(rot), sn = Math.sin(rot);
+    for (const sg of [1, -1]) {                  // tangents where the squashed outline turns: local (0, ±R)
+      const lx = -sn * sg * R, ly = c * sg * R;
+      g.beginPath(); g.moveTo(bx + lx, by + ly); g.lineTo(fx + lx, fy + ly); g.strokeStyle = ink; g.lineWidth = lw; g.stroke();
+    }
+    g.save(); g.beginPath(); g.moveTo(bx - sn * R, by + c * R); g.lineTo(fx - sn * R, fy + c * R); g.lineTo(fx + sn * R, fy - c * R); g.lineTo(bx + sn * R, by - c * R); g.closePath();
+    g.fillStyle = fill; g.fill(); g.restore();
+  }
+  draw(s, face, true);
+  return at(s);
+}
+
+function label(x, y, tx, ty, no, name, spec, size) {
+  g.strokeStyle = P.accent; g.lineWidth = 2;
+  g.beginPath(); g.arc(x, y, 6, 0, Math.PI * 2); g.fillStyle = P.accent; g.fill();
+  const ex = tx + (tx > x ? -12 : 12);
+  g.beginPath(); g.moveTo(x, y); g.lineTo(ex, ty); g.lineTo(tx, ty); g.stroke();
+  const right = tx >= x;
+  g.textBaseline = 'alphabetic'; g.textAlign = right ? 'left' : 'right';
+  const lx = tx + (right ? 14 : -14);
+  g.font = `700 ${size}px "Barlow Condensed"`;
+  const noTxt = no + '  ';
+  if (right) {
+    g.fillStyle = P.accent; g.fillText(noTxt, lx, ty + size * .34);
+    g.fillStyle = P.ink; g.fillText(name, lx + g.measureText(noTxt).width, ty + size * .34);
+  } else {
+    g.fillStyle = P.ink; g.fillText(name, lx, ty + size * .34);
+    g.fillStyle = P.accent; g.fillText(noTxt, lx - g.measureText(name).width, ty + size * .34);
+  }
+  g.font = `500 ${Math.round(size * .55)}px "JetBrains Mono"`; g.fillStyle = rgba(P.ink, .62);
+  g.fillText(spec, lx, ty + size * 1.05);
+}
+
+function dimLine(x1, y1, x2, y2, txt, size) {
+  g.strokeStyle = rgba(P.ink, .55); g.fillStyle = rgba(P.ink, .55); g.lineWidth = 1.5;
+  g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  for (const [x, y, d] of [[x1, y1, 1], [x2, y2, -1]]) {
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + d * 16 * Math.cos(a) - 6 * Math.sin(a), y + d * 16 * Math.sin(a) + 6 * Math.cos(a));
+    g.lineTo(x + d * 16 * Math.cos(a) + 6 * Math.sin(a), y + d * 16 * Math.sin(a) - 6 * Math.cos(a)); g.closePath(); g.fill();
+  }
+  g.save(); g.translate((x1 + x2) / 2, (y1 + y2) / 2); g.rotate(a);
+  g.font = `500 ${size}px "JetBrains Mono"`; g.textAlign = 'center'; g.fillStyle = rgba(P.ink, .75);
+  g.fillText(txt, 0, -10); g.restore();
+}
+
+function holesRing(n, R, r, off = 0) { return Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2 + off; return circ(r, 32).map(([x, y]) => [x + Math.cos(a) * R, y + Math.sin(a) * R]); }); }
+
+if (mode === 'banner') {
+  grid(40, 200, .07, .14);
+  // faint dimension lines across the sheet
+  g.setLineDash([22, 8, 4, 8]); g.strokeStyle = rgba(P.ink, .16); g.lineWidth = 1.5;
+  for (const y of [470, 970]) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  g.setLineDash([]);
+  dimLine(120, 1130, 1060, 1130, '940.0', 26);
+  dimLine(1500, 300, 2440, 300, '1 : 2', 26);
+
+  // the exploded gearbox: axis from front (lower left) to back (upper right), parts drawn back to front
+  const o = [1530, 860], a = -0.355, ax = [Math.cos(a), Math.sin(a)], k = 0.34, rot = a;
+  const S = 0.8, Z = 0.8;                     // part scale, spacing scale                                    // part scale
+  const parts = [
+    { s: 1040, spec: { outer: circ(190 * S), holes: [circ(34 * S), ...holesRing(6, 150 * S, 13 * S)], t: 26 }, no: '07', name: 'COVER PLATE', sp: 'AL 6061 · 6 × M6' },
+    { s: 890,  spec: { outer: gearPath(150 * S, 30, 16 * S), holes: [circ(26 * S), ...holesRing(4, 85 * S, 26 * S, .4)], t: 30 }, no: '06', name: 'OUTPUT GEAR', sp: 'z = 30 · m 4' },
+    { s: 790,  spec: { outer: circ(56 * S), holes: [circ(26 * S)], t: 22 } },
+    { s: 640,  spec: { outer: gearPath(96 * S, 18, 15 * S), holes: [circ(26 * S)], t: 46 }, no: '04', name: 'PINION', sp: 'z = 18 · m 4' },
+    { s: 450,  spec: { outer: gearPath(220 * S, 46, 15 * S), holes: [circ(30 * S), ...holesRing(5, 130 * S, 42 * S, .2)], t: 34 }, no: '03', name: 'INPUT GEAR', sp: 'z = 46 · ratio 2.56 : 1' },
+    { s: 300,  spec: { outer: circ(70 * S), holes: [circ(30 * S), ...holesRing(12, 50 * S, 7 * S)], t: 24 }, no: '02', name: 'BEARING', sp: '6206 · 30 × 62 × 16' },
+    { s: 120,  spec: { outer: circ(240 * S), holes: [circ(72 * S), ...holesRing(8, 200 * S, 14 * S)], t: 40 }, no: '01', name: 'HOUSING', sp: 'CAST · Ø 440' },
+  ];
+  // shaft and centre line first (behind everything)
+  const at = d => [o[0] + ax[0] * d, o[1] + ax[1] * d];
+  g.setLineDash([40, 10, 6, 10]); g.strokeStyle = rgba(P.accent, .8); g.lineWidth = 2;
+  const [c0x, c0y] = at(-60 * Z), [c1x, c1y] = at(1180 * Z); g.beginPath(); g.moveTo(c0x, c0y); g.lineTo(c1x, c1y); g.stroke(); g.setLineDash([]);
+  const centres = {};
+  for (const p of parts) p.s *= Z;
+  for (const p of parts) centres[p.no || p.s] = part(o, ax, p.s, k, rot, p.spec);
+  // the shaft, drawn over the parts it passes through, as a thin cylinder
+  const sh = 22 * S, nx = -ax[1] * sh, ny = ax[0] * sh, [s0x, s0y] = at(250 * Z), [s1x, s1y] = at(960 * Z);
+  g.beginPath(); g.moveTo(s0x + nx, s0y + ny); g.lineTo(s1x + nx, s1y + ny); g.lineTo(s1x - nx, s1y - ny); g.lineTo(s0x - nx, s0y - ny); g.closePath();
+  g.fillStyle = P.fill2; g.fill(); g.strokeStyle = P.ink; g.lineWidth = 2.2; g.stroke();
+  g.save(); g.translate(s1x, s1y); g.rotate(rot); g.scale(k, 1); poly(circ(sh)); g.restore(); g.fillStyle = P.fill; g.fill(); g.stroke();
+  // callouts: alternate above and below the axis
+  const L = { '07': [[-60, -190], -1], '06': [[-55, 175], 1], '04': [[-60, -200], -1], '03': [[40, 220], 1], '02': [[-20, -215], -1], '01': [[-30, 215], -1] };
+  for (const p of parts) if (p.no) {
+    const [cx, cy] = centres[p.no], [dx, dy] = L[p.no][0], side = L[p.no][1];
+    const ty = Math.min(1215, Math.max(225, cy + dy));
+    label(cx + dx * .2, cy + dy * .55, cx + dx + side * 70, ty, p.no, p.name, p.sp, 40);
+  }
+
+  // wordmark in the safe area (x 507-2053, y 509-931)
+  const x0 = 560;
+  g.fillStyle = P.accent; g.fillRect(x0, 560, 120, 10);
+  g.font = '700 196px "Barlow Condensed"'; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillStyle = P.ink;
+  g.fillText('BUILT INSIDE', x0 - 6, 760);
+  g.font = '500 46px "JetBrains Mono"'; g.fillStyle = P.grey;
+  g.fillText('Engineering, taken apart', x0, 840);
+  g.font = '500 24px "JetBrains Mono"'; g.fillStyle = rgba(P.ink, .45);
+  g.fillText('DWG BI-001   ·   EXPLODED VIEW   ·   NOT TO SCALE', x0, 900);
+} else {
+  grid(36, 180, .07, .13);
+  // one gear, split into three layers along the axis (front to back: rim, web, hub)
+  const o = [418, 610], a = -0.62, ax = [Math.cos(a), Math.sin(a)], k = 0.42, rot = a;
+  const at = d => [o[0] + ax[0] * d, o[1] + ax[1] * d];
+  g.setLineDash([34, 9, 5, 9]); g.strokeStyle = rgba(P.accent, .9); g.lineWidth = 4;
+  const [c0x, c0y] = at(-150), [c1x, c1y] = at(560); g.beginPath(); g.moveTo(c0x, c0y); g.lineTo(c1x, c1y); g.stroke(); g.setLineDash([]);
+  const layers = [
+    { s: 420, spec: { outer: circ(110), holes: [circ(44)], t: 40 } },
+    { s: 210, spec: { outer: circ(255), holes: [circ(44), ...holesRing(5, 165, 52, .3)], t: 26 } },
+    { s: 0,   spec: { outer: gearPath(290, 24, 40), holes: [circ(225)], t: 46 } },
+  ];
+  for (const l of layers) part(o, ax, l.s, k, rot, l.spec, P.ink, 7);
+}
+window.READY = true;
+</script>
+</body></html>
